@@ -156,9 +156,9 @@
         "what": "The engine has a threat model; its fuzzing is proven by sabotage, and its records and coverage are kept; patch names are checked; the self-tests are faster; and sabotage arms show that a test fails when the code it guards is broken."
       },
       "name": {
-        "title": "FreeMixer is now Open-Mixer and OpenMixer",
+        "title": "The organisation is Open-Mixer, the product OpenMixer",
         "summary": "The organisation is Open-Mixer and the product OpenMixer, in every package and on every page.",
-        "what": "The GitHub organisation that was FreeMixer is Open-Mixer, and the product is OpenMixer. Every package, library and page was renamed."
+        "what": "The GitHub organisation is Open-Mixer, and the product is OpenMixer. Every package, library and page carries the new names."
       },
       "how-we-work": {
         "title": "How we work: checks on every change",
