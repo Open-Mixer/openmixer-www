@@ -156,9 +156,9 @@
         "what": "El motor té un model d'amenaces; el seu fuzzing es demostra amb sabotatges i se'n guarden els registres i la cobertura; es comproven els noms dels programes; les autoproves són més ràpides; i els sabotatges mostren que una prova falla quan el codi que vigila es trenca."
       },
       "name": {
-        "title": "FreeMixer ara és Open-Mixer i OpenMixer",
+        "title": "L'organització és Open-Mixer i el producte, OpenMixer",
         "summary": "L'organització és Open-Mixer i el producte OpenMixer, a cada paquet i a cada pàgina.",
-        "what": "L'organització de GitHub que era FreeMixer és Open-Mixer i el producte és OpenMixer. S'han canviat de nom tots els paquets, biblioteques i pàgines."
+        "what": "L'organització de GitHub és Open-Mixer i el producte és OpenMixer. Tots els paquets, biblioteques i pàgines porten els noms nous."
       },
       "how-we-work": {
         "title": "Com treballem: comprovacions a cada canvi",
