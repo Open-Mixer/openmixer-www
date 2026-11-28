@@ -2,6 +2,14 @@
 <script setup lang="ts">
 const { t } = useI18n();
 const sitePath = useSitePath();
+const testingFedora = [
+  'sudo dnf config-manager setopt "openmixer-testing*.enabled=1"',
+  'sudo dnf upgrade',
+];
+const testingDebian = [
+  'sudo sed -i "s/^Enabled: no$/Enabled: yes/" /etc/apt/sources.list.d/openmixer-testing.sources',
+  'sudo apt update && sudo apt upgrade',
+];
 useSeoMeta({
   title: () => t('getIt.seo.title'),
   description: () => t('getIt.seo.description'),
@@ -20,6 +28,29 @@ useSeoMeta({
       <div class="mx-auto max-w-4xl px-6 py-16">
         <SectionHead :eyebrow="t('getIt.install.eyebrow')" :title="t('getIt.install.title')" />
         <InstallSteps />
+      </div>
+    </section>
+
+    <section class="border-b border-edge">
+      <div class="mx-auto max-w-4xl px-6 py-16">
+        <SectionHead :eyebrow="t('getIt.channels.eyebrow')" :title="t('getIt.channels.title')" />
+        <p class="mb-6 text-sm leading-relaxed text-ink-dim">{{ t('getIt.channels.lede') }}</p>
+        <div class="grid gap-5 md:grid-cols-3">
+          <Slab :title="t('getIt.channels.production.title')" :tag="t('getIt.channels.production.tag')">
+            <p>{{ t('getIt.channels.production.text') }}</p>
+          </Slab>
+          <Slab :title="t('getIt.channels.staging.title')" :tag="t('getIt.channels.staging.tag')">
+            <p>{{ t('getIt.channels.staging.text') }}</p>
+          </Slab>
+          <Slab :title="t('getIt.channels.devel.title')" :tag="t('getIt.channels.devel.tag')">
+            <p>{{ t('getIt.channels.devel.text') }}</p>
+          </Slab>
+        </div>
+        <p class="mt-8 mb-3 text-sm text-ink-dim">{{ t('getIt.channels.testingFedora') }}</p>
+        <CodeBlock :lines="testingFedora" />
+        <p class="mt-6 mb-3 text-sm text-ink-dim">{{ t('getIt.channels.testingDebian') }}</p>
+        <CodeBlock :lines="testingDebian" />
+        <p class="mt-6 text-sm leading-relaxed text-ink-faint">{{ t('getIt.channels.back') }}</p>
       </div>
     </section>
 

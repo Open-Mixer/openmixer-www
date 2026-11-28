@@ -28,6 +28,29 @@
       "tag": "honesty",
       "text": "Of the control surfaces, only the X-Touch has been tested on hardware, and the console itself is not packaged yet.",
       "link": "The full list is on the features page."
+    },
+    "channels": {
+      "eyebrow": "Channels",
+      "title": "Three channels: production, testing, devel.",
+      "lede": "Every package is built once and moves up through three channels unchanged: the same bytes you test are the ones that reach production. The packages are built for Fedora 45 and Debian trixie only.",
+      "production": {
+        "title": "Production",
+        "tag": "default",
+        "text": "What the repository above installs, and what you run a show on. A package arrives here only after it has been in testing and the machines that use it ran it without errors."
+      },
+      "staging": {
+        "title": "Testing",
+        "tag": "opt-in",
+        "text": "The staging channel, like Fedora's updates-testing: the next versions, proven together, before they are promoted to production. openmixer-release installs it switched off; switch it on to try what comes next."
+      },
+      "devel": {
+        "title": "Devel",
+        "tag": "developers",
+        "text": "The work in progress of one development round, published for the developers and the test machines of that round. It changes often and is not for a show; its packages move on to testing when the round is done."
+      },
+      "testingFedora": "Fedora: switch the testing repositories on, then upgrade.",
+      "testingDebian": "Debian, Raspberry Pi OS and Zynthian: switch the testing source on, then upgrade. An upgrade of openmixer-release keeps your choice.",
+      "back": "To go back, switch testing off again; the testing packages stay installed until production has the same or a newer version."
     }
   }
 }

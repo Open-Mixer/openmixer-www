@@ -28,6 +28,29 @@
       "tag": "honestedat",
       "text": "De les superfícies de control, només l'X-Touch s'ha provat amb maquinari i la taula en si encara no està empaquetada.",
       "link": "La llista completa és a la pàgina de funcions."
+    },
+    "channels": {
+      "eyebrow": "Canals",
+      "title": "Tres canals: producció, proves, desenvolupament.",
+      "lede": "Cada paquet es construeix una sola vegada i puja pels tres canals sense canviar: els mateixos bytes que proveu són els que arriben a producció. Els paquets es construeixen només per a Fedora 45 i Debian trixie.",
+      "production": {
+        "title": "Producció",
+        "tag": "per defecte",
+        "text": "El que instal·la el repositori d'aquí dalt: el canal per fer un concert. Un paquet només hi arriba després d'haver estat a proves i que les màquines que l'utilitzen l'hagin fet servir sense errors."
+      },
+      "staging": {
+        "title": "Proves",
+        "tag": "opcional",
+        "text": "El canal de staging, com l'updates-testing de Fedora: les versions següents, provades juntes, abans de passar a producció. openmixer-release l'instal·la desactivat; activeu-lo per provar el que ve."
+      },
+      "devel": {
+        "title": "Desenvolupament",
+        "tag": "desenvolupadors",
+        "text": "La feina en curs d'una ronda de desenvolupament, publicada per als desenvolupadors i les màquines de prova d'aquella ronda. Canvia sovint i no és per a un concert; quan la ronda acaba, els seus paquets passen a proves."
+      },
+      "testingFedora": "Fedora: activeu els repositoris de proves i actualitzeu.",
+      "testingDebian": "Debian, Raspberry Pi OS i Zynthian: activeu la font de proves i actualitzeu. Una actualització d'openmixer-release manté la vostra elecció.",
+      "back": "Per tornar enrere, torneu a desactivar les proves; els paquets de proves es queden instal·lats fins que producció en té la mateixa versió o una de més nova."
     }
   }
 }
