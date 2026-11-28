@@ -2,8 +2,8 @@
 # that holds the private checkout, attached to a release of THIS repository, pinned here by its
 # sha256. Read by scripts/fetch-docs-tree.sh. BUILDING.md, "The documentation tree", says how to
 # make a new one; the pages in it are the ones deploy/public-docs.txt names, and no others.
-release docs-a749ff9a6e
+release docs-83ce0fb5f8
 asset docs-tree.tar.gz
-sha256 85d473f6d35be6e4e2407164bc2b956bc44e70cb73402c111d3120d569604029
+sha256 47f0bd3bae58d0aa87e36303617afcd25b0a4178f25a79800adf34f84d60c0db
 # the openmixer revision the tree was built from
-openmixer a749ff9a6e
+openmixer 83ce0fb5f8
