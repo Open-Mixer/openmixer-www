@@ -1,5 +1,5 @@
 # The staging docs tree the site publishes at /docs/staging/: the docs of the console's release line, built on the machine that holds
-# the private checkout by openmixer-ops ops/playbooks/docs-trees.yml, attached to a docs-staging-<revision> release of
+# the private checkout by the docs-trees playbook of the operations repository, attached to a docs-staging-<revision> release of
 # THIS repository, pinned here by its sha256 (scripts/docs-channels.mjs, scripts/fetch-docs-tree.sh). Its pages are
 # the ones deploy/public-docs.txt names; every page carries the banner that says it may change, and noindex.
 release docs-staging-ed291d87c4

@@ -3,8 +3,8 @@
 #
 # The publish half of a new docs tree: attach a built tarball to a release of this repository and open the
 # pull request that moves deploy/docs-tree.<channel>.txt to it. The tree is built elsewhere
-# (scripts/build-docs-tree.mjs --emit, where the openmixer checkout is; openmixer-ops
-# ops/playbooks/docs-trees.yml on the desk); this script needs only this repository and `gh`, so the same call
+# (scripts/build-docs-tree.mjs --emit, where the openmixer checkout is; the docs-trees playbook of the operations
+# repository runs it on the desk); this script needs only this repository and `gh`, so the same call
 # serves the desk and the job on the openmixer side. The pin stays a reviewed pull request.
 #
 #   scripts/pin-docs-tree.sh <docs-tree.tar.gz> <openmixer-revision>

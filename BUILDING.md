@@ -88,7 +88,7 @@ docs. This may change.", linking the production page, and `noindex`. Its words a
 **Following the branch.** Each pin has a `branch` line. `npm run docs:follow` (every build, CI) checks the pins are
 whole; `OPENMIXER_SRC=<checkout> npm run docs:follow:verify` is red when a branch moved past its tree's revision and
 `docs/` or `packages/website/` changed since, or when the tree is a commit its branch does not contain. The staging and
-devel trees are built and pinned by the openmixer-ops playbook `ops/playbooks/docs-trees.yml`, run on the machine
+devel trees are built and pinned by the docs-trees playbook of the operations repository, run on the machine
 with the checkout (nightly by its timer, or by hand after a merge): it asks this check which trees are behind, builds
 each at its branch's tip and runs `scripts/pin-docs-tree.sh` with `DOCS_CHANNEL`.
 

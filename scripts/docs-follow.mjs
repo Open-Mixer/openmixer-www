@@ -14,7 +14,7 @@
 //                                           red, by channel, when the branch has moved past the pinned revision and
 //                                           what a tree is built from (docs/, packages/website/) changed since. The
 //                                           tree is then older than its branch: build and pin it again
-//                                           (openmixer-ops ops/playbooks/docs-trees.yml does both).
+//                                           (the docs-trees playbook of the operations repository does both).
 //   node scripts/docs-follow.mjs --json     the --verify findings, one object per channel, for the playbook
 //
 // openmixer is private, so --verify runs where its checkout is (the desk, the playbook); the site's own CI runs the
@@ -71,7 +71,7 @@ function main(args) {
   }
   for (const f of findings) console.error(`[docs-follow] ${f}`);
   if (findings.length) {
-    if (online) console.error('[docs-follow] a docs tree is behind its branch: openmixer-ops ops/playbooks/docs-trees.yml builds and pins it again');
+    if (online) console.error('[docs-follow] a docs tree is behind its branch: the docs-trees playbook builds and pins it again');
     return 1;
   }
   console.log(
