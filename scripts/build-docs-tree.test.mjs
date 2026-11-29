@@ -25,7 +25,7 @@ function put(root, rel, text) {
 }
 
 /** A generated site, a docs tree and a list; `tweak` changes the tree before the run. */
-function fixture({ base = '/', listed = PAGES, built = PAGES, treeBase = '/', tweak = () => {} } = {}) {
+function fixture({ base = '/', listed = PAGES, built = PAGES, treeBase = '/', channel, tweak = () => {} } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'docs-tree-test-'));
   const dist = join(root, 'dist');
   const tree = join(root, 'tree');
@@ -43,7 +43,7 @@ function fixture({ base = '/', listed = PAGES, built = PAGES, treeBase = '/', tw
   const run = () =>
     spawnSync('node', [script, dist], {
       encoding: 'utf8',
-      env: { ...process.env, DOCS_TREE: tree, PUBLIC_DOCS_LIST: list, NUXT_APP_BASE_URL: base },
+      env: { ...process.env, DOCS_TREE: tree, PUBLIC_DOCS_LIST: list, NUXT_APP_BASE_URL: base, ...(channel ? { DOCS_CHANNEL: channel } : {}) },
     });
   return { root, dist, tree, run };
 }
@@ -113,4 +113,36 @@ test('a second publish over the same site is refused', () => {
   } finally {
     rmSync(f.root, { recursive: true, force: true });
   }
+});
+
+test('a staging tree is published under /docs/staging/, with its own hub and a forward at the mount', () => {
+  const f = fixture({ channel: 'staging', treeBase: '/docs/staging/' });
+  const r = f.run();
+  try {
+    assert.equal(r.status, 0, r.stderr);
+    const mount = join(f.dist, 'docs/staging');
+    assert.ok(existsSync(join(mount, 'docs/manual/rta/index.html')), 'the staging manual is under the mount');
+    assert.equal(readFileSync(join(mount, 'docs/index.html'), 'utf8'), '<html>docs hub</html>', 'the staging tree keeps its docs hub');
+    assert.ok(existsSync(join(mount, '_docs_nuxt/app.js')), 'its assets are under the mount, apart from production');
+    assert.ok(!existsSync(join(f.dist, 'docs/manual')), 'nothing lands at the production paths');
+    const forward = readFileSync(join(mount, 'index.html'), 'utf8');
+    assert.match(forward, /url=\/docs\/staging\/docs\//);
+    assert.match(forward, /name="robots" content="noindex"/);
+    assert.equal(readFileSync(join(f.dist, 'index.html'), 'utf8'), '<html>site</html>', "the site's own home page is kept");
+    assert.equal(JSON.parse(readFileSync(join(mount, '_docs_nuxt/source.json'), 'utf8')).channel, 'staging');
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test('a production tree is refused as the devel tree', () => {
+  refused(test, fixture({ channel: 'devel', treeBase: '/' }), /built for base \/; the devel tree of this site is built for \/docs\/devel\//);
+});
+
+test('an unknown channel is refused', () => {
+  const f = fixture({ channel: 'nightly' });
+  const r = f.run();
+  rmSync(f.root, { recursive: true, force: true });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /DOCS_CHANNEL=nightly is not one of production, staging, devel/);
 });
