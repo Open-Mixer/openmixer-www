@@ -27,8 +27,9 @@
 # and the architecture pages live in Open-Mixer/openmixer (docs/**/*.md) and are rendered by that
 # repo's own `packages/website` build, which is also what a console serves offline at /help.
 # That repository is private, so this workflow never reads it: it downloads the tree that
-# deploy/docs-tree.txt pins (a tarball attached to a public release of this repository, checked
-# against its sha256) and `npm run docs:site` publishes its /docs/** tree here. One source, one
+# deploy/docs-tree.production.txt pins (a tarball attached to a public release of this repository, checked
+# against its sha256) and `npm run docs:site` publishes its /docs/** tree here; the same for the staging and devel trees,
+# under /docs/staging/ and /docs/devel/ (deploy/docs-tree.<channel>.txt). One source, one
 # renderer, nothing of the prose committed twice, and every input of this run is public. The tree
 # is built on the machine that holds the openmixer checkout (BUILDING.md, "The documentation
 # tree"), and a new one is a pull request that changes the pin. See scripts/build-docs-tree.mjs.
@@ -108,17 +109,27 @@ jobs:
       # to date, so the page is never published behind its forks (scripts/zynthian-follow.mjs).
       - run: npm run zynthian:verify
 
+      # Each docs pin names a release, a sha-256, a revision and the openmixer branch it follows (scripts/docs-follow.mjs). openmixer
+      # is private, so whether a tree is older than its branch is checked where its checkout is: `npm run docs:follow:verify`,
+      # and openmixer-ops ops/playbooks/docs-trees.yml, which builds and pins the tree that is.
+      - run: npm run docs:follow
+
       # The features page's states and deploy/public-docs.txt come from content/features; a hand edit or a stale copy is red.
       - run: npm run features:verify
 
       - run: npm run generate
 
-      # The pinned docs tree: public release, sha256 checked, then added to the generated site.
-      - run: scripts/fetch-docs-tree.sh "$RUNNER_TEMP/docs-tree"
-
-      - run: npm run docs:site
-        env:
-          DOCS_TREE: ${{ runner.temp }}/docs-tree
+      # The three pinned docs trees (scripts/docs-channels.mjs): production at /docs/, staging at /docs/staging/, devel at
+      # /docs/devel/. Each is a public release, sha256 checked, then added to the generated site under its mount; then
+      # every page of every tree gets the version switcher, and staging and devel the banner and noindex.
+      - name: The docs trees, production, staging and devel
+        run: |
+          set -euo pipefail
+          for channel in production staging devel; do
+            scripts/fetch-docs-tree.sh "$RUNNER_TEMP/docs-tree-$channel" "$channel"
+            DOCS_TREE="$RUNNER_TEMP/docs-tree-$channel" DOCS_CHANNEL="$channel" npm run docs:site
+          done
+          npm run docs:versions
 
       - run: node scripts/redirect-stubs.mjs
 

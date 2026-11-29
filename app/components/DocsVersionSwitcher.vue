@@ -6,9 +6,14 @@
  * The pages of the trees carry the same switcher, written into them by scripts/docs-versions.mjs from the same
  * messages. This hub is the production one, so Production is the current version here.
  */
-type Version = { name: 'production' | 'staging' | 'devel'; released: boolean; branch: string; revision: string; href: string };
+type Version = { name: 'production' | 'staging' | 'devel'; released: boolean; branch: string; revision: string; path: string };
 const { t } = useI18n();
-const versions = computed(() => useRuntimeConfig().public.docsVersions as Version[]);
+const sitePath = useSitePath();
+const config = useRuntimeConfig();
+/** Production is this hub in the reader's language; staging and devel are their trees' hubs, in English only. */
+const versions = computed(() =>
+  (config.public.docsVersions as Version[]).map((v) => ({ ...v, href: withSiteBase(config.app.baseURL, sitePath(v.path)) })),
+);
 </script>
 
 <template>

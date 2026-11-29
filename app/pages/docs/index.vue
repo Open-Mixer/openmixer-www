@@ -56,6 +56,7 @@ const faqGroups = computed(() =>
 
 <template>
   <div>
+    <DocsVersionSwitcher />
     <PageHero
       :eyebrow="t('docsIndex.hero.eyebrow')"
       :title="t('docsIndex.hero.title')"
