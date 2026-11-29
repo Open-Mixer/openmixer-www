@@ -32,13 +32,14 @@ export const TREE_SOURCES = ['docs/', 'packages/website/'];
 export function followOf(name, pin, git) {
   const tip = git(['rev-parse', '--short=10', `origin/${pin.branch}`]).trim();
   // a channel whose pin names no tree yet: the first one is owed
-  if (!pin.openmixer) return { channel: name, branch: pin.branch, pinned: null, tip, behind: -1, changed: 1 };
+  if (!pin.openmixer) return { channel: name, branch: pin.branch, pinned: null, tip, behind: -1, changed: 1, onBranch: true, needsTree: true };
   const pinned = git(['rev-parse', '--short=10', `${pin.openmixer}^{commit}`]).trim();
   const behind = Number(git(['rev-list', '--count', `${pinned}..${tip}`]).trim());
   const changed = behind === 0 ? [] : git(['diff', '--name-only', pinned, tip, '--', ...TREE_SOURCES]).split('\n').filter(Boolean);
   // a tree built from a commit its branch does not contain (a working branch ahead of it) is not that branch's docs
   const onBranch = Number(git(['rev-list', '--count', `${tip}..${pinned}`]).trim()) === 0;
-  return { channel: name, branch: pin.branch, pinned, tip, behind, changed: changed.length, onBranch };
+  // what the playbook builds: a tree older than its branch, or one its branch does not contain
+  return { channel: name, branch: pin.branch, pinned, tip, behind, changed: changed.length, onBranch, needsTree: changed.length > 0 || !onBranch };
 }
 
 export function findingsOf(f) {

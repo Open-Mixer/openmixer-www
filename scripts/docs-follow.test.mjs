@@ -31,6 +31,8 @@ test('a branch whose docs changed since the tree is red, by channel', () => {
 
 test('a tree from a commit the branch does not contain is red', () => {
   assert.match(findingsOf(followOf('production', { ...pin, branch: 'main' }, checkout({ ahead: 1 })))[0], /a commit main \(at a0a0a0a0a0\) does not contain/);
+  assert.equal(followOf('production', { ...pin, branch: 'main' }, checkout({ ahead: 1 })).needsTree, true, 'the playbook builds it');
+  assert.equal(followOf('devel', pin, checkout({ behind: 4, changed: 0 })).needsTree, false);
 });
 
 test('a channel with no tree yet owes its first one', () => {
