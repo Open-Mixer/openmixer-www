@@ -432,7 +432,7 @@ function emitTree({ built, revision }) {
   }
   const sha256 = createHash('sha256').update(readFileSync(emitTo)).digest('hex');
   console.log(`[build-docs-tree] wrote ${emitTo} (${statSync(emitTo).size} bytes, openmixer ${revision}, ${channelName}, base ${baseURL}, ${allow.pages.length} pages)`);
-  console.log(`[build-docs-tree] deploy/docs-tree.${channelName}.txt, after attaching the file to the release named there:`);
+  console.log(`[build-docs-tree] ${mount === 'help' ? 'deploy/help-tree.txt' : `deploy/docs-tree.${channelName}.txt`}, after attaching the file to the release named there:`);
   console.log(`  release <tag>\n  asset ${emitTo.split('/').pop()}\n  sha256 ${sha256}\n  openmixer ${revision}`);
 }
 
