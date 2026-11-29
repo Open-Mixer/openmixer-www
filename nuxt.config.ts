@@ -3,6 +3,7 @@
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { CHANNELS, docsUrlOf, readPin } from './scripts/docs-channels.mjs';
 
 // crawlLinks finds a dynamic route only via an <a href> already sitting in ALREADY-
 // prerendered HTML; a STATIC sibling page is included by the `static` preset regardless
@@ -73,7 +74,18 @@ const DOCS_TREE_SECTIONS = ['install', 'manual', 'hardware', 'admin', 'troublesh
  * written twice — bare, and mounted — because a rule that silently fails to match reads
  * exactly like a route that renders.
  */
-const NOT_OURS = ['/openapi.json', ...DOCS_TREE_SECTIONS.flatMap((s) => [`/docs/${s}`, `/docs/${s}/**`])];
+/**
+ * The staging and devel docs trees are published under their mounts by the same step, and docs/versions.json beside
+ * them by scripts/docs-versions.mjs (scripts/docs-channels.mjs).
+ */
+const DOCS_MOUNTS = CHANNELS.filter((c) => !c.released).flatMap((c) => [`/docs/${c.name}`, `/docs/${c.name}/**`]);
+const NOT_OURS = ['/openapi.json', '/docs/versions.json', ...DOCS_MOUNTS, ...DOCS_TREE_SECTIONS.flatMap((s) => [`/docs/${s}`, `/docs/${s}/**`])];
+
+/** The three docs versions the switcher on /docs names: each pin's branch and revision, and its docs hub's site path. */
+const docsVersions = CHANNELS.map((c) => {
+  const pin = readPin(c.name);
+  return { name: c.name, released: c.released, branch: pin.branch, revision: pin.openmixer, path: docsUrlOf(c.name) };
+});
 const mount = baseURL.replace(/\/+$/, '');
 const notOursRules = Object.fromEntries(
   NOT_OURS.flatMap((path) => [
@@ -145,6 +157,8 @@ export default defineNuxtConfig({
       link: [{ rel: 'icon', type: 'image/svg+xml', href: `${baseURL}img/openmixer-mark.svg` }],
     },
   },
+
+  runtimeConfig: { public: { docsVersions } },
 
   devtools: { enabled: false },
   future: { compatibilityVersion: 4 },

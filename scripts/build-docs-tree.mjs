@@ -17,10 +17,10 @@
 //   BUILD    (where the checkout is: the desk)   OPENMIXER_SRC=<checkout> node scripts/build-docs-tree.mjs --emit <file.tar.gz>
 //            runs the docs build on the allowlisted pages, refuses a tree the public guard
 //            (check-public.mjs) objects to, and writes the tree, with docs-tree.json, as a
-//            tarball. It prints the line to put in deploy/docs-tree.txt.
+//            tarball. It prints the lines to put in deploy/docs-tree.<channel>.txt.
 //   PUBLISH  (CI: public inputs only)             DOCS_TREE=<unpacked tarball> node scripts/build-docs-tree.mjs
 //            checks the tree against this repo (same base URL, same list) and adds it to the
-//            generated site. scripts/fetch-docs-tree.sh unpacks the tarball deploy/docs-tree.txt
+//            generated site. scripts/fetch-docs-tree.sh unpacks the tarball deploy/docs-tree.<channel>.txt
 //            pins, by tag and sha256, from a public release of this repository.
 //
 //   OPENMIXER_SRC=<checkout> node scripts/build-docs-tree.mjs   does both at once, for a desk
@@ -38,6 +38,12 @@
 //   MANUAL_LAYER_DIR         the manual layer, default layers/manual (tests point it elsewhere).
 //   PUBLIC_GUARD_LIST        the private list (private-list.mjs), BUILD half only: what the staged
 //                            copy leaves out. Without it the build refuses.
+//   DOCS_CHANNEL             production (the default), staging or devel (scripts/docs-channels.mjs).
+//                            A production tree is built for NUXT_APP_BASE_URL and publishes its
+//                            /docs/** at /docs/**; a staging or devel tree is built for
+//                            <base>docs/<channel>/ and the whole build is published under that mount,
+//                            whose index forwards to the tree's docs hub. Each channel is one run of
+//                            this script into the same generated site.
 //
 // Output: files added to .output/public (or the first argument). Run it AFTER `npm run
 // generate` and BEFORE `npm run docs:links`, so the link checker sees the merged tree and every
@@ -83,6 +89,7 @@ import { layerPages } from '../layers/manual/routes.mjs';
 import { scrubBranchNames } from './branch-names.mjs';
 import { BINARY } from './check-public.mjs';
 import { stampFor, tarReproducible } from './reproducible.mjs';
+import { CHANNEL_NAMES, channel, prefixOf, treeBaseOf } from './docs-channels.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const wwwRoot = resolve(here, '..');
@@ -96,8 +103,20 @@ if (emitAt >= 0 && !args[emitAt + 1]) {
 const positional = emitAt >= 0 ? args.filter((_, i) => i !== emitAt && i !== emitAt + 1) : args;
 const treeDir = process.env.DOCS_TREE ? resolve(process.env.DOCS_TREE) : null;
 const src = resolve(wwwRoot, process.env.OPENMIXER_SRC || '../openmixer');
-const dist = resolve(wwwRoot, positional[0] || '.output/public');
-const baseURL = process.env.NUXT_APP_BASE_URL || '/';
+const siteBase = process.env.NUXT_APP_BASE_URL || '/';
+const channelName = process.env.DOCS_CHANNEL || 'production';
+if (!CHANNEL_NAMES.includes(channelName)) {
+  console.error(`[build-docs-tree] DOCS_CHANNEL=${channelName} is not one of ${CHANNEL_NAMES.join(', ')}`);
+  process.exit(2);
+}
+const released = channel(channelName).released;
+/** The base the docs build is given: the site's own for production, the channel's mount under it else. */
+const baseURL = treeBaseOf(channelName, siteBase);
+/** Where the tree lands in the generated site, relative to its root. */
+const prefix = prefixOf(channelName);
+const site = resolve(wwwRoot, positional[0] || '.output/public');
+/** The directory this channel's tree is published into: the site root, or its mount. */
+const dist = join(site, prefix);
 
 /** Where the docs build puts its own hashed assets, so it cannot land on ours. */
 const DOCS_ASSETS_DIR = '/_docs_nuxt/';
@@ -115,7 +134,7 @@ const TREE_META = 'docs-tree.json';
  * The hub is ours on purpose: the docs build's hub lists only the openmixer tree, and this
  * site's hub is the one page that knows about both it and the pages written here.
  */
-const SITE_OWNS = new Set([
+const SITE_OWNS_PRODUCTION = new Set([
   'index.html',
   '200.html',
   '404.html',
@@ -125,14 +144,21 @@ const SITE_OWNS = new Set([
   'docs/_payload.json',
 ]);
 
+/**
+ * A staging or devel tree keeps its own docs hub (this site's hub is production's), and leaves out the docs
+ * build's home page and error pages: the mount's index is a forward to the tree's hub, written below.
+ */
+const SITE_OWNS_CHANNEL = new Set(['index.html', '200.html', '404.html', '_payload.json', '.nojekyll']);
+const SITE_OWNS = released ? SITE_OWNS_PRODUCTION : SITE_OWNS_CHANNEL;
+
 function die(message) {
   console.error(`[build-docs-tree] ${message}`);
   process.exit(1);
 }
 
 if (treeDir && emitTo) die('--emit builds a tree from a checkout; DOCS_TREE already is one');
-if (!emitTo && !existsSync(join(dist, 'index.html'))) {
-  die(`no generated site at ${dist} — run \`npm run generate\` first; this script adds to it`);
+if (!emitTo && !existsSync(join(site, 'index.html'))) {
+  die(`no generated site at ${site} — run \`npm run generate\` first; this script adds to it`);
 }
 if (!emitTo && existsSync(join(dist, MANIFEST))) {
   const previous = JSON.parse(readFileSync(join(dist, MANIFEST), 'utf8'));
@@ -214,10 +240,21 @@ const allow = readAllowlist(ALLOWLIST_FILE);
 const LAYER_DIR = resolve(wwwRoot, process.env.MANUAL_LAYER_DIR || 'layers/manual');
 const LAYER_PAGES = layerPages(LAYER_DIR);
 const LAYER_DOC_PATHS = new Set(LAYER_PAGES.map((p) => p.docPath));
+/**
+ * The layer pages this run leaves to the site. The site's generate renders the layer at the
+ * production paths only (/docs/...); a staging or devel tree is a whole manual of its own branch,
+ * published under its mount, and keeps every page it carries, a layer page included (the console
+ * build of a branch that moved the page renders it from the layer itself).
+ */
+const SITE_LAYER_PAGES = channelName === 'production' ? LAYER_PAGES : [];
 /** `docs/manual/talkback/index.html` is the layer's when `/docs/manual/talkback` is a layer route. */
-const layerOwns = (rel) => LAYER_PAGES.some((p) => rel.startsWith(`${p.route.slice(1)}/`));
-/** The listed pages the checkout still has. */
-const checkoutPages = allow.pages.filter((p) => !LAYER_DOC_PATHS.has(p));
+const layerOwns = (rel) => SITE_LAYER_PAGES.some((p) => rel.startsWith(`${p.route.slice(1)}/`));
+/**
+ * The listed pages the checkout is asked for: a layer page a checkout no longer has is not (its
+ * console build renders it from the layer); a checkout from before the move still has its copy,
+ * and stages it.
+ */
+const checkoutPagesOf = (root) => allow.pages.filter((p) => !(LAYER_DOC_PATHS.has(p) && !existsSync(join(root, 'docs', p))));
 /** What the list says, as one hash: a tree built from another list is not this site's tree. */
 const listHash = createHash('sha256')
   .update(JSON.stringify({ pages: [...allow.pages].sort(), dirs: [...allow.dirs].sort(), edits: allow.edits.map(({ where, ...e }) => e) }))
@@ -245,8 +282,9 @@ function buildFromCheckout() {
       return 'unknown';
     }
   })();
-  console.log(`[build-docs-tree] openmixer checkout ${src} at ${revision}, base ${baseURL}`);
+  console.log(`[build-docs-tree] openmixer checkout ${src} at ${revision}, ${channelName} tree, base ${baseURL}`);
 
+  const checkoutPages = checkoutPagesOf(src);
   for (const page of checkoutPages) {
     if (!existsSync(join(src, 'docs', page))) die(`deploy/public-docs.txt names docs/${page}, which the checkout does not have`);
   }
@@ -340,14 +378,17 @@ function readTree(dir) {
   const meta = JSON.parse(readFileSync(metaFile, 'utf8'));
   // A tree carries its links, so a tree built for another prefix points past this site.
   if (meta.baseURL !== baseURL) {
-    die(`the docs tree (openmixer ${meta.revision}) was built for base ${meta.baseURL}, this site is built for ${baseURL}; build the tree again for ${baseURL}`);
+    die(
+      `the docs tree (openmixer ${meta.revision}) was built for base ${meta.baseURL}; the ${channelName} tree of this site is built for ${baseURL}; ` +
+        `build the tree again with DOCS_CHANNEL=${channelName}`,
+    );
   }
   // The list is the one list: a tree built from another one carries pages it does not name
   // or lacks pages it does.
   if (meta.listHash !== listHash) {
     die(
       `the docs tree (openmixer ${meta.revision}) was built from another deploy/public-docs.txt than this one.\n` +
-        '  A change to the list is a new tree: build it again from the checkout (--emit) and pin it in deploy/docs-tree.txt.',
+        `  A change to the list is a new tree: build it again from the checkout (--emit) and pin it in deploy/docs-tree.${channelName}.txt.`,
     );
   }
   return { built: join(dir, 'public'), revision: meta.revision, builtAt: meta.builtAt };
@@ -367,7 +408,7 @@ function emitTree({ built, revision }) {
     cpSync(built, join(out, 'public'), { recursive: true });
     writeFileSync(
       join(out, TREE_META),
-      `${JSON.stringify({ revision, baseURL, listHash, pages: allow.pages.length, builtAt: stamp }, null, 2)}\n`,
+      `${JSON.stringify({ revision, channel: channelName, baseURL, listHash, pages: allow.pages.length, builtAt: stamp }, null, 2)}\n`,
     );
     mkdirSync(dirname(emitTo), { recursive: true });
     tarReproducible(emitTo, out, [TREE_META, 'public'], stamp);
@@ -375,8 +416,8 @@ function emitTree({ built, revision }) {
     rmSync(out, { recursive: true, force: true });
   }
   const sha256 = createHash('sha256').update(readFileSync(emitTo)).digest('hex');
-  console.log(`[build-docs-tree] wrote ${emitTo} (${statSync(emitTo).size} bytes, openmixer ${revision}, base ${baseURL}, ${allow.pages.length} pages)`);
-  console.log('[build-docs-tree] deploy/docs-tree.txt, after attaching the file to the release named there:');
+  console.log(`[build-docs-tree] wrote ${emitTo} (${statSync(emitTo).size} bytes, openmixer ${revision}, ${channelName}, base ${baseURL}, ${allow.pages.length} pages)`);
+  console.log(`[build-docs-tree] deploy/docs-tree.${channelName}.txt, after attaching the file to the release named there:`);
   console.log(`  release <tag>\n  asset ${emitTo.split('/').pop()}\n  sha256 ${sha256}\n  openmixer ${revision}`);
 }
 
@@ -448,7 +489,7 @@ if (collisions.length > 0) {
 const missing = produced.filter((rel) => !SITE_OWNS.has(rel) && !layerOwns(rel) && !existsSync(join(dist, rel)));
 
 // Every page the layer holds was rendered by THIS site's generate, before the tree was merged.
-const unrendered = LAYER_PAGES.filter((p) => !existsSync(join(dist, p.route.slice(1), 'index.html')));
+const unrendered = SITE_LAYER_PAGES.filter((p) => !existsSync(join(dist, p.route.slice(1), 'index.html')));
 if (unrendered.length > 0) {
   die(`${unrendered.length} manual layer page(s) are not on the site: ${unrendered.map((p) => p.route).join(', ')} — run \`npm run generate\` first`);
 }
@@ -474,13 +515,28 @@ const strays = filesUnder(join(dist, 'docs'))
 if (strays.length > 0) die(`${strays.length} doc page(s) on the site are not on the list: ${strays.slice(0, 5).join(', ')}`);
 const publishedManual = filesUnder(join(dist, 'docs/manual')).filter((f) => f.endsWith('index.html')).length;
 
-const publishedDocs = filesUnder(join(dist, 'docs')).filter((f) => f.endsWith('index.html')).length;
+const publishedDocs = filesUnder(join(dist, 'docs'))
+  .filter((f) => f.endsWith('index.html'))
+  .filter((f) => !released || !CHANNEL_NAMES.some((c) => f.startsWith(`${c}/`))).length;
+
+// A staging or devel mount's own index forwards to its tree's docs hub, at once and without being indexed.
+if (!released) {
+  const hub = `${baseURL}docs/`;
+  writeFileSync(
+    join(dist, 'index.html'),
+    '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' +
+      `<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${hub}">` +
+      `<title>openmixer docs (${channelName})</title></head>` +
+      `<body><p><a href="${hub}">openmixer docs (${channelName})</a></p></body></html>\n`,
+  );
+}
 
 writeFileSync(
   join(dist, MANIFEST),
   `${JSON.stringify(
     {
       revision,
+      channel: channelName,
       from: treeDir ? 'docs tree' : 'checkout',
       publishedAt: tree.builtAt ?? stampFor(src),
       files: copied,
@@ -494,6 +550,6 @@ writeFileSync(
 
 console.log(
   `[build-docs-tree] published ${copied} files (${shared} already identical, e.g. shared font subsets; ` +
-    `${layered} left to the manual layer's ${LAYER_PAGES.length} page(s)): ` +
-    `${publishedDocs} doc pages, ${publishedManual} of them manual chapters, from ${revision}`,
+    `${layered} left to the manual layer's ${SITE_LAYER_PAGES.length} page(s)): ` +
+    `${publishedDocs} doc pages, ${publishedManual} of them manual chapters, from ${revision}, the ${channelName} tree at /${prefix}`,
 );

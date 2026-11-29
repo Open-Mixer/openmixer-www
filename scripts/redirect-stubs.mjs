@@ -22,10 +22,13 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from 
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { withOldAddresses } from './old-addresses.mjs';
+import { CHANNELS, prefixOf } from './docs-channels.mjs';
 
 const OLD_PREFIX = 'openmixer-www';
 const ORIGIN = 'https://open-mixer.github.io';
 const SKIP = new Set(['200.html', '404.html']);
+/** The staging and devel docs trees never lived at the old address. */
+const NEVER_OLD = CHANNELS.filter((c) => !c.released).map((c) => prefixOf(c.name));
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..', process.argv[2] || '.output/public');
@@ -37,7 +40,8 @@ if (!existsSync(join(root, 'index.html'))) {
 const pages = readdirSync(root, { recursive: true, withFileTypes: true })
   .filter((e) => e.isFile() && e.name.endsWith('.html'))
   .map((e) => relative(root, join(e.parentPath ?? e.path, e.name)).split('\\').join('/'))
-  .filter((rel) => !SKIP.has(rel) && !rel.startsWith(`${OLD_PREFIX}/`) && !rel.startsWith('plugin-hostd/'));
+  .filter((rel) => !SKIP.has(rel) && !rel.startsWith(`${OLD_PREFIX}/`) && !rel.startsWith('plugin-hostd/'))
+  .filter((rel) => !NEVER_OLD.some((p) => rel.startsWith(p)));
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 

@@ -7,6 +7,8 @@
 const UNLOCALIZED = [
   /^\/openapi\.json$/,
   /^\/docs\/(install|manual|hardware|admin|troubleshooting|architecture)(\/|$)/,
+  // the staging and devel docs trees (scripts/docs-channels.mjs)
+  /^\/docs\/(staging|devel)(\/|$)/,
 ];
 
 /** Is this a site path that only exists in English? */

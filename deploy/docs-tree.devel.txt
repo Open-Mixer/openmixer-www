@@ -1,0 +1,11 @@
+# The devel docs tree the site publishes at /docs/devel/: the docs of openmixer devel, built on the machine that holds
+# the private checkout by the docs-trees playbook of the operations repository, attached to a docs-devel-<revision> release of
+# THIS repository, pinned here by its sha256 (scripts/docs-channels.mjs, scripts/fetch-docs-tree.sh). Its pages are
+# the ones deploy/public-docs.txt names; every page carries the banner that says it may change, and noindex.
+release docs-devel-e737b333d8
+asset docs-tree.tar.gz
+sha256 fc7b8545b05f020096521c4c4b6a462ac44f70005c612d9a5d7585e2f59bf609
+openmixer e737b333d8
+
+# the openmixer branch the tree follows: scripts/docs-follow.mjs --verify is red when it has moved past the revision
+branch devel
