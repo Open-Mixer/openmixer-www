@@ -16,6 +16,9 @@ Name:           openmixer-manual
 # The layer's version (layers/manual/package.json); %%build refuses the two disagreeing.
 Version:        0.1.0
 Release:        1%{?dist}
+# Epoch 1: until this package, openmixer-manual was a subpackage of the console's own spec and reached 0.2.x; without
+# the epoch this 0.1.0 would rank older and never replace it.
+Epoch:          1
 Summary:        The OpenMixer manual, readable on the console without internet
 License:        GPL-3.0-or-later
 URL:            https://github.com/Open-Mixer/openmixer-www
