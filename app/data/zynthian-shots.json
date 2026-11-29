@@ -1,16 +1,201 @@
 {
-  "doc": "The seven acceptance shots of the Zynthian page (2026-11-13, a Raspberry Pi 5 running the Open-Mixer fork), each placed with <ZynthianShot id> where its text is. file is the picture under public/, or null for a shot still to come, with after naming what it waits for. key names its words in i18n docsZynthian.shots. s8..s11 (2026-11-18, the same Pi) are the skin pairs: main menu and chain control screen, vintage then stock.",
+  "doc": "The Zynthian page's pictures, each placed with <ZynthianShot id> where its text is, its words in i18n docsZynthian.shots under key. file is the picture under public/, or null for a shot still to come, with after naming what it waits for. s1..s9 were taken on a Raspberry Pi 5 running the Open-Mixer fork. s10..s22 are the forks' own pictures, copied from the fork file and commit `from` names, byte for byte (sha256), taken there by zynthian-ui's tools/shots/capture.sh. follows names each fork the page is written from, the branch, the commit it was last brought up to date with and the documents read at it: scripts/zynthian-follow.mjs --verify is red when one of them, or a copied picture, has changed on the branch since; --sync records the tips and copies the pictures again once the page says what they say.",
+  "follows": [
+    {
+      "repo": "zynthian-ui",
+      "branch": "openmixer",
+      "commit": "778c863886daf03b65326d36be0f9df456346a87",
+      "docs": [
+        "docs/openmixer-panels-on-zynthian.md",
+        "docs/mixer-strip-on-restore.md"
+      ]
+    },
+    {
+      "repo": "zynthian-sys",
+      "branch": "openmixer",
+      "commit": "1fdfe6f82a52900e5e9b5b6bf4fd6535e10905d0",
+      "docs": [
+        "docs/ui-looks.md",
+        "examples/channel-strip/README.md",
+        "examples/guitar-rack/README.md"
+      ]
+    }
+  ],
   "shots": [
-    { "id": "s1", "file": "/docs/zynthian/shots/s1-menu-by-tier-reverb.png", "key": "menu" },
-    { "id": "s2", "file": "/docs/zynthian/shots/s2-controller-mda-piano.png", "key": "page" },
-    { "id": "s3", "file": "/docs/zynthian/shots/s3-chain-piano-eq8-comp.png", "key": "chain" },
-    { "id": "s4", "file": "/docs/zynthian/shots/s4-catalan-cost-line.png", "key": "language" },
-    { "id": "s5", "file": "/docs/zynthian/shots/s5-chain-options.png", "key": "options" },
-    { "id": "s6", "file": "/docs/zynthian/shots/s6-mod-gui-pedalboard.webp", "key": "modgui" },
-    { "id": "s7", "file": "/docs/zynthian/shots/s7-chain-after-restart.png", "key": "restart" },
-    { "id": "s8", "file": "/docs/zynthian/shots/s8-main-menu-vintage.png", "key": "menuVintage" },
-    { "id": "s9", "file": "/docs/zynthian/shots/s9-main-menu-stock.png", "key": "menuStock" },
-    { "id": "s10", "file": "/docs/zynthian/shots/s10-control-vintage.png", "key": "controlVintage" },
-    { "id": "s11", "file": "/docs/zynthian/shots/s11-control-stock.png", "key": "controlStock" }
+    {
+      "id": "s1",
+      "file": "/docs/zynthian/shots/s1-menu-by-tier-reverb.png",
+      "key": "menu"
+    },
+    {
+      "id": "s2",
+      "file": "/docs/zynthian/shots/s2-controller-mda-piano.png",
+      "key": "page"
+    },
+    {
+      "id": "s3",
+      "file": "/docs/zynthian/shots/s3-chain-piano-eq8-comp.png",
+      "key": "chain"
+    },
+    {
+      "id": "s4",
+      "file": "/docs/zynthian/shots/s4-catalan-cost-line.png",
+      "key": "language"
+    },
+    {
+      "id": "s5",
+      "file": "/docs/zynthian/shots/s5-chain-options.png",
+      "key": "options"
+    },
+    {
+      "id": "s6",
+      "file": "/docs/zynthian/shots/s6-mod-gui-pedalboard.webp",
+      "key": "modgui"
+    },
+    {
+      "id": "s7",
+      "file": "/docs/zynthian/shots/s7-chain-after-restart.png",
+      "key": "restart"
+    },
+    {
+      "id": "s8",
+      "file": "/docs/zynthian/shots/s8-main-menu-vintage.png",
+      "key": "menuVintage"
+    },
+    {
+      "id": "s9",
+      "file": "/docs/zynthian/shots/s9-main-menu-stock.png",
+      "key": "menuStock"
+    },
+    {
+      "id": "s10",
+      "file": "/docs/zynthian/shots/s10-gate-vintage.png",
+      "key": "controlVintage",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-strip-480x320-vintage-03-gate.png",
+        "sha256": "dba11d6d9c53f02109f88b0759a94e22b795aee96d87439fbf31e354a80fc263"
+      }
+    },
+    {
+      "id": "s11",
+      "file": "/docs/zynthian/shots/s11-gate-stock.png",
+      "key": "controlStock",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-strip-480x320-stock-03-gate.png",
+        "sha256": "e9f0013379d056d42cfddb4e2238aada684d9b73c7510b2a320fb72f34c9fedd"
+      }
+    },
+    {
+      "id": "s12",
+      "file": "/docs/zynthian/shots/s12-gate-brass.png",
+      "key": "controlBrass",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-strip-480x320-brass-03-gate.png",
+        "sha256": "3158c29c21a0b03e1a4bbedaf16ba5a07ea78aed9e8634b3dc54c1338a835ce4"
+      }
+    },
+    {
+      "id": "s13",
+      "file": "/docs/zynthian/shots/s13-strip-pages.png",
+      "key": "stripPages",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-strip-480x320-stock-home.png",
+        "sha256": "9fbbc8db0a96aa965c522f05210796e6b11c9d4b76440283c2bd1c17072e191c"
+      }
+    },
+    {
+      "id": "s14",
+      "file": "/docs/zynthian/shots/s14-strip-eq-band-1.png",
+      "key": "stripEq",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-strip-480x320-stock-06-eq-eq-1.png",
+        "sha256": "d70ee2d2911856f2fc61ff37fe0519368b5c01016be3324e4a19742affa42871"
+      }
+    },
+    {
+      "id": "s15",
+      "file": "/docs/zynthian/shots/s15-panel-eq8-tk.png",
+      "key": "panelEq",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/tk/omx-eq8-800x480-vintage-02-bands-band-1-band-2.png",
+        "sha256": "01e469b0d21629f636d559c205aeedf523a6ed8ece8db1cb7b9d2101d19ae535"
+      }
+    },
+    {
+      "id": "s16",
+      "file": "/docs/zynthian/shots/s16-panel-comp-tk.png",
+      "key": "panelComp",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/tk/omx-comp-800x480-vintage-02-comp.png",
+        "sha256": "65981a9975959c21109790b74abe91b6c01633e1d9872fa97de235d4d6980e5e"
+      }
+    },
+    {
+      "id": "s17",
+      "file": "/docs/zynthian/shots/s17-panel-geq-tk.png",
+      "key": "panelGeq",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/tk/omx-geq-800x480-stock-02-geq.png",
+        "sha256": "d39bcaa574071563454e3a3ec5de7d60d8c19e21fbd6762335b479b22b68190e"
+      }
+    },
+    {
+      "id": "s18",
+      "file": "/docs/zynthian/shots/s18-rta-post.png",
+      "key": "rtaPost",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-eq8-800x480-stock-rta-music-post.png",
+        "sha256": "503ea9222c39fd8e3cde4da340fee3f81b7f187c7b7a3cd6adb79f2612426a16"
+      }
+    },
+    {
+      "id": "s19",
+      "file": "/docs/zynthian/shots/s19-rta-delta.png",
+      "key": "rtaDelta",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-eq8-800x480-stock-rta-music-delta.png",
+        "sha256": "119799c8919450ad5476db8763f91799e9693f6cc153a99b5f4d90e96c3bf2d7"
+      }
+    },
+    {
+      "id": "s20",
+      "file": "/docs/zynthian/shots/s20-rta-options.png",
+      "key": "rtaOptions",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-eq8-800x480-stock-rta-options-pre.png",
+        "sha256": "bc0b3132091337506381dd711ea8db1e7fef9787e3ac1df0e22eaccbd8a0201d"
+      }
+    },
+    {
+      "id": "s21",
+      "file": "/docs/zynthian/shots/s21-v5-strip-pages.png",
+      "key": "v5Pages",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-strip-800x480-z2-stock-home.png",
+        "sha256": "eb957180f9113a0397d0697c7927a83148d52bde14c67aaf7b3a8b94c73d6aa3"
+      }
+    },
+    {
+      "id": "s22",
+      "file": "/docs/zynthian/shots/s22-v5-comp-easy.png",
+      "key": "v5Panel",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-comp-800x480-z2-stock-00-easy.png",
+        "sha256": "b6c1293bb6d10658d308105927440362598373f40dd9c3002a8afbb54cd41314"
+      }
+    }
   ]
 }

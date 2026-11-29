@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <script setup lang="ts">
 /**
- * One of the Zynthian page's acceptance shots, by its id in app/data/zynthian-shots.json: the capture when it is taken,
+ * One of the Zynthian page's pictures, by its id in app/data/zynthian-shots.json: the capture when it is taken,
  * a marked slot saying what it waits for when it is not.
  */
 import data from '~/data/zynthian-shots.json';

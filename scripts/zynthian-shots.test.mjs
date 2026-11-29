@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Pau Aliagas <linuxnow@gmail.com>
-// The Zynthian docs page carries the seven acceptance shots of 2026-11-13, each where its text is (queue row 12):
-// app/data/zynthian-shots.json lists s1..s7; a shot taken is a file under public/docs/zynthian/shots/, one still to come
-// a marked slot saying what it waits for. All seven are taken (s1 and s4 on the Pi after plugin-qualify#77 and
-// zynthian-ui#40). Every shot has its words in English and
-// Catalan, the page places each once, and the four older pictures it borrowed from a technical note are gone from it.
+// The Zynthian docs page carries its pictures, each where its text is: app/data/zynthian-shots.json lists them; a shot
+// taken is a file under public/docs/zynthian/shots/, one still to come a marked slot saying what it waits for. s1..s9
+// were taken on the Pi; s10..s22 are the forks' own pictures, copied with their source (scripts/zynthian-follow.mjs
+// holds their bytes and the page's drift from the forks). Every shot has its words in English and Catalan, the page
+// places each once, and the four older pictures it borrowed from a technical note are gone from it.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -15,11 +15,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const MANIFEST = 'app/data/zynthian-shots.json';
 const PAGE = 'app/pages/docs/zynthian.vue';
-const IDS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11'];
+const IDS = Array.from({ length: 22 }, (_, i) => `s${i + 1}`);
 
 const shots = () => JSON.parse(read(MANIFEST)).shots;
 
-test('the page lists the eleven shots s1..s11, every one taken', () => {
+test('the page lists the shots s1..s22, every one taken', () => {
   assert.ok(existsSync(join(ROOT, MANIFEST)), `${MANIFEST} is there`);
   const s = shots();
   assert.deepEqual(s.map((x) => x.id), IDS);
@@ -66,7 +66,22 @@ test('the page places each shot once, where its text is', () => {
   after('s3', "t('docsZynthian.use.strip.p1')");
   after('s7', "t('docsZynthian.use.restore.p1')");
   after('s4', "t('docsZynthian.languages.codes')");
-  for (const id of ['s8', 's9', 's10', 's11']) after(id, "t('docsZynthian.look.p3')");
+  for (const id of ['s8', 's9']) after(id, "t('docsZynthian.look.p3')");
+  for (const id of ['s10', 's11', 's12']) after(id, "t('docsZynthian.look.p4')");
+  for (const id of ['s13', 's14']) after(id, "t('docsZynthian.panels.encoders')");
+  for (const id of ['s15', 's16', 's17']) after(id, "t('docsZynthian.panels.tk')");
+  for (const id of ['s18', 's19', 's20']) after(id, "t('docsZynthian.rta.pictures')");
+  for (const id of ['s21', 's22']) after(id, "t('docsZynthian.v5.p2')");
+});
+
+test('the page says what the forks do: the look is named as zynthian-sys names it, omx-strip has up to 32 EQ bands', () => {
+  const page = read(PAGE);
+  assert.doesNotMatch(page, /omx-ui-look\.sh openmixer-vintage/, 'zynthian-sys config/ui-looks has stock and vintage');
+  assert.match(page, /omx-ui-look\.sh vintage/);
+  for (const lang of ['en', 'ca']) {
+    const strip = JSON.parse(read(`i18n/locales/${lang}/docsZynthian.json`)).docsZynthian.use.strip.p1;
+    assert.match(strip, /32/, `${lang}: omx-strip's EQ goes up to 32 bands`);
+  }
 });
 
 test('the pictures borrowed from the technical note are gone from the page', () => {
