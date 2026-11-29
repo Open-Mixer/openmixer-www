@@ -159,6 +159,7 @@ useSeoMeta({
             <ZynthianShot id="s17" />
           </div>
           <p>{{ t('docsZynthian.panels.meters') }}</p>
+          <p>{{ t('docsZynthian.panels.touch') }}</p>
           <p><a href="https://github.com/Open-Mixer/zynthian-ui/blob/openmixer/docs/openmixer-panels-on-zynthian.md" class="text-accent hover:underline">{{ t('docsZynthian.panels.more') }}</a></p>
           <h3 id="spectrum" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.rta.title') }}</h3>
           <p>{{ t('docsZynthian.rta.p1') }}</p>
