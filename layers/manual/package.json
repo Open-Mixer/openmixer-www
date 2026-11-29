@@ -1,0 +1,13 @@
+{
+  "name": "@openmixer/manual",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "author": "Pau Aliagas <linuxnow@gmail.com>",
+  "description": "The public OpenMixer manual as a Nuxt layer: its pages, their renderer and their routes, extended by the site and by the console's /help/ build.",
+  "main": "./nuxt.config.ts",
+  "dependencies": {
+    "markdown-it": "^14.1.0"
+  }
+}
