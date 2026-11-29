@@ -196,6 +196,46 @@
         "path": "docs/panels/omx-comp-800x480-z2-stock-00-easy.png",
         "sha256": "bc54a015b4229f3782fce936f9ced07656e01af94630f7fd38e14e2ebe0150bb"
       }
+    },
+    {
+      "id": "s23",
+      "file": "/docs/zynthian/shots/s23-strip-480x320-home.png",
+      "key": "stripHome480",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-strip-480x320-stock-home.png",
+        "sha256": "7206cc9317e8fa837e87d7437ac5f33f5faf0a669b664b7b4cc4dbfb2bab578f"
+      }
+    },
+    {
+      "id": "s24",
+      "file": "/docs/zynthian/shots/s24-strip-800x480-home.png",
+      "key": "stripHome800",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-strip-800x480-stock-home.png",
+        "sha256": "5e49b36a78e0118046aae16c59142ae66c79e749085b6e5f4212407e4c6298ff"
+      }
+    },
+    {
+      "id": "s25",
+      "file": "/docs/zynthian/shots/s25-strip-480x320-order.png",
+      "key": "stripOrder480",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-strip-480x320-stock-17-order.png",
+        "sha256": "31bbbf7f6a5c404c0394ace5e6e51d5147415b5c03f3fcf5402cd1b4a752657d"
+      }
+    },
+    {
+      "id": "s26",
+      "file": "/docs/zynthian/shots/s26-strip-800x480-eq-band-1.png",
+      "key": "stripEq800",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-strip-800x480-stock-06-eq-eq-1.png",
+        "sha256": "2c5fc5aa6666e7cce4f90e1c860e6379b660784da3bbfd7930c042a09cc47384"
+      }
     }
   ]
 }
