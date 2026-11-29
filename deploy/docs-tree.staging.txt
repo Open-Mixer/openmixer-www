@@ -1,0 +1,11 @@
+# The staging docs tree the site publishes at /docs/staging/: the docs of the console's release line, built on the machine that holds
+# the private checkout by openmixer-ops ops/playbooks/docs-trees.yml, attached to a docs-staging-<revision> release of
+# THIS repository, pinned here by its sha256 (scripts/docs-channels.mjs, scripts/fetch-docs-tree.sh). Its pages are
+# the ones deploy/public-docs.txt names; every page carries the banner that says it may change, and noindex.
+release docs-staging-ed291d87c4
+asset docs-tree.tar.gz
+sha256 9ff0b11118957c69669cbcf454a8b689b2c0355cf9be0c83b6fe36014126278f
+openmixer ed291d87c4
+
+# the openmixer branch the tree follows: scripts/docs-follow.mjs --verify is red when it has moved past the revision
+branch release/0.2.5-hotfix
