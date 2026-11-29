@@ -23,13 +23,18 @@ rev="${2:?usage: scripts/pin-docs-tree.sh <docs-tree.tar.gz> <openmixer-revision
 here="$(cd "$(dirname "$0")/.." && pwd)"
 channel="${DOCS_CHANNEL:-production}"
 case "$channel" in production|staging|devel) ;; *) echo "pin-docs-tree: no channel $channel (production, staging, devel)" >&2; exit 2 ;; esac
-pin="${DOCS_TREE_PIN:-$here/deploy/docs-tree.$channel.txt}"
+# DOCS_MOUNT=help pins the console's /help/ tree, the openmixer-manual package's (deploy/help-tree.txt), on its own
+# help-<revision> release and help-tree-<revision> branch, so it never meets the site's tree of the same revision.
+mount="${DOCS_MOUNT:-site}"
+case "$mount" in site|help) ;; *) echo "pin-docs-tree: no mount $mount (site, help)" >&2; exit 2 ;; esac
+if [ "$mount" = help ]; then pin="${DOCS_TREE_PIN:-$here/deploy/help-tree.txt}"; else pin="${DOCS_TREE_PIN:-$here/deploy/docs-tree.$channel.txt}"; fi
 repo="${DOCS_TREE_REPO:-Open-Mixer/openmixer-www}"
 
 [ -f "$tarball" ] || { echo "pin-docs-tree: no file $tarball" >&2; exit 2; }
 case "$rev" in *[!0-9a-f]*|'') echo "pin-docs-tree: the openmixer revision is a commit hash, got '$rev'" >&2; exit 2 ;; esac
-if [ "$channel" = production ]; then tag="docs-$rev"; else tag="docs-$channel-$rev"; fi
+if [ "$mount" = help ]; then tag="help-$rev"; elif [ "$channel" = production ]; then tag="docs-$rev"; else tag="docs-$channel-$rev"; fi
 asset="$(basename "$tarball")"; sha="$(sha256sum "$tarball" | cut -d' ' -f1)"
+if [ "$mount" = help ]; then what="Help tree"; else what="Docs tree ($channel)"; fi
 
 # the comment block and the branch line stay; only the four pin lines change, and a pin that has none yet (a channel's
 # first tree) gets them after its comments
@@ -58,11 +63,11 @@ cd "$here"
 if gh release view "$tag" -R "$repo" >/dev/null 2>&1; then
   gh release upload "$tag" "$tarball" -R "$repo" --clobber
 else
-  gh release create "$tag" "$tarball" -R "$repo" --prerelease --title "Docs tree ($channel) from openmixer $rev" \
+  gh release create "$tag" "$tarball" -R "$repo" --prerelease --title "$what from openmixer $rev" \
     --notes "The $channel documentation tree built from Open-Mixer/openmixer at $rev."
 fi
 if [ -n "${NO_PR:-}" ]; then echo "pin-docs-tree: release $tag carries $asset; $pin pins it, uncommitted"; exit 0; fi
-if [ "$channel" = production ]; then branch="docs-tree-$rev"; else branch="docs-tree-$channel-$rev"; fi
+if [ "$mount" = help ]; then branch="help-tree-$rev"; elif [ "$channel" = production ]; then branch="docs-tree-$rev"; else branch="docs-tree-$channel-$rev"; fi
 if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
   echo "pin-docs-tree: origin already has $branch; its pull request moves the pin, the release asset is replaced"
   git checkout -- "$pin"
@@ -70,11 +75,11 @@ if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
 fi
 git switch -c "$branch"
 git add "$pin"
-git commit -S -m "Docs tree ($channel) from openmixer $rev"
+git commit -S -m "$what from openmixer $rev"
 git push -u origin "$branch"
-body="Moves deploy/docs-tree.$channel.txt to release $tag (sha256 $sha). The run of this pull request is the dry run of the whole site."
+body="Moves ${pin#"$here/"} to release $tag (sha256 $sha). The run of this pull request is the dry run of the whole site."
 if gh pr view "$branch" -R "$repo" >/dev/null 2>&1; then
   gh pr edit "$branch" -R "$repo" --body "$body"
 else
-  gh pr create -R "$repo" --title "Docs tree ($channel) from openmixer $rev" --body "$body"
+  gh pr create -R "$repo" --title "$what from openmixer $rev" --body "$body"
 fi

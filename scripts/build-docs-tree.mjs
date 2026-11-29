@@ -111,7 +111,21 @@ if (!CHANNEL_NAMES.includes(channelName)) {
 }
 const released = channel(channelName).released;
 /** The base the docs build is given: the site's own for production, the channel's mount under it else. */
-const baseURL = treeBaseOf(channelName, siteBase);
+/**
+ * DOCS_MOUNT=help builds the console's /help/ tree instead of a site tree (openmixer's public-manual-layer spec §4):
+ * the same build, for the /help/ mount, emitted for packaging/openmixer-manual.spec and pinned in
+ * deploy/help-tree.txt. It is packaged, never published on the site: the publish half refuses it.
+ */
+const mount = process.env.DOCS_MOUNT || 'site';
+if (!['site', 'help'].includes(mount)) {
+  console.error(`[build-docs-tree] DOCS_MOUNT=${mount} is not one of site, help`);
+  process.exit(2);
+}
+if (mount === 'help' && emitAt < 0) {
+  console.error('[build-docs-tree] DOCS_MOUNT=help builds a tree for the openmixer-manual package: it needs --emit, and is never published on the site');
+  process.exit(2);
+}
+const baseURL = mount === 'help' ? '/help/' : treeBaseOf(channelName, siteBase);
 /** Where the tree lands in the generated site, relative to its root. */
 const prefix = prefixOf(channelName);
 const site = resolve(wwwRoot, positional[0] || '.output/public');
@@ -376,6 +390,7 @@ function readTree(dir) {
     die(`${dir} is not a docs tree: it needs ${TREE_META} and public/`);
   }
   const meta = JSON.parse(readFileSync(metaFile, 'utf8'));
+  if (meta.mount === 'help') die(`the tree (openmixer ${meta.revision}) is a /help/ tree, packaged as openmixer-manual: it is never published on the site`);
   // A tree carries its links, so a tree built for another prefix points past this site.
   if (meta.baseURL !== baseURL) {
     die(
@@ -408,7 +423,7 @@ function emitTree({ built, revision }) {
     cpSync(built, join(out, 'public'), { recursive: true });
     writeFileSync(
       join(out, TREE_META),
-      `${JSON.stringify({ revision, channel: channelName, baseURL, listHash, pages: allow.pages.length, builtAt: stamp }, null, 2)}\n`,
+      `${JSON.stringify({ revision, channel: channelName, mount, baseURL, listHash, pages: allow.pages.length, builtAt: stamp }, null, 2)}\n`,
     );
     mkdirSync(dirname(emitTo), { recursive: true });
     tarReproducible(emitTo, out, [TREE_META, 'public'], stamp);

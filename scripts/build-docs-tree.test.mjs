@@ -169,6 +169,25 @@ test('a staging tree keeps the pages the manual layer holds: the layer is render
   }
 });
 
+test('a /help/ tree is the openmixer-manual package\'s, never published on the site', () => {
+  refused(
+    test,
+    fixture({
+      tweak: ({ tree }) => {
+        const meta = JSON.parse(readFileSync(join(tree, 'docs-tree.json'), 'utf8'));
+        put(tree, 'docs-tree.json', JSON.stringify({ ...meta, mount: 'help', baseURL: '/help/' }));
+      },
+    }),
+    /is a \/help\/ tree, packaged as openmixer-manual/,
+  );
+});
+
+test('DOCS_MOUNT=help without --emit is refused before anything is read', () => {
+  const r = spawnSync('node', [script], { encoding: 'utf8', env: { ...process.env, DOCS_MOUNT: 'help' } });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /it needs --emit/);
+});
+
 test('a production tree is refused as the devel tree', () => {
   refused(test, fixture({ channel: 'devel', treeBase: '/' }), /built for base \/; the devel tree of this site is built for \/docs\/devel\//);
 });
