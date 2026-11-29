@@ -20,7 +20,7 @@ Docs.
 The manual, the FAQ and the architecture pages are written in the openmixer repository and
 rendered by its own website build, the same one a console serves offline. This site does not
 read that repository: the pages are built once, packed, and attached to a public release of this
-repository, and `deploy/docs-tree.txt` pins that release by its sha256. The site's build
+repository, and `deploy/docs-tree.production.txt` pins that release (staging and devel have a pin each beside it) by its sha256. The site's build
 downloads exactly that file, so every input of a build is public and a build today equals a
 build next month. `deploy/public-docs.txt` is the one list of the pages that are published; a
 tree built from another list is refused. To publish new docs, build a tree, attach it to a

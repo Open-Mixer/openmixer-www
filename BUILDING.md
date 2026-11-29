@@ -57,17 +57,42 @@ only the second one runs in CI:
 # 1. where the openmixer checkout is (the desk): build the tree and pack it
 OPENMIXER_SRC=../openmixer node scripts/build-docs-tree.mjs --emit docs-tree.tar.gz
 
-# 2. anywhere (CI does exactly this): unpack the pinned tree, add it to the generated site
+# 2. anywhere (CI does exactly this): unpack the pinned trees, add them to the generated site
 npm run generate
-scripts/fetch-docs-tree.sh /tmp/docs-tree
-DOCS_TREE=/tmp/docs-tree npm run docs:site
+for c in production staging devel; do
+  scripts/fetch-docs-tree.sh /tmp/docs-tree-$c $c
+  DOCS_TREE=/tmp/docs-tree-$c DOCS_CHANNEL=$c npm run docs:site
+done
+npm run docs:versions                               # the switcher everywhere; banner and noindex off production
 npm run docs:links                                  # every link in the merged tree
 npm run check:public                                # nothing private in the output
 ```
 
 `OPENMIXER_SRC=../openmixer npm run docs:site` does both at once for a preview.
 
-**The pin.** `deploy/docs-tree.txt` names a release of this repository, the tarball attached to
+**Three versions.** The site publishes the docs three times, each the same openmixer build from its own pinned
+tree (`scripts/docs-channels.mjs`):
+
+| version | path | openmixer branch | pin |
+| --- | --- | --- | --- |
+| production | `/docs/` | `main` | `deploy/docs-tree.production.txt` |
+| staging | `/docs/staging/` | the console's release line | `deploy/docs-tree.staging.txt` |
+| devel | `/docs/devel/` | `devel` | `deploy/docs-tree.devel.txt` |
+
+A staging or devel tree is built for the base `/docs/<channel>/` (`DOCS_CHANNEL=<channel>` on both halves), so its
+pages are `/docs/<channel>/docs/<section>/...` and `/docs/<channel>/` forwards to its docs hub; a tree built for one
+mount is refused at another. `npm run docs:versions`, after the three publishes, writes a version switcher above the
+header of every tree page (and `/docs` carries the same one), and on staging and devel pages a banner, "Development
+docs. This may change.", linking the production page, and `noindex`. Its words are `i18n/locales/*/docsVersions.json`.
+
+**Following the branch.** Each pin has a `branch` line. `npm run docs:follow` (every build, CI) checks the pins are
+whole; `OPENMIXER_SRC=<checkout> npm run docs:follow:verify` is red when a branch moved past its tree's revision and
+`docs/` or `packages/website/` changed since, or when the tree is a commit its branch does not contain. The staging and
+devel trees are built and pinned by the openmixer-ops playbook `ops/playbooks/docs-trees.yml`, run on the machine
+with the checkout (nightly by its timer, or by hand after a merge): it asks this check which trees are behind, builds
+each at its branch's tip and runs `scripts/pin-docs-tree.sh` with `DOCS_CHANNEL`.
+
+**The pin.** `deploy/docs-tree.<channel>.txt` names a release of this repository, the tarball attached to
 it and the tarball's sha256. `scripts/fetch-docs-tree.sh` downloads it without a credential and
 refuses a file whose sha256 differs, so the site is built from what the pin says and not from
 whatever the release holds today. To publish new docs:
@@ -75,12 +100,13 @@ whatever the release holds today. To publish new docs:
 1. build the tree (step 1 above); it refuses a tree the public guard (`check-public.mjs`)
    objects to, and prints the pin lines;
 2. `scripts/pin-docs-tree.sh docs-tree.tar.gz <openmixer revision>` attaches the tarball to a release of this
-   repository (`docs-<openmixer revision>`, a pre-release) and opens the pull request that changes
-   `deploy/docs-tree.txt` to the new release, asset, sha256 and openmixer revision (`DRY_RUN=1` only rewrites
-   the file). The pull request's run is the dry run of the whole site. It needs `gh` and this repository, and
+   repository (`docs-<openmixer revision>`, or `docs-<channel>-<openmixer revision>` with `DOCS_CHANNEL`, a
+   pre-release) and opens the pull request that changes `deploy/docs-tree.<channel>.txt` to the new release, asset,
+   sha256 and openmixer revision (`DRY_RUN=1` only rewrites the file; `NO_PR=1` attaches the release and rewrites
+   the file, and leaves the commit to the caller). It never force-pushes. The pull request's run is the dry run of the whole site. It needs `gh` and this repository, and
    nothing from the private checkout, so the desk or a job on the openmixer side can run it. Run again for
-   a revision that already has a release, it replaces that release's tarball and moves the same branch and
-   pull request to it.
+   a revision that already has a release, it replaces that release's tarball; a pin branch already on origin is
+   left as it is.
 
 **The list.** Only the pages named in `deploy/public-docs.txt` are published, and it stays the one
 list. It is generated: the manual pages of the feature records (`content/features/<id>.yml`) plus the
