@@ -105,8 +105,10 @@ export function inject(html, { bar, noindex }) {
   if (html.includes(`id="${MARK}"`)) return null;
   const root = html.indexOf('<div id="__nuxt"');
   const head = html.indexOf('</head>');
-  if (root < 0 || head < 0) return undefined;
   const meta = noindex && !/name="robots"/.test(html) ? '<meta name="robots" content="noindex">' : '';
+  if (head < 0) return undefined;
+  // a plain page of the tree (a forward its build writes for an old address): noindex only, no bar
+  if (root < 0) return meta ? `${html.slice(0, head)}${meta}${html.slice(head)}` : undefined;
   const out = `${html.slice(0, head)}${meta}${STYLE}${html.slice(head, root)}${bar}${SCRIPT}${html.slice(root)}`;
   return out;
 }
@@ -152,7 +154,7 @@ function main(args) {
         noindex: !CHANNELS.find((c) => c.name === v.name).released,
       });
       if (out === null) die(`${file} already carries the version bar: run \`npm run generate\` and docs:site again for a fresh tree`);
-      if (out === undefined) continue; // not an app page (a plain forward)
+      if (out === undefined) continue; // a plain production page (a forward): nothing to add
       writeFileSync(path, out);
       written++;
     }

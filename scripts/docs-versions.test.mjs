@@ -47,5 +47,7 @@ test('the bar goes before the app root, noindex into the head, and never twice',
   assert.ok(out.indexOf('<meta name="robots" content="noindex">') < out.indexOf('</head>'));
   assert.doesNotMatch(inject(PAGE, { bar, noindex: false }), /noindex/);
   assert.equal(inject(out, { bar, noindex: true }), null, 'a page that has the bar is refused');
-  assert.equal(inject('<html><head></head><body>forward</body></html>', { bar, noindex: true }), undefined, 'not an app page');
+  const forward = '<html><head><meta http-equiv="refresh" content="0; url=/docs"></head></html>';
+  assert.equal(inject(forward, { bar, noindex: false }), undefined, 'a production forward is left as it is');
+  assert.equal(inject(forward, { bar, noindex: true }), '<html><head><meta http-equiv="refresh" content="0; url=/docs"><meta name="robots" content="noindex"></head></html>', 'a staging forward gets noindex, no bar');
 });
