@@ -11,7 +11,9 @@
 //   manualLayer: { routes: true }    (default) the site: a route, its prerender, its route rule
 //   manualLayer: { routes: false }   the console: its docs registry merges the layer's pages and
 //                                    its own catch-all renders them with its own chrome
-import { defineNuxtModule } from '@nuxt/kit';
+// `nuxt/kit`, not `@nuxt/kit`: a consumer under pnpm (the console) resolves only its own direct
+// dependencies from this directory, and every consumer depends on nuxt.
+import { defineNuxtModule } from 'nuxt/kit';
 import { fileURLToPath } from 'node:url';
 import { layerPages } from '../routes.mjs';
 
