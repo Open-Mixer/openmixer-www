@@ -103,6 +103,11 @@ jobs:
       - run: npm run pages:verify
       - run: node scripts/gen-pages.mjs --self-test
 
+      # The Zynthian page is written here from the forks' own documents (app/data/zynthian-shots.json, follows): red
+      # when a followed document or a copied picture has changed on the fork's branch since the page was brought up
+      # to date, so the page is never published behind its forks (scripts/zynthian-follow.mjs).
+      - run: npm run zynthian:verify
+
       # The features page's states and deploy/public-docs.txt come from content/features; a hand edit or a stale copy is red.
       - run: npm run features:verify
 

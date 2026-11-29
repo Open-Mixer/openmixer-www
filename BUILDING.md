@@ -37,6 +37,13 @@ The technical notes (`content/technical-notes/<slug>.<lang>.md`, English and Cat
 `npm run pages:gen` before every build. `node scripts/gen-pages.mjs --sync <repo> <commit>` copies a project's
 documents at a new commit; `npm run pages:verify` checks every copy against its project.
 
+The Zynthian page (`/docs/zynthian`) is written here, in English and Catalan, from the Zynthian forks' own documents;
+`app/data/zynthian-shots.json` records under `follows` each fork's branch, the commit the page was last brought up to
+date with and the documents read at it, and under each copied picture its fork file and its sha-256.
+`npm run zynthian:check` (before every build) holds each copied picture to its bytes; `npm run zynthian:verify` (in
+the publish run) is red when a followed document or a copied picture has changed on the fork's branch since. Bring the
+page up to date with the fork, then `npm run zynthian:sync` records the tips and copies the pictures again.
+
 ## The documentation tree
 
 The operator manual, its FAQ, install, hardware, administration, troubleshooting and
