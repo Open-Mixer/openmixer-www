@@ -1,0 +1,13 @@
+{
+  "docsVersions": {
+    "label": "Versió de la documentació",
+    "channels": {
+      "production": "Producció",
+      "staging": "Preproducció",
+      "devel": "Desenvolupament"
+    },
+    "built": "openmixer {branch} a {revision}",
+    "banner": "Documentació de desenvolupament. Pot canviar.",
+    "bannerLink": "Llegiu la pàgina de producció"
+  }
+}

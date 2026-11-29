@@ -1,0 +1,13 @@
+{
+  "docsVersions": {
+    "label": "Docs version",
+    "channels": {
+      "production": "Production",
+      "staging": "Staging",
+      "devel": "Development"
+    },
+    "built": "openmixer {branch} at {revision}",
+    "banner": "Development docs. This may change.",
+    "bannerLink": "Read the production page"
+  }
+}
