@@ -38,9 +38,9 @@ const poolOptions = [
 ];
 
 /** The test plugin's mean block cost with the helper threads off and on, 48 kHz, 256 frames. */
-/** The skin is one call: its colours and ZYNTHIAN_UI_LOOK come from the skin's file; the user interface reads them at start. */
+/** The look is one call: every key of zynthian-sys's generated config/ui-looks file; the user interface reads them at start. */
 const lookLines = [
-  '/zynthian/zynthian-sys/sbin/omx-ui-look.sh openmixer-vintage   # or: stock',
+  '/zynthian/zynthian-sys/sbin/omx-ui-look.sh vintage   # or: stock',
   'systemctl restart zynthian',
 ];
 
@@ -56,6 +56,11 @@ const slots = computed(() =>
     runs: t(`docsZynthian.mixbus.rows.${k}.runs`),
   })),
 );
+
+/** The four spectrum modes, the console's own, as the processor's options list them. */
+const RTA_MODES = ['post', 'pre', 'both', 'delta'] as const;
+/** The example snapshots the install copies into the bank 001-OpenMixer examples (zynthian-sys examples/). */
+const EXAMPLES = ['rack', 'forge', 'stomp', 'strip'] as const;
 
 const OPEN = ['menu', 'listen', 'presets', 'snapshot', 'mixbus'] as const;
 /** The headline figures come from the proof in the feature records. */
@@ -138,6 +143,44 @@ useSeoMeta({
           <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.use.strip.title') }}</h3>
           <p>{{ t('docsZynthian.use.strip.p1') }}</p>
           <ZynthianShot id="s3" />
+          <p>{{ t('docsZynthian.use.strip.p2') }}</p>
+          <h3 id="panels" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.panels.title') }}</h3>
+          <p>{{ t('docsZynthian.panels.pages') }}</p>
+          <p>{{ t('docsZynthian.panels.encoders') }}</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s13" />
+            <ZynthianShot id="s14" />
+          </div>
+          <p>{{ t('docsZynthian.panels.screen') }}</p>
+          <p>{{ t('docsZynthian.panels.tk') }}</p>
+          <ZynthianShot id="s15" />
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s16" />
+            <ZynthianShot id="s17" />
+          </div>
+          <p>{{ t('docsZynthian.panels.meters') }}</p>
+          <p><a href="https://github.com/Open-Mixer/zynthian-ui/blob/openmixer/docs/openmixer-panels-on-zynthian.md" class="text-accent hover:underline">{{ t('docsZynthian.panels.more') }}</a></p>
+          <h3 id="spectrum" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.rta.title') }}</h3>
+          <p>{{ t('docsZynthian.rta.p1') }}</p>
+          <p>{{ t('docsZynthian.rta.modes.intro') }}</p>
+          <ul class="list-disc space-y-2 pl-6">
+            <li v-for="m in RTA_MODES" :key="m">{{ t(`docsZynthian.rta.modes.${m}`) }}</li>
+          </ul>
+          <p>{{ t('docsZynthian.rta.choose') }}</p>
+          <p>{{ t('docsZynthian.rta.needs') }}</p>
+          <p>{{ t('docsZynthian.rta.pictures') }}</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s18" />
+            <ZynthianShot id="s19" />
+          </div>
+          <ZynthianShot id="s20" />
+          <h3 id="v5" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.v5.title') }}</h3>
+          <p>{{ t('docsZynthian.v5.p1') }}</p>
+          <p>{{ t('docsZynthian.v5.p2') }}</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s21" />
+            <ZynthianShot id="s22" />
+          </div>
           <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.use.restore.title') }}</h3>
           <p>{{ t('docsZynthian.use.restore.p1') }}</p>
           <ZynthianShot id="s7" />
@@ -150,9 +193,14 @@ useSeoMeta({
           <div class="grid gap-5 sm:grid-cols-2">
             <ZynthianShot id="s8" />
             <ZynthianShot id="s9" />
+          </div>
+          <p>{{ t('docsZynthian.look.p4') }}</p>
+          <div class="grid gap-5 sm:grid-cols-3">
             <ZynthianShot id="s10" />
             <ZynthianShot id="s11" />
+            <ZynthianShot id="s12" />
           </div>
+          <p>{{ t('docsZynthian.look.p5') }}</p>
           <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.mixbus.title') }}</h3>
           <p>{{ t('docsZynthian.mixbus.p1') }}</p>
           <ol class="list-decimal space-y-2 pl-6">
@@ -177,6 +225,12 @@ useSeoMeta({
             </table>
           </div>
           <p>{{ t('docsZynthian.mixbus.p3') }}</p>
+          <h3 id="examples" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.examples.title') }}</h3>
+          <p>{{ t('docsZynthian.examples.p1') }}</p>
+          <ul class="list-disc space-y-2 pl-6">
+            <li v-for="e in EXAMPLES" :key="e">{{ t(`docsZynthian.examples.${e}`) }}</li>
+          </ul>
+          <p>{{ t('docsZynthian.examples.needs') }}</p>
         </div>
         <p class="mt-8 text-base leading-relaxed">
           <NuxtLink :to="sitePath('/technical-notes/from-a-plugin-file-to-a-page')" class="text-accent hover:underline">{{ t('docsZynthian.use.note') }}</NuxtLink>

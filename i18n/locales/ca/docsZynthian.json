@@ -54,7 +54,8 @@
       },
       "strip": {
         "title": "Un canal fet de plugins",
-        "p1": "L'EQ i la dinàmica de cada cadena són efectes normals d'aquella cadena; el mesclador de Zynthian conserva el nivell, el pan i els envíos. O bé afegiu plugins separats (omx keyed-gate, omx eq8, omx comp: trieu cadascun i el seu ordre i eq8 té vuit bandes) o bé un sol plugin, omx strip: guany d'entrada, filtres, una gate, quatre bandes d'EQ i un compressor en estèreo, en una sola càrrega i un sol worker, amb les seves cinc etapes en qualsevol ordre."
+        "p1": "L'EQ i la dinàmica de cada cadena són efectes normals d'aquella cadena; el mesclador de Zynthian conserva el nivell, el pan i els sends. O bé afegiu plugins separats (omx keyed-gate, omx eq8, omx comp: trieu cadascun i el seu ordre i eq8 té vuit bandes) o bé un sol plugin, omx strip: guany d'entrada, filtres, una gate, un EQ de fins a 32 bandes (quatre al principi, segons EQ Bands) i un compressor en estèreo, en una sola càrrega i un sol worker, amb les seves cinc etapes en qualsevol ordre.",
+        "p2": "La instal·lació en porta un exemple ajustat per a una veu, a Exemples per carregar, més avall. Les seves pàgines són les de Panells dels plugins."
       },
       "restore": {
         "title": "Una cadena restaurada sense el seu canal del mesclador",
@@ -62,6 +63,34 @@
         "more": "Què canvia, la prova que ho manté i la comprovació en una Pi 5, a les notes del fork"
       },
       "note": "Com un fitxer de plugin esdevé aquestes pantalles, etapa per etapa: amb el lector a través del qual es llegeix l'artefacte de cada etapa"
+    },
+    "panels": {
+      "title": "Panells dels plugins: pàgines, corbes i mesuradors",
+      "pages": "Els controls de cada plugin arriben als quatre potenciòmetres en pàgines de quatre, una pàgina per pantalla. Primer ve la pàgina Easy, els controls que calen per a un ajust ràpid tal com els declara el plugin; després, les seccions del mateix plugin, cadascuna sencera. Una secció de més de quatre controls continua en pàgines numerades 2/3, 3/3 i una secció amb un grup intern porta tots dos noms, com EQ: EQ 1. El títol d'un control és la seva etiqueta i el símbol de la seva unitat (Trim dB, HPF Slope dB/oct, Comp Mix %); un control sense unitat no en mostra cap.",
+      "encoders": "A la llista de pàgines, el potenciòmetre de selecció recorre les pàgines i una pulsació n'obre una; en una pàgina, els quatre potenciòmetres mouen els seus quatre controls en l'ordre en què la pàgina els mostra i Back torna a la llista. Un toc selecciona un control i un arrossegament el mou. Cada control es dibuixa segons el seu tipus: un potenciòmetre amb el seu valor i un arc, un interruptor com a on o off, una opció amb la seva paraula, un nombre enter amb la seva xifra.",
+      "screen": "Un plugin el panell del qual té una corba, un mesurador o un grup de barres mostra el panell al lloc de la llista: omx-comp, omx-eq8, omx-geq, omx-multiband, omx-delay i omx-reverb. Els quatre controls de la pàgina continuen als potenciòmetres i el panell dibuixa la secció de la pàgina amb els seus valors i, a sobre, la corba, a totes les pàgines. plugin-hostd calcula la corba a partir dels valors actuals del plugin, de manera que es mou quan es mou un potenciòmetre; la paraula modelled a la cantonada diu que és calculada, no mesurada. Un EQ hi dibuixa la seva resposta sobre un eix de freqüència logarítmic, un compressor la seva corba de transferència, una reverb el seu decaïment i un delay els seus tocs. Les 31 bandes d'omx-geq i els encreuaments d'omx-multiband són grups de barres, un fader per membre.",
+      "tk": "El panell el dibuixa el mateix conjunt d'eines de Zynthian, Tk amb PIL, a partir de la disposició del panell llegida com a dades: la corba a dalt, després les seccions; cada control es dibuixa com els controls del voltant, la cara vintage amb l'aspecte vintage i l'arc amb l'estàndard. Cada banda de l'EQ té una nansa sobre la corba a la seva freqüència, que es mou arrossegant-la. ZYNTHIAN_OMX_PANEL_DRAW=image dibuixa el panell amb el renderitzador d'omx-panel.",
+      "meters": "El panell de Tk encara no dibuixa cap mesurador: l'ompliment i la marca de pic d'un mesurador segueixen la llei de visualització d'omx-dsp, el lector de la qual encara no es distribueix. Fins que es distribueixi, la columna dels mesuradors queda buida i el registre en diu el motiu; el renderitzador sí que els dibuixa. Un mesurador estèreo es llegeix dels seus dos canals i en mostra el més fort (o, en una reducció de guany, la més profunda).",
+      "more": "Les pàgines de cada plugin omx, cada tipus de corba i cada imatge, a les notes del fork"
+    },
+    "rta": {
+      "title": "L'espectre mesurat sota una corba d'EQ",
+      "p1": "Sota una resposta d'EQ, el panell dibuixa l'espectre mesurat del senyal del plugin, com fa l'analitzador en temps real de la consola: la corba diu què ha de fer l'EQ tal com està ajustat i l'espectre mostra com és l'àudio. Mentre el panell es mostra, omx-rta-read escolta els ports JACK del plugin, sense alimentar mai la mescla; envia els nivells de bandes espaiades logarítmicament deu vegades per segon; quan el panell s'amaga, s'atura. La freqüència va de 20 Hz a 20 kHz en un eix logarítmic i el nivell, en la finestra que declara omx-dsp, ara de -72 a 0 dBFS.",
+      "modes": {
+        "intro": "Quatre modes, els de la consola:",
+        "post": "post, el per defecte: el que dona el plugin, l'espectre de la sortida, ple.",
+        "pre": "pre: el que rep el plugin, l'espectre de l'entrada, ple.",
+        "both": "both: la sortida plena i l'entrada com una línia tènue a sobre. On l'ompliment queda per sobre de la línia, l'EQ realça; per sota, retalla.",
+        "delta": "delta: l'entrada i la sortida com dues línies sense ompliment i l'espai entre elles acolorit on és més ample que la banda morta d'omx-dsp, amb el color de realç on la sortida és més forta i el de retall on és més fluixa."
+      },
+      "choose": "El mode es tria a les opcions del processador, que obren la pulsació llarga del panell i el menú de la pantalla de controls: a Spectrum hi ha post, pre, both i delta, amb el que es mostra marcat. El mode és del processador i una instantània el conserva. Les files Spectrum només hi són per a un processador el panell del qual mostra un espectre.",
+      "needs": "Calen els paquets omx-rta-read i omx-dsp-contract i omx-panel. Sense el lector o el seu contracte, la corba es dibuixa sense espectre i el registre en diu el motiu un cop. En una cadena agrupada, el lector escolta el client del worker compartit: el primer plugin del grup mostra la seva entrada, l'últim la seva sortida i un del mig cap espectre.",
+      "pictures": "Música a través d'omx-eq8 a 800x480, amb el panell dibuixat pel renderitzador d'omx-panel:"
+    },
+    "v5": {
+      "title": "La disposició del V5: tots els controls a la dreta",
+      "p1": "Un V5 apila els seus quatre controls a la dreta, cadascun d'una quarta part de l'amplada de la pantalla; la llista o el panell omplen l'esquerra; els altres kits en posen dos a cada costat. El paràmetre és al configurador web, Interface, UI Options, Controller widgets layout (ZYNTHIAN_UI_GRAPHIC_LAYOUT): Auto, el per defecte, els posa a la dreta en un Z2, un V5 o un kit només tàctil i a les cantonades en els altres. Amb els encoders, els quatre potenciòmetres mouen els controls de la pàgina de dalt a baix.",
+      "p2": "Amb els controls a la dreta, un panell té uns 600 px d'amplada en lloc d'uns 430 i posa més controls en una fila. Un panell alt, com el d'omx-multiband o els Taps d'omx-delay, encara en fa servir només una part: el canvi d'omx-panel que fa créixer un panell fins a l'espai que té encara no està publicat."
     },
     "mixbus": {
       "title": "Efectes compartits en un Mixbus",
@@ -96,6 +125,15 @@
         }
       },
       "p3": "Els nivells d'envío, abans i després del fader i fixar o moure un Mixbus són cosa del mesclador i del gestor de cadenes de Zynthian: cap no envia res al dimoni. Mesurades als ports de JACK, les cadenes en sèrie, en paral·lel i de Mixbus donen els nivells que toca: guany unitari en sèrie, +6,02 dB per a dos en paral·lel, els -20 dB del canal allà on és."
+    },
+    "examples": {
+      "title": "Exemples per carregar",
+      "p1": "Instal·lar OpenMixer a la Zynthian copia instantànies d'exemple, un sol cop, al banc d'instantànies 001-OpenMixer examples. Tots els processadors que contenen corren a plugin-hostd:",
+      "rack": "Hex Chain guitar rack: set plugins en sèrie, guany d'entrada, drive, amplificador, caixa, modulació, delay i reverb, ajustats per a un so de net a crunch.",
+      "forge": "Hex Forge: el mateix rack com un sol plugin, que fa córrer dins seu tots els blocs del conjunt.",
+      "stomp": "Stomp pedalboard: un afinador i, després, overdrive, wah, phaser, delay i reverb que els interruptors de peu activen i desactiven; els dos pedals d'expressió al volum i al wah, assignats per a una Behringer FCB1010 amb el firmware de riban.",
+      "strip": "Channel strip (omx-strip): un omx-strip ajustat per a una veu, el passaaltes a 100 Hz, la gate, tres bandes d'EQ i el compressor.",
+      "needs": "Les tres instantànies de guitarra necessiten guitaramp-suite, que instal·la la recepta del mateix Zynthian i que només està compilat per a la Raspberry Pi 4 i 5; el channel strip necessita omx-plugins. La sincronització de qualificació qualifica cada plugin abans que plugin-hostd el faci córrer."
     },
     "shots": {
       "slot": "Captura pendent, després de {after}.",
@@ -136,12 +174,56 @@
         "caption": "El mateix menú principal amb el skin estàndard"
       },
       "controlVintage": {
-        "alt": "La pantalla de controls de MDA Piano amb el skin vintage: llista de pàgines a l'esquerra, potenciòmetres i un interruptor de panell a la dreta",
-        "caption": "La pantalla de controls amb el skin vintage: els controls es dibuixen com a potenciòmetres de panell"
+        "alt": "La pàgina Gate d'omx-strip amb l'aspecte vintage: la llista de pàgines al mig, un interruptor i tres potenciòmetres amb anell de marques i agulla a les cantonades",
+        "caption": "La pàgina Gate d'omx-strip amb l'aspecte vintage, amb els controls dibuixats amb Tk i PIL"
       },
       "controlStock": {
-        "alt": "La pantalla de controls de MDA Piano amb el skin estàndard: llista de pàgines a l'esquerra, dials d'arc vermell a la dreta",
-        "caption": "La mateixa pantalla de controls amb el skin estàndard"
+        "alt": "La mateixa pàgina Gate amb l'aspecte estàndard: arcs vermells al voltant dels valors",
+        "caption": "La mateixa pàgina amb l'aspecte estàndard"
+      },
+      "controlBrass": {
+        "alt": "La mateixa pàgina Gate amb el skin brass: potenciòmetres de llautó amb set marques, panells de fusta, una selecció cian",
+        "caption": "La mateixa pàgina amb brass, el skin d'exemple d'omx-panel"
+      },
+      "stripPages": {
+        "alt": "La llista de pàgines d'omx-strip: Easy, Input, Filters, Gate, Gate 2/3, Gate 3/3, EQ: EQ 1 i les següents, amb quatre controls a les cantonades",
+        "caption": "Les pàgines d'omx-strip, en l'ordre en què les declara el plugin"
+      },
+      "stripEq": {
+        "alt": "La pàgina EQ: EQ 1 d'omx-strip: EQ on, EQ Bands 4, EQ 1 Type Low Shelf, EQ 1 Freq Hz 100.0",
+        "caption": "Una pàgina amb un interruptor, un nombre enter, una opció i un potenciòmetre"
+      },
+      "panelEq": {
+        "alt": "El panell d'omx-eq8 dibuixat amb Tk amb l'aspecte vintage: la corba de resposta amb una nansa per banda, les bandes en columnes, quatre controls vintage al voltant",
+        "caption": "El panell d'omx-eq8 amb Tk: la corba amb una nansa per banda, les bandes com una matriu"
+      },
+      "panelComp": {
+        "alt": "La pàgina Comp d'omx-comp dibuixada amb Tk amb tots els controls a la dreta: la corba de transferència que es doblega passat el llindar, els potenciòmetres i els interruptors de la secció",
+        "caption": "La corba de transferència d'omx-comp i la seva secció, dibuixades amb Tk"
+      },
+      "panelGeq": {
+        "alt": "Les 31 bandes d'omx-geq com dues files de faders de 20 Hz a 20 kHz, dibuixades amb Tk amb l'aspecte estàndard",
+        "caption": "Les bandes d'omx-geq, un grup de barres"
+      },
+      "rtaPost": {
+        "alt": "El panell d'omx-eq8 amb música: la corba de resposta sobre l'espectre de la sortida, ple",
+        "caption": "Spectrum post: el que dona el plugin"
+      },
+      "rtaDelta": {
+        "alt": "El mateix panell en mode delta: entrada i sortida com a línies, amb l'espai acolorit on l'EQ realça i on retalla",
+        "caption": "Spectrum delta: on l'EQ realça i on retalla"
+      },
+      "rtaOptions": {
+        "alt": "Les opcions del processador: les posicions Compare i, després, Spectrum post marcat, pre, both i delta, amb el cursor a pre",
+        "caption": "El mode es tria a les opcions del processador"
+      },
+      "v5Pages": {
+        "alt": "omx-strip en un V5: la llista de pàgines a l'esquerra, els quatre controls apilats a la dreta",
+        "caption": "Tots els controls a la dreta, la disposició pròpia d'un V5"
+      },
+      "v5Panel": {
+        "alt": "La pàgina Easy d'omx-comp en un V5: la corba de transferència, la secció i quatre mesuradors a l'esquerra, els quatre controls a la dreta",
+        "caption": "Un panell amb els controls a la dreta té més amplada"
       }
     },
     "voices": {
@@ -251,10 +333,12 @@
       "more": "Per a cada responsable i cada llenguatge: què cal instal·lar, el punt d'entrada i una crida, copiada de cada repositori"
     },
     "look": {
-      "title": "El skin: vintage per defecte, estàndard quan el trieu",
-      "p1": "Com es dibuixen les pantalles de Zynthian és un skin. Un skin tria com es dibuixa cada tipus de control (un potenciòmetre, un interruptor o un mesurador) i els colors i el tipus de lletra amb què es pinta; mai no canvia quins controls hi ha, ni el seu ordre ni les seves pàgines. Vintage és un skin: el que tria una instal·lació nova, amb panells foscos, taronja per al que està actiu i els controls dibuixats com a petits potenciòmetres i interruptors de panell. L'estàndard és un altre skin, el dibuix de Zynthian píxel a píxel, que es pot continuar triant.",
-      "p2": "El skin és una sola crida a omx-ui-look.sh de zynthian-sys: escriu a zynthian_envars.sh els colors i el tipus de lletra del skin triat juntament amb ZYNTHIAN_UI_LOOK, que diu amb quin skin es dibuixen els controls. La pàgina de configuració web de Zynthian per a la interfície també ofereix cada skin com a preset.",
-      "p3": "La interfície llegeix tots dos en arrencar, per tant reinicieu-la després del canvi. Les imatges següents són les mateixes dues pantalles amb cada skin, preses en una Raspberry Pi 5."
+      "title": "L'aspecte: vintage per defecte, estàndard quan el trieu",
+      "p1": "Com es dibuixen les pantalles de Zynthian és un aspecte. Un aspecte tria com es dibuixa cada tipus de control, els seus colors, el seu tipus de lletra i cada proporció del dibuix; mai no canvia quins controls hi ha, ni el seu ordre ni les seves pàgines. Vintage és el que tria una instal·lació nova: panells foscos, taronja per al que està actiu i controls que el fork dibuixa amb Tk i PIL, un potenciòmetre amb el seu anell de marques, la vora, l'estriat i l'agulla, un interruptor com una píndola, una opció més llarga com una tira. L'estàndard és l'arc del mateix Zynthian, píxel a píxel, que es pot continuar triant.",
+      "p2": "Cada aspecte és un fitxer a config/ui-looks de zynthian-sys, generat a partir d'un fitxer de skin d'omx-panel i mai editat a mà. Una sola crida l'aplica: omx-ui-look.sh de zynthian-sys escriu cada clau del fitxer a zynthian_envars.sh. La pàgina UI del configurador web llista cada aspecte a Colour preset; triar-ne un allà també escriu l'aspecte sencer.",
+      "p3": "La interfície llegeix l'aspecte en arrencar, per tant reinicieu-la després del canvi. Un dispositiu que va triar vintage abans que el seu dibuix tingués les claus de geometria dibuixa els controls estàndard (i anomena al registre les claus que falten) fins que es torna a triar vintage un cop.",
+      "p4": "Un aspecte nou és un fitxer de skin a omx-panel: copieu el skin vintage, canvieu-ne els valors, genereu-ne el fitxer a zynthian-sys i trieu-lo. Brass, el skin d'exemple d'omx-panel, fa girar els potenciòmetres 300 graus amb set marques, amb cares de llautó, panells de fusta i una selecció cian; no s'escriu res enlloc més. Els passos són a docs/ui-looks.md de zynthian-sys.",
+      "p5": "Els menús principals es van prendre en una Raspberry Pi 5. Les pàgines Gate, com totes les altres imatges del mateix fork d'aquesta pàgina, les va prendre l'eina de captura del fork: la pantalla de controls de Zynthian en una pantalla de la mida de la Zynthian, el plugin en un plugin-hostd real, cada valor ajustat i tornat a llegir."
     }
   }
 }
