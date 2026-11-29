@@ -13,12 +13,10 @@
 # Built by Open-Mixer/.github's shared build-rpm workflow (.github/workflows/release.yml), from `git archive` of the
 # tagged tree: Source0 is the whole repository. The network is used in %%build (the pinned tree).
 Name:           openmixer-manual
-# The layer's version (layers/manual/package.json); %%build refuses the two disagreeing.
-Version:        0.1.0
+# The layer's version (layers/manual/package.json); %%build refuses the two disagreeing. 0.3.0, above every
+# openmixer-manual the console's own spec built as a subpackage (0.2.x), so dnf upgrades it in place: no Epoch.
+Version:        0.3.0
 Release:        1%{?dist}
-# Epoch 1: until this package, openmixer-manual was a subpackage of the console's own spec and reached 0.2.x; without
-# the epoch this 0.1.0 would rank older and never replace it.
-Epoch:          1
 Summary:        The OpenMixer manual, readable on the console without internet
 License:        GPL-3.0-or-later
 URL:            https://github.com/Open-Mixer/openmixer-www
@@ -58,5 +56,5 @@ cp -a help-tree/public %{buildroot}%{_datadir}/openmixer/manual
 %{_datadir}/openmixer/manual
 
 %changelog
-* Sun Nov 29 2026 Pau Aliagas <linuxnow@gmail.com> - 0.1.0-1
+* Sun Nov 29 2026 Pau Aliagas <linuxnow@gmail.com> - 0.3.0-1
 - The console's /help/ as its own package, built once outside the console's RPM.
