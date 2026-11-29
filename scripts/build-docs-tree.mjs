@@ -35,6 +35,7 @@
 //                            site's links are one address space. A tree built for another
 //                            prefix is refused: its links would point past this site.
 //   PUBLIC_DOCS_LIST         the allowlist, default deploy/public-docs.txt (tests point it elsewhere).
+//   MANUAL_LAYER_DIR         the manual layer, default layers/manual (tests point it elsewhere).
 //   PUBLIC_GUARD_LIST        the private list (private-list.mjs), BUILD half only: what the staged
 //                            copy leaves out. Without it the build refuses.
 //
@@ -78,6 +79,7 @@ import { tmpdir } from 'node:os';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadPrivateList } from './private-list.mjs';
+import { layerPages } from '../layers/manual/routes.mjs';
 import { scrubBranchNames } from './branch-names.mjs';
 import { BINARY } from './check-public.mjs';
 import { stampFor, tarReproducible } from './reproducible.mjs';
@@ -201,6 +203,21 @@ function applyEdit(text, e) {
 // ---------------------------------------------------------------------------
 
 const allow = readAllowlist(ALLOWLIST_FILE);
+
+/**
+ * The pages the manual layer (layers/manual) holds, read off its own content tree. A page the
+ * layer holds is this site's: its generate renders it, the openmixer checkout no longer has it,
+ * and a docs tree's copy of it is not published. The allowlist keeps naming it until the next
+ * tree is pinned (the tree records the list's hash), so the list and the layer may overlap and
+ * the overlap is exactly these pages — openmixer's docs/design/specs/2026-11-29-public-manual-layer.md §2.
+ */
+const LAYER_DIR = resolve(wwwRoot, process.env.MANUAL_LAYER_DIR || 'layers/manual');
+const LAYER_PAGES = layerPages(LAYER_DIR);
+const LAYER_DOC_PATHS = new Set(LAYER_PAGES.map((p) => p.docPath));
+/** `docs/manual/talkback/index.html` is the layer's when `/docs/manual/talkback` is a layer route. */
+const layerOwns = (rel) => LAYER_PAGES.some((p) => rel.startsWith(`${p.route.slice(1)}/`));
+/** The listed pages the checkout still has. */
+const checkoutPages = allow.pages.filter((p) => !LAYER_DOC_PATHS.has(p));
 /** What the list says, as one hash: a tree built from another list is not this site's tree. */
 const listHash = createHash('sha256')
   .update(JSON.stringify({ pages: [...allow.pages].sort(), dirs: [...allow.dirs].sort(), edits: allow.edits.map(({ where, ...e }) => e) }))
@@ -230,7 +247,7 @@ function buildFromCheckout() {
   })();
   console.log(`[build-docs-tree] openmixer checkout ${src} at ${revision}, base ${baseURL}`);
 
-  for (const page of allow.pages) {
+  for (const page of checkoutPages) {
     if (!existsSync(join(src, 'docs', page))) die(`deploy/public-docs.txt names docs/${page}, which the checkout does not have`);
   }
 
@@ -239,7 +256,7 @@ function buildFromCheckout() {
   git(['clone', '--quiet', '--shared', '--no-checkout', src, stage], wwwRoot);
   // Sparse, so the copy is a clean checkout of the same commit: `git describe --dirty`, which
   // stamps the manual's version line, reads it as the revision it is.
-  git(['sparse-checkout', 'set', '--no-cone', '/*', '!/docs/', ...privateList.exclude.map((p) => `!/${p}`), ...allow.pages.map((p) => `/docs/${p}`), ...allow.dirs.map((d) => `/docs/${d}`)]);
+  git(['sparse-checkout', 'set', '--no-cone', '/*', '!/docs/', ...privateList.exclude.map((p) => `!/${p}`), ...checkoutPages.map((p) => `/docs/${p}`), ...allow.dirs.map((d) => `/docs/${d}`)]);
   git(['checkout', '--quiet', '--detach', git(['rev-parse', 'HEAD'], src).trim()]);
   // That line is `git describe --tags`, and the nearest tag of ANY name wins: the checkout carries
   // its archived working branches as tags, and one of them named a whole tree (archive/<date>/lane/
@@ -259,8 +276,8 @@ function buildFromCheckout() {
   const stagedPages = existsSync(join(stage, 'docs'))
     ? readdirSync(join(stage, 'docs'), { recursive: true }).map(String).filter((f) => f.endsWith('.md'))
     : [];
-  const extra = stagedPages.filter((p) => !allow.pages.includes(p));
-  const absent = allow.pages.filter((p) => !stagedPages.includes(p));
+  const extra = stagedPages.filter((p) => !checkoutPages.includes(p));
+  const absent = checkoutPages.filter((p) => !stagedPages.includes(p));
   if (extra.length > 0) die(`the staged copy carries pages the list does not name: ${extra.slice(0, 5).join(', ')}`);
   if (absent.length > 0) die(`the staged copy lacks pages the list names: ${absent.slice(0, 5).join(', ')}`);
   for (const p of [...privateList.exclude, 'docs/design']) if (existsSync(join(stage, p))) die(`the staged copy still has ${p}`);
@@ -283,6 +300,8 @@ function buildFromCheckout() {
   run('pnpm', ['--filter', '@*/website', 'generate'], {
     NUXT_APP_BASE_URL: baseURL,
     NUXT_APP_BUILD_ASSETS_DIR: DOCS_ASSETS_DIR,
+    // The console's docs build extends the manual layer; here it extends THIS repository's.
+    OPENMIXER_MANUAL_LAYER: LAYER_DIR,
   });
 
   const built = join(stage, 'packages/website/.output/public');
@@ -390,9 +409,14 @@ if (produced.length === 0) die(`the docs build wrote no files to ${built} — no
 
 let copied = 0;
 let shared = 0;
+let layered = 0;
 const collisions = [];
 for (const rel of produced) {
   if (SITE_OWNS.has(rel)) continue;
+  if (layerOwns(rel)) {
+    layered++;
+    continue;
+  }
   const from = join(built, rel);
   const to = join(dist, rel);
   if (existsSync(to)) {
@@ -421,7 +445,13 @@ if (collisions.length > 0) {
 // Presence-verify, against the destination
 // ---------------------------------------------------------------------------
 
-const missing = produced.filter((rel) => !SITE_OWNS.has(rel) && !existsSync(join(dist, rel)));
+const missing = produced.filter((rel) => !SITE_OWNS.has(rel) && !layerOwns(rel) && !existsSync(join(dist, rel)));
+
+// Every page the layer holds was rendered by THIS site's generate, before the tree was merged.
+const unrendered = LAYER_PAGES.filter((p) => !existsSync(join(dist, p.route.slice(1), 'index.html')));
+if (unrendered.length > 0) {
+  die(`${unrendered.length} manual layer page(s) are not on the site: ${unrendered.map((p) => p.route).join(', ')} — run \`npm run generate\` first`);
+}
 if (missing.length > 0) die(`${missing.length} file(s) were not written: ${missing.slice(0, 5).join(', ')}`);
 
 const REQUIRED = ['docs/manual/index.html', 'docs/architecture/one-summing-bus/index.html'];
@@ -463,6 +493,7 @@ writeFileSync(
 );
 
 console.log(
-  `[build-docs-tree] published ${copied} files (${shared} already identical, e.g. shared font subsets): ` +
+  `[build-docs-tree] published ${copied} files (${shared} already identical, e.g. shared font subsets; ` +
+    `${layered} left to the manual layer's ${LAYER_PAGES.length} page(s)): ` +
     `${publishedDocs} doc pages, ${publishedManual} of them manual chapters, from ${revision}`,
 );

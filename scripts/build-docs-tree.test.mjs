@@ -25,8 +25,12 @@ function put(root, rel, text) {
 }
 
 /** A generated site, a docs tree and a list; `tweak` changes the tree before the run. */
-function fixture({ base = '/', listed = PAGES, built = PAGES, treeBase = '/', tweak = () => {} } = {}) {
+function fixture({ base = '/', listed = PAGES, built = PAGES, treeBase = '/', layer = [], tweak = () => {} } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'docs-tree-test-'));
+  // The manual layer: the pages it holds, by path under its content/en/ (empty by default).
+  const layerDir = join(root, 'layer');
+  mkdirSync(join(layerDir, 'content/en'), { recursive: true });
+  for (const page of layer) put(layerDir, `content/en/${page}`, `# ${page}\n`);
   const dist = join(root, 'dist');
   const tree = join(root, 'tree');
   put(dist, 'index.html', '<html>site</html>');
@@ -43,7 +47,7 @@ function fixture({ base = '/', listed = PAGES, built = PAGES, treeBase = '/', tw
   const run = () =>
     spawnSync('node', [script, dist], {
       encoding: 'utf8',
-      env: { ...process.env, DOCS_TREE: tree, PUBLIC_DOCS_LIST: list, NUXT_APP_BASE_URL: base },
+      env: { ...process.env, DOCS_TREE: tree, PUBLIC_DOCS_LIST: list, NUXT_APP_BASE_URL: base, MANUAL_LAYER_DIR: layerDir },
     });
   return { root, dist, tree, run };
 }
@@ -69,6 +73,24 @@ test('a tree built for this base and this list is published', () => {
   } finally {
     rmSync(f.root, { recursive: true, force: true });
   }
+});
+
+test('a page the manual layer holds is the site\'s: the tree\'s copy is not published, nothing collides', () => {
+  // The site's generate rendered manual/rta from the layer; the pinned tree still carries its own copy.
+  const f = fixture({ layer: ['manual/rta.md'], tweak: ({ dist }) => put(dist, 'docs/manual/rta/index.html', '<html>layer rta</html>') });
+  const r = f.run();
+  try {
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(readFileSync(join(f.dist, 'docs/manual/rta/index.html'), 'utf8'), '<html>layer rta</html>', "the layer's page is kept");
+    assert.ok(existsSync(join(f.dist, 'docs/manual/index.html')), 'the pages the layer does not hold are published from the tree');
+    assert.match(r.stdout, /1 left to the manual layer's 1 page\(s\)/);
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test('a manual layer page the site did not render is refused', () => {
+  refused(test, fixture({ layer: ['manual/rta.md'] }), /manual layer page\(s\) are not on the site: \/docs\/manual\/rta/);
 });
 
 test('a tree built for another base URL is refused', () => {

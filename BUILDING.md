@@ -134,6 +134,15 @@ navigation. `nuxt.config.ts` declares those `/docs/<section>` routes `prerender:
 they arrive after this build, and the crawler would otherwise fail the generate on a link
 into them.
 
+### The manual layer
+
+`layers/manual` is the public manual as a Nuxt layer (its README says what it holds). The pages it
+holds are rendered by this site's own `npm run generate`; `scripts/build-docs-tree.mjs` does not
+publish the docs tree's copy of them, and refuses a layer page the generate did not render. The
+pages move into it from the docs tree one section at a time, and when the last one has moved the
+tree, its pin and the allowlist go. The design, the order of the moves and the points still open
+are openmixer's `docs/design/specs/2026-11-29-public-manual-layer.md`.
+
 ## The benchmark data
 
 `/benchmarks` is rendered from `benchmarks/runs/*.json`, documents of format `omx-bench/1` written by
