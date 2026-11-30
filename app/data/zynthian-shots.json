@@ -4,10 +4,23 @@
     {
       "repo": "zynthian-ui",
       "branch": "openmixer",
-      "commit": "9b2364240f28004c1579728b98dac7f9d84e748c",
+      "commit": "9dedb156e01f29786f489d5343a0c3ebe0fc7008",
       "docs": [
         "docs/openmixer-panels-on-zynthian.md",
-        "docs/mixer-strip-on-restore.md"
+        "docs/mixer-strip-on-restore.md",
+        "docs/ph/README.md",
+        "docs/ph/benchmarks.md",
+        "docs/ph/choosing-plugins.md",
+        "docs/ph/faq.md",
+        "docs/ph/first-rack.md",
+        "docs/ph/guitar-rack.md",
+        "docs/ph/install.md",
+        "docs/ph/latency.md",
+        "docs/ph/panels.md",
+        "docs/ph/presets-and-snapshots.md",
+        "docs/ph/troubleshooting.md",
+        "docs/ph/what-is-ph.md",
+        "docs/ph/workers-and-pools.md"
       ]
     },
     {
