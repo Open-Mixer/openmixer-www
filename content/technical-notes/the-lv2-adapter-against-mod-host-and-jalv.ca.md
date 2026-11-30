@@ -1,7 +1,7 @@
 ---
 title: "L'adaptador LV2 comparat amb mod-host i jalv: mida i estructura"
 summary: L'adaptador LV2 que presenta un plugin LV2 com un plugin CLAP fa les mateixes crides a lilv i en el mateix ordre que mod-host i jalv. El seu codi és més petit i té menys branques que el nucli de mod-host i és 1,4 vegades el de jalv; gairebé tota aquesta diferència són funcions que el contracte CLAP exigeix i que jalv no ofereix.
-measured: L'adaptador LV2 d'omx-clap-core, mod-host 0.10.6 i jalv 1.10.0 (jalv 1.8.0 per a la prova de cobertura), octubre del 2026; mides amb scc 3.5.0 i lizard 1.24.1.
+measured: L'adaptador LV2 d'omx-clap-core, mod-host 0.10.6 i jalv 1.10.0 (jalv 1.8.0 per a la prova de cobertura), octubre del 2026; mides amb scc 3.5.0 i lizard 1.24.1. Mides i complexitat tornades a mesurar sobre omx-clap-core v0.36.0 (6594ed8) el 30 de novembre del 2026, amb les mateixes eines i les mateixes versions de mod-host i jalv.
 topic: core
 order: 160
 ---
@@ -45,6 +45,23 @@ Complexitat ciclomàtica per funció (lizard):
 Les funcions amb més branques són `instance_make` de l'adaptador (CCN 86), `plugin_process` (62), `read_ports` (57) i
 `read_side` (50); `effects_add` de mod-host (127, 736 línies), `ProcessPlugin` (122), `effects_remove` (70) i
 `RunPostPonedEvents` (68); `jalv_open` de jalv (21).
+
+### Un altre cop, amb omx-clap-core 0.36.0
+
+El mateix script (`tools/hosting-compare.sh`, `OURS_REF=v0.36.0`), les mateixes eines i les mateixes versions de mod-host i
+jalv:
+
+| subjecte | fitxers | línies | codi | comentaris | funcions | dependències externes | funcions públiques | CCN mitjà | CCN p95 | CCN màxim | CCN per sobre de 15 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| l'adaptador | 11 | 10350 | 7535 | 1702 | 356 | 4 | 107 | 6,72 | 20 | 91 | 31 |
+| amb la infraestructura | 21 | 12777 | 8903 | 2492 | 406 | 7 | 107 | 6,62 | 19 | 91 | 36 |
+| mod-host | 20 | 11248 | 8164 | 1341 | 165 | 4 | 84 | 9,08 | 28 | 127 | 18 |
+| jalv | 47 | 5492 | 3970 | 631 | 127 | 5 | 90 | 3,62 | 9 | 21 | 1 |
+
+L'adaptador ha passat de 5648 a 7535 línies de codi i de 273 a 356 funcions, de manera que ara és 1,9 vegades el codi de
+jalv, on abans era 1,4, i continua sent un 8 % més petit que el nucli de mod-host i amb menys branques (CCN mitjà 6,72 contra
+9,08). Les seves funcions amb més branques ara són `omx_lv2_log_vformat` (CCN 91), `read_ports` (79), `plugin_process` (52) i
+`read_side` (50). La taula per àrees de sota és la de la primera mesura.
 
 Línies de codi per àrea (funcions classificades pel nom, el nombre entre parèntesis; és una aproximació, perquè el codi de
 dins d'una funció gran es compta a l'àrea d'aquella funció):

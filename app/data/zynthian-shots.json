@@ -4,16 +4,29 @@
     {
       "repo": "zynthian-ui",
       "branch": "openmixer",
-      "commit": "31bb899510eb95e8c605bd8f8386fc5c84b8292b",
+      "commit": "bacd32f7c83a80576848bc8988be52fb99075b40",
       "docs": [
         "docs/openmixer-panels-on-zynthian.md",
-        "docs/mixer-strip-on-restore.md"
+        "docs/mixer-strip-on-restore.md",
+        "docs/ph/README.md",
+        "docs/ph/benchmarks.md",
+        "docs/ph/choosing-plugins.md",
+        "docs/ph/faq.md",
+        "docs/ph/first-rack.md",
+        "docs/ph/guitar-rack.md",
+        "docs/ph/install.md",
+        "docs/ph/latency.md",
+        "docs/ph/panels.md",
+        "docs/ph/presets-and-snapshots.md",
+        "docs/ph/troubleshooting.md",
+        "docs/ph/what-is-ph.md",
+        "docs/ph/workers-and-pools.md"
       ]
     },
     {
       "repo": "zynthian-sys",
       "branch": "openmixer",
-      "commit": "1fdfe6f82a52900e5e9b5b6bf4fd6535e10905d0",
+      "commit": "f749d1caa262a7fa8d6e46abc883d1864434432e",
       "docs": [
         "docs/ui-looks.md",
         "examples/channel-strip/README.md",
@@ -74,7 +87,7 @@
       "from": {
         "repo": "zynthian-ui",
         "path": "docs/panels/omx-strip-480x320-vintage-03-gate.png",
-        "sha256": "dba11d6d9c53f02109f88b0759a94e22b795aee96d87439fbf31e354a80fc263"
+        "sha256": "476a7a35e515694dca79ad877d200e67af20c39f85bf1fd250f0eeaac8790d94"
       }
     },
     {
@@ -123,8 +136,8 @@
       "key": "panelEq",
       "from": {
         "repo": "zynthian-ui",
-        "path": "docs/panels/tk/omx-eq8-800x480-vintage-02-bands-band-1-band-2.png",
-        "sha256": "01e469b0d21629f636d559c205aeedf523a6ed8ece8db1cb7b9d2101d19ae535"
+        "path": "docs/panels/omx-eq8-800x480-stock-02-bands-band-1-band-2.png",
+        "sha256": "b0b73fa79e8db36c56fa72d1fb113a76c21a28973614dbe7144801e9f4106d17"
       }
     },
     {
@@ -133,8 +146,8 @@
       "key": "panelComp",
       "from": {
         "repo": "zynthian-ui",
-        "path": "docs/panels/tk/omx-comp-800x480-vintage-02-comp.png",
-        "sha256": "65981a9975959c21109790b74abe91b6c01633e1d9872fa97de235d4d6980e5e"
+        "path": "docs/panels/omx-comp-800x480-z2-vintage-02-comp.png",
+        "sha256": "3238d0348addf8dc610bb9709ae6d1c17c34e9ea2fde9ce643e0933428731f79"
       }
     },
     {
@@ -143,8 +156,8 @@
       "key": "panelGeq",
       "from": {
         "repo": "zynthian-ui",
-        "path": "docs/panels/tk/omx-geq-800x480-stock-02-geq.png",
-        "sha256": "d39bcaa574071563454e3a3ec5de7d60d8c19e21fbd6762335b479b22b68190e"
+        "path": "docs/panels/omx-geq-800x480-stock-02-geq.png",
+        "sha256": "37d4c3a6ff9d6d4afd444746e1f3bd0b36a11a38efee3d8f2ddcc65a1e9af539"
       }
     },
     {
@@ -154,7 +167,7 @@
       "from": {
         "repo": "zynthian-ui",
         "path": "docs/panels/omx-eq8-800x480-stock-rta-music-post.png",
-        "sha256": "503ea9222c39fd8e3cde4da340fee3f81b7f187c7b7a3cd6adb79f2612426a16"
+        "sha256": "16d87e741096540381380f609e5c7dabd4336f9181a32aa601f4a47acf5a3f86"
       }
     },
     {
@@ -164,7 +177,7 @@
       "from": {
         "repo": "zynthian-ui",
         "path": "docs/panels/omx-eq8-800x480-stock-rta-music-delta.png",
-        "sha256": "119799c8919450ad5476db8763f91799e9693f6cc153a99b5f4d90e96c3bf2d7"
+        "sha256": "d97f2d136628abf99de7faa04b3c7b4e03a1e8f07c16699cab87c46c7b7b5fa3"
       }
     },
     {
@@ -184,7 +197,7 @@
       "from": {
         "repo": "zynthian-ui",
         "path": "docs/panels/omx-strip-800x480-z2-stock-home.png",
-        "sha256": "eb957180f9113a0397d0697c7927a83148d52bde14c67aaf7b3a8b94c73d6aa3"
+        "sha256": "eb2cf0a879696a6ad346caa700fd6941bcf4829aec3f89ff9bacdfecc53bf7e5"
       }
     },
     {
@@ -194,7 +207,47 @@
       "from": {
         "repo": "zynthian-ui",
         "path": "docs/panels/omx-comp-800x480-z2-stock-00-easy.png",
-        "sha256": "b6c1293bb6d10658d308105927440362598373f40dd9c3002a8afbb54cd41314"
+        "sha256": "d07d0d21bbd2f60765da85daf907b54e0a6b58409b1c88a41b30d15fe5cff03e"
+      }
+    },
+    {
+      "id": "s23",
+      "file": "/docs/zynthian/shots/s23-strip-480x320-home.png",
+      "key": "stripHome480",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-strip-480x320-stock-home.png",
+        "sha256": "9fbbc8db0a96aa965c522f05210796e6b11c9d4b76440283c2bd1c17072e191c"
+      }
+    },
+    {
+      "id": "s24",
+      "file": "/docs/zynthian/shots/s24-strip-800x480-home.png",
+      "key": "stripHome800",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-strip-800x480-stock-home.png",
+        "sha256": "60ce4f4d8fd704e5b634f3bcc3cf057acb412bb8b853905082c5f32078c5df69"
+      }
+    },
+    {
+      "id": "s25",
+      "file": "/docs/zynthian/shots/s25-strip-480x320-order.png",
+      "key": "stripOrder480",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-strip-480x320-stock-17-order.png",
+        "sha256": "31bbbf7f6a5c404c0394ace5e6e51d5147415b5c03f3fcf5402cd1b4a752657d"
+      }
+    },
+    {
+      "id": "s26",
+      "file": "/docs/zynthian/shots/s26-strip-800x480-eq-band-1.png",
+      "key": "stripEq800",
+      "from": {
+        "repo": "zynthian-ui",
+        "path": "docs/panels/omx-strip-800x480-stock-06-eq-eq-1.png",
+        "sha256": "2c5fc5aa6666e7cce4f90e1c860e6379b660784da3bbfd7930c042a09cc47384"
       }
     }
   ]

@@ -62,6 +62,10 @@ const RTA_MODES = ['post', 'pre', 'both', 'delta'] as const;
 /** The example snapshots the install copies into the bank 001-OpenMixer examples (zynthian-sys examples/). */
 const EXAMPLES = ['rack', 'forge', 'stomp', 'strip'] as const;
 
+/** The pull requests prepared for Zynthian, in the order they are to be proposed (one at a time). */
+const SERIES = ['sys2', 'ui1', 'ui2', 'ui3', 'ui4', 'ui5', 'sys3', 'ui6', 'ui7', 'ui8', 'ui10', 'ui12'] as const;
+/** The panel additions those pull requests carry. */
+const PANEL_ADDITIONS = ['skin', 'tk', 'meters', 'touch', 'rta', 'layouts', 'bars', 'declared', 'pages'] as const;
 const OPEN = ['menu', 'listen', 'presets', 'snapshot', 'mixbus'] as const;
 /** The headline figures come from the proof in the feature records. */
 const { figures } = useFeatureCards();
@@ -144,6 +148,15 @@ useSeoMeta({
           <p>{{ t('docsZynthian.use.strip.p1') }}</p>
           <ZynthianShot id="s3" />
           <p>{{ t('docsZynthian.use.strip.p2') }}</p>
+          <h3 id="omx-strip" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.omxStrip.title') }}</h3>
+          <p>{{ t('docsZynthian.omxStrip.intro') }}</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s23" />
+            <ZynthianShot id="s24" />
+            <ZynthianShot id="s25" />
+            <ZynthianShot id="s26" />
+          </div>
+          <OmxStripDetail />
           <h3 id="panels" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.panels.title') }}</h3>
           <p>{{ t('docsZynthian.panels.pages') }}</p>
           <p>{{ t('docsZynthian.panels.encoders') }}</p>
@@ -355,6 +368,19 @@ useSeoMeta({
         <div class="space-y-4 text-base leading-relaxed text-ink-dim">
           <p>{{ t('docsZynthian.series.forks') }}</p>
           <p>{{ t('docsZynthian.series.upstream') }}</p>
+          <p>{{ t('docsZynthian.series.proposed') }}</p>
+          <ol class="list-decimal space-y-1 pl-6">
+            <li v-for="k in SERIES" :key="k">{{ t(`docsZynthian.series.prs.${k}`) }}</li>
+          </ol>
+          <p>{{ t('docsZynthian.series.panelsIntro') }}</p>
+          <ul class="list-disc space-y-1 pl-6">
+            <li v-for="k in PANEL_ADDITIONS" :key="k">{{ t(`docsZynthian.series.panels.${k}`) }}</li>
+          </ul>
+          <p>{{ t('docsZynthian.series.ph') }}</p>
+          <p class="flex flex-wrap gap-x-6">
+            <a href="https://github.com/Open-Mixer/zynthian-ui/tree/openmixer/docs/ph" class="text-accent hover:underline">{{ t('docsZynthian.series.phChapter') }}</a>
+            <NuxtLink :to="sitePath('/technical-notes/ph-the-plugin-hostd-engine-on-zynthian')" class="text-accent hover:underline">{{ t('docsZynthian.series.phNote') }}</NuxtLink>
+          </p>
         </div>
       </div>
     </section>
