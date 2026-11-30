@@ -69,8 +69,8 @@
       "pages": "Els controls de cada plugin arriben als quatre potenciòmetres en pàgines de quatre, una pàgina per pantalla. Primer ve la pàgina Easy, els controls que calen per a un ajust ràpid tal com els declara el plugin; després, les seccions del mateix plugin, cadascuna sencera. Una secció de més de quatre controls continua en pàgines numerades 2/3, 3/3 i una secció amb un grup intern porta tots dos noms, com EQ: EQ 1. El títol d'un control és la seva etiqueta i el símbol de la seva unitat (Trim dB, HPF Slope dB/oct, Comp Mix %); un control sense unitat no en mostra cap.",
       "encoders": "A la llista de pàgines, el potenciòmetre de selecció recorre les pàgines i una pulsació n'obre una; en una pàgina, els quatre potenciòmetres mouen els seus quatre controls en l'ordre en què la pàgina els mostra i Back torna a la llista. Un toc selecciona un control i un arrossegament el mou. Cada control es dibuixa segons el seu tipus: un potenciòmetre amb el seu valor i un arc, un interruptor com a on o off, una opció amb la seva paraula, un nombre enter amb la seva xifra.",
       "screen": "Un plugin el panell del qual té una corba, un mesurador o un grup de barres mostra el panell al lloc de la llista: omx-comp, omx-eq8, omx-geq, omx-multiband, omx-delay i omx-reverb. Els quatre controls de la pàgina continuen als potenciòmetres i el panell dibuixa la secció de la pàgina amb els seus valors i, a sobre, la corba, a totes les pàgines. plugin-hostd calcula la corba a partir dels valors actuals del plugin, de manera que es mou quan es mou un potenciòmetre; la paraula modelled a la cantonada diu que és calculada, no mesurada. Un EQ hi dibuixa la seva resposta sobre un eix de freqüència logarítmic, un compressor la seva corba de transferència, una reverb el seu decaïment i un delay els seus tocs. Les 31 bandes d'omx-geq i els encreuaments d'omx-multiband són grups de barres, un fader per membre.",
-      "tk": "El panell el dibuixa el mateix conjunt d'eines de Zynthian, Tk amb PIL, a partir de la disposició del panell llegida com a dades: la corba a dalt, després les seccions; cada control es dibuixa com els controls del voltant, la cara vintage amb l'aspecte vintage i l'arc amb l'estàndard. Cada banda de l'EQ té una nansa sobre la corba a la seva freqüència, que es mou arrossegant-la. El renderitzador d'omx-panel, que abans dibuixava el panell, ja no és al fork; les imatges més antigues d'aquesta pàgina el mostren. Les imatges d'aquesta pàgina es van tornar a fer amb els paquets publicats i la biblioteca de vista de mesuradors: els marcs de les corbes surten buits fins a les properes versions d'omx-clap i plugin-qualify, que tornen a portar les corbes.",
-      "meters": "El panell de Tk dibuixa els mesuradors d'un plugin en una columna a la dreta, l'ompliment i la marca de pic segons la llei de visualització de mesuradors d'omx-dsp (el paquet libomxdsp-view0); una reducció de guany penja des de dalt. Sense aquest paquet la columna queda buida i el registre en diu el motiu. Un mesurador estèreo es llegeix dels seus dos canals i en mostra el més fort (o, en una reducció de guany, la més profunda).",
+      "tk": "El panell el dibuixa el mateix conjunt d'eines de Zynthian, Tk amb PIL, a partir de la disposició del panell llegida com a dades: la corba a dalt, després les seccions; cada control es dibuixa com els controls del voltant, la cara vintage amb l'aspecte vintage i l'arc amb l'estàndard. Cada banda de l'EQ té una nansa sobre la corba a la seva freqüència, que es mou arrossegant-la. No es trenca cap paraula d'un valor o d'un títol: una paraula més ampla que el seu lloc conserva la seva amplada. El potenciòmetre vintage queda sencer dins del seu giny, amb el valor ajustat al capçal. Les imatges d'aquesta pàgina es van tornar a fer amb els paquets de desenvolupament (plugin-hostd 0.23.2): la corba d'omx-eq8 s'hi dibuixa; les d'omx-comp, omx-delay i omx-reverb encara no, perquè amb aquests paquets els seus panells no declaren cap visualització.",
+      "meters": "El panell de Tk dibuixa els mesuradors d'un plugin en una columna a la dreta, l'ompliment i la marca de pic segons la llei de visualització de mesuradors d'omx-dsp (el paquet libomxdsp-view0); una reducció de guany penja des de dalt. Cada mesurador porta el seu propi nom, de baix a dalt al costat de la barra; només la declaració d'omx-dsp decideix en quin sentit va. Sense aquest paquet la columna queda buida i el registre en diu el motiu. Un mesurador estèreo es llegeix dels seus dos canals i en mostra el més fort (o, en una reducció de guany, la més profunda).",
       "touch": "En una pantalla tàctil el panell rep els dits directament. Un toc selecciona un control; un arrossegament mou un potenciòmetre, un interruptor o la nansa d'una banda de l'EQ; arrossegar sobre un mesurador no mou res. Dos dits sobre una nansa de l'EQ que ja teniu agafada en pincen la Q de la banda: separeu-los per pujar-la, ajunteu-los per baixar-la. Un segon dit en un altre lloc ni pren el control al primer ni el deixa enganxat; un dit que toca mentre el panell està amagat no el mou. Amb un ratolí, la roda mou un pas el control que hi ha a sota; amb Maj, cinc passos. Aquests gestos es proven en una pantalla multitàctil virtual, sobre omx-eq8 i omx-comp funcionant a plugin-hostd; cada valor es torna a llegir de plugin-hostd. Encara no s'ha provat amb un dit de debò a la pantalla d'un Zynthian.",
       "more": "Les pàgines de cada plugin omx, cada tipus de corba i cada imatge, a les notes del fork"
     },
@@ -86,7 +86,7 @@
       },
       "choose": "El mode es tria a les opcions del processador, que obren la pulsació llarga del panell i el menú de la pantalla de controls: a Spectrum hi ha post, pre, both i delta, amb el que es mostra marcat. El mode és del processador i una instantània el conserva. Les files Spectrum només hi són per a un processador el panell del qual mostra un espectre.",
       "needs": "Calen els paquets omx-rta-read i omx-dsp-contract i omx-panel. Sense el lector o el seu contracte, la corba es dibuixa sense espectre i el registre en diu el motiu un cop. En una cadena agrupada, el lector escolta el client del worker compartit: el primer plugin del grup mostra la seva entrada, l'últim la seva sortida i un del mig cap espectre.",
-      "pictures": "Música a través d'omx-eq8 a 800x480, amb el panell dibuixat pel renderitzador d'omx-panel:"
+      "pictures": "Música a través d'omx-eq8 a 800x480, dibuixada amb Tk: la corba sobre l'espectre:"
     },
     "v5": {
       "title": "La disposició del V5: tots els controls a la dreta",
@@ -195,12 +195,12 @@
         "caption": "Una pàgina amb un interruptor, un nombre enter, una opció i un potenciòmetre"
       },
       "panelEq": {
-        "alt": "El panell d'omx-eq8 dibuixat amb Tk amb l'aspecte vintage: la corba de resposta amb una nansa per banda, les bandes en columnes, quatre controls vintage al voltant",
+        "alt": "El panell d'omx-eq8 dibuixat amb Tk amb l'aspecte estàndard: la corba de resposta amb una nansa per banda, les bandes en una matriu, quatre controls al voltant",
         "caption": "El panell d'omx-eq8 amb Tk: la corba amb una nansa per banda, les bandes com una matriu"
       },
       "panelComp": {
-        "alt": "La pàgina Comp d'omx-comp dibuixada amb Tk amb tots els controls a la dreta: la corba de transferència que es doblega passat el llindar, els potenciòmetres i els interruptors de la secció",
-        "caption": "La corba de transferència d'omx-comp i la seva secció, dibuixades amb Tk"
+        "alt": "La pàgina Comp d'omx-comp dibuixada amb Tk amb l'aspecte vintage i tots els controls a la dreta: els potenciòmetres i els interruptors de la secció i els seus quatre mesuradors, cadascun amb el seu nom",
+        "caption": "La secció d'omx-comp i els seus mesuradors amb nom, dibuixats amb Tk"
       },
       "panelGeq": {
         "alt": "Les 31 bandes d'omx-geq com dues files de faders de 20 Hz a 20 kHz, dibuixades amb Tk amb l'aspecte estàndard",
@@ -223,7 +223,7 @@
         "caption": "Tots els controls a la dreta, la disposició pròpia d'un V5"
       },
       "v5Panel": {
-        "alt": "La pàgina Easy d'omx-comp en un V5: la corba de transferència, la secció i quatre mesuradors a l'esquerra, els quatre controls a la dreta",
+        "alt": "La pàgina Easy d'omx-comp en un V5: la secció i quatre mesuradors a l'esquerra, els quatre controls a la dreta",
         "caption": "Un panell amb els controls a la dreta té més amplada"
       },
       "stripHome480": {
