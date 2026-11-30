@@ -1,7 +1,7 @@
 ---
 title: "One worker per chain or one process per plugin: the trade-offs"
 summary: Grouping a chain into one worker saves most of the memory and much of the CPU that one process per plugin spends, and a crash still costs only the plugin that crashed; the price is that plugins sharing a process must be trusted, which is what qualification decides.
-measured: Raspberry Pi 5 with Zynthian, 48 kHz, 256 frames, October and November 2026; the versions are named with each figure.
+measured: Raspberry Pi 5 with Zynthian, 48 kHz, 256 frames, October and November 2026; the versions are named with each figure. The 16-plugin figures of 29 November 2026 are a private jackd at SCHED_FIFO 70 on the device's ALSA interface, three periods, 600 s a cell.
 topic: zynthian
 order: 100
 ---
@@ -27,10 +27,15 @@ shared
 
 - **Memory.** 24 plugins in one chain take 64.1 MB of proportional memory, against 183.1 MB with one worker per plugin and
   109.4 MB under mod-host (plugin-hostd 0.15.9). Under jalv, 24 plugins took 993.6 MB (plugin-hostd 0.15.4). On a 4 GB Pi this is the difference that grows with the chain.
+  Measured again with 16 plugins on plugin-hostd 0.22.5 (600 s a cell): 62.2 MB in one chain, 169.2 MB
+  with one worker per plugin, 77.2 MB under mod-host and 348.1 MB under jalv.
 - **CPU.** The grouped chain has the lowest DSP load of the hosts measured: 12.51 % for the 24, against 17.76 % with one
-  worker per plugin and 15.02 % under mod-host.
+  worker per plugin and 15.02 % under mod-host. With 16 plugins on plugin-hostd 0.22.5: 6.97 % in the chain (its highest one-second reading 8.73 %), against 9.18 %
+  (10.69) with one worker per plugin, 8.43 % (11.67) under mod-host and 9.23 % (31.90) under jalv; no xrun in ten minutes
+  for the chain, 20 for jalv.
 - **Fewer wake-ups.** One JACK client runs the whole chain. With 16 plugins, the grouped chain made 6023 context switches in
-  20 s, against 84 099 with one worker per plugin and 72 292 under mod-host.
+  20 s, against 84 099 with one worker per plugin and 72 292 under mod-host. Again on plugin-hostd 0.22.5, over 600 s: 167 053 in the chain, against 2 323 347 with one worker per plugin,
+  2 029 523 under mod-host and 2 125 013 under jalv (5 568 against 77 445, 67 651 and 70 834 per 20 s).
 - **Crash containment.** A lost worker is restarted by the daemon with the links it made itself, in about 340 ms; jalv and
   mod-host lose the process and nothing brings the plugin back. Inside a chain, a member that aborts leaves the others
   playing (see [Chains](/technical-notes/chains-plugins-in-series-in-one-worker)). Links made from outside, as Zynthian's routing is,
