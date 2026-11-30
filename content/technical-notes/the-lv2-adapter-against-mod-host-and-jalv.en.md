@@ -1,7 +1,7 @@
 ---
 title: "The LV2 adapter against mod-host and jalv: size and structure"
 summary: The LV2 adapter that presents an LV2 plugin as a CLAP plugin makes the same lilv calls in the same order as mod-host and jalv. Its code is smaller and less branched than mod-host's core and 1.4 times jalv's, and nearly all of that difference is features the CLAP contract requires and jalv does not offer.
-measured: omx-clap-core's LV2 adapter, mod-host 0.10.6 and jalv 1.10.0 (jalv 1.8.0 for the coverage run), October 2026; sizes by scc 3.5.0 and lizard 1.24.1.
+measured: omx-clap-core's LV2 adapter, mod-host 0.10.6 and jalv 1.10.0 (jalv 1.8.0 for the coverage run), October 2026; sizes by scc 3.5.0 and lizard 1.24.1. Sizes and complexity measured again on omx-clap-core v0.36.0 (6594ed8) on 30 November 2026, the same tools and the same mod-host and jalv refs.
 topic: core
 order: 160
 ---
@@ -45,6 +45,22 @@ Cyclomatic complexity per function (lizard):
 The most branched functions are the adapter's `instance_make` (CCN 86), `plugin_process` (62), `read_ports` (57) and
 `read_side` (50); mod-host's `effects_add` (127, 736 lines), `ProcessPlugin` (122), `effects_remove` (70) and
 `RunPostPonedEvents` (68); jalv's `jalv_open` (21).
+
+### Again, with omx-clap-core 0.36.0
+
+The same script (`tools/hosting-compare.sh`, `OURS_REF=v0.36.0`), the same tools and the same mod-host and jalv refs:
+
+| subject | files | lines | code | comments | functions | external dependencies | public functions | mean CCN | p95 CCN | max CCN | CCN over 15 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| the adapter | 11 | 10350 | 7535 | 1702 | 356 | 4 | 107 | 6.72 | 20 | 91 | 31 |
+| with plumbing | 21 | 12777 | 8903 | 2492 | 406 | 7 | 107 | 6.62 | 19 | 91 | 36 |
+| mod-host | 20 | 11248 | 8164 | 1341 | 165 | 4 | 84 | 9.08 | 28 | 127 | 18 |
+| jalv | 47 | 5492 | 3970 | 631 | 127 | 5 | 90 | 3.62 | 9 | 21 | 1 |
+
+The adapter grew from 5648 to 7535 lines of code and from 273 to 356 functions, which makes it 1.9 times jalv's code where
+it was 1.4, and still 8 % smaller than mod-host's core and less branched (mean CCN 6.72 against 9.08). Its most branched
+functions now are `omx_lv2_log_vformat` (CCN 91), `read_ports` (79), `plugin_process` (52) and `read_side` (50). The
+area table below is the first measurement's.
 
 Lines of code by area (functions matched by name, the count in brackets; a heuristic, since code inside one large function
 is filed under that function's area):
