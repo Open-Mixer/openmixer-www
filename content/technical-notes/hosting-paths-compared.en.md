@@ -1,7 +1,7 @@
 ---
 title: "Hosting paths compared: mod-host, omx-clap-host, the LV2 adapter and in-process"
 summary: The same plugins cost the same per plugin on every hosting path, within about a microsecond, and no path adds latency. The differences in the whole graph come from CPU idle states and the number of nodes, not from how a host runs a plugin; what separates the paths is memory, start-up and what a crash takes with it.
-measured: An Intel Core Ultra 9 285K build machine shared with other jobs, Fedora 44, kernel 7.2, PipeWire 1.6.9 on its dummy driver, 48 and 96 kHz at 64 to 512 frames, three runs of 60 s, October 2026; omx-plugins 0.7.0 and stock LV2 and CLAP plugins.
+measured: An Intel Core Ultra 9 285K build machine shared with other jobs, Fedora 44, kernel 7.2, PipeWire 1.6.9 on its dummy driver, 48 and 96 kHz at 64 to 512 frames, three runs of 60 s, October 2026; omx-plugins 0.7.0 and stock LV2 and CLAP plugins. Measured again on the same machine on 29 and 30 November 2026: Fedora 45, kernel 7.3.4, PipeWire 1.6.12, 48 and 96 kHz at 128 and 256 frames, one run of 600 s each; omx-clap-host 0.36.0, omx-plugins 0.22.5, mod-host 0.10.11.
 topic: core
 order: 140
 ---
@@ -138,6 +138,74 @@ Cycle end p50, µs, one to three runs each:
 So it is the number of nodes that costs, not the host. That is what led to running a chain in one JACK client (see [One JACK
 client for a chain](/technical-notes/one-jack-client-for-a-chain)) and to the idle-state hold (see [CPU idle states and plugin
 hosting](/technical-notes/cpu-idle-states-and-plugin-hosting)).
+
+## Again, with omx-clap-host 0.36.0
+
+The same bench on the same machine, with the packages published for omx-clap-host 0.36.0: omx-clap-host and the bench tools built from
+omx-clap-core 0.36.0, omx-plugins 0.22.5, mod-host 0.10.11, LSP 1.2.37, Dragonfly 3.2.10, zam-plugins 4.4 and caps 0.9.26,
+in a Fedora 45 container (kernel 7.3.4, PipeWire 1.6.12 on its dummy driver, the graph's data threads at SCHED_FIFO 55),
+governor `powersave`, the machine shared with other jobs (load 2 to 4 of 24 threads). Each cell is one run of 600 s, so a
+deadline miss is counted over ten minutes and given per hour. The cycle end is read from every cycle of the window; the
+deadline is one period.
+
+| rate | quantum | deadline µs | path | plugins | cycle end p50 µs | p99 µs | p99.9 µs | overruns | overruns per hour | host CPU % | RSS MiB |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 48000 | 128 | 2666.7 | mod-host | 8 | 352.8 | 886.3 | 1112.0 | 65 | 390 | 13.4 | 40.0 |
+| 48000 | 128 | 2666.7 | omx-clap-host | 7 | 521.8 | 987.3 | 2484.5 | 135 | 810 | 22.7 | 46.0 |
+| 48000 | 128 | 2666.7 | adapter | 8 | 526.2 | 953.3 | 1075.0 | 63 | 378 | 22.5 | 31.9 |
+| 48000 | 128 | 2666.7 | in-process CLAP | 7 | 473.9 | 971.6 | 2289.8 | 98 | 588 | 20.8 | 44.1 |
+| 48000 | 128 | 2666.7 | in-process LV2 | 8 | 513.8 | 953.8 | 1089.7 | 60 | 360 | 23.4 | 27.6 |
+| 48000 | 256 | 5333.3 | mod-host | 8 | 534.5 | 1047.4 | 1260.8 | 10 | 60 | 10.8 | 39.8 |
+| 48000 | 256 | 5333.3 | omx-clap-host | 7 | 652.1 | 1245.7 | 3209.5 | 15 | 90 | 15.3 | 45.1 |
+| 48000 | 256 | 5333.3 | adapter | 8 | 618.7 | 1058.4 | 1192.4 | 6 | 36 | 16.4 | 32.1 |
+| 48000 | 256 | 5333.3 | in-process CLAP | 7 | 675.2 | 1236.3 | 3260.2 | 13 | 78 | 17.1 | 44.0 |
+| 48000 | 256 | 5333.3 | in-process LV2 | 8 | 621.4 | 1065.0 | 1202.9 | 12 | 72 | 16.1 | 27.7 |
+| 96000 | 128 | 1333.3 | mod-host | 8 | 259.1 | 742.1 | 1000.1 | 288 | 1727 | 20.7 | 40.2 |
+| 96000 | 128 | 1333.3 | omx-clap-host | 7 | 393.9 | 912.5 | 1449.7 | 1992 | 11912 | 29.5 | 45.2 |
+| 96000 | 128 | 1333.3 | adapter | 8 | 387.0 | 846.2 | 972.6 | 201 | 1206 | 28.6 | 32.0 |
+| 96000 | 128 | 1333.3 | in-process CLAP | 7 | 423.5 | 906.7 | 1382.5 | 1166 | 6980 | 32.8 | 44.4 |
+| 96000 | 128 | 1333.3 | in-process LV2 | 8 | 396.4 | 862.5 | 1029.1 | 319 | 1913 | 30.7 | 27.6 |
+| 96000 | 256 | 2666.7 | mod-host | 8 | 419.6 | 938.4 | 1162.9 | 77 | 462 | 17.6 | 40.2 |
+| 96000 | 256 | 2666.7 | omx-clap-host | 7 | 531.1 | 1063.4 | 2536.0 | 153 | 918 | 24.8 | 45.4 |
+| 96000 | 256 | 2666.7 | adapter | 8 | 561.4 | 982.7 | 1122.7 | 72 | 432 | 26.5 | 32.4 |
+| 96000 | 256 | 2666.7 | in-process CLAP | 7 | 585.0 | 1060.8 | 2473.1 | 122 | 732 | 25.8 | 44.6 |
+| 96000 | 256 | 2666.7 | in-process LV2 | 8 | 559.1 | 975.1 | 1115.7 | 78 | 468 | 26.6 | 27.9 |
+
+The profiler's log tops out at 1.4 periods, so no worst case past that is recorded; the overruns are the cycles that missed
+their deadline. Per plugin at 48 kHz and 128 frames (the node's time p50 / p99 / max, µs; in process, the inline call):
+
+| plugin | mod-host | omx-clap-host | adapter | in-process CLAP inline | in-process LV2 inline |
+|---|---|---|---|---|---|
+| omx-comp | 10.5 / 31.4 / 147 | 15.0 / 42.1 / 107 | 16.0 / 46.5 / 125 | 12.3 / 35.5 / 144 | 12.3 / 33.3 / 94 |
+| omx-delay | 5.9 / 16.7 / 69 | 6.7 / 18.2 / 71 | 9.1 / 24.7 / 94 | 4.2 / 11.7 / 54 | 6.5 / 18.3 / 85 |
+| omx-deesser | 11.3 / 32.5 / 117 | 14.8 / 36.4 / 122 | 16.0 / 39.9 / 236 | 12.2 / 30.8 / 102 | 13.7 / 35.3 / 144 |
+| omx-eq8 | 3.3 / 9.7 / 51 | 5.2 / 12.4 / 55 | 7.1 / 17.5 / 60 | 2.6 / 6.6 / 58 | 4.4 / 11.9 / 60 |
+| omx-reverb | 12.1 / 34.7 / 155 | 13.8 / 34.6 / 161 | 16.1 / 40.9 / 126 | 11.3 / 29.9 / 144 | 13.5 / 36.9 / 123 |
+| ZamCompX2 | 8.5 / 23.3 / 188 | | 12.9 / 31.3 / 231 | | 10.1 / 25.0 / 105 |
+| caps PlateX2 | 13.2 / 35.1 / 142 | | 17.3 / 41.8 / 118 | | 14.5 / 36.2 / 132 |
+| caps CompressX2 | 23.7 / 65.5 / 280 | | 29.2 / 68.8 / 186 | | 26.3 / 63.3 / 165 |
+| LSP compressor | | 16.7 / 38.8 / 111 | | 14.0 / 33.6 / 103 | |
+| Dragonfly Room | | 66.0 / 172.9 / 2578 | | 63.1 / 169.0 / 2949 | |
+
+Against the first run (omx-plugins 0.7.0):
+
+- **Every figure is two to three times the first run's, the stock plugins that did not change as well** (ZamCompX2 on mod-host
+  3.9 to 8.5 µs at the median, caps CompressX2 9.8 to 23.7). So what moved is under the plugins, not a host or a plugin of
+  ours. The governor (`powersave`) and the load (2 to 4) are the first run's; the kernel (7.2 to 7.3.4), PipeWire (1.6.9 to 1.6.12)
+  and the container's Fedora (44 to 45) are not, and which of them it is was not established. Read the paths against each
+  other within one run, not across the two.
+- **Within the run the paths still cost alike per plugin**: for the same plugin the medians lie within 1 to 6 µs of each
+  other, and the adapter's node is the highest of them on every plugin.
+- **The CLAP set's tail is Dragonfly Room**: 2.6 to 2.9 ms at its worst in one cycle, above the 1.33 ms deadline at 96 kHz
+  and 128 frames, and what makes omx-clap-host's and in-process CLAP's p99.9 and overruns the highest. The LV2 set, which has
+  no Dragonfly, has the lower tail on every path.
+- **Memory** is as before: 40 MiB for mod-host's eight, 32 MiB for the adapter, 27.6 MiB in process.
+
+Each plugin's qualification on the same machine, by plugin-qualify 0.22.1, cost as the median (p95) in ns
+per sample at 48 kHz and 128 frames: the omx CLAP builds and the LV2 builds suitable on every host profile measured
+(omx-clap-host, the console, mod-host for LV2), omx-comp 19.8 (71.8) as CLAP and 13.5 (28.3) as LV2, omx-reverb 1.8 (226.3)
+and 65.7 (227.5); ZamCompX2 20.8 (26.0), caps PlateX2 23.9 (24.9) and caps CompressX2 54.7 (95.1), suitable; Dragonfly Room
+conditional, 431.3 (495.1). The LSP compressor was not qualified: plugin-qualify found no plugin in `lsp-plugins.clap`.
 
 ## Limits
 
