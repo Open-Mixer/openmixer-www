@@ -136,6 +136,12 @@
       "strip": "Channel strip (omx-strip): one omx-strip set for a voice, the high-pass at 100 Hz, the gate, three EQ bands and the compressor.",
       "needs": "The three guitar snapshots need guitaramp-suite, installed by Zynthian's own recipe and built for the Raspberry Pi 4 and 5 only; the channel strip needs omx-plugins. The qualification sync qualifies each plugin before plugin-hostd runs it."
     },
+    "surfaces": {
+      "title": "Control surfaces",
+      "p1": "The OpenMixer set installs the control-surface libraries: libmackie (the Mackie Control codec), libsurface (the motor-fader behaviour every surface shares) and its Mackie and Control|24 modules, and libdiginet (the Control|24's Ethernet protocol).",
+      "p2": "With them, Zynthian's Mackie Control driver drives the faders of an X-Touch or any MCU-compatible surface through libsurface: a motor never moves a fader your finger holds, a page or bank change leaves a held fader alone, on release the fader goes to the mixer's value, the motor's own position reports are not taken for a move, and a burst of changes moves the motor once. The buttons, V-Pots and display are the driver's, as before. Without the libraries the driver works as it always has.",
+      "p3": "This is proven in tests against the libraries, not yet on a real X-Touch on a Zynthian. The Control|24 is reached over Ethernet, not MIDI, so Zynthian's control-device drivers cannot take it yet; the libraries are installed for it."
+    },
     "shots": {
       "slot": "Screenshot to come, after {after}.",
       "menu": {
