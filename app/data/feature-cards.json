@@ -664,6 +664,14 @@
       "proof": [
         {
           "kind": "bench",
+          "rate": "96 kHz, 512 frames and 192 kHz, 1024 frames",
+          "figure": true,
+          "with": "plugin-hostd 0.22.5, omx-clap-host 0.37.0, omx-plugins 0.22.5, mod-host and jalv not run; JACK's dummy driver, as the Mbox 2 runs at 48 kHz only",
+          "en": "The same 16 plugins at 96 and 192 kHz, each with the deadline of 48 kHz at 256 frames, two minutes a cell on the dummy driver: a plugin-hostd chain 12.79 % at 96 kHz and 25.64 % at 192 kHz, omx-clap-host 14.10 and 27.05 %, one worker per plugin 15.35 and 28.24 %. No xrun except one worker per plugin at 192 kHz, 43. The load doubles with the rate and the order of the hosts holds. There is no ALSA cell at 96 or 192 kHz, since the interface runs at 48 kHz only.",
+          "ca": "Els mateixos 16 plugins a 96 i 192 kHz, cadascun amb el termini de 48 kHz a 256 mostres, dos minuts per cel·la amb el controlador dummy: una cadena de plugin-hostd un 12,79 % a 96 kHz i un 25,64 % a 192 kHz, omx-clap-host un 14,10 i un 27,05 %, un worker per plugin un 15,35 i un 28,24 %. Cap xrun excepte un worker per plugin a 192 kHz, 43. La càrrega es dobla amb la freqüència i l'ordre dels amfitrions es manté. No hi ha cap cel·la ALSA a 96 ni a 192 kHz, perquè la interfície només funciona a 48 kHz."
+        },
+        {
+          "kind": "bench",
           "rate": "48 kHz, 256 frames",
           "figure": true,
           "with": "plugin-hostd 0.22.5, omx-clap-host 0.37.0, omx-plugins 0.22.5, mod-host 0.10.6-595 and jalv 1.6.9 (their cells kept), Mbox 2",
