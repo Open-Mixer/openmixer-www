@@ -1,7 +1,7 @@
 ---
 title: "Un worker per cadena o un procés per plugin: els pros i els contres"
 summary: Agrupar una cadena en un sol worker estalvia la major part de la memòria i bona part de la CPU que gasta un procés per plugin i una fallada continua costant només el plugin que ha fallat; el preu és que cal refiar-se dels plugins que comparteixen procés i això és el que decideix la qualificació.
-measured: Raspberry Pi 5 amb Zynthian, 48 kHz, 256 mostres, octubre i novembre del 2026; les versions s'indiquen amb cada xifra.
+measured: Raspberry Pi 5 amb Zynthian, 48 kHz, 256 mostres, octubre i novembre del 2026; les versions s'indiquen amb cada xifra. Les xifres de 16 plugins del 29 de novembre del 2026 són un jackd privat a SCHED_FIFO 70 amb la interfície ALSA de l'aparell, tres períodes, 600 s per cel·la.
 topic: zynthian
 order: 100
 ---
@@ -27,10 +27,15 @@ shared
 
 - **Memòria.** 24 plugins en una sola cadena ocupen 64,1 MB de memòria proporcional, contra 183,1 MB amb un worker per
   plugin i 109,4 MB amb mod-host (plugin-hostd 0.15.9). Amb jalv, 24 plugins van ocupar 993,6 MB (plugin-hostd 0.15.4). En una Pi de 4 GB, aquesta és la diferència que creix amb la cadena.
+  Tornat a mesurar amb 16 plugins amb plugin-hostd 0.22.5 (600 s per cel·la): 62,2 MB en una sola
+  cadena, 169,2 MB amb un worker per plugin, 77,2 MB amb mod-host i 348,1 MB amb jalv.
 - **CPU.** La cadena agrupada té la càrrega DSP més baixa dels amfitrions mesurats: un 12,51 % per als 24, contra un 17,76 %
-  amb un worker per plugin i un 15,02 % amb mod-host.
+  amb un worker per plugin i un 15,02 % amb mod-host. Amb 16 plugins amb plugin-hostd 0.22.5: un 6,97 % a la cadena (la lectura d'un segon més alta, un 8,73 %), contra
+  un 9,18 % (10,69) amb un worker per plugin, un 8,43 % (11,67) amb mod-host i un 9,23 % (31,90) amb jalv; cap xrun en deu
+  minuts per a la cadena, 20 per a jalv.
 - **Menys despertars.** Un sol client JACK fa córrer tota la cadena. Amb 16 plugins, la cadena agrupada va fer 6023 canvis de
-  context en 20 s, contra 84 099 amb un worker per plugin i 72 292 amb mod-host.
+  context en 20 s, contra 84 099 amb un worker per plugin i 72 292 amb mod-host. Un altre cop amb plugin-hostd 0.22.5, en 600 s: 167 053 a la cadena, contra 2 323 347 amb un worker per plugin,
+  2 029 523 amb mod-host i 2 125 013 amb jalv (5 568 contra 77 445, 67 651 i 70 834 per cada 20 s).
 - **Contenció de fallades.** El dimoni reinicia un worker perdut amb els enllaços que ell mateix havia fet, en uns 340 ms;
   jalv i mod-host perden el procés i res no torna el plugin. Dins d'una cadena, un membre que avorta deixa els altres
   sonant (vegeu [Cadenes](/ca/technical-notes/chains-plugins-in-series-in-one-worker)). Els enllaços fets des de fora, com els de
