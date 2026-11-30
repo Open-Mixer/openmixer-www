@@ -1,0 +1,9 @@
+# The /help/ tree the openmixer-manual package installs (packaging/openmixer-manual.spec): the console site's build
+# for the /help/ mount, public pages only, built on the machine that holds the private checkout by the docs-trees
+# playbook of the operations repository (scripts/build-docs-tree.mjs --emit, DOCS_MOUNT=help), attached to a
+# help-<revision> release of THIS repository and pinned here by its sha256 (scripts/pin-docs-tree.sh, DOCS_MOUNT=help).
+# The package is built at devel and the same bytes are promoted, so the tree follows devel. Its first pin is the
+# playbook's first run: until then the package does not build, and says so.
+
+# the openmixer branch the tree follows
+branch devel

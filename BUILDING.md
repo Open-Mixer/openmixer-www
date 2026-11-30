@@ -169,6 +169,15 @@ pages move into it from the docs tree one section at a time, and when the last o
 tree, its pin and the allowlist go. The design, the order of the moves and the points still open
 are openmixer's `docs/design/specs/2026-11-29-public-manual-layer.md`.
 
+### The /help/ tree and the openmixer-manual package
+
+The console's offline manual is not built in the console's RPM: it is the `openmixer-manual` package of this
+repository (`packaging/openmixer-manual.spec`, `.github/workflows/release.yml`), which installs the tree
+`deploy/help-tree.txt` pins. That tree is the same docs build made for the console's `/help/` mount
+(`DOCS_MOUNT=help node scripts/build-docs-tree.mjs --emit help-tree.tar.gz`, where the openmixer checkout is), pinned
+with `DOCS_MOUNT=help scripts/pin-docs-tree.sh` on its own `help-<revision>` release. It is packaged and never
+published on the site: the publish half refuses it. The package's version is the layer's.
+
 ## The benchmark data
 
 `/benchmarks` is rendered from `benchmarks/runs/*.json`, documents of format `omx-bench/1` written by

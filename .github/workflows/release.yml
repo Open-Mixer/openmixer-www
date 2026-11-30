@@ -1,0 +1,41 @@
+name: release
+
+# The openmixer-manual package (packaging/openmixer-manual.spec): the console's offline manual, the /help/ tree pinned
+# in deploy/help-tree.txt, as one noarch RPM (Fedora 45; the devel wave builds fc45 x86_64 only). A version tag
+# v<Version> builds it, signs it and publishes it into the channel's rpm/ tree with Open-Mixer/.github's shared
+# build-rpm workflow, as every OpenMixer release does; the devel-wave chain pushes that tag, and the same bytes are
+# promoted devel -> staging -> production. A dispatch with staged on publishes it to the staging channel for the next
+# layer; any other dispatch is a dry run: built, nothing signed or published. A noarch package needs no DEB matrix of
+# its own here: its DEB is the next step of the design (openmixer's public-manual-layer spec, §4).
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Sign and publish; only a run on a tag publishes'
+        type: boolean
+        default: false
+      staged:
+        description: 'Publish to the staging channel for the next layer; publishes nothing to the real channel'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: read
+
+jobs:
+  rpm:
+    uses: Open-Mixer/.github/.github/workflows/build-rpm.yml@openmixer-v1
+    with:
+      package-name: openmixer-manual
+      publish: ${{ (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) || inputs.publish == true }}
+      staged: ${{ inputs.staged == true }}
+      needs-mod-host: false
+      channel-deps: false
+      fedora-versions: '["45"]'
+      arch-matrix: '["x86_64"]'
+    secrets: inherit
