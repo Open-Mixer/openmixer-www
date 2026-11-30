@@ -658,6 +658,14 @@
           "kind": "bench",
           "rate": "48 kHz, 256 frames",
           "figure": true,
+          "with": "plugin-hostd 0.22.5, omx-clap-host 0.37.0, omx-plugins 0.22.5, mod-host 0.10.6-595 and jalv 1.6.9 (their cells kept), Mbox 2",
+          "en": "Again on omx-clap 0.37.0, which sizes each plugin instance to the ports the plugin declares, at the same setting, ten minutes a cell, the cells that run through omx-clap-host only: 16 plugins take 60.2 MB in a plugin-hostd chain (62.2 on 0.36.0) and 166.9 MB with one worker per plugin (169.2); omx-clap-host alone 57.0 MB (59.0). The load did not move: 6.99 % in the chain, 8.25 % for omx-clap-host. mod-host and jalv load no libomx-clap and keep their figures.",
+          "ca": "Un altre cop amb omx-clap 0.37.0, que dimensiona cada instància de plugin segons els ports que declara el plugin, amb la mateixa configuració, deu minuts per cel·la, només les cel·les que passen per omx-clap-host: 16 plugins ocupen 60,2 MB en una cadena de plugin-hostd (62,2 amb 0.36.0) i 166,9 MB amb un worker per plugin (169,2); omx-clap-host sol, 57,0 MB (59,0). La càrrega no s'ha mogut: un 6,99 % a la cadena, un 8,25 % per a omx-clap-host. mod-host i jalv no carreguen libomx-clap i mantenen les seves xifres."
+        },
+        {
+          "kind": "bench",
+          "rate": "48 kHz, 256 frames",
+          "figure": true,
           "with": "plugin-hostd 0.22.5, omx-clap-host 0.36.0, omx-plugins 0.22.5, mod-host 0.10.6-595, jalv 1.6.9, Mbox 2",
           "en": "Again with today's packages, Zynthian's setting (three periods, SCHED_FIFO 70), ten minutes a cell: 16 plugins cost 6.97 % in a plugin-hostd chain (highest one-second reading 8.73 %), against 8.50 % for omx-clap-host, 8.43 % for mod-host and 9.23 % for jalv. Xruns per hour: 0 for the chain, 6 for omx-clap-host, 0 for mod-host, 120 for jalv. Proportional memory 62.2 MB in the chain against 348.1 MB under jalv.",
           "ca": "Un altre cop amb els paquets d'avui, amb la configuració de Zynthian (tres períodes, SCHED_FIFO 70), deu minuts per cel·la: 16 plugins costen un 6,97 % en una cadena de plugin-hostd (la lectura d'un segon més alta, un 8,73 %), contra el 8,50 % d'omx-clap-host, el 8,43 % de mod-host i el 9,23 % de jalv. Xruns per hora: 0 per a la cadena, 6 per a omx-clap-host, 0 per a mod-host, 120 per a jalv. Memòria proporcional: 62,2 MB a la cadena contra 348,1 MB amb jalv."
