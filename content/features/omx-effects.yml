@@ -25,6 +25,12 @@ card:
     text: "omx-plugins porta els efectes que fa servir la taula, cadascun com a plugin CLAP i LV2. Afegeix-los un per un i tria l'ordre, o carrega omx strip: trim, filtres, un gate, quatre bandes d'EQ i un compressor en una sola càrrega i un sol worker, amb les cinc etapes en l'ordre que vulguis."
 proof:
   - kind: bench
+    rate: 48 kHz, 128 frames
+    figure: true
+    with: omx-clap 0.36.0 and 0.37.0, omx-plugins 0.22.5, omx-dsp 0.34.10; an x86_64 build host and a Raspberry Pi 5
+    en: "What a strip's gate, EQ and compressor hold in memory as the console's own stages and as the same three omx effects linked as CLAP plugins, at 96 strips: 1.04 MB native. As CLAP, 82.6 MB of heap on omx-clap 0.36.0 (84.9 MB on the Pi) and 11.3 MB on omx-clap 0.37.0, which sizes each instance to the ports its plugin declares, on both machines; resident 45.6 to 12.5 MB on x86_64, 61.3 to 16.1 MB on the Pi. At 64 and 125 strips 55.0 to 7.5 MB and 107.5 to 14.7 MB. Linked CLAP is still about 11 times the native stages. The 11 included effects of a strip as CLAP: 10.03 to 7.31 MB a strip."
+    ca: "El que ocupen a la memòria la porta, l'EQ i el compressor d'un canal com a etapes pròpies de la consola i com els mateixos tres efectes omx enllaçats com a plugins CLAP, amb 96 canals: 1,04 MB natius. Com a CLAP, 82,6 MB de heap amb omx-clap 0.36.0 (84,9 MB a la Pi) i 11,3 MB amb omx-clap 0.37.0, que dimensiona cada instància segons els ports que declara el seu plugin, a totes dues màquines; residents, de 45,6 a 12,5 MB a x86_64 i de 61,3 a 16,1 MB a la Pi. Amb 64 i 125 canals, de 55,0 a 7,5 MB i de 107,5 a 14,7 MB. El CLAP enllaçat continua sent unes 11 vegades les etapes natives. Els 11 efectes inclosos d'un canal com a CLAP: de 10,03 a 7,31 MB per canal."
+  - kind: bench
     rate: 48 kHz, 512 frames
     figure: true
     with: omx-plugins 0.18.0, Raspberry Pi 5
