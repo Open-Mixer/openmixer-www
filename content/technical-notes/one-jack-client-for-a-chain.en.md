@@ -1,7 +1,7 @@
 ---
 title: "One JACK client for a chain: what it saves and what it does not"
 summary: Running N plugins in series inside one JACK client, instead of N clients linked in series, is bit-identical and cuts the cycle's end time by 30 to 56 % at the median and the host's CPU by a third or more, with no xrun and no worse tail; the saving is the wake-ups, not the plugins.
-measured: A 4-CPU Fedora 44 container on a shared machine, PipeWire 1.6.9 on its dummy driver, 48 and 96 kHz at 64 and 128 frames, October 2026; omx-plugins 0.12.0 and stock LV2 and CLAP plugins.
+measured: A 4-CPU Fedora 44 container on a shared machine, PipeWire 1.6.9 on its dummy driver, 48 and 96 kHz at 64 and 128 frames, October 2026; omx-plugins 0.12.0 and stock LV2 and CLAP plugins. Measured again on 29 and 30 November 2026: Fedora 45 container on 4 CPUs, PipeWire 1.6.12, SCHED_FIFO 55, 48 kHz at 128 frames and 96 kHz at 64, one run of 600 s per arm; omx-clap-host 0.36.0, omx-plugins 0.22.5.
 topic: core
 order: 130
 ---
@@ -93,6 +93,29 @@ With four plugins (omx-eq8, omx-comp, omx-deesser, omx-delay, CLAP):
 - The chain's one node waits for its wake-up as long as the series' first node, or longer, and then runs the whole series
   without another wake-up: that is where the saving is.
 - The host's CPU falls by a third or more, and its memory by 4 to 9 MiB: N-1 JACK clients fewer, their threads and buffers.
+
+## Again, with omx-clap-host 0.36.0
+
+The series and chain arms again with omx-clap-host and the bench built from omx-clap-core 0.36.0, omx-plugins 0.22.5 and
+the same stock plugins, in a Fedora 45 container (PipeWire 1.6.12 on its dummy driver) held to 4 CPUs with `taskset` on the
+same shared machine. Two things differ from the run above: this time the graph's data threads ran at SCHED_FIFO 55, and
+each arm is one run of 600 s, the arms one after the other, not interleaved. Series / chain:
+
+| rate | quantum | deadline µs | plugins | cycle end p50 µs | p99 µs | p99.9 µs | overruns | overruns per hour | host CPU % | RSS MiB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 48000 | 128 | 2666.7 | 7 CLAP | 339.3 / 384.2 | 1490.9 / 889.3 | 2244.3 / 2041.1 | 165 / 123 | 990 / 738 | 8.5 / 7.1 | 47.4 / 41.8 |
+| 48000 | 128 | 2666.7 | 8 LV2 | 322.2 / 340.3 | 1455.2 / 849.9 | 2161.2 / 1011.3 | 188 / 97 | 1128 / 582 | 7.2 / 5.7 | 33.2 / 26.9 |
+| 96000 | 64 | 666.7 | 7 CLAP | 73.3 / 74.1 | 421.7 / 591.4 | 792.7 / 810.1 | 4622 / 5234 | 27628 / 31277 | 9.6 / 8.5 | 46.7 / 42.1 |
+| 96000 | 64 | 666.7 | 8 LV2 | 70.6 / 67.7 | 310.5 / 562.6 | 678.1 / 933.3 | 2413 / 3023 | 14448 / 18101 | 9.1 / 8.0 | 33.3 / 27.2 |
+
+- **At 48 kHz and 128 frames the chain keeps the tail, not the median.** The cycle's end at the 99th percentile falls 40
+  and 42 %, overruns fall 25 and 48 % and the host's CPU and memory fall as before; the median no longer falls (it rises 5
+  to 13 %).
+- **At 96 kHz and 64 frames neither arm holds the deadline** (667 µs): thousands of overruns in ten minutes on both, and
+  the chain's p99 is the higher. The median is a fifth of the first run's: with four CPUs kept busy at real-time priority
+  the cores do not reach deep idle states, which is most of what the earlier figure measured.
+- Read against the first run with care: the priority, the length and the order of the arms all changed, and one 600 s run
+  has no spread.
 
 ## What was not measured
 
