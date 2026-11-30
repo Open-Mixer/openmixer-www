@@ -24,6 +24,18 @@ card:
     text: Quatre amfitrions van fer córrer els mateixos plugins a la mateixa freqüència i mida de buffer en una Raspberry Pi 5 amb una RME Babyface Pro. Una cadena de plugin-hostd va donar la càrrega més baixa a totes dues freqüències, amb menys xruns.
 proof:
   - kind: bench
+    rate: 96 kHz, 512 frames and 192 kHz, 1024 frames
+    figure: true
+    with: plugin-hostd 0.22.5, omx-clap-host 0.37.0, omx-plugins 0.22.5, mod-host and jalv not run; JACK's dummy driver, as the Mbox 2 runs at 48 kHz only
+    en: "The same 16 plugins at 96 and 192 kHz, each with the deadline of 48 kHz at 256 frames, two minutes a cell on the dummy driver: a plugin-hostd chain 12.79 % at 96 kHz and 25.64 % at 192 kHz, omx-clap-host 14.10 and 27.05 %, one worker per plugin 15.35 and 28.24 %. No xrun except one worker per plugin at 192 kHz, 43. The load doubles with the rate and the order of the hosts holds. There is no ALSA cell at 96 or 192 kHz, since the interface runs at 48 kHz only."
+    ca: "Els mateixos 16 plugins a 96 i 192 kHz, cadascun amb el termini de 48 kHz a 256 mostres, dos minuts per cel·la amb el controlador dummy: una cadena de plugin-hostd un 12,79 % a 96 kHz i un 25,64 % a 192 kHz, omx-clap-host un 14,10 i un 27,05 %, un worker per plugin un 15,35 i un 28,24 %. Cap xrun excepte un worker per plugin a 192 kHz, 43. La càrrega es dobla amb la freqüència i l'ordre dels amfitrions es manté. No hi ha cap cel·la ALSA a 96 ni a 192 kHz, perquè la interfície només funciona a 48 kHz."
+  - kind: bench
+    rate: 48 kHz, 256 frames
+    figure: true
+    with: plugin-hostd 0.22.5, omx-clap-host 0.37.0, omx-plugins 0.22.5, mod-host 0.10.6-595 and jalv 1.6.9 (their cells kept), Mbox 2
+    en: "Again on omx-clap 0.37.0, which sizes each plugin instance to the ports the plugin declares, at the same setting, ten minutes a cell, the cells that run through omx-clap-host only: 16 plugins take 60.2 MB in a plugin-hostd chain (62.2 on 0.36.0) and 166.9 MB with one worker per plugin (169.2); omx-clap-host alone 57.0 MB (59.0). The load did not move: 6.99 % in the chain, 8.25 % for omx-clap-host. mod-host and jalv load no libomx-clap and keep their figures."
+    ca: "Un altre cop amb omx-clap 0.37.0, que dimensiona cada instància de plugin segons els ports que declara el plugin, amb la mateixa configuració, deu minuts per cel·la, només les cel·les que passen per omx-clap-host: 16 plugins ocupen 60,2 MB en una cadena de plugin-hostd (62,2 amb 0.36.0) i 166,9 MB amb un worker per plugin (169,2); omx-clap-host sol, 57,0 MB (59,0). La càrrega no s'ha mogut: un 6,99 % a la cadena, un 8,25 % per a omx-clap-host. mod-host i jalv no carreguen libomx-clap i mantenen les seves xifres."
+  - kind: bench
     rate: 48 kHz, 256 frames
     figure: true
     with: plugin-hostd 0.22.5, omx-clap-host 0.36.0, omx-plugins 0.22.5, mod-host 0.10.6-595, jalv 1.6.9, Mbox 2

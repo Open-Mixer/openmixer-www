@@ -1,0 +1,3293 @@
+{
+  "schema": "omx-bench/1",
+  "id": "rpi5-20261130-1",
+  "machine": {
+    "class": "rpi5",
+    "model": "Raspberry Pi 5 Model B Rev 1.0",
+    "cpu": "Cortex-A76",
+    "cores": 4,
+    "ram_mb": 4049,
+    "os": "Debian 13",
+    "kernel": "6.18.50+rpt-rpi-2712",
+    "governor": "performance"
+  },
+  "software": {
+    "plugin-hostd": "0.22.5",
+    "omx-clap-host": "0.37.0",
+    "mod-host": "0.10.6-595-g6c1cdd8 (not packaged)",
+    "jalv": "1.6.9 (not packaged)",
+    "jack": "1.9.22~dfsg-4+omx1",
+    "omx-plugins-clap": "0.22.5",
+    "omx-plugins-lv2": "0.22.5",
+    "calf-plugins": "5:0.90.3-1kxstudio3"
+  },
+  "jack": {
+    "driver": "alsa",
+    "priority": 70,
+    "device": "hw:M2",
+    "periods": 3
+  },
+  "scenarios": [
+    {
+      "id": "idle",
+      "title": "the host running, no plugin",
+      "host": "H1",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [],
+      "dsp_load_avg": 0.11,
+      "dsp_load_max": 0.23,
+      "samples": 600,
+      "rss_mb": 110.7,
+      "add_ms": null,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "xruns": 0,
+      "cycles": 112703,
+      "processes": 1,
+      "rss_mb_total": 110.7,
+      "pss_mb_total": 29.6,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 885590,
+          "rss_mb": 110.7,
+          "pss_mb": 29.6
+        }
+      ],
+      "cpu_pct": 0.02,
+      "ctx_switches": 29975,
+      "ctx_involuntary": 1,
+      "ctx_jackd": 112763,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 0,
+      "jack_clients": 0,
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.5,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "idle",
+      "title": "the host running, no plugin",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [],
+      "dsp_load_avg": 0.2,
+      "dsp_load_max": 0.71,
+      "samples": 600,
+      "rss_mb": 5.0,
+      "add_ms": null,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "xruns": 0,
+      "cycles": 112709,
+      "processes": 1,
+      "rss_mb_total": 5.0,
+      "pss_mb_total": 3.2,
+      "process_set": [
+        {
+          "name": "plugin-hostd",
+          "pid": 885620,
+          "rss_mb": 5.0,
+          "pss_mb": 3.2
+        }
+      ],
+      "cpu_pct": 0.03,
+      "ctx_switches": 23959,
+      "ctx_involuntary": 0,
+      "ctx_jackd": 112767,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 0,
+      "jack_clients": 0,
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              2
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.9,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              2
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "idle",
+      "title": "the host running, no plugin",
+      "host": "H3",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [],
+      "dsp_load_avg": 0.3,
+      "dsp_load_max": 1.66,
+      "samples": 600,
+      "rss_mb": 131.7,
+      "add_ms": null,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "kept from rpi5-20261129-1: this host loads no libomx-clap, so omx-clap 0.37.0 does not change it",
+      "stress": "none",
+      "xruns": 0,
+      "cycles": 112709,
+      "processes": 1,
+      "rss_mb_total": 131.7,
+      "pss_mb_total": 50.8,
+      "process_set": [
+        {
+          "name": "mod-host",
+          "pid": 586404,
+          "rss_mb": 131.7,
+          "pss_mb": 50.8
+        }
+      ],
+      "cpu_pct": 0.2,
+      "ctx_switches": 226015,
+      "ctx_involuntary": 0,
+      "ctx_jackd": 112768,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 0,
+      "jack_clients": 2,
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.5,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2
+            ],
+            "jackd_cores": [
+              1,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 45.2,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "idle",
+      "title": "the host running, no plugin",
+      "host": "H4",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [],
+      "dsp_load_avg": null,
+      "dsp_load_max": null,
+      "samples": 0,
+      "rss_mb": null,
+      "add_ms": null,
+      "recover_ms": null,
+      "status": "unsupported",
+      "note": "jalv runs one plugin per process; it has no host without a plugin; kept from rpi5-20261129-1: this host loads no libomx-clap, so omx-clap 0.37.0 does not change it",
+      "stress": "none"
+    },
+    {
+      "id": "cvp16",
+      "title": "chains vs processes, 16 plugins",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)"
+      ],
+      "dsp_load_avg": 9.12,
+      "dsp_load_max": 9.38,
+      "samples": 600,
+      "rss_mb": 1878.0,
+      "add_ms": 1173.9,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "individual",
+      "xruns": 0,
+      "cycles": 112717,
+      "processes": 17,
+      "rss_mb_total": 1878.0,
+      "pss_mb_total": 166.9,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 890650,
+          "rss_mb": 114.2,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890657,
+          "rss_mb": 122.4,
+          "pss_mb": 14.7
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890662,
+          "rss_mb": 116.8,
+          "pss_mb": 10.7
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890670,
+          "rss_mb": 114.0,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890679,
+          "rss_mb": 114.2,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890685,
+          "rss_mb": 122.4,
+          "pss_mb": 14.7
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890691,
+          "rss_mb": 116.8,
+          "pss_mb": 10.7
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890698,
+          "rss_mb": 114.0,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890704,
+          "rss_mb": 114.2,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890708,
+          "rss_mb": 122.5,
+          "pss_mb": 14.7
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890712,
+          "rss_mb": 116.8,
+          "pss_mb": 10.7
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890716,
+          "rss_mb": 114.1,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890720,
+          "rss_mb": 114.2,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890724,
+          "rss_mb": 122.5,
+          "pss_mb": 14.7
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890728,
+          "rss_mb": 116.8,
+          "pss_mb": 10.7
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 890732,
+          "rss_mb": 114.1,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 890634,
+          "rss_mb": 8.1,
+          "pss_mb": 3.1
+        }
+      ],
+      "cpu_pct": 10.33,
+      "ctx_switches": 2322655,
+      "ctx_involuntary": 15873,
+      "ctx_jackd": 112777,
+      "ctx_jackd_involuntary": 2,
+      "latency_frames": 288,
+      "jack_clients": 16,
+      "output": {
+        "rms_db": -20.5,
+        "peak_db": -16.7,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 45.8,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 45.8,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "cvp16",
+      "title": "chains vs processes, 16 plugins",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)"
+      ],
+      "dsp_load_avg": 6.99,
+      "dsp_load_max": 10.51,
+      "samples": 600,
+      "rss_mb": 148.0,
+      "add_ms": 2858.2,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "chain",
+      "xruns": 1,
+      "cycles": 112717,
+      "processes": 2,
+      "rss_mb_total": 148.0,
+      "pss_mb_total": 60.2,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 890889,
+          "rss_mb": 139.9,
+          "pss_mb": 56.0
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 890793,
+          "rss_mb": 8.1,
+          "pss_mb": 4.2
+        }
+      ],
+      "cpu_pct": 7.09,
+      "ctx_switches": 167069,
+      "ctx_involuntary": 506,
+      "ctx_jackd": 112782,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 288,
+      "jack_clients": 1,
+      "output": {
+        "rms_db": -20.5,
+        "peak_db": -16.7,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.9,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.5,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "cvp16",
+      "title": "chains vs processes, 16 plugins",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)"
+      ],
+      "dsp_load_avg": 6.85,
+      "dsp_load_max": 8.81,
+      "samples": 600,
+      "rss_mb": 146.8,
+      "add_ms": 351.6,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "chain-add",
+      "xruns": 0,
+      "cycles": 112717,
+      "processes": 2,
+      "rss_mb_total": 146.8,
+      "pss_mb_total": 57.9,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 895949,
+          "rss_mb": 138.9,
+          "pss_mb": 54.4
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 895933,
+          "rss_mb": 7.9,
+          "pss_mb": 3.4
+        }
+      ],
+      "cpu_pct": 6.96,
+      "ctx_switches": 166690,
+      "ctx_involuntary": 113,
+      "ctx_jackd": 112775,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 288,
+      "jack_clients": 1,
+      "output": {
+        "rms_db": -20.5,
+        "peak_db": -16.7,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.6,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 50.1,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "cvp16",
+      "title": "chains vs processes, 16 plugins",
+      "host": "H1",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "Calf Compressor (LV2)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)"
+      ],
+      "dsp_load_avg": 8.25,
+      "dsp_load_max": 11.09,
+      "samples": 600,
+      "rss_mb": 140.1,
+      "add_ms": 827.0,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "shared-process",
+      "xruns": 0,
+      "cycles": 112717,
+      "processes": 1,
+      "rss_mb_total": 140.1,
+      "pss_mb_total": 57.0,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 898308,
+          "rss_mb": 140.1,
+          "pss_mb": 57.0
+        }
+      ],
+      "cpu_pct": 8.24,
+      "ctx_switches": 1833937,
+      "ctx_involuntary": 540,
+      "ctx_jackd": 112777,
+      "ctx_jackd_involuntary": 2,
+      "latency_frames": 288,
+      "jack_clients": 16,
+      "output": {
+        "rms_db": -20.5,
+        "peak_db": -16.7,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 50.7,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.9,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "cvp16",
+      "title": "chains vs processes, 16 plugins",
+      "host": "H3",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "omx-comp (LV2)",
+        "Calf Compressor (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "Calf Compressor (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "Calf Compressor (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "Calf Compressor (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)"
+      ],
+      "dsp_load_avg": 8.43,
+      "dsp_load_max": 11.67,
+      "samples": 600,
+      "rss_mb": 158.9,
+      "add_ms": 438.4,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "LV2 builds of omx-comp, omx-delay, omx-drive; kept from rpi5-20261129-1: this host loads no libomx-clap, so omx-clap 0.37.0 does not change it",
+      "stress": "none",
+      "mode": "shared-process",
+      "xruns": 0,
+      "cycles": 112719,
+      "processes": 1,
+      "rss_mb_total": 158.9,
+      "pss_mb_total": 77.2,
+      "process_set": [
+        {
+          "name": "mod-host",
+          "pid": 602617,
+          "rss_mb": 158.9,
+          "pss_mb": 77.2
+        }
+      ],
+      "cpu_pct": 8.41,
+      "ctx_switches": 2029523,
+      "ctx_involuntary": 5,
+      "ctx_jackd": 112782,
+      "ctx_jackd_involuntary": 5,
+      "latency_frames": 0,
+      "jack_clients": 18,
+      "output": {
+        "rms_db": -20.5,
+        "peak_db": -16.7,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 47.4,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "cvp16",
+      "title": "chains vs processes, 16 plugins",
+      "host": "H4",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "omx-comp (LV2)",
+        "Calf Compressor (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "Calf Compressor (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "Calf Compressor (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "Calf Compressor (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)"
+      ],
+      "dsp_load_avg": 9.23,
+      "dsp_load_max": 31.9,
+      "samples": 600,
+      "rss_mb": 1993.1,
+      "add_ms": 5804.2,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "LV2 builds of omx-comp, omx-delay, omx-drive; xruns: the probe counted 20, jackd logged 2 event(s); kept from rpi5-20261129-1: this host loads no libomx-clap, so omx-clap 0.37.0 does not change it",
+      "stress": "none",
+      "mode": "individual",
+      "xruns": 20,
+      "cycles": 112718,
+      "processes": 16,
+      "rss_mb_total": 1993.1,
+      "pss_mb_total": 348.1,
+      "process_set": [
+        {
+          "name": "jalv",
+          "pid": 607789,
+          "rss_mb": 123.4,
+          "pss_mb": 20.9
+        },
+        {
+          "name": "jalv",
+          "pid": 607826,
+          "rss_mb": 125.5,
+          "pss_mb": 21.6
+        },
+        {
+          "name": "jalv",
+          "pid": 607863,
+          "rss_mb": 126.1,
+          "pss_mb": 23.7
+        },
+        {
+          "name": "jalv",
+          "pid": 607900,
+          "rss_mb": 123.3,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 607937,
+          "rss_mb": 123.5,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 607974,
+          "rss_mb": 125.4,
+          "pss_mb": 21.6
+        },
+        {
+          "name": "jalv",
+          "pid": 608007,
+          "rss_mb": 126.1,
+          "pss_mb": 23.7
+        },
+        {
+          "name": "jalv",
+          "pid": 608042,
+          "rss_mb": 123.3,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 608073,
+          "rss_mb": 123.5,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 608104,
+          "rss_mb": 125.5,
+          "pss_mb": 21.7
+        },
+        {
+          "name": "jalv",
+          "pid": 608134,
+          "rss_mb": 125.9,
+          "pss_mb": 23.7
+        },
+        {
+          "name": "jalv",
+          "pid": 608166,
+          "rss_mb": 123.3,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 608196,
+          "rss_mb": 123.5,
+          "pss_mb": 20.9
+        },
+        {
+          "name": "jalv",
+          "pid": 608231,
+          "rss_mb": 125.5,
+          "pss_mb": 21.6
+        },
+        {
+          "name": "jalv",
+          "pid": 608262,
+          "rss_mb": 126.1,
+          "pss_mb": 23.7
+        },
+        {
+          "name": "jalv",
+          "pid": 608292,
+          "rss_mb": 123.3,
+          "pss_mb": 20.8
+        }
+      ],
+      "cpu_pct": 9.47,
+      "ctx_switches": 2125013,
+      "ctx_involuntary": 1536,
+      "ctx_jackd": 112789,
+      "ctx_jackd_involuntary": 7,
+      "latency_frames": 0,
+      "jack_clients": 16,
+      "output": {
+        "rms_db": -20.5,
+        "peak_db": -16.7,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              1,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "cvc16",
+      "title": "chains vs processes, 16 CLAP plugins",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)"
+      ],
+      "dsp_load_avg": 9.76,
+      "dsp_load_max": 13.64,
+      "samples": 600,
+      "rss_mb": 1847.3,
+      "add_ms": 641.1,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "individual",
+      "xruns": 0,
+      "cycles": 112720,
+      "processes": 17,
+      "rss_mb_total": 1847.3,
+      "pss_mb_total": 141.9,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 901065,
+          "rss_mb": 114.2,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901069,
+          "rss_mb": 116.8,
+          "pss_mb": 10.7
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901073,
+          "rss_mb": 114.1,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901077,
+          "rss_mb": 114.2,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901081,
+          "rss_mb": 116.8,
+          "pss_mb": 10.7
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901085,
+          "rss_mb": 114.1,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901089,
+          "rss_mb": 114.2,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901093,
+          "rss_mb": 116.8,
+          "pss_mb": 10.7
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901097,
+          "rss_mb": 114.1,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901101,
+          "rss_mb": 114.2,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901105,
+          "rss_mb": 116.8,
+          "pss_mb": 10.7
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901109,
+          "rss_mb": 114.0,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901113,
+          "rss_mb": 114.2,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901117,
+          "rss_mb": 116.8,
+          "pss_mb": 10.7
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901121,
+          "rss_mb": 114.1,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 901125,
+          "rss_mb": 114.2,
+          "pss_mb": 7.8
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 901049,
+          "rss_mb": 7.8,
+          "pss_mb": 2.8
+        }
+      ],
+      "cpu_pct": 11.25,
+      "ctx_switches": 2322271,
+      "ctx_involuntary": 15652,
+      "ctx_jackd": 112781,
+      "ctx_jackd_involuntary": 2,
+      "latency_frames": 360,
+      "jack_clients": 16,
+      "output": {
+        "rms_db": -21.4,
+        "peak_db": -17.5,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 47.4,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "cvc16",
+      "title": "chains vs processes, 16 CLAP plugins",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)"
+      ],
+      "dsp_load_avg": 6.5,
+      "dsp_load_max": 6.55,
+      "samples": 600,
+      "rss_mb": 141.6,
+      "add_ms": 2286.9,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "chain",
+      "xruns": 0,
+      "cycles": 112714,
+      "processes": 2,
+      "rss_mb_total": 141.6,
+      "pss_mb_total": 54.2,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 906250,
+          "rss_mb": 133.8,
+          "pss_mb": 50.3
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 906154,
+          "rss_mb": 7.9,
+          "pss_mb": 4.0
+        }
+      ],
+      "cpu_pct": 6.65,
+      "ctx_switches": 167103,
+      "ctx_involuntary": 496,
+      "ctx_jackd": 112772,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 360,
+      "jack_clients": 1,
+      "output": {
+        "rms_db": -21.4,
+        "peak_db": -17.5,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.5,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.6,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "cvc16",
+      "title": "chains vs processes, 16 CLAP plugins",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)"
+      ],
+      "dsp_load_avg": 6.82,
+      "dsp_load_max": 8.7,
+      "samples": 600,
+      "rss_mb": 140.4,
+      "add_ms": 81.3,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "chain-add",
+      "xruns": 0,
+      "cycles": 112717,
+      "processes": 2,
+      "rss_mb_total": 140.4,
+      "pss_mb_total": 53.2,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 906340,
+          "rss_mb": 132.7,
+          "pss_mb": 49.4
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 906324,
+          "rss_mb": 7.7,
+          "pss_mb": 3.8
+        }
+      ],
+      "cpu_pct": 6.92,
+      "ctx_switches": 166829,
+      "ctx_involuntary": 272,
+      "ctx_jackd": 112775,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 360,
+      "jack_clients": 1,
+      "output": {
+        "rms_db": -21.4,
+        "peak_db": -17.5,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 50.1,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.3,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2
+            ],
+            "jackd_cores": [
+              0,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "cvc16",
+      "title": "chains vs processes, 16 CLAP plugins",
+      "host": "H1",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)",
+        "omx-delay (CLAP)",
+        "omx-drive (CLAP)",
+        "omx-comp (CLAP)"
+      ],
+      "dsp_load_avg": 7.97,
+      "dsp_load_max": 11.69,
+      "samples": 600,
+      "rss_mb": 133.9,
+      "add_ms": 431.9,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "shared-process",
+      "xruns": 0,
+      "cycles": 112717,
+      "processes": 1,
+      "rss_mb_total": 133.9,
+      "pss_mb_total": 49.8,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 911363,
+          "rss_mb": 133.9,
+          "pss_mb": 49.8
+        }
+      ],
+      "cpu_pct": 7.96,
+      "ctx_switches": 1833856,
+      "ctx_involuntary": 469,
+      "ctx_jackd": 112778,
+      "ctx_jackd_involuntary": 2,
+      "latency_frames": 360,
+      "jack_clients": 16,
+      "output": {
+        "rms_db": -21.4,
+        "peak_db": -17.5,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.3,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.6,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "cvc16",
+      "title": "chains vs processes, 16 CLAP plugins",
+      "host": "H3",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)"
+      ],
+      "dsp_load_avg": 7.53,
+      "dsp_load_max": 7.73,
+      "samples": 600,
+      "rss_mb": 159.7,
+      "add_ms": 454.5,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "LV2 builds of omx-comp, omx-delay, omx-drive; kept from rpi5-20261129-1: this host loads no libomx-clap, so omx-clap 0.37.0 does not change it",
+      "stress": "none",
+      "mode": "shared-process",
+      "xruns": 0,
+      "cycles": 112717,
+      "processes": 1,
+      "rss_mb_total": 159.7,
+      "pss_mb_total": 78.3,
+      "process_set": [
+        {
+          "name": "mod-host",
+          "pid": 624397,
+          "rss_mb": 159.7,
+          "pss_mb": 78.3
+        }
+      ],
+      "cpu_pct": 7.51,
+      "ctx_switches": 2029477,
+      "ctx_involuntary": 4,
+      "ctx_jackd": 112776,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 0,
+      "jack_clients": 18,
+      "output": {
+        "rms_db": -21.4,
+        "peak_db": -17.5,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              1,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "cvc16",
+      "title": "chains vs processes, 16 CLAP plugins",
+      "host": "H4",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)"
+      ],
+      "dsp_load_avg": 10.26,
+      "dsp_load_max": 56.46,
+      "samples": 600,
+      "rss_mb": 1987.9,
+      "add_ms": 5777.3,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "LV2 builds of omx-comp, omx-delay, omx-drive; xruns: the probe counted 54, jackd logged 9 event(s); kept from rpi5-20261129-1: this host loads no libomx-clap, so omx-clap 0.37.0 does not change it",
+      "stress": "none",
+      "mode": "individual",
+      "xruns": 54,
+      "cycles": 112720,
+      "processes": 16,
+      "rss_mb_total": 1987.9,
+      "pss_mb_total": 347.6,
+      "process_set": [
+        {
+          "name": "jalv",
+          "pid": 624595,
+          "rss_mb": 123.5,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 624629,
+          "rss_mb": 126.1,
+          "pss_mb": 23.7
+        },
+        {
+          "name": "jalv",
+          "pid": 624666,
+          "rss_mb": 123.3,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 624703,
+          "rss_mb": 123.5,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 624736,
+          "rss_mb": 126.1,
+          "pss_mb": 23.8
+        },
+        {
+          "name": "jalv",
+          "pid": 624768,
+          "rss_mb": 123.3,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 624802,
+          "rss_mb": 123.5,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 624833,
+          "rss_mb": 126.1,
+          "pss_mb": 23.8
+        },
+        {
+          "name": "jalv",
+          "pid": 624864,
+          "rss_mb": 123.3,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 624898,
+          "rss_mb": 123.5,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 624932,
+          "rss_mb": 126.1,
+          "pss_mb": 23.8
+        },
+        {
+          "name": "jalv",
+          "pid": 624962,
+          "rss_mb": 123.3,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 624994,
+          "rss_mb": 123.5,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 625028,
+          "rss_mb": 126.1,
+          "pss_mb": 23.8
+        },
+        {
+          "name": "jalv",
+          "pid": 625062,
+          "rss_mb": 123.3,
+          "pss_mb": 20.8
+        },
+        {
+          "name": "jalv",
+          "pid": 625093,
+          "rss_mb": 123.5,
+          "pss_mb": 20.8
+        }
+      ],
+      "cpu_pct": 10.46,
+      "ctx_switches": 2125729,
+      "ctx_involuntary": 2260,
+      "ctx_jackd": 112810,
+      "ctx_jackd_involuntary": 14,
+      "latency_frames": 0,
+      "jack_clients": 16,
+      "output": {
+        "rms_db": -21.4,
+        "peak_db": -17.5,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.9,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "pedal7",
+      "title": "a guitar pedalboard, every stomp on (zynthian-sys examples/guitar-rack, 003-Stomp pedalboard)",
+      "host": "H1",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "x42 Instrument Tuner (LV2)",
+        "Hex Chain Input Trim (LV2)",
+        "Hex Chain Drive (LV2)",
+        "Hex Chain Wah (LV2)",
+        "Hex Chain Modulation (LV2)",
+        "Hex Chain Delay (LV2)",
+        "Hex Chain Reverb (LV2)"
+      ],
+      "dsp_load_avg": 7.56,
+      "dsp_load_max": 10.53,
+      "samples": 600,
+      "rss_mb": 126.6,
+      "add_ms": 750.1,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "shared-process",
+      "xruns": 0,
+      "cycles": 112716,
+      "processes": 1,
+      "rss_mb_total": 126.6,
+      "pss_mb_total": 43.0,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 913135,
+          "rss_mb": 126.6,
+          "pss_mb": 43.0
+        }
+      ],
+      "cpu_pct": 7.66,
+      "ctx_switches": 1390407,
+      "ctx_involuntary": 731,
+      "ctx_jackd": 112775,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 0,
+      "jack_clients": 7,
+      "output": {
+        "rms_db": -21.2,
+        "peak_db": -14.9,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 51.2,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.9,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "pedal7",
+      "title": "a guitar pedalboard, every stomp on (zynthian-sys examples/guitar-rack, 003-Stomp pedalboard)",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "x42 Instrument Tuner (LV2)",
+        "Hex Chain Input Trim (LV2)",
+        "Hex Chain Drive (LV2)",
+        "Hex Chain Wah (LV2)",
+        "Hex Chain Modulation (LV2)",
+        "Hex Chain Delay (LV2)",
+        "Hex Chain Reverb (LV2)"
+      ],
+      "dsp_load_avg": 8.3,
+      "dsp_load_max": 11.1,
+      "samples": 600,
+      "rss_mb": 832.7,
+      "add_ms": 974.8,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "individual",
+      "xruns": 0,
+      "cycles": 112718,
+      "processes": 8,
+      "rss_mb_total": 832.7,
+      "pss_mb_total": 119.1,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 916484,
+          "rss_mb": 120.8,
+          "pss_mb": 18.6
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 916491,
+          "rss_mb": 117.0,
+          "pss_mb": 15.9
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 916499,
+          "rss_mb": 117.6,
+          "pss_mb": 16.4
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 916508,
+          "rss_mb": 117.0,
+          "pss_mb": 15.9
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 916516,
+          "rss_mb": 117.1,
+          "pss_mb": 16.0
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 916524,
+          "rss_mb": 117.8,
+          "pss_mb": 16.7
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 916532,
+          "rss_mb": 117.3,
+          "pss_mb": 16.2
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 916468,
+          "rss_mb": 8.2,
+          "pss_mb": 3.4
+        }
+      ],
+      "cpu_pct": 9.07,
+      "ctx_switches": 1594812,
+      "ctx_involuntary": 2606,
+      "ctx_jackd": 112776,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 0,
+      "jack_clients": 7,
+      "output": {
+        "rms_db": -20.9,
+        "peak_db": -14.8,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 47.4,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 47.4,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "pedal7",
+      "title": "a guitar pedalboard, every stomp on (zynthian-sys examples/guitar-rack, 003-Stomp pedalboard)",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "x42 Instrument Tuner (LV2)",
+        "Hex Chain Input Trim (LV2)",
+        "Hex Chain Drive (LV2)",
+        "Hex Chain Wah (LV2)",
+        "Hex Chain Modulation (LV2)",
+        "Hex Chain Delay (LV2)",
+        "Hex Chain Reverb (LV2)"
+      ],
+      "dsp_load_avg": 6.63,
+      "dsp_load_max": 7.51,
+      "samples": 600,
+      "rss_mb": 134.4,
+      "add_ms": 654.6,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "chain-add",
+      "xruns": 0,
+      "cycles": 112715,
+      "processes": 2,
+      "rss_mb_total": 134.4,
+      "pss_mb_total": 46.0,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 922795,
+          "rss_mb": 126.3,
+          "pss_mb": 41.8
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 922779,
+          "rss_mb": 8.2,
+          "pss_mb": 4.3
+        }
+      ],
+      "cpu_pct": 6.97,
+      "ctx_switches": 738144,
+      "ctx_involuntary": 119,
+      "ctx_jackd": 112774,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 0,
+      "jack_clients": 1,
+      "output": {
+        "rms_db": -21.2,
+        "peak_db": -14.9,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.9,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "pedal7",
+      "title": "a guitar pedalboard, every stomp on (zynthian-sys examples/guitar-rack, 003-Stomp pedalboard)",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "x42 Instrument Tuner (LV2)",
+        "Hex Chain Input Trim (LV2)",
+        "Hex Chain Drive (LV2)",
+        "Hex Chain Wah (LV2)",
+        "Hex Chain Modulation (LV2)",
+        "Hex Chain Delay (LV2)",
+        "Hex Chain Reverb (LV2)"
+      ],
+      "dsp_load_avg": 7.63,
+      "dsp_load_max": 10.36,
+      "samples": 600,
+      "rss_mb": 134.8,
+      "add_ms": 820.4,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "pool-add",
+      "xruns": 0,
+      "cycles": 112718,
+      "processes": 2,
+      "rss_mb_total": 134.8,
+      "pss_mb_total": 46.3,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 924158,
+          "rss_mb": 126.7,
+          "pss_mb": 42.1
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 924142,
+          "rss_mb": 8.2,
+          "pss_mb": 4.3
+        }
+      ],
+      "cpu_pct": 7.82,
+      "ctx_switches": 1413699,
+      "ctx_involuntary": 949,
+      "ctx_jackd": 112776,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 0,
+      "jack_clients": 7,
+      "output": {
+        "rms_db": -21.2,
+        "peak_db": -14.9,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.3,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.9,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "pedal7",
+      "title": "a guitar pedalboard, every stomp on (zynthian-sys examples/guitar-rack, 003-Stomp pedalboard)",
+      "host": "H3",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "x42 Instrument Tuner (LV2)",
+        "Hex Chain Input Trim (LV2)",
+        "Hex Chain Drive (LV2)",
+        "Hex Chain Wah (LV2)",
+        "Hex Chain Modulation (LV2)",
+        "Hex Chain Delay (LV2)",
+        "Hex Chain Reverb (LV2)"
+      ],
+      "dsp_load_avg": 7.64,
+      "dsp_load_max": 10.04,
+      "samples": 600,
+      "rss_mb": 144.7,
+      "add_ms": 209.9,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "kept from rpi5-20261129-1: this host loads no libomx-clap, so omx-clap 0.37.0 does not change it",
+      "stress": "none",
+      "mode": "shared-process",
+      "xruns": 0,
+      "cycles": 112719,
+      "processes": 1,
+      "rss_mb_total": 144.7,
+      "pss_mb_total": 62.2,
+      "process_set": [
+        {
+          "name": "mod-host",
+          "pid": 640949,
+          "rss_mb": 144.7,
+          "pss_mb": 62.2
+        }
+      ],
+      "cpu_pct": 7.52,
+      "ctx_switches": 1015064,
+      "ctx_involuntary": 8,
+      "ctx_jackd": 112780,
+      "ctx_jackd_involuntary": 3,
+      "latency_frames": 0,
+      "jack_clients": 9,
+      "output": {
+        "rms_db": -21.3,
+        "peak_db": -14.8,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.3,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              1,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 45.8,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "pedal7",
+      "title": "a guitar pedalboard, every stomp on (zynthian-sys examples/guitar-rack, 003-Stomp pedalboard)",
+      "host": "H4",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "x42 Instrument Tuner (LV2)",
+        "Hex Chain Input Trim (LV2)",
+        "Hex Chain Drive (LV2)",
+        "Hex Chain Wah (LV2)",
+        "Hex Chain Modulation (LV2)",
+        "Hex Chain Delay (LV2)",
+        "Hex Chain Reverb (LV2)"
+      ],
+      "dsp_load_avg": 7.31,
+      "dsp_load_max": 10.32,
+      "samples": 600,
+      "rss_mb": 868.1,
+      "add_ms": 2486.6,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "kept from rpi5-20261129-1: this host loads no libomx-clap, so omx-clap 0.37.0 does not change it",
+      "stress": "none",
+      "mode": "individual",
+      "xruns": 0,
+      "cycles": 112718,
+      "processes": 7,
+      "rss_mb_total": 868.1,
+      "pss_mb_total": 186.3,
+      "process_set": [
+        {
+          "name": "jalv",
+          "pid": 646100,
+          "rss_mb": 129.0,
+          "pss_mb": 30.4
+        },
+        {
+          "name": "jalv",
+          "pid": 646137,
+          "rss_mb": 123.0,
+          "pss_mb": 25.8
+        },
+        {
+          "name": "jalv",
+          "pid": 646174,
+          "rss_mb": 122.9,
+          "pss_mb": 25.6
+        },
+        {
+          "name": "jalv",
+          "pid": 646212,
+          "rss_mb": 123.0,
+          "pss_mb": 25.8
+        },
+        {
+          "name": "jalv",
+          "pid": 646246,
+          "rss_mb": 123.2,
+          "pss_mb": 26.0
+        },
+        {
+          "name": "jalv",
+          "pid": 646280,
+          "rss_mb": 123.8,
+          "pss_mb": 26.6
+        },
+        {
+          "name": "jalv",
+          "pid": 646311,
+          "rss_mb": 123.2,
+          "pss_mb": 26.1
+        }
+      ],
+      "cpu_pct": 7.27,
+      "ctx_switches": 929213,
+      "ctx_involuntary": 191,
+      "ctx_jackd": 112777,
+      "ctx_jackd_involuntary": 1,
+      "latency_frames": 0,
+      "jack_clients": 7,
+      "output": {
+        "rms_db": -21.0,
+        "peak_db": -14.9,
+        "seconds": 1.0
+      },
+      "repeats": 1,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              1,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 47.4,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              1,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    }
+  ]
+}

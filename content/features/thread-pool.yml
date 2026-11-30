@@ -25,6 +25,12 @@ card:
     text: L'amfitrió engega fils d'ajuda, fixats als nuclis que el plugin pot fer servir. Un plugin els rep només si la qualificació ha trobat que és segur per al temps real amb els fils en marxa i més ràpid amb ells. Qualsevol altre plugin corre com abans. A Zynthian no cal configurar res.
 proof:
   - kind: bench
+    rate: 48, 96 and 192 kHz, 256 frames
+    figure: true
+    with: omx-clap-core 0.37.0 (thread pool bench, built on the device), test plugin of 16 tasks per block, Raspberry Pi 5; omx-clap 0.36.0 and 0.37.0 on an x86_64 build host
+    en: "Again on omx-clap 0.37.0, ten minutes a cell at 48 kHz: 48 voices take 539.1 µs a block with the pool against 2087.2 µs without it (537.2 and 2086.0 on 0.36.0), no block over its deadline with the pool; without it, 3 of 112 500 blocks went over, the worst 8640.2 µs. At 192 kHz the deadline of 256 frames is 1333.3 µs: 48 voices miss every block without the pool (2011.7 µs at p99.9) and none with it (521.6 µs). On the x86_64 host the pool costs the same on 0.36.0 and 0.37.0 at 48, 96 and 192 kHz, within 5 %."
+    ca: "Un altre cop amb omx-clap 0.37.0, deu minuts per cel·la a 48 kHz: 48 veus costen 539,1 µs per bloc amb el grup de fils contra 2087,2 µs sense (537,2 i 2086,0 amb 0.36.0), cap bloc fora de termini amb el grup; sense, 3 de 112 500 blocs van passar del termini, el pitjor 8640,2 µs. A 192 kHz el termini de 256 mostres és de 1333,3 µs: 48 veus fallen tots els blocs sense el grup (2011,7 µs al p99,9) i cap amb el grup (521,6 µs). A l'amfitrió x86_64 el grup costa el mateix amb 0.36.0 i 0.37.0 a 48, 96 i 192 kHz, dins d'un 5 %."
+  - kind: bench
     rate: 48 kHz, 256 frames
     figure: true
     with: omx-clap-host 0.29.0, test plugin of 16 tasks per block, Raspberry Pi 5

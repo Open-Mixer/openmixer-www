@@ -1,7 +1,7 @@
 ---
 title: "One worker per chain or one process per plugin: the trade-offs"
 summary: Grouping a chain into one worker saves most of the memory and much of the CPU that one process per plugin spends, and a crash still costs only the plugin that crashed; the price is that plugins sharing a process must be trusted, which is what qualification decides.
-measured: Raspberry Pi 5 with Zynthian, 48 kHz, 256 frames, October and November 2026; the versions are named with each figure. The 16-plugin figures of 29 November 2026 are a private jackd at SCHED_FIFO 70 on the device's ALSA interface, three periods, 600 s a cell.
+measured: Raspberry Pi 5 with Zynthian, 48 kHz, 256 frames, October and November 2026; the versions are named with each figure. The 16-plugin figures of 29 November 2026 are a private jackd at SCHED_FIFO 70 on the device's ALSA interface, three periods, 600 s a cell; the omx-clap 0.37.0 figures of 30 November 2026 are the same setting.
 topic: zynthian
 order: 100
 ---
@@ -28,11 +28,15 @@ shared
 - **Memory.** 24 plugins in one chain take 64.1 MB of proportional memory, against 183.1 MB with one worker per plugin and
   109.4 MB under mod-host (plugin-hostd 0.15.9). Under jalv, 24 plugins took 993.6 MB (plugin-hostd 0.15.4). On a 4 GB Pi this is the difference that grows with the chain.
   Measured again with 16 plugins on plugin-hostd 0.22.5 (600 s a cell): 62.2 MB in one chain, 169.2 MB
-  with one worker per plugin, 77.2 MB under mod-host and 348.1 MB under jalv.
+  with one worker per plugin, 77.2 MB under mod-host and 348.1 MB under jalv. With omx-clap 0.37.0
+  (plugin-hostd's workers unchanged, the library sizes each instance to the ports its plugin declares): 60.2 MB in one
+  chain (57.9 added into it) and 166.9 MB with one worker per plugin, 2.0 to 2.8 MB less. Most of what 0.37.0 no longer
+  reserves was never written, so it was never resident either.
 - **CPU.** The grouped chain has the lowest DSP load of the hosts measured: 12.51 % for the 24, against 17.76 % with one
   worker per plugin and 15.02 % under mod-host. With 16 plugins on plugin-hostd 0.22.5: 6.97 % in the chain (its highest one-second reading 8.73 %), against 9.18 %
   (10.69) with one worker per plugin, 8.43 % (11.67) under mod-host and 9.23 % (31.90) under jalv; no xrun in ten minutes
-  for the chain, 20 for jalv.
+  for the chain, 20 for jalv. On omx-clap 0.37.0 the chain reads 6.99 % (10.51) and one worker per plugin 9.12 % (9.38):
+  the load did not move, as the library change is about memory.
 - **Fewer wake-ups.** One JACK client runs the whole chain. With 16 plugins, the grouped chain made 6023 context switches in
   20 s, against 84 099 with one worker per plugin and 72 292 under mod-host. Again on plugin-hostd 0.22.5, over 600 s: 167 053 in the chain, against 2 323 347 with one worker per plugin,
   2 029 523 under mod-host and 2 125 013 under jalv (5 568 against 77 445, 67 651 and 70 834 per 20 s).

@@ -546,6 +546,14 @@
       "proof": [
         {
           "kind": "bench",
+          "rate": "48, 96 and 192 kHz, 128 frames",
+          "figure": true,
+          "with": "omx-clap 0.36.0 and 0.37.0, omx-plugins 0.22.5, omx-dsp 0.34.10; an x86_64 build host and a Raspberry Pi 5",
+          "en": "What a strip's gate, EQ and compressor hold in memory as the console's own stages and as the same three omx effects linked as CLAP plugins, at 96 strips: 1.04 MB native. As CLAP, 82.6 MB of heap on omx-clap 0.36.0 (84.9 MB on the Pi) and 11.3 MB on omx-clap 0.37.0, which sizes each instance to the ports its plugin declares, on both machines; resident 45.6 to 12.5 MB on x86_64, 61.3 to 16.1 MB on the Pi. At 64 and 125 strips 55.0 to 7.5 MB and 107.5 to 14.7 MB. Linked CLAP is still about 11 times the native stages. The 11 included effects of a strip as CLAP: 10.03 to 7.31 MB a strip. Built at 96 and 192 kHz the three stages hold the same, on both machines; the 11 effects 7.31 and 7.33 MB a strip (x86_64; not run on the Pi at those rates).",
+          "ca": "El que ocupen a la memòria la porta, l'EQ i el compressor d'un canal com a etapes pròpies de la consola i com els mateixos tres efectes omx enllaçats com a plugins CLAP, amb 96 canals: 1,04 MB natius. Com a CLAP, 82,6 MB de heap amb omx-clap 0.36.0 (84,9 MB a la Pi) i 11,3 MB amb omx-clap 0.37.0, que dimensiona cada instància segons els ports que declara el seu plugin, a totes dues màquines; residents, de 45,6 a 12,5 MB a x86_64 i de 61,3 a 16,1 MB a la Pi. Amb 64 i 125 canals, de 55,0 a 7,5 MB i de 107,5 a 14,7 MB. El CLAP enllaçat continua sent unes 11 vegades les etapes natives. Els 11 efectes inclosos d'un canal com a CLAP: de 10,03 a 7,31 MB per canal. Compilades a 96 i 192 kHz, les tres etapes ocupen el mateix a totes dues màquines; els 11 efectes, 7,31 i 7,33 MB per canal (x86_64; no s'han fet córrer a la Pi a aquestes freqüències)."
+        },
+        {
+          "kind": "bench",
           "rate": "48 kHz, 512 frames",
           "figure": true,
           "with": "omx-plugins 0.18.0, Raspberry Pi 5",
@@ -654,6 +662,22 @@
         }
       },
       "proof": [
+        {
+          "kind": "bench",
+          "rate": "96 kHz, 512 frames and 192 kHz, 1024 frames",
+          "figure": true,
+          "with": "plugin-hostd 0.22.5, omx-clap-host 0.37.0, omx-plugins 0.22.5, mod-host and jalv not run; JACK's dummy driver, as the Mbox 2 runs at 48 kHz only",
+          "en": "The same 16 plugins at 96 and 192 kHz, each with the deadline of 48 kHz at 256 frames, two minutes a cell on the dummy driver: a plugin-hostd chain 12.79 % at 96 kHz and 25.64 % at 192 kHz, omx-clap-host 14.10 and 27.05 %, one worker per plugin 15.35 and 28.24 %. No xrun except one worker per plugin at 192 kHz, 43. The load doubles with the rate and the order of the hosts holds. There is no ALSA cell at 96 or 192 kHz, since the interface runs at 48 kHz only.",
+          "ca": "Els mateixos 16 plugins a 96 i 192 kHz, cadascun amb el termini de 48 kHz a 256 mostres, dos minuts per cel·la amb el controlador dummy: una cadena de plugin-hostd un 12,79 % a 96 kHz i un 25,64 % a 192 kHz, omx-clap-host un 14,10 i un 27,05 %, un worker per plugin un 15,35 i un 28,24 %. Cap xrun excepte un worker per plugin a 192 kHz, 43. La càrrega es dobla amb la freqüència i l'ordre dels amfitrions es manté. No hi ha cap cel·la ALSA a 96 ni a 192 kHz, perquè la interfície només funciona a 48 kHz."
+        },
+        {
+          "kind": "bench",
+          "rate": "48 kHz, 256 frames",
+          "figure": true,
+          "with": "plugin-hostd 0.22.5, omx-clap-host 0.37.0, omx-plugins 0.22.5, mod-host 0.10.6-595 and jalv 1.6.9 (their cells kept), Mbox 2",
+          "en": "Again on omx-clap 0.37.0, which sizes each plugin instance to the ports the plugin declares, at the same setting, ten minutes a cell, the cells that run through omx-clap-host only: 16 plugins take 60.2 MB in a plugin-hostd chain (62.2 on 0.36.0) and 166.9 MB with one worker per plugin (169.2); omx-clap-host alone 57.0 MB (59.0). The load did not move: 6.99 % in the chain, 8.25 % for omx-clap-host. mod-host and jalv load no libomx-clap and keep their figures.",
+          "ca": "Un altre cop amb omx-clap 0.37.0, que dimensiona cada instància de plugin segons els ports que declara el plugin, amb la mateixa configuració, deu minuts per cel·la, només les cel·les que passen per omx-clap-host: 16 plugins ocupen 60,2 MB en una cadena de plugin-hostd (62,2 amb 0.36.0) i 166,9 MB amb un worker per plugin (169,2); omx-clap-host sol, 57,0 MB (59,0). La càrrega no s'ha mogut: un 6,99 % a la cadena, un 8,25 % per a omx-clap-host. mod-host i jalv no carreguen libomx-clap i mantenen les seves xifres."
+        },
         {
           "kind": "bench",
           "rate": "48 kHz, 256 frames",
@@ -1201,6 +1225,14 @@
         }
       },
       "proof": [
+        {
+          "kind": "bench",
+          "rate": "48, 96 and 192 kHz, 256 frames",
+          "figure": true,
+          "with": "omx-clap-core 0.37.0 (thread pool bench, built on the device), test plugin of 16 tasks per block, Raspberry Pi 5; omx-clap 0.36.0 and 0.37.0 on an x86_64 build host",
+          "en": "Again on omx-clap 0.37.0, ten minutes a cell at 48 kHz: 48 voices take 539.1 µs a block with the pool against 2087.2 µs without it (537.2 and 2086.0 on 0.36.0), no block over its deadline with the pool; without it, 3 of 112 500 blocks went over, the worst 8640.2 µs. At 192 kHz the deadline of 256 frames is 1333.3 µs: 48 voices miss every block without the pool (2011.7 µs at p99.9) and none with it (521.6 µs). On the x86_64 host the pool costs the same on 0.36.0 and 0.37.0 at 48, 96 and 192 kHz, within 5 %.",
+          "ca": "Un altre cop amb omx-clap 0.37.0, deu minuts per cel·la a 48 kHz: 48 veus costen 539,1 µs per bloc amb el grup de fils contra 2087,2 µs sense (537,2 i 2086,0 amb 0.36.0), cap bloc fora de termini amb el grup; sense, 3 de 112 500 blocs van passar del termini, el pitjor 8640,2 µs. A 192 kHz el termini de 256 mostres és de 1333,3 µs: 48 veus fallen tots els blocs sense el grup (2011,7 µs al p99,9) i cap amb el grup (521,6 µs). A l'amfitrió x86_64 el grup costa el mateix amb 0.36.0 i 0.37.0 a 48, 96 i 192 kHz, dins d'un 5 %."
+        },
         {
           "kind": "bench",
           "rate": "48 kHz, 256 frames",
