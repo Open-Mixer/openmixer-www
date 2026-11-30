@@ -1,7 +1,7 @@
 ---
 title: "Un sol client JACK per a una cadena: què estalvia i què no"
 summary: Fer córrer N plugins en sèrie dins d'un sol client JACK, en lloc de N clients enllaçats en sèrie, és idèntic bit a bit i retalla entre un 30 i un 56 % el temps final del cicle a la mediana i un terç o més la CPU de l'amfitrió, sense cap xrun i sense empitjorar la cua; l'estalvi són els despertars, no els plugins.
-measured: Un contenidor Fedora 44 de 4 CPU en una màquina compartida, PipeWire 1.6.9 amb el controlador fictici, 48 i 96 kHz a 64 i 128 mostres, octubre del 2026; omx-plugins 0.12.0 i plugins LV2 i CLAP de sèrie.
+measured: Un contenidor Fedora 44 de 4 CPU en una màquina compartida, PipeWire 1.6.9 amb el controlador fictici, 48 i 96 kHz a 64 i 128 mostres, octubre del 2026; omx-plugins 0.12.0 i plugins LV2 i CLAP de sèrie. Tornat a mesurar el 29 i el 30 de novembre del 2026: contenidor Fedora 45 amb 4 CPU, PipeWire 1.6.12, SCHED_FIFO 55, 48 kHz a 128 mostres i 96 kHz a 64, una execució de 600 s per branca; omx-clap-host 0.36.0, omx-plugins 0.22.5.
 topic: core
 order: 130
 ---
@@ -103,6 +103,31 @@ Amb quatre plugins (omx-eq8, omx-comp, omx-deesser, omx-delay, CLAP):
   sèrie sense cap altre despertar: aquí és on hi ha l'estalvi.
 - La CPU de l'amfitrió baixa un terç o més i la seva memòria entre 4 i 9 MiB: N-1 clients JACK menys, amb els seus fils i
   búfers.
+
+## Un altre cop, amb omx-clap-host 0.36.0
+
+Les branques de sèrie i de cadena un altre cop, amb omx-clap-host i el banc compilats d'omx-clap-core 0.36.0, omx-plugins
+0.22.5 i els mateixos plugins de sèrie, en un contenidor Fedora 45 (PipeWire 1.6.12 amb el controlador fictici) limitat a 4
+CPU amb `taskset` a la mateixa màquina compartida. Dues coses canvien respecte de l'execució d'abans: aquest cop els fils de
+dades del graf corrien a SCHED_FIFO 55, i cada branca és una execució de 600 s, l'una darrere l'altra, no intercalades.
+Sèrie / cadena:
+
+| freqüència | quàntum | termini µs | plugins | final del cicle p50 µs | p99 µs | p99,9 µs | excessos | excessos per hora | CPU de l'amfitrió % | RSS MiB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 48000 | 128 | 2666,7 | 7 CLAP | 339,3 / 384,2 | 1490,9 / 889,3 | 2244,3 / 2041,1 | 165 / 123 | 990 / 738 | 8,5 / 7,1 | 47,4 / 41,8 |
+| 48000 | 128 | 2666,7 | 8 LV2 | 322,2 / 340,3 | 1455,2 / 849,9 | 2161,2 / 1011,3 | 188 / 97 | 1128 / 582 | 7,2 / 5,7 | 33,2 / 26,9 |
+| 96000 | 64 | 666,7 | 7 CLAP | 73,3 / 74,1 | 421,7 / 591,4 | 792,7 / 810,1 | 4622 / 5234 | 27628 / 31277 | 9,6 / 8,5 | 46,7 / 42,1 |
+| 96000 | 64 | 666,7 | 8 LV2 | 70,6 / 67,7 | 310,5 / 562,6 | 678,1 / 933,3 | 2413 / 3023 | 14448 / 18101 | 9,1 / 8,0 | 33,3 / 27,2 |
+
+- **A 48 kHz i 128 mostres la cadena es queda la cua, no la mediana.** El final del cicle al percentil 99 baixa un 40 i un
+  42 %, els excessos baixen un 25 i un 48 % i la CPU i la memòria de l'amfitrió baixen com abans; la mediana ja no baixa
+  (puja d'un 5 a un 13 %).
+- **A 96 kHz i 64 mostres cap branca no compleix el termini** (667 µs): milers d'excessos en deu minuts a totes dues, i el
+  p99 de la cadena és el més alt. La mediana és una cinquena part de la de la primera execució: amb quatre CPU ocupades a
+  prioritat de temps real els nuclis no arriben als estats de repòs profunds, que és bona part del que mesurava la xifra
+  d'abans.
+- Compareu-ho amb la primera execució amb cura: la prioritat, la durada i l'ordre de les branques han canviat, i una sola
+  execució de 600 s no té dispersió.
 
 ## El que no s'ha mesurat
 
