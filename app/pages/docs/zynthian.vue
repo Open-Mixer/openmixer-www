@@ -245,6 +245,10 @@ useSeoMeta({
             <li v-for="e in EXAMPLES" :key="e">{{ t(`docsZynthian.examples.${e}`) }}</li>
           </ul>
           <p>{{ t('docsZynthian.examples.needs') }}</p>
+          <h3 id="surfaces" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.surfaces.title') }}</h3>
+          <p>{{ t('docsZynthian.surfaces.p1') }}</p>
+          <p>{{ t('docsZynthian.surfaces.p2') }}</p>
+          <p>{{ t('docsZynthian.surfaces.p3') }}</p>
         </div>
         <p class="mt-8 text-base leading-relaxed">
           <NuxtLink :to="sitePath('/technical-notes/from-a-plugin-file-to-a-page')" class="text-accent hover:underline">{{ t('docsZynthian.use.note') }}</NuxtLink>
