@@ -1,0 +1,723 @@
+{
+ "doc": "omx-strip's groups and its order, read from omx-plugins' generated parameter page docs/plugins/omx-strip.md (tools/params-doc.mjs, from plugins/omx-strip/omx-strip.decl.json): the groups and the released Order at devel's commit, the five positions at the commit of the branch of omx-plugins#265, which replaces Order. Regenerate from those files, never by hand.",
+ "source": {
+  "repo": "Open-Mixer/omx-plugins",
+  "path": "docs/plugins/omx-strip.md",
+  "groups": "4f4282f7957e81ea68e89f277fa5742e164938a6",
+  "positions": "ba31590af2516351a37770f7f159a347a6492d5d",
+  "positionsPr": 265,
+  "spec": "docs/chain-order-positions.md",
+  "specPr": 263
+ },
+ "stages": [
+  "Input",
+  "Filters",
+  "Gate",
+  "EQ",
+  "Comp"
+ ],
+ "groups": [
+  {
+   "key": "Input",
+   "symbol": "trim",
+   "params": [
+    {
+     "id": 0,
+     "symbol": "trimOn",
+     "name": "Input",
+     "unit": "",
+     "min": "off",
+     "max": "on",
+     "default": "on",
+     "values": "toggle"
+    },
+    {
+     "id": 1,
+     "symbol": "trimDb",
+     "name": "Trim",
+     "unit": "dB",
+     "min": "-24",
+     "max": "24",
+     "default": "0",
+     "values": "continuous, linear"
+    }
+   ]
+  },
+  {
+   "key": "Filters",
+   "symbol": "filter",
+   "params": [
+    {
+     "id": 2,
+     "symbol": "filterOn",
+     "name": "Filters",
+     "unit": "",
+     "min": "off",
+     "max": "on",
+     "default": "on",
+     "values": "toggle"
+    },
+    {
+     "id": 3,
+     "symbol": "hpfOn",
+     "name": "HPF",
+     "unit": "",
+     "min": "off",
+     "max": "on",
+     "default": "off",
+     "values": "toggle"
+    },
+    {
+     "id": 4,
+     "symbol": "hpfFreq",
+     "name": "HPF Freq",
+     "unit": "Hz",
+     "min": "20",
+     "max": "1000",
+     "default": "80",
+     "values": "whole steps"
+    },
+    {
+     "id": 5,
+     "symbol": "hpfSlope",
+     "name": "HPF Slope",
+     "unit": "",
+     "min": "12",
+     "max": "24",
+     "default": "12 dB/oct (12)",
+     "values": "12 12 dB/oct, 24 24 dB/oct"
+    },
+    {
+     "id": 6,
+     "symbol": "lpfOn",
+     "name": "LPF",
+     "unit": "",
+     "min": "off",
+     "max": "on",
+     "default": "off",
+     "values": "toggle"
+    },
+    {
+     "id": 7,
+     "symbol": "lpfFreq",
+     "name": "LPF Freq",
+     "unit": "Hz",
+     "min": "1000",
+     "max": "20000",
+     "default": "18000",
+     "values": "whole steps"
+    },
+    {
+     "id": 8,
+     "symbol": "lpfSlope",
+     "name": "LPF Slope",
+     "unit": "",
+     "min": "12",
+     "max": "24",
+     "default": "12 dB/oct (12)",
+     "values": "12 12 dB/oct, 24 24 dB/oct"
+    }
+   ]
+  },
+  {
+   "key": "Gate",
+   "symbol": "gate",
+   "params": [
+    {
+     "id": 9,
+     "symbol": "gateOn",
+     "name": "Gate",
+     "unit": "",
+     "min": "off",
+     "max": "on",
+     "default": "off",
+     "values": "toggle"
+    },
+    {
+     "id": 10,
+     "symbol": "gateThreshold",
+     "name": "Gate Threshold",
+     "unit": "dB",
+     "min": "-80",
+     "max": "0",
+     "default": "-40",
+     "values": "continuous, linear"
+    },
+    {
+     "id": 11,
+     "symbol": "gateRatio",
+     "name": "Gate Ratio",
+     "unit": "",
+     "min": "1",
+     "max": "100",
+     "default": "16",
+     "values": "continuous, linear"
+    },
+    {
+     "id": 12,
+     "symbol": "gateRange",
+     "name": "Gate Range",
+     "unit": "dB",
+     "min": "-90",
+     "max": "0",
+     "default": "-90",
+     "values": "continuous, linear"
+    },
+    {
+     "id": 13,
+     "symbol": "gateAttack",
+     "name": "Gate Attack",
+     "unit": "ms",
+     "min": "0",
+     "max": "500",
+     "default": "1",
+     "values": "continuous, linear"
+    },
+    {
+     "id": 14,
+     "symbol": "gateRelease",
+     "name": "Gate Release",
+     "unit": "ms",
+     "min": "0",
+     "max": "5000",
+     "default": "100",
+     "values": "continuous, linear"
+    },
+    {
+     "id": 15,
+     "symbol": "gateKneeStart",
+     "name": "Gate Knee Start",
+     "unit": "dB",
+     "min": "-80",
+     "max": "0",
+     "default": "-43",
+     "values": "whole steps"
+    },
+    {
+     "id": 16,
+     "symbol": "gateKneeEnd",
+     "name": "Gate Knee End",
+     "unit": "dB",
+     "min": "-80",
+     "max": "0",
+     "default": "-37",
+     "values": "whole steps"
+    },
+    {
+     "id": 17,
+     "symbol": "gateHold",
+     "name": "Gate Hold",
+     "unit": "ms",
+     "min": "0",
+     "max": "2000",
+     "default": "10",
+     "values": "whole steps"
+    },
+    {
+     "id": 18,
+     "symbol": "gateHysteresis",
+     "name": "Gate Hysteresis",
+     "unit": "dB",
+     "min": "0",
+     "max": "24",
+     "default": "3",
+     "values": "continuous, linear"
+    }
+   ]
+  },
+  {
+   "key": "EQ",
+   "symbol": "eq",
+   "params": [
+    {
+     "id": 19,
+     "symbol": "eqOn",
+     "name": "EQ",
+     "unit": "",
+     "min": "off",
+     "max": "on",
+     "default": "on",
+     "values": "toggle"
+    },
+    {
+     "id": 51,
+     "symbol": "eqBands",
+     "name": "EQ Bands",
+     "unit": "",
+     "min": "1",
+     "max": "32",
+     "default": "4",
+     "values": "whole steps"
+    }
+   ],
+   "band": [
+    {
+     "symbol": "eqNType",
+     "name": "EQ n Type",
+     "unit": "",
+     "min": "0",
+     "max": "5",
+     "values": "0 Bell, 1 Low Shelf, 2 High Shelf, 3 Notch, 4 All-pass 1st, 5 All-pass 2nd"
+    },
+    {
+     "symbol": "eqNFreq",
+     "name": "EQ n Freq",
+     "unit": "Hz",
+     "min": "20",
+     "max": "20000",
+     "values": "whole steps"
+    },
+    {
+     "symbol": "eqNGain",
+     "name": "EQ n Gain",
+     "unit": "dB",
+     "min": "-15",
+     "max": "15",
+     "values": "continuous, linear"
+    },
+    {
+     "symbol": "eqNQ",
+     "name": "EQ n Q",
+     "unit": "",
+     "min": "0.3",
+     "max": "116",
+     "values": "continuous, linear"
+    },
+    {
+     "symbol": "eqNOn",
+     "name": "EQ n",
+     "unit": "",
+     "min": "off",
+     "max": "on",
+     "values": "toggle"
+    }
+   ],
+   "bands": [
+    {
+     "band": 1,
+     "type": "Low Shelf (1)",
+     "freq": "100",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 2,
+     "type": "Bell (0)",
+     "freq": "400",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 3,
+     "type": "Bell (0)",
+     "freq": "2000",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 4,
+     "type": "High Shelf (2)",
+     "freq": "8000",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 5,
+     "type": "Bell (0)",
+     "freq": "50",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 6,
+     "type": "Bell (0)",
+     "freq": "63",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 7,
+     "type": "Bell (0)",
+     "freq": "80",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 8,
+     "type": "Bell (0)",
+     "freq": "100",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 9,
+     "type": "Bell (0)",
+     "freq": "125",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 10,
+     "type": "Bell (0)",
+     "freq": "160",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 11,
+     "type": "Bell (0)",
+     "freq": "200",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 12,
+     "type": "Bell (0)",
+     "freq": "250",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 13,
+     "type": "Bell (0)",
+     "freq": "315",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 14,
+     "type": "Bell (0)",
+     "freq": "355",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 15,
+     "type": "Bell (0)",
+     "freq": "450",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 16,
+     "type": "Bell (0)",
+     "freq": "560",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 17,
+     "type": "Bell (0)",
+     "freq": "710",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 18,
+     "type": "Bell (0)",
+     "freq": "900",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 19,
+     "type": "Bell (0)",
+     "freq": "1120",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 20,
+     "type": "Bell (0)",
+     "freq": "1400",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 21,
+     "type": "Bell (0)",
+     "freq": "1600",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 22,
+     "type": "Bell (0)",
+     "freq": "2000",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 23,
+     "type": "Bell (0)",
+     "freq": "2500",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 24,
+     "type": "Bell (0)",
+     "freq": "3150",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 25,
+     "type": "Bell (0)",
+     "freq": "4000",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 26,
+     "type": "Bell (0)",
+     "freq": "5000",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 27,
+     "type": "Bell (0)",
+     "freq": "6300",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 28,
+     "type": "Bell (0)",
+     "freq": "8000",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 29,
+     "type": "Bell (0)",
+     "freq": "9000",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 30,
+     "type": "Bell (0)",
+     "freq": "11200",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 31,
+     "type": "Bell (0)",
+     "freq": "14000",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    },
+    {
+     "band": 32,
+     "type": "High Shelf (2)",
+     "freq": "18000",
+     "gain": "0",
+     "q": "1",
+     "on": "off"
+    }
+   ]
+  },
+  {
+   "key": "Comp",
+   "symbol": "comp",
+   "params": [
+    {
+     "id": 40,
+     "symbol": "compOn",
+     "name": "Comp",
+     "unit": "",
+     "min": "off",
+     "max": "on",
+     "default": "off",
+     "values": "toggle"
+    },
+    {
+     "id": 41,
+     "symbol": "compThreshold",
+     "name": "Comp Threshold",
+     "unit": "dB",
+     "min": "-60",
+     "max": "0",
+     "default": "-18",
+     "values": "continuous, linear"
+    },
+    {
+     "id": 42,
+     "symbol": "compRatio",
+     "name": "Comp Ratio",
+     "unit": "",
+     "min": "1",
+     "max": "20",
+     "default": "4",
+     "values": "continuous, linear"
+    },
+    {
+     "id": 43,
+     "symbol": "compKnee",
+     "name": "Comp Knee",
+     "unit": "dB",
+     "min": "0",
+     "max": "24",
+     "default": "6",
+     "values": "continuous, linear"
+    },
+    {
+     "id": 44,
+     "symbol": "compAttack",
+     "name": "Comp Attack",
+     "unit": "ms",
+     "min": "0.1",
+     "max": "100",
+     "default": "5",
+     "values": "continuous, linear"
+    },
+    {
+     "id": 45,
+     "symbol": "compRelease",
+     "name": "Comp Release",
+     "unit": "ms",
+     "min": "5",
+     "max": "3000",
+     "default": "200",
+     "values": "continuous, linear"
+    },
+    {
+     "id": 46,
+     "symbol": "compMakeup",
+     "name": "Comp Makeup",
+     "unit": "dB",
+     "min": "0",
+     "max": "24",
+     "default": "0",
+     "values": "continuous, linear"
+    },
+    {
+     "id": 47,
+     "symbol": "compKind",
+     "name": "Comp Kind",
+     "unit": "",
+     "min": "0",
+     "max": "1",
+     "default": "Compressor (0)",
+     "values": "0 Compressor, 1 Limiter"
+    },
+    {
+     "id": 48,
+     "symbol": "compMix",
+     "name": "Comp Mix",
+     "unit": "%",
+     "min": "0",
+     "max": "100",
+     "default": "100",
+     "values": "whole steps"
+    },
+    {
+     "id": 49,
+     "symbol": "compDetectorOversampling",
+     "name": "Comp Detector Oversampling",
+     "unit": "",
+     "min": "0",
+     "max": "2",
+     "default": "Auto (0)",
+     "values": "0 Auto, 1 Off, 2 4x"
+    }
+   ]
+  }
+ ],
+ "order": {
+  "id": 50,
+  "symbol": "order",
+  "name": "Order",
+  "unit": "",
+  "min": "0",
+  "max": "119",
+  "default": "0",
+  "values": "whole steps"
+ },
+ "positions": [
+  {
+   "id": 192,
+   "symbol": "trimPosition",
+   "name": "Input Position",
+   "unit": "",
+   "min": "0",
+   "max": "4",
+   "default": "0",
+   "values": "whole steps"
+  },
+  {
+   "id": 193,
+   "symbol": "filterPosition",
+   "name": "Filters Position",
+   "unit": "",
+   "min": "0",
+   "max": "4",
+   "default": "1",
+   "values": "whole steps"
+  },
+  {
+   "id": 194,
+   "symbol": "gatePosition",
+   "name": "Gate Position",
+   "unit": "",
+   "min": "0",
+   "max": "4",
+   "default": "2",
+   "values": "whole steps"
+  },
+  {
+   "id": 195,
+   "symbol": "eqPosition",
+   "name": "EQ Position",
+   "unit": "",
+   "min": "0",
+   "max": "4",
+   "default": "3",
+   "values": "whole steps"
+  },
+  {
+   "id": 196,
+   "symbol": "compPosition",
+   "name": "Comp Position",
+   "unit": "",
+   "min": "0",
+   "max": "4",
+   "default": "4",
+   "values": "whole steps"
+  }
+ ]
+}

@@ -225,6 +225,22 @@
       "v5Panel": {
         "alt": "La pàgina Easy d'omx-comp en un V5: la corba de transferència, la secció i quatre mesuradors a l'esquerra, els quatre controls a la dreta",
         "caption": "Un panell amb els controls a la dreta té més amplada"
+      },
+      "stripHome480": {
+        "alt": "omx strip a 480x320: la llista de pàgines amb Easy seleccionada, els controls del retall i dels filtres als costats",
+        "caption": "omx strip a 480x320"
+      },
+      "stripHome800": {
+        "alt": "omx strip a 800x480: la llista de pàgines amb Easy seleccionada, el retall, les freqüències i el pendent dels filtres als costats",
+        "caption": "omx strip a 800x480"
+      },
+      "stripOrder480": {
+        "alt": "La pàgina Order d'omx strip a 480x320: un sol control Order a 0",
+        "caption": "La pàgina Order d'avui, un sol paràmetre"
+      },
+      "stripEq800": {
+        "alt": "La primera banda d'EQ d'omx strip a 800x480: tipus, freqüència, guany i Q",
+        "caption": "La pàgina d'una banda d'EQ a 800x480"
       }
     },
     "voices": {
@@ -287,7 +303,37 @@
     "series": {
       "title": "On són els canvis a Zynthian.",
       "forks": "El motor i els canvis del sistema són als forks de zynthian-ui i zynthian-sys de Open-Mixer. A zynthian-ui: el motor plugin-hostd, plugin-hostd per defecte amb un convertidor d'instantànies, menús a partir de la qualificació, cadenes a partir del planificador del dimoni. El fork llegeix la biblioteca de cada responsable i no guarda cap còpia de les seves dades: parla amb el dimoni a través del client en Python de plugin-hostd, llegeix els registres a través del lector de plugin-db, la llei de posició i les frases a través dels lectors d'omx-contract; les paraules dels gestos i els espais de la comparació, a partir d'omx-panel. Aquests darrers noms ja existeixen com a constants a la branca principal dels responsables: quins refusos són transitoris, els verbs i els codis de resposta (a plugin-hostd-protocol) i els motius d'agrupació (a plugin-hostd). El fork hi passa quan es publiqui plugin-hostd-protocol 0.5.10 i se'n mogui el mínim; un refús que no deixa cap marca al connector, com un ancoratge refusat per no passar les comprovacions, té la seva pròpia classe, decidida per a la 0.5.11. Tres tipus de nom més són demanats als seus responsables: les paraules dels gestos i les claus dels ginys d'omx-panel, el prefix dels rols de banda d'omx-dsp i els noms de les lleis de posició d'omx-contract. A zynthian-sys: el repositori d'OpenMixer, plugin-hostd com el mod-host de MOD-UI, MOD GUI generades per omx-panel, OpenMixer a la instal·lació per defecte. Les peticions d'integració acceptades i obertes són a cada fork.",
-      "upstream": "Al projecte original, fins ara només s'ha proposat un canvi: construir l'entorn de MOD-UI amb Python 3.13, a zynthian-sys. La resta encara no s'ha proposat als responsables de Zynthian."
+      "upstream": "Al projecte original hi ha dos canvis petits oberts: una correcció de proves a zynthian-ui (zynthian-ui#626) i la construcció de l'entorn de MOD-UI amb Python 3.13 a zynthian-sys (zynthian-sys#229). La resta està preparada i encara no s'ha proposat.",
+      "proposed": "La resta està preparada com una sèrie de peticions d'incorporació petites, totes opcionals: amb el motor desactivat, Zynthian es comporta com abans. Es proposen d'una en una, cadascuna quan s'ha incorporat l'anterior:",
+      "prs": {
+        "sys2": "zynthian-sys: plugin-hostd com a backend opcional de mod-host per a MOD-UI; també l'ajudant d'arrencada que fa servir el motor.",
+        "ui1": "zynthian-ui: el motor PH, cadenes LV2 en processos treballadors compartits i connectors CLAP, executats per plugin-hostd.",
+        "ui2": "zynthian-ui: menús de connectors amb una fila per connector (la seva posició mesurada i el seu cost) i una barra de connectors.",
+        "ui3": "zynthian-ui: opcions del processador que mostren la finestra pròpia d'un connector i comparen quatre ajustos (A, B, C, D) mentre s'afina.",
+        "ui4": "zynthian-ui: pàgines de controls que segueixen les seccions pròpies del connector, a la pantalla i a Mackie Control.",
+        "ui5": "zynthian-ui: la pantalla de panell per als connectors de PH, dibuixada amb Tk (corbes, mesuradors, barres i tacte) i un aspecte vintage opcional.",
+        "sys3": "zynthian-sys: els dos aspectes dels controls com a fitxers de configuració (stock i vintage) i l'script que n'aplica un.",
+        "ui6": "zynthian-ui: una eina que passa les instantànies desades de jalv a PH, sense tocar mai l'original.",
+        "ui7": "zynthian-ui: una cadena restaurada no queda mai muda per manca de la seva tira del mesclador; a més, una cadena de PH sobreviu a un dimoni que triga a arrencar.",
+        "ui8": "zynthian-ui: una comprovació que els mòduls de PH no copien mai cap paraula que declaren les seves biblioteques (opcional).",
+        "ui10": "zynthian-ui: l'espectre mesurat sota la corba d'un EQ, amb el mode triat a les opcions del processador.",
+        "ui12": "zynthian-ui: documentació per a usuaris dels panells, amb imatges i les eines que les fan."
+      },
+      "panelsIntro": "El que la sèrie afegeix als panells, per a un usuari de Zynthian:",
+      "panels": {
+        "skin": "Una sola pell i dos aspectes: el mateix panell i els mateixos controls dibuixats amb l'aspecte de sèrie de Zynthian o amb un de vintage, triat amb un sol paràmetre.",
+        "tk": "El panell el dibuixa el mateix Zynthian amb Tk a partir de la descripció del connector: cap segon joc d'eines a la interfície i cap imatge per valor.",
+        "meters": "Mesuradors que cauen i retenen el pic com a totes les altres superfícies d'OpenMixer, amb la biblioteca de vista de mesuradors d'omx-dsp; la reducció de guany penja des de dalt.",
+        "touch": "Tacte: arrossegar un control en la seva unitat, tocar un interruptor, pessigar la Q d'una banda d'EQ amb un segon dit.",
+        "rta": "L'espectre mesurat sota la corba d'un EQ, en quatre modes: post, pre, both i delta.",
+        "layouts": "Disposicions que caben a la pantalla: les bandes d'un EQ com una sola matriu, amb les capçaleres escurçades en una pantalla de 480x320.",
+        "bars": "Grups de barres: les 31 bandes d'un EQ gràfic com a faders; arrossegar-hi a través dibuixa una corba.",
+        "declared": "El panell propi de cada connector omx (corbes, visualitzacions, mesuradors), declarat pel connector i desat per plugin-hostd.",
+        "pages": "Pàgines de quatre controls que segueixen les seccions pròpies del connector, igual a Mackie Control."
+      },
+      "ph": "PH, el motor sobre el qual funciona tot això, té el seu propi capítol per a usuaris i administradors: què és, instal·lació, un primer rack, el rack de guitarra pas a pas, treballadors i agrupacions, triar connectors per la seva qualificació, preajustos i instantànies, panells, latència, resolució de problemes, mesures i preguntes.",
+      "phChapter": "El capítol de PH a la bifurcació de Zynthian",
+      "phNote": "El mapa del capítol, amb el rack de guitarra mesurat"
     },
     "read": {
       "title": "Per saber-ne més.",
@@ -340,6 +386,51 @@
       "p3": "La interfície llegeix l'aspecte en arrencar, per tant reinicieu-la després del canvi. Un dispositiu que va triar vintage abans que el seu dibuix tingués les claus de geometria dibuixa els controls estàndard (i anomena al registre les claus que falten) fins que es torna a triar vintage un cop.",
       "p4": "Un aspecte nou és un fitxer de skin a omx-panel: copieu el skin vintage, canvieu-ne els valors, genereu-ne el fitxer a zynthian-sys i trieu-lo. Brass, el skin d'exemple d'omx-panel, fa girar els potenciòmetres 300 graus amb set marques, amb cares de llautó, panells de fusta i una selecció cian; no s'escriu res enlloc més. Els passos són a docs/ui-looks.md de zynthian-sys.",
       "p5": "Els menús principals es van prendre en una Raspberry Pi 5. Les pàgines Gate, com totes les altres imatges del mateix fork d'aquesta pàgina, les va prendre l'eina de captura del fork: la pantalla de controls de Zynthian en una pantalla de la mida de la Zynthian, el plugin en un plugin-hostd real, cada valor ajustat i tornat a llegir."
+    },
+    "omxStrip": {
+      "title": "omx strip: els seus grups i el seu ordre",
+      "intro": "omx strip són cinc etapes en un sol connector: Input, Filters, Gate, EQ i Comp. Cada etapa té el seu propi interruptor i els seus paràmetres, a les seves pròpies pàgines de controls; a continuació hi ha tots els grups, tots els paràmetres amb el seu rang i el seu valor per defecte; també com s'ordenen les etapes. Les taules es llegeixen de la pàgina de paràmetres generada del connector, no s'escriuen a mà.",
+      "groups": {
+        "Input": "El retall d'entrada, abans de tota la resta en l'ordre declarat.",
+        "Filters": "Un filtre passaalts i un de passabaixos, cadascun amb el seu interruptor, la seva freqüència i el seu pendent; tots dos apagats d'entrada.",
+        "Gate": "Un gate amb el llindar, la relació, el rang, els temps, un genoll de l'inici al final, la retenció i la histèresi; apagat d'entrada.",
+        "EQ": "Un EQ paramètric de fins a 32 bandes. EQ Bands diu quantes se'n fan servir (quatre d'entrada); totes les bandes tenen els mateixos cinc paràmetres (tipus, freqüència, guany, Q i interruptor) i els seus propis valors per defecte, llistats sota la taula.",
+        "Comp": "Un compressor (o un limitador, segons Kind) amb una mescla de senyal sec i processat i el sobremostreig del seu detector; apagat d'entrada."
+      },
+      "cols": {
+        "name": "Nom",
+        "symbol": "Símbol",
+        "range": "Rang",
+        "default": "Per defecte",
+        "values": "Passos o valors"
+      },
+      "perBand": "per banda, a sota",
+      "bandsSummary": "Els valors per defecte de les {n} bandes",
+      "bandCols": {
+        "band": "Banda",
+        "type": "Tipus",
+        "freq": "Freq. (Hz)",
+        "gain": "Guany (dB)",
+        "q": "Q",
+        "on": "Activa"
+      },
+      "order": {
+        "title": "Ordenar les etapes",
+        "rule": "Cada etapa té un paràmetre de posició, un nombre enter de 0 a 4. Les etapes s'executen ordenades per les seves posicions; dues etapes a la mateixa posició mantenen el seu ordre declarat (Input, Filters, Gate, EQ, Comp). Qualsevol combinació de valors és un ordre vàlid: cap amfitrió, automatització, assignació MIDI ni preajust no pot escriure un ordre que el connector no pugui executar. Els valors per defecte, de 0 a 4, són l'ordre declarat.",
+        "count": "Cinc etapes s'executen en {orders} ordres diferents; les cinc posicions prenen {combinations} combinacions de valors, cadascuna de les quals dona un d'aquests ordres.",
+        "move": "Moure una etapa d'un lloc a un altre escriu el lloc nou de cada etapa que s'ha mogut, com un sol gest i un sol pas de desfer: moure Comp al davant de l'ordre declarat escriu Comp 0, Input 1, Filters 2, Gate 3 i EQ 4.",
+        "unchanged": "Un ordre no canvia la latència (una suma no depèn del seu ordre), una etapa en bypass manté el seu lloc i cap etapa no perd el seu estat quan es mou; el canvi es fa en un límit de bloc.",
+        "tryIt": "Posa les cinc posicions i llegeix l'ordre d'execució:",
+        "reset": "Tornar a l'ordre declarat",
+        "everySummary": "Els {n} ordres d'execució, amb les posicions que seleccionen cadascun",
+        "everyIntro": "Entre parèntesis, les posicions de {stages}, en aquest ordre.",
+        "today": "Als paquets d'omx-plugins publicats avui, l'ordre encara és un sol paràmetre, Order (id {id}), de 0 a {max}: cada valor és una fila d'una taula de tots els ordres. Les cinc posicions el substitueixen a la propera versió d'omx-plugins; aleshores el paràmetre Order queda declarat i sense ús; una actuació desada es passa a les posicions a mà. La pàgina d'ordre de les imatges d'aquí dalt és l'Order d'avui."
+      },
+      "source": {
+        "groups": "Els grups, d'omx-plugins",
+        "positions": "Les posicions, d'omx-plugins#265",
+        "spec": "La regla (omx-plugins#263)"
+      }
     }
   }
 }

@@ -225,6 +225,22 @@
       "v5Panel": {
         "alt": "omx-comp's Easy page on a V5: the transfer curve, the section and four meters on the left, the four controllers on the right",
         "caption": "A panel with the controllers on the right has more width"
+      },
+      "stripHome480": {
+        "alt": "omx strip at 480x320: the page list with Easy selected, the trim and filter controllers at the sides",
+        "caption": "omx strip at 480x320"
+      },
+      "stripHome800": {
+        "alt": "omx strip at 800x480: the page list with Easy selected, trim, the filters' frequencies and slope at the sides",
+        "caption": "omx strip at 800x480"
+      },
+      "stripOrder480": {
+        "alt": "omx strip's Order page at 480x320: one Order controller at 0",
+        "caption": "Today's Order page, one parameter"
+      },
+      "stripEq800": {
+        "alt": "omx strip's first EQ band at 800x480: type, frequency, gain and Q",
+        "caption": "An EQ band's page at 800x480"
       }
     },
     "voices": {
@@ -287,7 +303,37 @@
     "series": {
       "title": "Where the changes to Zynthian stand.",
       "forks": "The engine and the system changes are carried on Open-Mixer's forks of zynthian-ui and zynthian-sys. In zynthian-ui: the plugin-hostd engine, plugin-hostd by default with a snapshot converter, menus from qualification, chains from the daemon's planner. The fork reads every owner's library and keeps no copy of their data: it speaks to the daemon through plugin-hostd's Python client, reads the records through plugin-db's reader, the position law and the sentences through omx-contract's readers, and the gesture words and compare slots from omx-panel. Those last names now exist as constants on the owners' main branches: which refusals are transient, the verbs and the reply codes (in plugin-hostd-protocol) and the grouping reasons (in plugin-hostd). The fork switches to them once plugin-hostd-protocol 0.5.10 is released and its floor moves; a refusal that leaves no mark on the plugin, such as a pin refused for failed checks, gets its own class, ruled for 0.5.11. Three more kinds of name are filed with their owners: omx-panel's gesture words and widget keys, omx-dsp's band role prefix and omx-contract's position-law names. In zynthian-sys: the OpenMixer repository, plugin-hostd as the mod-host of MOD-UI, MOD GUIs from omx-panel, OpenMixer in the default install. Merged and open pull requests are listed on each fork.",
-      "upstream": "Upstream, one change is proposed so far: building MOD-UI's environment on Python 3.13, in zynthian-sys. The rest has not been proposed to Zynthian's maintainers yet."
+      "upstream": "Upstream, two small changes are open: a test fix in zynthian-ui (zynthian-ui#626) and building MOD-UI's environment on Python 3.13 in zynthian-sys (zynthian-sys#229). The rest is prepared and not yet proposed.",
+      "proposed": "The rest is prepared as a series of small pull requests, all opt-in: with the engine off, Zynthian behaves as before. They are proposed one at a time, each after the previous one is merged:",
+      "prs": {
+        "sys2": "zynthian-sys: plugin-hostd as an opt-in mod-host backend for MOD-UI, and the start helper the engine uses.",
+        "ui1": "zynthian-ui: the PH engine, LV2 chains in shared worker processes and CLAP plugins, run by plugin-hostd.",
+        "ui2": "zynthian-ui: plugin menus with one row per plugin, its measured standing and cost, and a plugin bar.",
+        "ui3": "zynthian-ui: processor options that show a plugin's own window and compare four settings (A, B, C, D) while tuning.",
+        "ui4": "zynthian-ui: controller pages that follow a plugin's own sections, on screen and on Mackie Control.",
+        "ui5": "zynthian-ui: the panel screen for PH plugins, drawn with Tk: curves, meters, bars and touch, and an optional vintage look.",
+        "sys3": "zynthian-sys: the two controller looks as config files, stock and vintage, and the script that applies one.",
+        "ui6": "zynthian-ui: a tool that moves saved snapshots from jalv to PH, never in place.",
+        "ui7": "zynthian-ui: a restored chain is never silent for want of its mixer strip, and a PH chain survives a slow daemon start.",
+        "ui8": "zynthian-ui: a check that the PH modules never copy a word their libraries declare (optional).",
+        "ui10": "zynthian-ui: the measured spectrum under an EQ curve, its mode chosen in the processor's options.",
+        "ui12": "zynthian-ui: user documentation for the plugin panels, with pictures and the tools that take them."
+      },
+      "panelsIntro": "What the series adds to the panels, for a Zynthian user:",
+      "panels": {
+        "skin": "One skin, two looks: the same panel and controllers drawn in Zynthian's stock look or a vintage one, chosen with one setting.",
+        "tk": "The panel drawn by Zynthian itself in Tk from the plugin's description: no second toolkit in the UI and no picture per value.",
+        "meters": "Meters that fall and hold their peak as on every other OpenMixer surface, through omx-dsp's meter view library; a gain reduction hangs from the top.",
+        "touch": "Touch: drag a knob in its own unit, tap a switch, pinch an EQ band's Q with a second finger.",
+        "rta": "The measured spectrum under an EQ curve, in four modes: post, pre, both and delta.",
+        "layouts": "Layouts that fit the screen: an EQ's bands as one matrix, its column heads shortened on a 480x320 screen.",
+        "bars": "Bar groups: the 31 bands of a graphic EQ as faders, a drag across them draws a curve.",
+        "declared": "Each omx plugin's own panel (curves, displays, meters), declared by the plugin and filed by plugin-hostd.",
+        "pages": "Controller pages of four that follow the plugin's own sections, the same on Mackie Control."
+      },
+      "ph": "PH, the engine all of this runs on, has its own chapter for users and admins: what it is, install, a first rack, the guitar rack step by step, workers and pools, choosing plugins by their qualification, presets and snapshots, panels, latency, troubleshooting, benchmarks and questions.",
+      "phChapter": "The PH chapter in the Zynthian fork",
+      "phNote": "The chapter's map, with the guitar rack measured"
     },
     "read": {
       "title": "Read more.",
@@ -340,6 +386,51 @@
       "p3": "The user interface reads the look when it starts, so restart it after the change. A device that chose vintage before its drawing gained its geometry keys draws the controllers stock, naming the missing keys in its log, until vintage is chosen again once.",
       "p4": "A new look is one skin file in omx-panel: copy the vintage skin, change its values, generate its file in zynthian-sys and select it. Brass, omx-panel's example skin, turns its knobs over 300 degrees with seven ticks, with brass faces, wood panels and a cyan selection; nothing else is written anywhere. The steps are in zynthian-sys's docs/ui-looks.md.",
       "p5": "The main menus were taken on a Raspberry Pi 5. The Gate pages, like every other picture of the fork's own on this page, were taken by the fork's capture tool: Zynthian's own control screen on a display of the Zynthian's size, the plugin in a real plugin-hostd, each value set and read back."
+    },
+    "omxStrip": {
+      "title": "omx strip: its groups and their order",
+      "intro": "omx strip is five stages in one plugin: Input, Filters, Gate, EQ and Comp. Each stage has a switch of its own and its parameters, on its own controller pages; below are every group, every parameter with its range and default, and how the stages are put in order. The tables are read from the plugin's generated parameter page, not written by hand.",
+      "groups": {
+        "Input": "The input trim, before everything else in the declared order.",
+        "Filters": "A high-pass and a low-pass filter, each with its own switch, frequency and slope; both off at first.",
+        "Gate": "A gate with its threshold, ratio, range, times, a knee from start to end, hold and hysteresis; off at first.",
+        "EQ": "A parametric EQ of up to 32 bands. EQ Bands says how many are in use (four at first); every band has the same five parameters, its type, frequency, gain, Q and switch, and its own defaults, listed below the table.",
+        "Comp": "A compressor, or a limiter by its Kind, with a dry and wet mix and its detector's oversampling; off at first."
+      },
+      "cols": {
+        "name": "Name",
+        "symbol": "Symbol",
+        "range": "Range",
+        "default": "Default",
+        "values": "Steps or values"
+      },
+      "perBand": "per band, below",
+      "bandsSummary": "The defaults of the {n} bands",
+      "bandCols": {
+        "band": "Band",
+        "type": "Type",
+        "freq": "Freq (Hz)",
+        "gain": "Gain (dB)",
+        "q": "Q",
+        "on": "On"
+      },
+      "order": {
+        "title": "Putting the stages in order",
+        "rule": "Each stage has one position parameter, a whole number from 0 to 4. The stages run sorted by their positions, and two stages on the same position keep their declared order (Input, Filters, Gate, EQ, Comp). Every combination of values is a valid order: no host, automation, MIDI mapping or preset can write an order the plugin cannot run. The defaults, 0 to 4, are the declared order.",
+        "count": "Five stages run in {orders} different orders, and the five positions take {combinations} combinations of values, each of which gives one of those orders.",
+        "move": "Moving a stage from one place to another writes the new place of every stage that moved, as one gesture and one undo step: moving Comp to the front of the declared order writes Comp 0, Input 1, Filters 2, Gate 3 and EQ 4.",
+        "unchanged": "An order does not change the latency (a sum does not depend on its order), a bypassed stage keeps its place, and no stage loses its state when it moves; the switch happens at a block boundary.",
+        "tryIt": "Set the five positions and read the run order:",
+        "reset": "Back to the declared order",
+        "everySummary": "All {n} run orders, with the positions that select each",
+        "everyIntro": "In brackets, the positions of {stages}, in that order.",
+        "today": "In the omx-plugins packages published today, the order is still one parameter, Order (id {id}), from 0 to {max}: each value is a row of a table of all the orders. The five positions replace it in the next omx-plugins release; the Order parameter then stays declared and unused, and a saved show is moved to the positions by hand. The order page in the pictures above is today's Order."
+      },
+      "source": {
+        "groups": "The groups, from omx-plugins",
+        "positions": "The positions, from omx-plugins#265",
+        "spec": "The rule (omx-plugins#263)"
+      }
     }
   }
 }
