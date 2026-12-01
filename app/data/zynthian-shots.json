@@ -26,8 +26,9 @@
     {
       "repo": "zynthian-sys",
       "branch": "openmixer",
-      "commit": "f749d1caa262a7fa8d6e46abc883d1864434432e",
+      "commit": "779d400dabead935b79dc2b956d3a05a66006788",
       "docs": [
+        "docs/pipewire.md",
         "docs/ui-looks.md",
         "examples/channel-strip/README.md",
         "examples/guitar-rack/README.md"

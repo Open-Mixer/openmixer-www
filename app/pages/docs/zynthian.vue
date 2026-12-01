@@ -30,6 +30,22 @@ const storeFix = [
   'sudo systemctl start plugin-qualify-sync.service',
 ];
 
+/** PipeWire in jack2's place, opt-in (zynthian-sys sbin/zynthian_pipewire.sh); jack2 stays the default. */
+const pwEnable = [
+  'apt-get install --no-install-recommends pipewire pipewire-jack wireplumber',
+  '/zynthian/zynthian-sys/sbin/zynthian_pipewire.sh jack-fix || /zynthian/zynthian-sys/scripts/recipes/install_pipewire-jack.sh',
+  '/zynthian/zynthian-sys/sbin/zynthian_pipewire.sh enable',
+  'systemctl restart jack2 zynthian',
+];
+const pwDisable = [
+  '/zynthian/zynthian-sys/sbin/zynthian_pipewire.sh disable',
+  'systemctl restart jack2 zynthian',
+];
+/** The A/B rows, measured on the Zynthian Pi 5 with an Mbox 2 (zynthian-sys pull request 68, tools/ab/results). */
+const PW_ROWS = ['xr256', 'xr128', 'xr96', 'xr192', 'boot', 'hotplug', 'pss', 'dsp', 'latency'] as const;
+const PW_GAPS = ['babyface', 'pianoteq', 'bluetooth', 'latency', 'missing', 'filter'] as const;
+const PW_REFUSES = ['packages', 'fix', 'libjack'] as const;
+
 const poolOptions = [
   '# omx-clap-host: helper threads for the plugins that split their voices into tasks',
   'omx-clap-host --thread-pool=qualified   # the default',
@@ -336,9 +352,60 @@ useSeoMeta({
       </div>
     </section>
 
-    <section class="border-b border-edge bg-surface/40">
+    <section id="pipewire" class="border-b border-edge bg-surface/40">
       <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="08" :title="t('docsZynthian.figures.title')" />
+        <SectionHead eyebrow="08" :title="t('docsZynthian.pipewire.title')" />
+        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
+          <p>{{ t('docsZynthian.pipewire.p1') }}</p>
+          <p>{{ t('docsZynthian.pipewire.p2') }}</p>
+          <p>{{ t('docsZynthian.pipewire.p3') }}</p>
+          <h3 id="pipewire-switch" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.switch.title') }}</h3>
+          <p>{{ t('docsZynthian.pipewire.switch.enable') }}</p>
+          <CodeBlock :lines="pwEnable" />
+          <p>{{ t('docsZynthian.pipewire.switch.disable') }}</p>
+          <CodeBlock :lines="pwDisable" />
+          <p>{{ t('docsZynthian.pipewire.switch.status') }}</p>
+          <h3 id="pipewire-refuses" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.refuses.title') }}</h3>
+          <ul class="list-disc space-y-2 pl-6">
+            <li v-for="k in PW_REFUSES" :key="k">{{ t(`docsZynthian.pipewire.refuses.${k}`) }}</li>
+          </ul>
+          <h3 id="pipewire-measured" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.measured.title') }}</h3>
+          <p>{{ t('docsZynthian.pipewire.measured.intro') }}</p>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.pipewire.measured.cols.what') }}</th>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">jack2</th>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">PipeWire</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="k in PW_ROWS" :key="k">
+                  <td class="border border-edge px-3 py-2">{{ t(`docsZynthian.pipewire.measured.rows.${k}.what`) }}</td>
+                  <td class="border border-edge px-3 py-2">{{ t(`docsZynthian.pipewire.measured.rows.${k}.jack2`) }}</td>
+                  <td class="border border-edge px-3 py-2">{{ t(`docsZynthian.pipewire.measured.rows.${k}.pw`) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>{{ t('docsZynthian.pipewire.measured.zynthian') }}</p>
+          <p>{{ t('docsZynthian.pipewire.measured.gains') }}</p>
+          <h3 id="pipewire-gaps" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.gaps.title') }}</h3>
+          <ul class="list-disc space-y-2 pl-6">
+            <li v-for="k in PW_GAPS" :key="k">{{ t(`docsZynthian.pipewire.gaps.${k}`) }}</li>
+          </ul>
+          <p>{{ t('docsZynthian.pipewire.default') }}</p>
+          <p>
+            <a href="https://github.com/Open-Mixer/zynthian-sys/blob/openmixer/docs/pipewire.md" class="text-accent hover:underline">{{ t('docsZynthian.pipewire.more') }}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-edge">
+      <div class="mx-auto max-w-4xl px-6 py-16">
+        <SectionHead eyebrow="09" :title="t('docsZynthian.figures.title')" />
         <p class="mb-4 text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.figures.intro') }}</p>
         <ul class="list-disc space-y-3 pl-6 text-base leading-relaxed text-ink-dim">
           <li v-for="f in figures" :key="f.text">
@@ -354,9 +421,9 @@ useSeoMeta({
       </div>
     </section>
 
-    <section id="status" class="border-b border-edge">
+    <section id="status" class="border-b border-edge bg-surface/40">
       <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="09" :title="t('docsZynthian.status.title')" />
+        <SectionHead eyebrow="10" :title="t('docsZynthian.status.title')" />
         <div class="space-y-6 text-base leading-relaxed text-ink-dim">
           <p>{{ t('docsZynthian.status.intro') }}</p>
           <ul class="list-disc space-y-2 pl-6">
@@ -366,9 +433,9 @@ useSeoMeta({
       </div>
     </section>
 
-    <section class="border-b border-edge bg-surface/40">
+    <section class="border-b border-edge">
       <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="10" :title="t('docsZynthian.series.title')" />
+        <SectionHead eyebrow="11" :title="t('docsZynthian.series.title')" />
         <div class="space-y-4 text-base leading-relaxed text-ink-dim">
           <p>{{ t('docsZynthian.series.forks') }}</p>
           <p>{{ t('docsZynthian.series.upstream') }}</p>
@@ -391,7 +458,7 @@ useSeoMeta({
 
     <section id="in-detail" class="border-b border-edge bg-surface/40">
       <div class="mx-auto max-w-6xl px-6 py-16">
-        <SectionHead eyebrow="11" :title="t('docsZynthian.read.detail')" />
+        <SectionHead eyebrow="12" :title="t('docsZynthian.read.detail')" />
         <p class="mb-8 max-w-3xl text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.read.detailIntro') }}</p>
         <FeatureCards surface="zynthian" full explained-on="/docs/zynthian" />
       </div>
@@ -399,7 +466,7 @@ useSeoMeta({
 
     <section id="read-more" class="border-b border-edge">
       <div class="mx-auto max-w-6xl px-6 py-16">
-        <SectionHead eyebrow="12" :title="t('docsZynthian.read.title')" />
+        <SectionHead eyebrow="13" :title="t('docsZynthian.read.title')" />
         <p class="mb-8 max-w-3xl text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.read.intro') }}</p>
         <FeatureCards surface="zynthian" group="released" />
       </div>
@@ -407,7 +474,7 @@ useSeoMeta({
 
     <section id="coming-next">
       <div class="mx-auto max-w-6xl px-6 py-16">
-        <SectionHead eyebrow="13" :title="t('docsZynthian.read.coming')" />
+        <SectionHead eyebrow="14" :title="t('docsZynthian.read.coming')" />
         <p class="mb-8 max-w-3xl text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.read.comingIntro') }}</p>
         <FeatureCards surface="zynthian" group="coming" />
       </div>

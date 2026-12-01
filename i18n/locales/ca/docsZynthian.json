@@ -138,9 +138,9 @@
     },
     "surfaces": {
       "title": "Superfícies de control",
-      "p1": "El conjunt d'OpenMixer instal·la les biblioteques de superfícies de control: libmackie (el còdec de Mackie Control), libsurface (el comportament dels faders motoritzats que comparteixen totes les superfícies) i els seus mòduls per a Mackie i Control|24, i libdiginet (el protocol Ethernet de la Control|24).",
-      "p2": "Amb elles, el controlador Mackie Control de Zynthian mou els faders d'una X-Touch o de qualsevol superfície compatible amb MCU a través de libsurface: el motor no mou mai un fader que el dit aguanta, un canvi de pàgina o de banc deixa en pau un fader agafat, en deixar-lo el fader va al valor del mesclador, els avisos de posició del mateix motor no es prenen per un moviment, i una ràfega de canvis mou el motor una sola vegada. Els botons, els V-Pots i la pantalla són del controlador, com abans. Sense les biblioteques el controlador funciona com sempre.",
-      "p3": "Això està provat en tests amb les biblioteques, encara no amb una X-Touch real en un Zynthian. La Control|24 s'hi connecta per Ethernet, no per MIDI, i per això els controladors de dispositius de Zynthian encara no la poden portar; les biblioteques ja hi queden instal·lades."
+      "p1": "El conjunt d'OpenMixer instal·la les biblioteques de superfícies de control: libmackie (el còdec de Mackie Control), libsurface (el comportament dels faders motoritzats que comparteixen totes les superfícies) i els seus mòduls per a Mackie i Control|24 i també libdiginet (el protocol Ethernet de la Control|24).",
+      "p2": "Amb elles, el controlador Mackie Control de Zynthian mou els faders d'una X-Touch o de qualsevol superfície compatible amb MCU a través de libsurface: el motor no mou mai un fader que el dit aguanta, un canvi de pàgina o de banc deixa en pau un fader agafat, en deixar-lo el fader va al valor del mesclador, els avisos de posició del mateix motor no es prenen per un moviment i una ràfega de canvis mou el motor una sola vegada. Els botons, els V-Pots i la pantalla són del controlador, com abans. Sense les biblioteques el controlador funciona com sempre.",
+      "p3": "Això està provat en tests amb les biblioteques, encara no amb una X-Touch real en un Zynthian. La Control|24 s'hi connecta per Ethernet, no per MIDI; per això els controladors de dispositius de Zynthian encara no la poden portar; les biblioteques ja hi queden instal·lades."
     },
     "shots": {
       "slot": "Captura pendent, després de {after}.",
@@ -384,6 +384,91 @@
       "title": "Les biblioteques que llegeixen els nostres plugins.",
       "p1": "Cada responsable distribueix el lector del que escriu, en els llenguatges des dels quals es llegeix: C, TypeScript (o JavaScript) i Python. El fork llegeix les dades de cada responsable a través d'aquests lectors i no en guarda cap còpia: el client de plugin-hostd per al dimoni, el lector de plugin-db per als registres, els lectors d'omx-contract per a les frases i les escales, omx-panel per a les pàgines i els gestos.",
       "more": "Per a cada responsable i cada llenguatge: què cal instal·lar, el punt d'entrada i una crida, copiada de cada repositori"
+    },
+    "pipewire": {
+      "title": "PipeWire en lloc de jack2, opcional.",
+      "p1": "Zynthian funciona amb jack2 i jack2 continua sent el valor per defecte. El fork pot fer servir PipeWire en lloc de jack2 amb una ordre i tornar enrere amb una altra. No canvia res fins que l'activeu.",
+      "p2": "zynthian_pipewire.sh enable fa que jack2.service engegui PipeWire, amb WirePlumber, en lloc de jackd. Cada client JACK carrega la libjack de pipewire-jack: Zynthian, mod-host, a2jmidid i els motors funcionen sobre PipeWire sense cap canvi. La configuració continua sent la de JACKD_OPTIONS, la línia que edita la pàgina d'àudio de webconf: la prioritat, la targeta, la freqüència, el període i el nombre de períodes passen a PipeWire a cada arrencada. PipeWire fa servir només aquesta targeta, sense suspendre-la mai. Els ports mantenen els noms de jack2, system:capture_N i system:playback_N.",
+      "p3": "zynautoconnect coneix PipeWire: quan no hi ha cap jackd en marxa llegeix la targeta d'àudio de pw-dump. També llegeix els ports MIDI Midi-Bridge de pipewire-jack com llegeix els de jack2, de manera que les posicions dels dispositius MIDI i els seus identificadors són els mateixos amb tots dos servidors. El PipeWire propi d'una sessió gràfica queda emmascarat perquè no prengui la targeta a Zynthian.",
+      "switch": {
+        "title": "Activar-lo i tornar enrere",
+        "enable": "Com a root: instal·leu els paquets, comproveu que pipewire-jack porta la correcció que necessita (més avall), activeu-lo i reinicieu.",
+        "disable": "Tornar a jack2: disable esborra tots els fitxers que va escriure enable, així jack2.service torna a ser jackd. Els paquets queden instal·lats però no es fan servir.",
+        "status": "zynthian_pipewire.sh status escriu pipewire o jack2."
+      },
+      "refuses": {
+        "title": "Què refusa i per què",
+        "packages": "Si falta pipewire, pipewire-jack o wireplumber: enable no escriu res i mostra la línia que els instal·la.",
+        "fix": "Un pipewire-jack sense la correcció de jack_client_close: des de PipeWire 1.3.81, tancar un client JACK allibera dues vegades la memòria dels seus ports. Un client que es tanca amb els ports connectats pot petar. mod-host ho fa cada vegada que treu un plugin. La correcció és a PipeWire des de la 1.6.10, però Debian trixie i Raspberry Pi OS porten la 1.4.2; per això la recepta install_pipewire-jack.sh recompila el PipeWire instal·lat amb aquest únic canvi d'upstream. No fa res si la correcció ja hi és.",
+        "libjack": "Si no hi ha la libjack de pipewire-jack al sistema: enable s'atura i diu on l'ha buscada."
+      },
+      "measured": {
+        "title": "jack2 i PipeWire, mesurats",
+        "intro": "Tots dos servidors a la mateixa Raspberry Pi 5 amb Zynthian (PipeWire 1.4.2, jack2 1.9.22), amb el banc de proves de plugin-hostd i amb el mateix Zynthian. La targeta és una Avid Mbox 2, USB i només a 48 kHz, per això 96 i 192 kHz s'han fet amb el controlador dummy: allà es comparen dos controladors de temporitzador, no una targeta.",
+        "cols": {
+          "what": "Mesura"
+        },
+        "rows": {
+          "xr256": {
+            "what": "Xruns a 48 kHz, 256 mostres x3, a la targeta: la configuració de Zynthian (22 files, 3 repeticions, amb càrrega de CPU i sense)",
+            "jack2": "0",
+            "pw": "0"
+          },
+          "xr128": {
+            "what": "Xruns a 48 kHz, 128 mostres, a la targeta (39 files)",
+            "jack2": "66",
+            "pw": "13"
+          },
+          "xr96": {
+            "what": "Xruns a 96 kHz, 128 mostres, només amb el controlador dummy (39 files)",
+            "jack2": "171",
+            "pw": "0"
+          },
+          "xr192": {
+            "what": "Xruns a 192 kHz, 128 mostres, només amb el controlador dummy (39 files)",
+            "jack2": "1927",
+            "pw": "0"
+          },
+          "boot": {
+            "what": "De l'arrencada de Zynthian al so: de l'inici del servei al bus principal connectat a la targeta (3 vegades cadascun)",
+            "jack2": "De 2,73 a 2,78 s",
+            "pw": "De 2,09 a 2,10 s"
+          },
+          "hotplug": {
+            "what": "Interfície USB desconnectada i tornada a connectar amb el servidor en marxa",
+            "jack2": "El servidor continua en marxa però no respon a cap client; cal reiniciar-lo. El seu reinici automàtic no salta mai.",
+            "pw": "Els ports tornen de 849 a 881 ms després de reconnectar-la, un to de prova passa a ple nivell i no es perd cap client."
+          },
+          "pss": {
+            "what": "Memòria (PSS), 48 kHz, 256 mostres; el servidor en repòs",
+            "jack2": "p. ex. 167 MB; en repòs 76 MB",
+            "pw": "Més baixa en 21 de 22 files (p. ex. 107 MB); en repòs 18 MB"
+          },
+          "dsp": {
+            "what": "Càrrega DSP, 48 kHz, 256 mostres",
+            "jack2": "p. ex. del 6,6 al 10,0 %",
+            "pw": "Una mica més alta en 18 de 22 files, sobretot de 0,2 a 1,5 punts (una fila +4,0)"
+          },
+          "latency": {
+            "what": "Latència, tal com la informa cada servidor",
+            "jack2": "Igual",
+            "pw": "Igual"
+          }
+        },
+        "zynthian": "El mateix Zynthian ha funcionat igual amb tots dos: la interfície i els seus clients JACK arrenquen sense errors al journal, zynautoconnect connecta el bus principal i els dispositius MIDI. setBfree, FluidSynth, ZynAddSubFX, SooperLooper, mod-host, jalv i a2jmidid arrenquen i s'aturen bé. mod-host ha afegit i tret un plugin 20 vegades amb els ports connectats, amb tots dos. El freewheel i el transport del seqüenciador funcionen amb tots dos.",
+        "gains": "PipeWire també fa el que jack2 no fa tot sol: canviar la freqüència i el buffer sense reiniciar, una segona targeta al mateix graf, programes ALSA normals dins el graf, àudio per xarxa i MIDI 2.0 pel cable. Els ports MIDI de Zynthian encara són MIDI 1.0, de manera que Zynthian encara no fa servir MIDI 2.0."
+      },
+      "gaps": {
+        "title": "Encara per mesurar",
+        "babyface": "No hi ha cap RME Babyface a la Pi de proves: les xifres de targeta són de la Mbox 2 a 48 kHz; les de 96 i 192 kHz són del controlador dummy, no d'una targeta.",
+        "pianoteq": "Pianoteq no està instal·lat a la Pi de proves; per això no s'ha mesurat.",
+        "bluetooth": "Bluetooth no s'ha provat: no hi havia cap altaveu ni controlador MIDI Bluetooth aparellat.",
+        "latency": "La latència és la que informa cada servidor, no una anada i tornada mesurada: no hi havia cap cable de retorn.",
+        "missing": "pipewire-jack no té clients interns de JACK ni servidors amb nom. Zynthian no fa servir cap de les dues coses. El transport governat des del JACK-Client de Python peta; el transport del mateix Zynthian és en C i funciona.",
+        "filter": "No s'ha vist funcionar un EQ dins el mateix PipeWire a la sortida (un filter-chain)."
+      },
+      "default": "Mentre això no estigui tancat, jack2 continua sent el valor per defecte. Canviar-lo és una decisió a part.",
+      "more": "La pàgina al fork, amb totes les ordres i les mesures"
     },
     "look": {
       "title": "L'aspecte: vintage per defecte, estàndard quan el trieu",
