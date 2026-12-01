@@ -327,7 +327,10 @@
         "ui6": "zynthian-ui: a tool that moves saved snapshots from jalv to PH, never in place.",
         "ui7": "zynthian-ui: a restored chain is never silent for want of its mixer strip, and a PH chain survives a slow daemon start.",
         "ui10": "zynthian-ui: the measured spectrum under an EQ curve, its mode chosen in the processor's options.",
-        "ui12": "zynthian-ui: user documentation for the plugin panels, with pictures and the tools that take them."
+        "ui12": "zynthian-ui: user documentation for the plugin panels, with pictures and the tools that take them.",
+        "ui17": "zynthian-ui: MPE for any PH plugin whose note input says it reads MPE, not only the plugins named in the code.",
+        "instruments": "zynthian-ui: documentation, instruments on the PH engine (Surge XT, Helm, Pianoteq) in real chains, measured on a Raspberry Pi 5; it waits for the runs.",
+        "midi2": "MIDI 2.0 input for PH plugins, opt-in; not built for Zynthian yet."
       },
       "panelsIntro": "What the series adds to the panels, for a Zynthian user:",
       "panels": {
@@ -473,6 +476,27 @@
       },
       "default": "Until these are closed, jack2 stays the default, and a change of default is a separate decision.",
       "more": "The page in the fork, with every command and the measurements"
+    },
+    "midi": {
+      "title": "MIDI: MPE, MIDI 2.0 and instruments.",
+      "intro": "Zynthian's MIDI runs through JACK, which carries MIDI 1.0. What follows says what the fork does with it today for plugins on the PH engine, what is being built, and what is still to be measured on the device.",
+      "mpe": {
+        "title": "MPE",
+        "p1": "Zynthian switches MPE on for a chain by the name of its synth: three names written in its code. On the fork, a plugin on the PH engine says it itself: when its note input declares that it reads MPE, the chain sends it the zone, whatever the plugin is called. The three named plugins keep working as before.",
+        "p2": "Set the chain's MIDI channel to ALL and the plugin gets the lower zone with fifteen member channels; set it to one channel and the zone is switched off. The worker turns each member channel's pitch bend, pressure and CC74 into per-note tuning, pressure and brightness for a CLAP plugin, or hands the MPE through untouched to a plugin that prefers it.",
+        "p3": "Proven by the fork's tests. An MPE controller played on the device is still to be measured."
+      },
+      "midi2": {
+        "title": "MIDI 2.0",
+        "p1": "Not on Zynthian yet. A MIDI 2.0 controller plugged into a Zynthian is heard as a MIDI 1.0 one: the ALSA sequencer converts its packets down before JACK carries them, so 16-bit velocity, 32-bit controllers and per-note pitch do not reach a plugin.",
+        "p2": "What is being built, opt-in and for PH plugins only: the worker opens the device's ALSA sequencer port as UMP beside its JACK port, places each packet on a frame of the JACK cycle and hands it to the plugin, as per-note expressions for a CLAP plugin, word for word for one that reads MIDI 2.0, downgraded for one that reads MIDI 1.0. A device is read on one path only, so no note plays twice.",
+        "p3": "Proven on a development computer through the daemon with a virtual MIDI 2.0 device. It is not released, and the run on a Raspberry Pi is not written up yet."
+      },
+      "instruments": {
+        "title": "Instruments",
+        "p1": "The pictures on this page are mostly effects. Three instruments are being run on the PH engine in real chains, with effects after them, on a Raspberry Pi 5: Surge XT as a CLAP plugin, Helm and Pianoteq as LV2 plugins.",
+        "p2": "Their load at 48, 96 and 192 kHz and what each does with MIDI go here once the runs are written up; no figure is given before that. Known already: Pianoteq's LV2 is qualified, and the engine does not offer it until its directory is on the LV2 path."
+      }
     },
     "look": {
       "title": "The look: vintage by default, stock when you choose it",

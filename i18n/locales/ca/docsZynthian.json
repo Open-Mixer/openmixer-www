@@ -327,7 +327,10 @@
         "ui6": "zynthian-ui: una eina que passa les instantànies desades de jalv a PH, sense tocar mai l'original.",
         "ui7": "zynthian-ui: una cadena restaurada no queda mai muda per manca de la seva tira del mesclador; a més, una cadena de PH sobreviu a un dimoni que triga a arrencar.",
         "ui10": "zynthian-ui: l'espectre mesurat sota la corba d'un EQ, amb el mode triat a les opcions del processador.",
-        "ui12": "zynthian-ui: documentació per a usuaris dels panells, amb imatges i les eines que les fan."
+        "ui12": "zynthian-ui: documentació per a usuaris dels panells, amb imatges i les eines que les fan.",
+        "ui17": "zynthian-ui: MPE per a qualsevol connector de PH que declara que la seva entrada de notes llegeix MPE, no només per als connectors amb nom al codi.",
+        "instruments": "zynthian-ui: documentació, instruments amb el motor PH (Surge XT, Helm, Pianoteq) en cadenes reals, mesurats en una Raspberry Pi 5; espera les proves.",
+        "midi2": "Entrada MIDI 2.0 per als connectors de PH, opcional; encara no s'ha construït per a Zynthian."
       },
       "panelsIntro": "El que la sèrie afegeix als panells, per a un usuari de Zynthian:",
       "panels": {
@@ -473,6 +476,27 @@
       },
       "default": "Mentre això no estigui tancat, jack2 continua sent el valor per defecte. Canviar-lo és una decisió a part.",
       "more": "La pàgina al fork, amb totes les ordres i les mesures"
+    },
+    "midi": {
+      "title": "MIDI: MPE, MIDI 2.0 i instruments.",
+      "intro": "El MIDI de Zynthian passa per JACK, que transporta MIDI 1.0. Tot seguit s'explica què en fa avui el fork per als connectors del motor PH, què s'està construint i què queda per mesurar al dispositiu.",
+      "mpe": {
+        "title": "MPE",
+        "p1": "Zynthian activa l'MPE d'una cadena pel nom del seu sintetitzador: tres noms escrits al codi. Al fork, un connector del motor PH ho diu ell mateix: quan la seva entrada de notes declara que llegeix MPE, la cadena li envia la zona, es digui com es digui el connector. Els tres connectors amb nom continuen funcionant com abans.",
+        "p2": "Poseu el canal MIDI de la cadena a ALL i el connector rep la zona inferior amb quinze canals membres; poseu-lo a un sol canal i la zona es desactiva. El procés treballador converteix la inflexió de to, la pressió i el CC74 de cada canal membre en afinació, pressió i brillantor per nota per a un connector CLAP; a un connector que prefereix l'MPE tal com arriba, l'hi passa sense tocar-lo.",
+        "p3": "Demostrat amb les proves del fork. Un controlador MPE tocat al dispositiu encara s'ha de mesurar."
+      },
+      "midi2": {
+        "title": "MIDI 2.0",
+        "p1": "Encara no és a Zynthian. Un controlador MIDI 2.0 connectat a un Zynthian sona com un de MIDI 1.0: el seqüenciador d'ALSA en rebaixa els paquets abans que JACK els transporti. Per això la velocitat de 16 bits, els controladors de 32 bits i el to per nota no arriben a cap connector.",
+        "p2": "El que s'està construint és opcional i només per als connectors de PH. El procés treballador obre el port del dispositiu al seqüenciador d'ALSA com a UMP, al costat del seu port de JACK. Col·loca cada paquet en una mostra del cicle de JACK i el lliura al connector: com a expressions per nota a un connector CLAP, paraula per paraula a un que llegeix MIDI 2.0 i rebaixat a un que llegeix MIDI 1.0. Un dispositiu es llegeix per un sol camí, de manera que cap nota sona dues vegades.",
+        "p3": "Demostrat en un ordinador a través del dimoni amb un dispositiu MIDI 2.0 virtual. No està publicat i l'execució en una Raspberry Pi encara no està escrita."
+      },
+      "instruments": {
+        "title": "Instruments",
+        "p1": "Les imatges d'aquesta pàgina són sobretot d'efectes. Tres instruments s'estan provant amb el motor PH en cadenes reals, amb efectes al darrere, en una Raspberry Pi 5: Surge XT com a connector CLAP; Helm i Pianoteq com a connectors LV2.",
+        "p2": "La seva càrrega a 48, 96 i 192 kHz i el que fa cadascun amb el MIDI s'afegiran aquí quan les proves estiguin escrites; abans no es dona cap xifra. Ja se sap que l'LV2 de Pianoteq està qualificat i que el motor no l'ofereix fins que el seu directori és al camí d'LV2."
+      }
     },
     "look": {
       "title": "L'aspecte: vintage per defecte, estàndard quan el trieu",
