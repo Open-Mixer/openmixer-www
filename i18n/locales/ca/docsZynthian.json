@@ -309,9 +309,14 @@
     "series": {
       "title": "On són els canvis a Zynthian.",
       "forks": "El motor i els canvis del sistema són als forks de zynthian-ui i zynthian-sys de Open-Mixer. A zynthian-ui: el motor plugin-hostd, plugin-hostd per defecte amb un convertidor d'instantànies, menús a partir de la qualificació, cadenes a partir del planificador del dimoni. El fork llegeix la biblioteca de cada responsable i no guarda cap còpia de les seves dades: parla amb el dimoni a través del client en Python de plugin-hostd, llegeix els registres a través del lector de plugin-db, la llei de posició i les frases a través dels lectors d'omx-contract; les paraules dels gestos i els espais de la comparació, a partir d'omx-panel. Aquests darrers noms ja existeixen com a constants a la branca principal dels responsables: quins refusos són transitoris, els verbs i els codis de resposta (a plugin-hostd-protocol) i els motius d'agrupació (a plugin-hostd). El fork hi passa quan es publiqui plugin-hostd-protocol 0.5.10 i se'n mogui el mínim; un refús que no deixa cap marca al connector, com un ancoratge refusat per no passar les comprovacions, té la seva pròpia classe, decidida per a la 0.5.11. Tres tipus de nom més són demanats als seus responsables: les paraules dels gestos i les claus dels ginys d'omx-panel, el prefix dels rols de banda d'omx-dsp i els noms de les lleis de posició d'omx-contract. A zynthian-sys: el repositori d'OpenMixer, plugin-hostd com el mod-host de MOD-UI, MOD GUI generades per omx-panel, OpenMixer a la instal·lació per defecte. Les peticions d'integració acceptades i obertes són a cada fork.",
-      "upstream": "Al projecte original hi ha dos canvis petits oberts: una correcció de proves a zynthian-ui (zynthian-ui#626) i la construcció de l'entorn de MOD-UI amb Python 3.13 a zynthian-sys (zynthian-sys#229). La resta està preparada i encara no s'ha proposat.",
-      "proposed": "La resta està preparada com una sèrie de peticions d'incorporació petites, totes opcionals: amb el motor desactivat, Zynthian es comporta com abans. Es proposen d'una en una, cadascuna quan s'ha incorporat l'anterior:",
+      "upstream": "Al projecte original hi ha un canvi petit obert: la construcció de l'entorn de MOD-UI amb Python 3.13 a zynthian-sys (zynthian-sys#229). La correcció de proves proposada a zynthian-ui (zynthian-ui#626) està tancada: el projecte original va corregir les mateixes proves a la seva branca. Els forks porten la branca tomita del projecte original incorporada tal com és ara. La resta està preparada i encara no s'ha proposat.",
+      "proposed": "La resta està preparada com una sèrie de peticions d'incorporació petites, totes opcionals: amb PipeWire desactivat i el motor desactivat, Zynthian es comporta com abans. Cadascuna parteix de la branca tomita del projecte original tal com és ara. Primer va el conjunt de PipeWire, que no necessita cap paquet d'OpenMixer; després les del motor, d'una en una, cadascuna quan s'ha incorporat l'anterior:",
       "prs": {
+        "pwdocs": "zynthian-sys: documentació, PipeWire com a servidor d'àudio opcional, amb jack2 i PipeWire mesurats en una Raspberry Pi 5.",
+        "sys4": "zynthian-sys: PipeWire com a servidor d'àudio opcional, configurat a partir de JACKD_OPTIONS; jack2 continua sent el valor per defecte.",
+        "sys5": "zynthian-sys: l'opció de PipeWire demana un pipewire-jack amb la correcció de jack_client_close; una recepta el construeix.",
+        "ui15": "zynthian-ui: zynautoconnect troba la targeta d'àudio quan el servidor JACK és PipeWire.",
+        "ui16": "zynthian-ui: zynautoconnect mostra els mateixos dispositius MIDI amb PipeWire que amb jack2.",
         "sys2": "zynthian-sys: plugin-hostd com a backend opcional de mod-host per a MOD-UI; també l'ajudant d'arrencada que fa servir el motor.",
         "ui1": "zynthian-ui: el motor PH, cadenes LV2 en processos treballadors compartits i connectors CLAP, executats per plugin-hostd.",
         "ui2": "zynthian-ui: menús de connectors amb una fila per connector (la seva posició mesurada i el seu cost) i una barra de connectors.",
@@ -321,7 +326,6 @@
         "sys3": "zynthian-sys: els dos aspectes dels controls com a fitxers de configuració (stock i vintage) i l'script que n'aplica un.",
         "ui6": "zynthian-ui: una eina que passa les instantànies desades de jalv a PH, sense tocar mai l'original.",
         "ui7": "zynthian-ui: una cadena restaurada no queda mai muda per manca de la seva tira del mesclador; a més, una cadena de PH sobreviu a un dimoni que triga a arrencar.",
-        "ui8": "zynthian-ui: una comprovació que els mòduls de PH no copien mai cap paraula que declaren les seves biblioteques (opcional).",
         "ui10": "zynthian-ui: l'espectre mesurat sota la corba d'un EQ, amb el mode triat a les opcions del processador.",
         "ui12": "zynthian-ui: documentació per a usuaris dels panells, amb imatges i les eines que les fan."
       },

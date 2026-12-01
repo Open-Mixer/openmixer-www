@@ -309,9 +309,14 @@
     "series": {
       "title": "Where the changes to Zynthian stand.",
       "forks": "The engine and the system changes are carried on Open-Mixer's forks of zynthian-ui and zynthian-sys. In zynthian-ui: the plugin-hostd engine, plugin-hostd by default with a snapshot converter, menus from qualification, chains from the daemon's planner. The fork reads every owner's library and keeps no copy of their data: it speaks to the daemon through plugin-hostd's Python client, reads the records through plugin-db's reader, the position law and the sentences through omx-contract's readers, and the gesture words and compare slots from omx-panel. Those last names now exist as constants on the owners' main branches: which refusals are transient, the verbs and the reply codes (in plugin-hostd-protocol) and the grouping reasons (in plugin-hostd). The fork switches to them once plugin-hostd-protocol 0.5.10 is released and its floor moves; a refusal that leaves no mark on the plugin, such as a pin refused for failed checks, gets its own class, ruled for 0.5.11. Three more kinds of name are filed with their owners: omx-panel's gesture words and widget keys, omx-dsp's band role prefix and omx-contract's position-law names. In zynthian-sys: the OpenMixer repository, plugin-hostd as the mod-host of MOD-UI, MOD GUIs from omx-panel, OpenMixer in the default install. Merged and open pull requests are listed on each fork.",
-      "upstream": "Upstream, two small changes are open: a test fix in zynthian-ui (zynthian-ui#626) and building MOD-UI's environment on Python 3.13 in zynthian-sys (zynthian-sys#229). The rest is prepared and not yet proposed.",
-      "proposed": "The rest is prepared as a series of small pull requests, all opt-in: with the engine off, Zynthian behaves as before. They are proposed one at a time, each after the previous one is merged:",
+      "upstream": "Upstream, one small change is open: building MOD-UI's environment on Python 3.13 in zynthian-sys (zynthian-sys#229). The test fix proposed for zynthian-ui (zynthian-ui#626) is closed: upstream fixed the same tests in its own branch. The forks carry upstream's tomita branch merged as it stands. The rest is prepared and not yet proposed.",
+      "proposed": "The rest is prepared as a series of small pull requests, all opt-in: with PipeWire off and the engine off, Zynthian behaves as before. Each is cut on upstream's tomita branch as it stands. The PipeWire set comes first and needs no OpenMixer package; then the engine's, one at a time, each after the previous one is merged:",
       "prs": {
+        "pwdocs": "zynthian-sys: documentation, PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Raspberry Pi 5.",
+        "sys4": "zynthian-sys: PipeWire as an opt-in audio server, configured from JACKD_OPTIONS; jack2 stays the default.",
+        "sys5": "zynthian-sys: the PipeWire option requires a pipewire-jack with the jack_client_close fix, and a recipe builds it.",
+        "ui15": "zynthian-ui: zynautoconnect finds the audio card when the JACK server is PipeWire.",
+        "ui16": "zynthian-ui: zynautoconnect shows the same MIDI devices on PipeWire as on jack2.",
         "sys2": "zynthian-sys: plugin-hostd as an opt-in mod-host backend for MOD-UI, and the start helper the engine uses.",
         "ui1": "zynthian-ui: the PH engine, LV2 chains in shared worker processes and CLAP plugins, run by plugin-hostd.",
         "ui2": "zynthian-ui: plugin menus with one row per plugin, its measured standing and cost, and a plugin bar.",
@@ -321,7 +326,6 @@
         "sys3": "zynthian-sys: the two controller looks as config files, stock and vintage, and the script that applies one.",
         "ui6": "zynthian-ui: a tool that moves saved snapshots from jalv to PH, never in place.",
         "ui7": "zynthian-ui: a restored chain is never silent for want of its mixer strip, and a PH chain survives a slow daemon start.",
-        "ui8": "zynthian-ui: a check that the PH modules never copy a word their libraries declare (optional).",
         "ui10": "zynthian-ui: the measured spectrum under an EQ curve, its mode chosen in the processor's options.",
         "ui12": "zynthian-ui: user documentation for the plugin panels, with pictures and the tools that take them."
       },

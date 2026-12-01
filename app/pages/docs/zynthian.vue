@@ -79,7 +79,7 @@ const RTA_MODES = ['post', 'pre', 'both', 'delta'] as const;
 const EXAMPLES = ['rack', 'forge', 'stomp', 'strip'] as const;
 
 /** The pull requests prepared for Zynthian, in the order they are to be proposed (one at a time). */
-const SERIES = ['sys2', 'ui1', 'ui2', 'ui3', 'ui4', 'ui5', 'sys3', 'ui6', 'ui7', 'ui8', 'ui10', 'ui12'] as const;
+const SERIES = ['pwdocs', 'sys4', 'sys5', 'ui15', 'ui16', 'sys2', 'ui1', 'ui2', 'ui3', 'ui4', 'ui5', 'sys3', 'ui6', 'ui7', 'ui10', 'ui12'] as const;
 /** The panel additions those pull requests carry. */
 const PANEL_ADDITIONS = ['skin', 'tk', 'meters', 'touch', 'rta', 'layouts', 'bars', 'declared', 'pages'] as const;
 const OPEN = ['menu', 'listen', 'presets', 'snapshot', 'mixbus'] as const;
