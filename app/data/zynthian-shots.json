@@ -270,6 +270,11 @@
       "id": "s30",
       "file": "/docs/zynthian/shots/s30-instr-a-pianoteq.png",
       "key": "instrPianoteq"
+    },
+    {
+      "id": "s31",
+      "file": "/docs/zynthian/shots/s31-instr-m2-surge-init.png",
+      "key": "instrM2"
     }
   ]
 }

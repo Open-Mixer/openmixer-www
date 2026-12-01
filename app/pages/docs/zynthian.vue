@@ -4,7 +4,7 @@
  * Zynthian with plugin-hostd as its plugin host: what it is, what it changes, how to install and use it, the
  * headline figures and where it stands. The method and every table are in the technical notes this page links.
  */
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const sitePath = useSitePath();
 
 /** The captures, shared with the note that walks a plugin from its file to these screens. */
@@ -93,6 +93,19 @@ const instrRows = [
   { synth: 'Pianoteq', server: 'jack2', avg: '18.4', max: '58.2', xruns: '1', delay: '6.23 ms' },
   { synth: 'Pianoteq', server: 'PipeWire', avg: '18.4', max: '42.7', xruns: '2', delay: '6.23 ms' },
 ];
+/** The jack2 and PipeWire comparison: the load rows (48 kHz / 256 and 96 kHz / 512; avg, max, xruns, delay in ms, jack2 then PipeWire), and the counts of each table. */
+const CMP_LOAD = [
+  { rate: '48 kHz / 256', synth: 'Surge XT', j: ['27.1', '31.2', '0', '7.83'], p: ['28.2', '41.6', '2', '7.69'] },
+  { rate: '', synth: 'Helm', j: ['4.0', '5.9', '0', '9.77'], p: ['4.9', '9.6', '0', '9.77'] },
+  { rate: '', synth: 'Pianoteq', j: ['18.4', '58.2', '1', '6.23'], p: ['18.4', '42.7', '2', '6.23'] },
+  { rate: '96 kHz / 512', synth: 'Surge XT', j: ['47.4', '52.9', '0', '7.93'], p: ['48.1', '65.0', '2', '9.14'] },
+  { rate: '', synth: 'Helm', j: ['6.4', '8.7', '0', '6.73'], p: ['6.1', '17.2', '0', '6.73'] },
+  { rate: '', synth: 'Pianoteq', j: ['24.9', '62.0', '7', '6.22'], p: ['19.8', '25.3', '1', '6.22'] },
+];
+const CMP_SAYS = ['avg', 'delay', 'xruns', 'mem', 'one'] as const;
+const CMP_REC = ['play', 'fault', 'place', 'change'] as const;
+const cmpCell = (c: string[]) => t('docsZynthian.instruments.cmp.cell', { avg: dec(c[0]), max: dec(c[1]), x: c[2], d: dec(c[3]) });
+const dec = (v: string) => (locale.value === 'ca' ? v.replace('.', ',') : v);
 const OPEN = ['menu', 'listen', 'presets', 'snapshot', 'mixbus'] as const;
 /** The headline figures come from the proof in the feature records. */
 const { figures } = useFeatureCards();
@@ -370,6 +383,7 @@ useSeoMeta({
           <p>{{ t('docsZynthian.pipewire.p1') }}</p>
           <p>{{ t('docsZynthian.pipewire.p2') }}</p>
           <p>{{ t('docsZynthian.pipewire.p3') }}</p>
+          <p><a href="#jack2-or-pipewire" class="text-accent hover:underline">{{ t('docsZynthian.pipewire.see') }}</a></p>
           <h3 id="pipewire-switch" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.switch.title') }}</h3>
           <p>{{ t('docsZynthian.pipewire.switch.enable') }}</p>
           <CodeBlock :lines="pwEnable" />
@@ -469,6 +483,72 @@ useSeoMeta({
             <a href="https://github.com/Open-Mixer/plugin-hostd/pull/379" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.hostd') }}</a>
             <a href="https://github.com/Open-Mixer/zynthian-ui/issues/212" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.bridge') }}</a>
           </p>
+        </div>
+        <div id="jack2-or-pipewire" class="mt-12 space-y-4 text-base leading-relaxed text-ink-dim">
+          <h3 class="font-display text-xl font-semibold text-ink">{{ t('docsZynthian.instruments.cmp.title') }}</h3>
+          <p>{{ t('docsZynthian.instruments.cmp.intro') }}</p>
+          <h4 class="pt-2 font-display text-base font-semibold text-ink">{{ t('docsZynthian.instruments.cmp.loadTitle') }}</h4>
+          <p>{{ t('docsZynthian.instruments.cmp.loadIntro') }}</p>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead><tr><th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.cmp.cols.rate') }}</th><th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.cmp.cols.synth') }}</th><th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.cmp.cols.jack') }}</th><th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.cmp.cols.pw') }}</th></tr></thead>
+              <tbody>
+                <tr v-for="r in CMP_LOAD" :key="r.rate + r.synth">
+                  <td class="border border-edge px-3 py-2 align-top">{{ r.rate }}</td>
+                  <td class="border border-edge px-3 py-2 align-top">{{ r.synth }}</td>
+                  <td class="border border-edge px-3 py-2 align-top font-mono">{{ cmpCell(r.j) }}</td>
+                  <td class="border border-edge px-3 py-2 align-top font-mono">{{ cmpCell(r.p) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>{{ t('docsZynthian.instruments.cmp.hold') }}</p>
+          <ul class="list-disc space-y-2 pl-6">
+            <li v-for="k in CMP_SAYS" :key="k">{{ t(`docsZynthian.instruments.cmp.says.${k}`) }}</li>
+          </ul>
+          <h4 class="pt-2 font-display text-base font-semibold text-ink">{{ t('docsZynthian.instruments.cmp.midiTitle') }}</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead><tr><th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.cmp.mcols.what') }}</th><th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.cmp.mcols.jack') }}</th><th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.cmp.mcols.pw') }}</th></tr></thead>
+              <tbody>
+                <tr v-for="n in 8" :key="n"><td class="border border-edge px-3 py-2 align-top">{{ t(`docsZynthian.instruments.cmp.midi.${n}.l`) }}</td><td class="border border-edge px-3 py-2 align-top">{{ t(`docsZynthian.instruments.cmp.midi.${n}.j`) }}</td><td class="border border-edge px-3 py-2 align-top">{{ t(`docsZynthian.instruments.cmp.midi.${n}.p`) }}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>{{ t('docsZynthian.instruments.cmp.midiNote') }}</p>
+          <div class="max-w-md"><ZynthianShot id="s31" /></div>
+          <h4 class="pt-2 font-display text-base font-semibold text-ink">{{ t('docsZynthian.instruments.cmp.setupTitle') }}</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead><tr><th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.cmp.mcols.what') }}</th><th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.cmp.mcols.jack') }}</th><th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.cmp.mcols.pw') }}</th></tr></thead>
+              <tbody>
+                <tr v-for="n in 5" :key="n"><td class="border border-edge px-3 py-2 align-top">{{ t(`docsZynthian.instruments.cmp.setup.${n}.l`) }}</td><td class="border border-edge px-3 py-2 align-top">{{ t(`docsZynthian.instruments.cmp.setup.${n}.j`) }}</td><td class="border border-edge px-3 py-2 align-top">{{ t(`docsZynthian.instruments.cmp.setup.${n}.p`) }}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="font-semibold text-ink">{{ t('docsZynthian.instruments.cmp.jackFA') }}</p>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead><tr><th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.cmp.fcols.f') }}</th><th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.cmp.fcols.a') }}</th></tr></thead>
+              <tbody>
+                <tr v-for="n in 4" :key="n"><td class="border border-edge px-3 py-2 align-top">{{ t(`docsZynthian.instruments.cmp.jf.${n}.f`) }}</td><td class="border border-edge px-3 py-2 align-top">{{ t(`docsZynthian.instruments.cmp.jf.${n}.a`) }}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="font-semibold text-ink">{{ t('docsZynthian.instruments.cmp.pwFA') }}</p>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead><tr><th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.cmp.fcols.f') }}</th><th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.cmp.fcols.a') }}</th></tr></thead>
+              <tbody>
+                <tr v-for="n in 5" :key="n"><td class="border border-edge px-3 py-2 align-top">{{ t(`docsZynthian.instruments.cmp.pf.${n}.f`) }}</td><td class="border border-edge px-3 py-2 align-top">{{ t(`docsZynthian.instruments.cmp.pf.${n}.a`) }}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 class="pt-2 font-display text-base font-semibold text-ink">{{ t('docsZynthian.instruments.cmp.recTitle') }}</h4>
+          <p class="font-semibold text-ink">{{ t('docsZynthian.instruments.cmp.rec') }}</p>
+          <ul class="list-disc space-y-2 pl-6">
+            <li v-for="k in CMP_REC" :key="k">{{ t(`docsZynthian.instruments.cmp.recWhy.${k}`) }}</li>
+          </ul>
         </div>
       </div>
     </section>
