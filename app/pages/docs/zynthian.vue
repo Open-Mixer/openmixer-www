@@ -104,7 +104,7 @@ const CMP_LOAD = [
 ];
 const CMP_SAYS = ['avg', 'delay', 'xruns', 'mem', 'one'] as const;
 const CMP_REC = ['play', 'fault', 'place', 'change'] as const;
-const cmpCell = (c: string[]) => t('docsZynthian.instruments.cmp.cell', { avg: dec(c[0]), max: dec(c[1]), x: c[2], d: dec(c[3]) });
+const cmpCell = (c: string[]) => t(c[2] === '1' ? 'docsZynthian.instruments.cmp.cell1' : 'docsZynthian.instruments.cmp.cell', { avg: dec(c[0]), max: dec(c[1]), x: c[2], d: dec(c[3]) });
 const dec = (v: string) => (locale.value === 'ca' ? v.replace('.', ',') : v);
 const OPEN = ['menu', 'listen', 'presets', 'snapshot', 'mixbus'] as const;
 /** The headline figures come from the proof in the feature records. */

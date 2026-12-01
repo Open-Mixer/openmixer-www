@@ -596,6 +596,7 @@
         "loadTitle": "Load, xruns and delay",
         "loadIntro": "Each cell is the DSP average and maximum in percent, the xruns of a 20 s hold with 16 notes, then the delay from key to sound. The 48 kHz row is the Mbox 2; the 96 kHz row is a dummy card.",
         "cell": "{avg} / {max}, {x} xruns, {d} ms",
+        "cell1": "{avg} / {max}, {x} xrun, {d} ms",
         "cols": {
           "rate": "Rate / period",
           "synth": "Synth",

@@ -592,10 +592,11 @@
       "pics": "Les imatges mostren la cadena carregada i amb nom a la vista de mescla de Zynthian. No mostren res del so.",
       "cmp": {
         "title": "jack2 o PipeWire: els dos, un al costat de l'altre",
-        "intro": "Una Pi, una targeta, les mateixes cadenes, la mateixa sonda, el mateix dia. A l'esquerra: jack2 de sèrie amb MIDI 1.0. A la dreta: PipeWire amb pipewire-jack. A sobre hi ha el MIDI 2.0 (UMP) a sobre. Cada xifra és una sola execució, de manera que una diferència d'un o dos xruns o d'uns pocs per cent en un màxim, queda dins del que una execució pot mostrar.",
+        "intro": "Una Pi, una targeta, les mateixes cadenes, la mateixa sonda, el mateix dia. A l'esquerra: jack2 de sèrie amb MIDI 1.0. A la dreta: PipeWire amb pipewire-jack i, a sobre, el MIDI 2.0 (UMP). Cada xifra és una sola execució, de manera que una diferència d'un o dos xruns o d'uns pocs per cent en un màxim, queda dins del que una execució pot mostrar.",
         "loadTitle": "Càrrega, xruns i retard",
         "loadIntro": "Cada cel·la és la mitjana i el màxim de DSP en percentatge, els xruns d'un manteniment de 20 s amb 16 notes. Després ve el retard de la tecla al so. La fila de 48 kHz és la Mbox 2; la de 96 kHz és una targeta fictícia.",
         "cell": "{avg} / {max}, {x} xruns, {d} ms",
+        "cell1": "{avg} / {max}, {x} xrun, {d} ms",
         "cols": {
           "rate": "Taxa / període",
           "synth": "Sintetitzador",
