@@ -481,7 +481,7 @@
       "gaps": {
         "title": "Encara per mesurar",
         "babyface": "No hi ha cap RME Babyface a la Pi de proves: les xifres de targeta són de la Mbox 2 a 48 kHz; les de 96 i 192 kHz són del controlador dummy, no d'una targeta.",
-        "pianoteq": "Pianoteq no està instal·lat a la Pi de proves; per això no s'ha mesurat.",
+        "pianoteq": "Pianoteq s'ha mesurat amb els dos servidors només en la versió Trial 9.2.1 (vegeu la secció d'instruments): el Trial silencia algunes notes; la versió amb llicència no s'ha executat.",
         "bluetooth": "Bluetooth no s'ha provat: no hi havia cap altaveu ni controlador MIDI Bluetooth aparellat.",
         "latency": "La latència és la que informa cada servidor, no una anada i tornada mesurada: no hi havia cap cable de retorn.",
         "missing": "pipewire-jack no té clients interns de JACK ni servidors amb nom. Zynthian no fa servir cap de les dues coses. El transport governat des del JACK-Client de Python peta; el transport del mateix Zynthian és en C i funciona.",

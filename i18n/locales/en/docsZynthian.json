@@ -481,7 +481,7 @@
       "gaps": {
         "title": "Not measured yet",
         "babyface": "No RME Babyface on the bench Pi: the card figures are the Mbox 2 at 48 kHz; 96 and 192 kHz are the dummy driver's, not a card's.",
-        "pianoteq": "Pianoteq is not installed on the bench Pi, so it was not measured.",
+        "pianoteq": "Pianoteq was measured on both servers as the 9.2.1 Trial only (see the instruments section): the Trial silences some notes, and the licensed version was not run.",
         "bluetooth": "Bluetooth is untested: no paired speaker or Bluetooth MIDI controller.",
         "latency": "Latency is the figure each server reports, not a measured round trip: there was no loopback cable.",
         "missing": "pipewire-jack has no JACK internal clients and no named servers. Zynthian uses neither. Transport driven from Python's JACK-Client crashes; Zynthian's own transport is written in C and works.",
