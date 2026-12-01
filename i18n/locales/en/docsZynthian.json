@@ -309,9 +309,14 @@
     "series": {
       "title": "Where the changes to Zynthian stand.",
       "forks": "The engine and the system changes are carried on Open-Mixer's forks of zynthian-ui and zynthian-sys. In zynthian-ui: the plugin-hostd engine, plugin-hostd by default with a snapshot converter, menus from qualification, chains from the daemon's planner. The fork reads every owner's library and keeps no copy of their data: it speaks to the daemon through plugin-hostd's Python client, reads the records through plugin-db's reader, the position law and the sentences through omx-contract's readers, and the gesture words and compare slots from omx-panel. Those last names now exist as constants on the owners' main branches: which refusals are transient, the verbs and the reply codes (in plugin-hostd-protocol) and the grouping reasons (in plugin-hostd). The fork switches to them once plugin-hostd-protocol 0.5.10 is released and its floor moves; a refusal that leaves no mark on the plugin, such as a pin refused for failed checks, gets its own class, ruled for 0.5.11. Three more kinds of name are filed with their owners: omx-panel's gesture words and widget keys, omx-dsp's band role prefix and omx-contract's position-law names. In zynthian-sys: the OpenMixer repository, plugin-hostd as the mod-host of MOD-UI, MOD GUIs from omx-panel, OpenMixer in the default install. Merged and open pull requests are listed on each fork.",
-      "upstream": "Upstream, two small changes are open: a test fix in zynthian-ui (zynthian-ui#626) and building MOD-UI's environment on Python 3.13 in zynthian-sys (zynthian-sys#229). The rest is prepared and not yet proposed.",
-      "proposed": "The rest is prepared as a series of small pull requests, all opt-in: with the engine off, Zynthian behaves as before. They are proposed one at a time, each after the previous one is merged:",
+      "upstream": "Upstream, one small change is open: building MOD-UI's environment on Python 3.13 in zynthian-sys (zynthian-sys#229). The test fix proposed for zynthian-ui (zynthian-ui#626) is closed: upstream fixed the same tests in its own branch. The forks carry upstream's tomita branch merged as it stands. The rest is prepared and not yet proposed.",
+      "proposed": "The rest is prepared as a series of small pull requests, all opt-in: with PipeWire off and the engine off, Zynthian behaves as before. Each is cut on upstream's tomita branch as it stands. The PipeWire set comes first and needs no OpenMixer package; then the engine's, one at a time, each after the previous one is merged:",
       "prs": {
+        "pwdocs": "zynthian-sys: documentation, PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Raspberry Pi 5.",
+        "sys4": "zynthian-sys: PipeWire as an opt-in audio server, configured from JACKD_OPTIONS; jack2 stays the default.",
+        "sys5": "zynthian-sys: the PipeWire option requires a pipewire-jack with the jack_client_close fix, and a recipe builds it.",
+        "ui15": "zynthian-ui: zynautoconnect finds the audio card when the JACK server is PipeWire.",
+        "ui16": "zynthian-ui: zynautoconnect shows the same MIDI devices on PipeWire as on jack2.",
         "sys2": "zynthian-sys: plugin-hostd as an opt-in mod-host backend for MOD-UI, and the start helper the engine uses.",
         "ui1": "zynthian-ui: the PH engine, LV2 chains in shared worker processes and CLAP plugins, run by plugin-hostd.",
         "ui2": "zynthian-ui: plugin menus with one row per plugin, its measured standing and cost, and a plugin bar.",
@@ -321,9 +326,11 @@
         "sys3": "zynthian-sys: the two controller looks as config files, stock and vintage, and the script that applies one.",
         "ui6": "zynthian-ui: a tool that moves saved snapshots from jalv to PH, never in place.",
         "ui7": "zynthian-ui: a restored chain is never silent for want of its mixer strip, and a PH chain survives a slow daemon start.",
-        "ui8": "zynthian-ui: a check that the PH modules never copy a word their libraries declare (optional).",
         "ui10": "zynthian-ui: the measured spectrum under an EQ curve, its mode chosen in the processor's options.",
-        "ui12": "zynthian-ui: user documentation for the plugin panels, with pictures and the tools that take them."
+        "ui12": "zynthian-ui: user documentation for the plugin panels, with pictures and the tools that take them.",
+        "ui17": "zynthian-ui: MPE for any PH plugin whose note input says it reads MPE, not only the plugins named in the code.",
+        "instruments": "zynthian-ui: documentation, instruments on the PH engine (Surge XT, Helm) beside Pianoteq in real chains, measured on a Raspberry Pi 5.",
+        "midi2": "MIDI 2.0 input for PH plugins, opt-in; run on a Raspberry Pi with unreleased builds, the Zynthian setting not built yet."
       },
       "panelsIntro": "What the series adds to the panels, for a Zynthian user:",
       "panels": {
@@ -469,6 +476,27 @@
       },
       "default": "Until these are closed, jack2 stays the default, and a change of default is a separate decision.",
       "more": "The page in the fork, with every command and the measurements"
+    },
+    "midi": {
+      "title": "MIDI: MPE, MIDI 2.0 and instruments.",
+      "intro": "Zynthian's MIDI runs through JACK, which carries MIDI 1.0. What follows says what the fork does with it today for plugins on the PH engine, what is being built, what was measured on a Raspberry Pi 5 and what was not.",
+      "mpe": {
+        "title": "MPE",
+        "p1": "Zynthian switches MPE on for a chain by the name of its synth: three names written in its code. On the fork, a plugin on the PH engine says it itself: when its note input declares that it reads MPE, the chain sends it the zone, whatever the plugin is called. The three named plugins keep working as before.",
+        "p2": "Set the chain's MIDI channel to ALL and the plugin gets the lower zone with fifteen member channels; set it to one channel and the zone is switched off. The worker turns each member channel's pitch bend, pressure and CC74 into per-note tuning, pressure and brightness for a CLAP plugin, or hands the MPE through untouched to a plugin that prefers it.",
+        "p3": "Proven by the fork's tests. On a Raspberry Pi 5, Surge XT on an MPE chain bends one note up an octave, to 880 Hz, while a second held note stays at 220 Hz; pressure and CC74 changed nothing on the plain patch that was played. Surge XT is one of the three named synths and the player was a test program: an MPE controller on a plugin Zynthian does not name is still to be measured."
+      },
+      "midi2": {
+        "title": "MIDI 2.0",
+        "p1": "Not on a released Zynthian yet. A MIDI 2.0 controller plugged into a Zynthian is heard as a MIDI 1.0 one: the ALSA sequencer converts its packets down before JACK carries them, so 16-bit velocity, 32-bit controllers and per-note pitch do not reach a plugin.",
+        "p2": "What is being built, opt-in and for PH plugins only: the worker opens the device's ALSA sequencer port as UMP beside its JACK port, places each packet on a frame of the JACK cycle and hands it to the plugin, as per-note expressions for a CLAP plugin, word for word for one that reads MIDI 2.0, downgraded for one that reads MIDI 1.0. A device is read on one path only, so no note plays twice.",
+        "p3": "Run on a Raspberry Pi 5 with builds that are not released: Surge XT and Helm in real chains, played from a MIDI 2.0 sequencer client. Notes, pitch bend, sustain and chords work. 16-bit velocity moves a patch that uses velocity. A per-note bend on one channel moves one note of two on Surge XT and nothing on Helm, since an LV2 plugin is handed MIDI 1.0. Sixteen held notes on Surge XT take 27.9 % of the audio period on average, with no xrun. Program change did not change the patch in the one run made. Not measured: the delay, the memory and a real USB MIDI 2.0 device (the player was a program)."
+      },
+      "instruments": {
+        "title": "Instruments",
+        "p1": "The pictures on this page are mostly effects. Three instruments were played in real chains on a Raspberry Pi 5 with a 48 kHz card: Surge XT as a CLAP plugin and Helm as an LV2 plugin, both on the PH engine, and Pianoteq 9 Trial on Zynthian's own Pianoteq engine, as the reference.",
+        "p2": "On all three, pitch, pitch bend, the sustain pedal and all-notes-off work. With sixteen notes held at 48 kHz and 256 frames, Surge XT takes 27.1 % of the audio period on average, Helm 4.0 % and Pianoteq 18.4 %, and a key sounds 6 to 10 ms after it is pressed. Each figure is one run. What did not work in those runs: the modulation wheel (CC1) made no clear change on any of the three, and program change selected a preset only on Surge XT, with Zynthian set to select presets with it."
+      }
     },
     "look": {
       "title": "The look: vintage by default, stock when you choose it",
