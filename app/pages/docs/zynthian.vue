@@ -82,6 +82,17 @@ const EXAMPLES = ['rack', 'forge', 'stomp', 'strip'] as const;
 const SERIES = ['sys2', 'ui1', 'ui2', 'ui3', 'ui4', 'ui5', 'sys3', 'ui6', 'ui7', 'ui8', 'ui10', 'ui12'] as const;
 /** The panel additions those pull requests carry. */
 const PANEL_ADDITIONS = ['skin', 'tk', 'meters', 'touch', 'rta', 'layouts', 'bars', 'declared', 'pages'] as const;
+/** The instrument proof (zynthian-proposal chapter 15): the keys of each list, and the load table's rows at 48 kHz, 256 frames, on the card. */
+const INSTR_WORKS = ['notes', 'velocity', 'bend', 'sustain', 'program', 'mpe', 'ump', 'servers'] as const;
+const INSTR_GAPS = ['cc', 'program', 'velocity', 'mpe', 'midiout', 'ump', 'runs'] as const;
+const instrRows = [
+  { synth: 'Surge XT', server: 'jack2', avg: '27.1', max: '31.2', xruns: '0', delay: '7.83 ms' },
+  { synth: 'Surge XT', server: 'PipeWire', avg: '28.2', max: '41.6', xruns: '2', delay: '7.69 ms' },
+  { synth: 'Helm', server: 'jack2', avg: '4.0', max: '5.9', xruns: '0', delay: '9.77 ms' },
+  { synth: 'Helm', server: 'PipeWire', avg: '4.9', max: '9.6', xruns: '0', delay: '9.77 ms' },
+  { synth: 'Pianoteq', server: 'jack2', avg: '18.4', max: '58.2', xruns: '1', delay: '6.23 ms' },
+  { synth: 'Pianoteq', server: 'PipeWire', avg: '18.4', max: '42.7', xruns: '2', delay: '6.23 ms' },
+];
 const OPEN = ['menu', 'listen', 'presets', 'snapshot', 'mixbus'] as const;
 /** The headline figures come from the proof in the feature records. */
 const { figures } = useFeatureCards();
@@ -403,9 +414,68 @@ useSeoMeta({
       </div>
     </section>
 
+    <section id="instruments" class="border-b border-edge">
+      <div class="mx-auto max-w-4xl px-6 py-16">
+        <SectionHead eyebrow="09" :title="t('docsZynthian.instruments.title')" />
+        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
+          <p>{{ t('docsZynthian.instruments.p1') }}</p>
+          <p>{{ t('docsZynthian.instruments.p2') }}</p>
+          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.instruments.works.title') }}</h3>
+          <ul class="list-disc space-y-2 pl-6">
+            <li v-for="k in INSTR_WORKS" :key="k">{{ t(`docsZynthian.instruments.works.${k}`) }}</li>
+          </ul>
+          <p>{{ t('docsZynthian.instruments.works.cc') }}</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s27" />
+            <ZynthianShot id="s28" />
+            <ZynthianShot id="s29" />
+            <ZynthianShot id="s30" />
+          </div>
+          <p>{{ t('docsZynthian.instruments.pics') }}</p>
+          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.instruments.load.title') }}</h3>
+          <p>{{ t('docsZynthian.instruments.load.intro') }}</p>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.load.cols.synth') }}</th>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.load.cols.server') }}</th>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.load.cols.avg') }}</th>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.load.cols.max') }}</th>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.load.cols.xruns') }}</th>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.instruments.load.cols.delay') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="r in instrRows" :key="r.synth + r.server">
+                  <td class="border border-edge px-3 py-2">{{ r.synth }}</td>
+                  <td class="border border-edge px-3 py-2">{{ r.server }}</td>
+                  <td class="border border-edge px-3 py-2 font-mono">{{ r.avg }}</td>
+                  <td class="border border-edge px-3 py-2 font-mono">{{ r.max }}</td>
+                  <td class="border border-edge px-3 py-2 font-mono">{{ r.xruns }}</td>
+                  <td class="border border-edge px-3 py-2 font-mono">{{ r.delay }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>{{ t('docsZynthian.instruments.load.spikes') }}</p>
+          <p>{{ t('docsZynthian.instruments.load.rates') }}</p>
+          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.instruments.gaps.title') }}</h3>
+          <ul class="list-disc space-y-2 pl-6">
+            <li v-for="k in INSTR_GAPS" :key="k">{{ t(`docsZynthian.instruments.gaps.${k}`) }}</li>
+          </ul>
+          <p class="flex flex-wrap gap-x-6">
+            <a href="https://github.com/Open-Mixer/omx-clap-core/pull/294" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.clap') }}</a>
+            <a href="https://github.com/Open-Mixer/plugin-hostd/pull/379" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.hostd') }}</a>
+            <a href="https://github.com/Open-Mixer/zynthian-ui/issues/212" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.bridge') }}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="border-b border-edge">
       <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="09" :title="t('docsZynthian.figures.title')" />
+        <SectionHead eyebrow="10" :title="t('docsZynthian.figures.title')" />
         <p class="mb-4 text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.figures.intro') }}</p>
         <ul class="list-disc space-y-3 pl-6 text-base leading-relaxed text-ink-dim">
           <li v-for="f in figures" :key="f.text">
@@ -423,7 +493,7 @@ useSeoMeta({
 
     <section id="status" class="border-b border-edge bg-surface/40">
       <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="10" :title="t('docsZynthian.status.title')" />
+        <SectionHead eyebrow="11" :title="t('docsZynthian.status.title')" />
         <div class="space-y-6 text-base leading-relaxed text-ink-dim">
           <p>{{ t('docsZynthian.status.intro') }}</p>
           <ul class="list-disc space-y-2 pl-6">
@@ -435,7 +505,7 @@ useSeoMeta({
 
     <section class="border-b border-edge">
       <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="11" :title="t('docsZynthian.series.title')" />
+        <SectionHead eyebrow="12" :title="t('docsZynthian.series.title')" />
         <div class="space-y-4 text-base leading-relaxed text-ink-dim">
           <p>{{ t('docsZynthian.series.forks') }}</p>
           <p>{{ t('docsZynthian.series.upstream') }}</p>
@@ -458,7 +528,7 @@ useSeoMeta({
 
     <section id="in-detail" class="border-b border-edge bg-surface/40">
       <div class="mx-auto max-w-6xl px-6 py-16">
-        <SectionHead eyebrow="12" :title="t('docsZynthian.read.detail')" />
+        <SectionHead eyebrow="13" :title="t('docsZynthian.read.detail')" />
         <p class="mb-8 max-w-3xl text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.read.detailIntro') }}</p>
         <FeatureCards surface="zynthian" full explained-on="/docs/zynthian" />
       </div>
