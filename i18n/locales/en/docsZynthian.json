@@ -385,6 +385,91 @@
       "p1": "Each owner ships the reader of what it writes, in the languages it is read from: C, TypeScript or JavaScript, and Python. The fork reads every owner's data through those readers and keeps no copy of its own: plugin-hostd's client for the daemon, plugin-db's reader for the records, omx-contract's readers for sentences and scales, omx-panel for pages and gestures.",
       "more": "Per owner and per language: what to install, the entry point and one call, copied from each repository"
     },
+    "pipewire": {
+      "title": "PipeWire instead of jack2, opt-in.",
+      "p1": "Zynthian runs on jack2, and jack2 stays the default. The fork can run PipeWire in jack2's place with one command, and go back with another. Nothing changes until you switch it on.",
+      "p2": "zynthian_pipewire.sh enable makes jack2.service start PipeWire, with WirePlumber, instead of jackd, and every JACK client loads pipewire-jack's libjack: Zynthian, mod-host, a2jmidid and the engines run on PipeWire unchanged. The settings stay those of JACKD_OPTIONS, the line webconf's audio page edits: its priority, card, rate, period and periods become PipeWire's at every start. PipeWire runs on that card alone, never suspended, and the ports keep jack2's names, system:capture_N and system:playback_N.",
+      "p3": "zynautoconnect knows PipeWire: with no jackd running it reads the audio card from pw-dump, and it reads pipewire-jack's Midi-Bridge MIDI ports the way it reads jack2's, so the MIDI device slots and their ids are the same on both servers. A desktop login's own PipeWire is masked so it cannot take the card from Zynthian.",
+      "switch": {
+        "title": "Switch it on, and back",
+        "enable": "As root: install the packages, make sure pipewire-jack has the fix it needs (below), enable, restart.",
+        "disable": "Back to jack2: disable removes every file enable wrote, so jack2.service is jackd again. The packages stay installed and are not used.",
+        "status": "zynthian_pipewire.sh status prints pipewire or jack2."
+      },
+      "refuses": {
+        "title": "What it refuses, and why",
+        "packages": "pipewire, pipewire-jack or wireplumber not installed: enable writes nothing and prints the line that installs them.",
+        "fix": "A pipewire-jack without the jack_client_close fix: since PipeWire 1.3.81, closing a JACK client frees its ports' memory twice, and a client closing with linked ports can crash. mod-host does exactly that each time it removes a plugin. The fix is upstream from PipeWire 1.6.10, while Debian trixie and Raspberry Pi OS ship 1.4.2, so the recipe install_pipewire-jack.sh rebuilds the installed PipeWire with that one upstream change. It does nothing when the fix is already there.",
+        "libjack": "No pipewire-jack libjack on the system: enable stops and says where it looked."
+      },
+      "measured": {
+        "title": "jack2 and PipeWire, measured",
+        "intro": "Both servers on the same Raspberry Pi 5 running Zynthian (PipeWire 1.4.2, jack2 1.9.22), through plugin-hostd's benchmark and through Zynthian itself. The card is an Avid Mbox 2, USB and 48 kHz only, so 96 and 192 kHz ran on the dummy driver: there the comparison is two timer drivers, not a card.",
+        "cols": {
+          "what": "Measured"
+        },
+        "rows": {
+          "xr256": {
+            "what": "Xruns at 48 kHz, 256 frames x3, on the card: Zynthian's setting (22 rows, 3 repeats, with and without CPU stress)",
+            "jack2": "0",
+            "pw": "0"
+          },
+          "xr128": {
+            "what": "Xruns at 48 kHz, 128 frames, on the card (39 rows)",
+            "jack2": "66",
+            "pw": "13"
+          },
+          "xr96": {
+            "what": "Xruns at 96 kHz, 128 frames, dummy driver only (39 rows)",
+            "jack2": "171",
+            "pw": "0"
+          },
+          "xr192": {
+            "what": "Xruns at 192 kHz, 128 frames, dummy driver only (39 rows)",
+            "jack2": "1927",
+            "pw": "0"
+          },
+          "boot": {
+            "what": "Zynthian start to sound: service start to the main bus on the card (3 runs each)",
+            "jack2": "2.73 to 2.78 s",
+            "pw": "2.09 to 2.10 s"
+          },
+          "hotplug": {
+            "what": "USB interface unplugged and plugged back, server running",
+            "jack2": "The server stays up but answers no client; it needs a restart, and its automatic restart never fires.",
+            "pw": "Ports back 849 to 881 ms after the replug, a test tone through at full level, no client lost."
+          },
+          "pss": {
+            "what": "Memory (PSS), 48 kHz, 256 frames; the idle server",
+            "jack2": "e.g. 167 MB; idle 76 MB",
+            "pw": "Lower in 21 of 22 rows (e.g. 107 MB); idle 18 MB"
+          },
+          "dsp": {
+            "what": "DSP load, 48 kHz, 256 frames",
+            "jack2": "e.g. 6.6 to 10.0 %",
+            "pw": "Slightly higher in 18 of 22 rows, mostly by 0.2 to 1.5 points (one row +4.0)"
+          },
+          "latency": {
+            "what": "Latency, as each server reports it",
+            "jack2": "Same",
+            "pw": "Same"
+          }
+        },
+        "zynthian": "Zynthian itself ran the same on both: the UI and its JACK clients start with no errors in the journal, zynautoconnect wires the main bus and the MIDI devices, and setBfree, FluidSynth, ZynAddSubFX, SooperLooper, mod-host, jalv and a2jmidid start and stop cleanly. mod-host added and removed a plugin 20 times with its ports linked, on both. Freewheel and the sequencer's transport work on both.",
+        "gains": "PipeWire also does what jack2 cannot on its own: rate and buffer changes without a restart, a second card in the same graph, ordinary ALSA programs in the graph, network audio, and MIDI 2.0 on the wire. Zynthian's own MIDI ports are still MIDI 1.0, so Zynthian does not use MIDI 2.0 yet."
+      },
+      "gaps": {
+        "title": "Not measured yet",
+        "babyface": "No RME Babyface on the bench Pi: the card figures are the Mbox 2 at 48 kHz; 96 and 192 kHz are the dummy driver's, not a card's.",
+        "pianoteq": "Pianoteq is not installed on the bench Pi, so it was not measured.",
+        "bluetooth": "Bluetooth is untested: no paired speaker or Bluetooth MIDI controller.",
+        "latency": "Latency is the figure each server reports, not a measured round trip: there was no loopback cable.",
+        "missing": "pipewire-jack has no JACK internal clients and no named servers. Zynthian uses neither. Transport driven from Python's JACK-Client crashes; Zynthian's own transport is written in C and works.",
+        "filter": "An EQ inside PipeWire itself on the output (a filter-chain) was not shown working."
+      },
+      "default": "Until these are closed, jack2 stays the default, and a change of default is a separate decision.",
+      "more": "The page in the fork, with every command and the measurements"
+    },
     "look": {
       "title": "The look: vintage by default, stock when you choose it",
       "p1": "How Zynthian's screens are drawn is a look. A look chooses how each kind of control is drawn, its colours, its font and every proportion of the drawing; it never changes which controls there are, their order or their pages. Vintage is the one a fresh install selects: dark panels, orange for what is on, and controllers the fork draws in Tk and PIL, a knob with its tick ring, rim, knurl and pointer, a switch as a pill, a longer choice as a strip. Stock is Zynthian's own arc, to the pixel, and stays selectable.",
