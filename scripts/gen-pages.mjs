@@ -182,7 +182,7 @@ function renderNotes() {
         errors.push(`content/technical-notes/${slug}.${l}.md: ${e.message}`);
       }
       m.resetSlugs();
-      out[l].push({ slug, order: Number(meta.order ?? 99), title: meta.title, summary: meta.summary, measured: meta.measured, topic: meta.topic ?? '', toc: toc(m, body), html });
+      out[l].push({ slug, order: Number(meta.order ?? 99), title: meta.title, summary: meta.summary, measured: meta.measured, topic: meta.topic ?? '', superseded: meta.superseded ?? '', toc: toc(m, body), html });
     }
   }
   for (const l of LANGS) out[l].sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));

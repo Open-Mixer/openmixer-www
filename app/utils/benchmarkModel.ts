@@ -8,9 +8,9 @@
  * figures; none is typed here.
  */
 
-export type HostId = 'H1' | 'H2' | 'H3' | 'H4';
+export type HostId = 'H0' | 'H1' | 'H2' | 'H3' | 'H4' | 'H5';
 export type MachineClass = 'rpi5' | 'desk' | 'ci';
-export type Mode = 'individual' | 'chain' | 'chain-add' | 'pool-add' | 'shared-process' | 'plan' | 'pool';
+export type Mode = 'individual' | 'chain' | 'chain-add' | 'pool-add' | 'shared-process' | 'plan' | 'pool' | 'auto';
 
 export interface BenchScenario {
   readonly id: string;
@@ -43,6 +43,27 @@ export interface BenchScenario {
   readonly software?: Readonly<Record<string, string>>;
   /** Per measure, [lowest, highest] over the repeats; the figure beside it is the median. */
   readonly spread?: Readonly<Record<string, readonly [number, number]>>;
+  /** The soundness gate's verdict: an unstable row is shown as such, never as a figure. */
+  readonly gate?: { readonly verdict: 'pass' | 'unstable'; readonly reasons: readonly string[] };
+  /** The end of the cycle against its deadline, in microseconds, and the deadline misses per hour. */
+  readonly cycle_end_p50?: number | null;
+  readonly cycle_end_p99?: number | null;
+  readonly cycle_end_p999?: number | null;
+  readonly cycle_end_max?: number | null;
+  readonly period_us?: number | null;
+  readonly misses_per_hour?: number | null;
+  readonly xruns_driver?: number | null;
+  readonly xruns_clients?: number | null;
+  readonly xruns_log?: number | null;
+  /** N of an instances set (strip16, strip96). */
+  readonly instances?: number | null;
+  readonly us_per_lane?: number | null;
+  readonly pss_split?: Readonly<Partial<Record<'daemon' | 'workers' | 'pool' | 'jack' | 'engine', number | null>>>;
+  readonly placement_reply?: readonly string[];
+  readonly pool_max?: number | null;
+  readonly audio_cores?: string | null;
+  readonly thread_pool?: 'pin' | 'on' | 'off';
+  readonly polyphony?: number | null;
 }
 
 export interface AddTime {
@@ -83,7 +104,15 @@ export interface BenchRun {
     readonly kernel?: string;
     readonly governor?: string;
   };
-  readonly software: Readonly<Partial<Record<'plugin-hostd' | 'omx-clap-host' | 'mod-host' | 'jalv' | 'jack', string>>>;
+  readonly software: Readonly<Record<string, string | null>>;
+  /** The channel the packages came from (the current harness refuses a run without one). */
+  readonly channel?: { readonly name: string; readonly url?: string };
+  readonly window_s?: number;
+  readonly warmup_s?: number;
+  readonly composed_from?: readonly string[];
+  readonly harness?: { readonly commit: string; readonly dirty?: boolean };
+  /** Set by the loader from benchmarks/legacy-runs.json: measured with the superseded harness. */
+  readonly legacy?: boolean;
   /** The JACK server of every row: driver, device, real-time priority, periods per buffer. */
   readonly jack?: { readonly driver: string; readonly device?: string; readonly priority?: number; readonly periods?: number };
   readonly scenarios: readonly BenchScenario[];
@@ -121,7 +150,7 @@ export interface BenchRun {
   };
 }
 
-export const HOSTS: readonly HostId[] = ['H1', 'H2', 'H3', 'H4'];
+export const HOSTS: readonly HostId[] = ['H0', 'H1', 'H2', 'H3', 'H4', 'H5'];
 export const CLASSES: readonly MachineClass[] = ['rpi5', 'desk', 'ci'];
 
 /** Run ids are `<class>-<yyyymmdd>-<seq>`: newest is the later day, then the higher sequence. */
@@ -131,14 +160,25 @@ export function compareRunIds(a: string, b: string): number {
   return dayA.localeCompare(dayB) || Number(seqA) - Number(seqB);
 }
 
-/** The newest run of each machine class that has one. */
+/**
+ * The run each machine class shows: its newest run of the current harness; the newest legacy run only while the class
+ * has none (the page puts it under the legacy banner).
+ */
 export function latestPerClass(runs: readonly BenchRun[]): Map<MachineClass, BenchRun> {
   const out = new Map<MachineClass, BenchRun>();
   for (const run of runs) {
     const have = out.get(run.machine.class);
-    if (!have || compareRunIds(run.id, have.id) > 0) out.set(run.machine.class, run);
+    const better = !have || (have.legacy === true && run.legacy !== true)
+      || (Boolean(have.legacy) === Boolean(run.legacy) && compareRunIds(run.id, have.id) > 0);
+    if (better) out.set(run.machine.class, run);
   }
   return out;
+}
+
+/** The repeat count of a run as the method line says it: one number, or the lowest and highest when they differ. */
+export function repeatsOf(run: BenchRun): { readonly low: number; readonly high: number } {
+  const r = run.scenarios.filter((s) => s.status === 'ok').map((s) => s.repeats ?? 1);
+  return r.length ? { low: Math.min(...r), high: Math.max(...r) } : { low: 0, high: 0 };
 }
 
 /** A measured number as written, never rounded: 24 stays 24, 12.4 stays 12.4. */
@@ -166,7 +206,10 @@ export interface Variant {
 
 export const variantKey = (v: { readonly host: HostId; readonly mode?: Mode | '' }): string => `${v.host}|${v.mode ?? ''}`;
 
-const VARIANT_ORDER: readonly string[] = ['H2|chain-add', 'H2|pool-add', 'H2|chain', 'H1|shared-process', 'H3|shared-process', 'H2|individual', 'H2|', 'H1|', 'H3|', 'H4|'];
+const VARIANT_ORDER: readonly string[] = [
+  'H2|auto', 'H2|chain-add', 'H2|chain', 'H2|plan', 'H2|pool', 'H2|pool-add', 'H2|individual', 'H2|',
+  'H0|', 'H1|shared-process', 'H1|', 'H3|shared-process', 'H3|', 'H4|', 'H4|individual', 'H5|',
+];
 
 /** The columns of a family: every host and mode a row of it was measured in (or failed in), in a fixed order. */
 export function variants(run: BenchRun, id: string): Variant[] {
@@ -202,7 +245,7 @@ export function barScale(rows: readonly CompareRow[]): number {
   let top = 0;
   for (const r of rows) {
     for (const s of Object.values(r.cells)) {
-      const v = s.status === 'ok' ? (s.spread?.dsp_load_avg?.[1] ?? s.dsp_load_max ?? s.dsp_load_avg ?? 0) : 0;
+      const v = s.status === 'ok' && s.gate?.verdict !== 'unstable' ? (s.spread?.dsp_load_avg?.[1] ?? s.dsp_load_max ?? s.dsp_load_avg ?? 0) : 0;
       if (v > top) top = v;
     }
   }
@@ -219,7 +262,7 @@ export function spreadOf(s: BenchScenario | Instrument, key: string): readonly [
   return s.spread?.[key] ?? null;
 }
 
-export type Failure = 'failed' | 'xruns';
+export type Failure = 'failed' | 'xruns' | 'unstable';
 
 export interface Acceptance {
   readonly pass: boolean;
@@ -228,12 +271,15 @@ export interface Acceptance {
 
 /**
  * The acceptance a row must meet: it ran (a host that was asked and did not is a failure, a host
- * that cannot run the scenario is declared unsupported and is not) and not one repeat had an xrun.
- * The median alone would hide a repeat with 21 xruns behind a 0, so the highest repeat decides.
+ * that cannot run the scenario is declared unsupported and is not), not one repeat had an xrun,
+ * and the soundness gate did not call it unstable (an unstable row is no figure: its repeats,
+ * its twin or its machine state disagree). The median alone would hide a repeat with 21 xruns
+ * behind a 0, so the highest repeat decides.
  */
-export function acceptance(s: Pick<BenchScenario, 'status' | 'xruns' | 'spread'>): Acceptance {
+export function acceptance(s: Pick<BenchScenario, 'status' | 'xruns' | 'spread'> & { readonly gate?: BenchScenario['gate'] }): Acceptance {
   const reasons: Failure[] = [];
   if (s.status === 'failed') reasons.push('failed');
+  if (s.status === 'ok' && s.gate?.verdict === 'unstable') reasons.push('unstable');
   const worst = Math.max(s.xruns ?? 0, s.spread?.xruns?.[1] ?? 0);
   if (s.status === 'ok' && worst > 0) reasons.push('xruns');
   return { pass: reasons.length === 0, reasons };
@@ -276,14 +322,23 @@ export interface LowestHost {
   readonly mode?: Mode;
 }
 
-/** The hosts of the headline table, in order: plugin-hostd's chain and one-worker-per-plugin modes are apart. */
+/**
+ * The hosts of the headline table, in order. plugin-hostd's lines are its default (auto), the path Zynthian's engine
+ * uses (chain-add) and the shared pool; one worker per plugin, the heavy mode, stays in the family tables. The
+ * console's native strips (H0) and a Zynthian native engine (H5) are lines only in the families that measured them.
+ */
 export const LOWEST_HOSTS: readonly LowestHost[] = [
+  { key: 'H0', host: 'H0' },
   { key: 'H1', host: 'H1' },
-  { key: 'H2|chain', host: 'H2', mode: 'chain' },
-  { key: 'H2|individual', host: 'H2', mode: 'individual' },
+  { key: 'H2|auto', host: 'H2', mode: 'auto' },
+  { key: 'H2|chain-add', host: 'H2', mode: 'chain-add' },
+  { key: 'H2|pool', host: 'H2', mode: 'pool' },
   { key: 'H3', host: 'H3' },
   { key: 'H4', host: 'H4' },
+  { key: 'H5', host: 'H5' },
 ];
+/** Hosts whose line is left out of a family that did not measure them. */
+const ONLY_WHERE_MEASURED: ReadonlySet<HostId> = new Set(['H0', 'H5']);
 
 export type LowestCell =
   | { readonly kind: 'clean'; readonly frames: number; readonly ms: number; readonly vsModHost: number | null; readonly vsJalv: number | null }
@@ -347,7 +402,7 @@ export function lowestBuffers(run: BenchRun): LowestGroup[] {
       };
       const mod = framesOf('H3');
       const jalv = framesOf('H4');
-      const lines = base.map(({ host, cell }): LowestLine => cell.kind === 'clean'
+      const lines = base.filter(({ host, cell }) => !(cell.kind === 'absent' && ONLY_WHERE_MEASURED.has(host.host))).map(({ host, cell }): LowestLine => cell.kind === 'clean'
         ? { host, cell: { ...cell, vsModHost: mod === null ? null : mod / cell.frames, vsJalv: jalv === null ? null : jalv / cell.frames } }
         : { host, cell });
       if (lines.every((l) => l.cell.kind === 'absent')) continue;
@@ -355,4 +410,73 @@ export function lowestBuffers(run: BenchRun): LowestGroup[] {
     }
   }
   return groups;
+}
+
+/** One line of the strips section: N strips at one rate and frames, the console's native walk against plugin-hostd. */
+export interface StripLine {
+  readonly instances: number;
+  readonly rate: number;
+  readonly frames: number;
+  readonly native: BenchScenario | null;
+  readonly hosted: readonly BenchScenario[];
+}
+
+/** N of a strips row: its `instances`, else the number in its id (strip16, strip96). */
+const instancesOf = (s: BenchScenario): number | null => s.instances ?? (/^strip(\d+)$/.exec(s.id) ? Number(/^strip(\d+)$/.exec(s.id)![1]) : null);
+
+/** The strips family: per N, rate and frames, the H0 row and every plugin-hostd placement (stress none), in mode order. */
+export function stripLines(run: BenchRun): StripLine[] {
+  const lines = new Map<string, { instances: number; rate: number; frames: number; native: BenchScenario | null; hosted: BenchScenario[] }>();
+  for (const s of run.scenarios) {
+    const n = /^strip\d+$/.test(s.id) ? instancesOf(s) : null;
+    if (n === null || (s.stress ?? 'none') !== 'none' || (s.host !== 'H0' && s.host !== 'H2')) continue;
+    const key = `${n}|${s.rate}|${s.frames}`;
+    const line = lines.get(key) ?? { instances: n, rate: s.rate, frames: s.frames, native: null, hosted: [] };
+    if (s.host === 'H0') line.native ??= s;
+    else line.hosted.push(s);
+    lines.set(key, line);
+  }
+  const rank = (s: BenchScenario) => { const i = VARIANT_ORDER.indexOf(variantKey(s)); return i < 0 ? VARIANT_ORDER.length : i; };
+  return [...lines.values()]
+    .map((l) => ({ ...l, hosted: [...l.hosted].sort((a, b) => rank(a) - rank(b)) }))
+    .sort((a, b) => a.instances - b.instances || a.rate - b.rate || a.frames - b.frames);
+}
+
+/** PSS per worker of a plugin-hostd row: its workers' PSS over its worker processes (every process but the daemon). */
+export function pssPerWorker(s: BenchScenario): number | null {
+  const workers = s.pss_split?.workers;
+  if (workers == null || s.processes == null || s.processes < 2) return null;
+  return Math.round((workers / (s.processes - 1)) * 10) / 10;
+}
+
+/** A cell of the before/after table: the same H2 cell measured before the change and in the published run. */
+export interface BeforeAfterLine {
+  readonly id: string;
+  readonly mode: 'chain' | 'pool';
+  readonly rate: number;
+  readonly frames: number;
+  readonly before: BenchScenario | null;
+  readonly after: BenchScenario | null;
+}
+
+/**
+ * plugin-hostd#377 before and after: every H2 chain and pool cell (stress none) of the published run and of the
+ * before document of the same machine class, paired by scenario, mode, rate and frames. A cell measured on one side
+ * only is kept, with null on the other.
+ */
+export function beforeAfter(run: BenchRun, before: BenchRun): BeforeAfterLine[] {
+  const lines = new Map<string, { id: string; mode: 'chain' | 'pool'; rate: number; frames: number; before: BenchScenario | null; after: BenchScenario | null }>();
+  const take = (r: BenchRun, side: 'before' | 'after') => {
+    for (const s of r.scenarios) {
+      if (s.host !== 'H2' || (s.mode !== 'chain' && s.mode !== 'pool') || (s.stress ?? 'none') !== 'none') continue;
+      const key = `${s.id}|${s.mode}|${s.rate}|${s.frames}`;
+      const line = lines.get(key) ?? { id: s.id, mode: s.mode, rate: s.rate, frames: s.frames, before: null, after: null };
+      line[side] ??= s;
+      lines.set(key, line);
+    }
+  };
+  if (before.machine.class !== run.machine.class) return [];
+  take(before, 'before');
+  take(run, 'after');
+  return [...lines.values()].sort((a, b) => a.id.localeCompare(b.id) || a.mode.localeCompare(b.mode) || a.rate - b.rate || a.frames - b.frames);
 }

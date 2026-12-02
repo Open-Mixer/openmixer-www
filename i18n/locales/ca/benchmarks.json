@@ -12,18 +12,23 @@
       "readme": "Llegiu el README."
     },
     "hosts": {
+      "H0": "les tires natives de la consola",
       "H1": "omx-clap-host, un sol procés",
       "H2": "plugin-hostd",
       "H3": "mod-host",
-      "H4": "jalv"
+      "H4": "jalv",
+      "H5": "el motor natiu de Zynthian"
     },
     "hostMeaning": {
+      "H0": "El motor de la mateixa consola executant les mateixes etapes de tira, el mateix nombre de tires, al mateix amfitrió: la referència amb què es mesura omx-strip dins de plugin-hostd.",
       "H1": "L'amfitrió CLAP governat directament pel protocol de mod-host al seu propi port. Tots els plugins comparteixen el seu únic procés.",
       "H2": "El dimoni de plugins amb omx-clap-host com a treballador. Els plugins s'executen en treballadors aïllats i una cadena és un sol treballador.",
       "H3": "mod-host, l'amfitrió que hi ha darrere de MOD-UI i de les cadenes d'efectes de Zynthian. Només plugins LV2; la versió és al peu.",
-      "H4": "Un procés jalv per plugin, tal com s'executaven els plugins en una Zynthian abans."
+      "H4": "Un procés jalv per plugin, tal com s'executaven els plugins en una Zynthian abans.",
+      "H5": "Un motor de Zynthian que no és cap plugin, engegat tal com l'engega Zynthian, com a client de JACK propi."
     },
     "variant": {
+      "H2_auto": "plugin-hostd, ubicat pel dimoni (el seu valor per defecte)",
       "H2_chain-add": "plugin-hostd, afegits en una sola cadena",
       "H2_pool-add": "plugin-hostd, tots els plugins afegits a un sol treballador",
       "H2_chain": "plugin-hostd, cadena muntada després d'afegir",
@@ -36,7 +41,9 @@
       "H3_shared-process": "mod-host",
       "H3_default": "mod-host",
       "H4_default": "jalv",
-      "H4_individual": "jalv, un procés per plugin"
+      "H4_individual": "jalv, un procés per plugin",
+      "H0_default": "tires natives (consola)",
+      "H5_default": "motor natiu (Zynthian)"
     },
     "classes": {
       "rpi5": "Pi 5 (Zynthian)",
@@ -71,9 +78,8 @@
     },
     "method": {
       "title": "Com s'ha mesurat",
-      "text": "{machine}, governador {governor}, un servidor JACK privat amb el controlador dummy a {rate}, {frames} mostres de buffer. Cada xifra és la mediana de {repeats} repeticions, amb la repetició més baixa i la més alta al costat. No s'arrodoneix res; una xifra es mostra tal com la va escriure el banc de proves.",
-      "versions": "Les files marcades amb omx-clap-core van córrer amb la versió que diu la fila. Les files d'omx-clap-host van córrer amb omx-clap-core 0.26.3 i les de plugin-hostd amb la 0.26.4, perquè amb la 0.26.3 les cadenes de plugin-hostd no es formaven (vegeu les files que no han passat).",
-      "card": "{machine}, governador {governor}, JACK amb el controlador {driver} de la interfície d'àudio {device}, prioritat de temps real {priority}, {periods} períodes per buffer, a {rates}; cada fila diu la seva freqüència i les seves mostres. Cada xifra és la mediana de {repeats} repeticions, amb la repetició més baixa i la més alta al costat. No s'arrodoneix res; una xifra es mostra tal com la va escriure el banc de proves. Tot es mesura digitalment, al servidor JACK i als seus ports."
+      "card": "{machine}, governador {governor}, JACK amb el controlador {driver} de {device}, prioritat de temps real {priority}, {periods} períodes per buffer, a {rates}; cada fila diu la seva freqüència i les seves mostres. Cada xifra és la mediana de {repeats} repeticions de {window} s, després de {warmup} s d'escalfament, amb la repetició més baixa i la més alta al costat; els paquets provenen del canal {channel}. No s'arrodoneix res; cada xifra es mostra tal com l'ha escrita el banc de proves. Tot es mesura digitalment, al servidor JACK i als seus ports.",
+      "noChannel": "(no consta)"
     },
     "scenario": {
       "cvp24": "24 plugins, versions CLAP (Calf en LV2; mod-host executa les versions LV2)",
@@ -94,7 +100,9 @@
     "acceptance": {
       "fail": "No passa l'acceptació",
       "failed": "l'amfitrió no va executar l'escenari",
-      "xruns": "un xrun en almenys una repetició"
+      "xruns": "un xrun en almenys una repetició",
+      "unstable": "la comprovació de solidesa la va declarar inestable",
+      "unstableCell": "Inestable"
     },
     "family": {
       "eyebrow": "Escenari",
@@ -105,7 +113,9 @@
       "xruns": "xruns",
       "range": "de {low} a {high}",
       "notMeasured": "No mesurat en aquesta execució",
-      "unit": "Càrrega de DSP en percentatge del cicle d'àudio, tal com la informa el servidor JACK. PSS en MB. L'acceptació és 0 xruns en totes les repeticions."
+      "unit": "Càrrega de DSP en percentatge del cicle d'àudio, tal com la dona el servidor JACK. PSS en MB. Final de cicle en microsegons respecte al termini del període. L'acceptació és 0 xruns a cada repetició i una fila que la comprovació de solidesa no ha declarat inestable; una fila inestable no mostra cap xifra.",
+      "cycle": "final de cicle p99 {p99} µs, {misses} errors de termini per hora",
+      "scenarioName": "Escenari"
     },
     "failing": {
       "eyebrow": "Acceptació",
@@ -113,12 +123,7 @@
       "lede": "Cada fila de les execucions d'aquest dia que no es va executar o va tenir un xrun en una repetició. També són resultats; no se n'ha deixat cap fora.",
       "none": "Cap fila d'aquesta execució no ha fallat.",
       "row": "{run}, {title}, {variant}, {where}",
-      "xrunsOf": "xruns: mediana {median}, repeticions de {low} a {high}",
-      "cause": "Amb omx-clap-core 0.26.3 cap de les cadenes de plugin-hostd es va formar: Calf i els plugins DPF activen el bit de flush-to-zero del registre FPCR en obrir la seva biblioteca; la guarda de registres el va prendre per seu i va moure cada plugin així a un treballador propi. La 0.26.4 registra aquest canvi i ja no aïlla el plugin per això.",
-      "cost": "Un treballador per plugin és el mode pesat: 24 processos i 24 clients de JACK en quatre nuclis. No és el mode per defecte.",
-      "why": {
-        "rpi5_20261105_1": "Dues files van fallar perquè el servidor JACK no va respondre en 10 s durant una repetició, totes dues a 96 kHz: mod-host amb 16 plugins a 256 mostres i jalv amb 8 a 128. Cap amfitrió no va refusar cap plugin. A 96 kHz tornen els xruns on a 48 kHz no n'hi havia, menys a la cadena de plugin-hostd; amb la càrrega afegida totes les formes en tenen, la cadena i jalv menys que les altres."
-      }
+      "xrunsOf": "xruns: mediana {median}, repeticions de {low} a {high}"
     },
     "stress": {
       "eyebrow": "Estrès",
@@ -175,8 +180,27 @@
       "mod-host": "mod-host",
       "omx-clap-lv2": "Adaptador LV2"
     },
-    "footer": "Execució {id}, {date}, a {machine}. Programari: {software}.",
+    "footer": "Execució {id}, {date}, a {machine}. Canal {channel}. Programari: {software}.",
     "sources": "Xifres llegides d'aquests registres del repositori plugin-hostd: {sources}.",
-    "data": "Els fitxers d'execució i el seu format."
+    "data": "Els fitxers d'execució i el seu format.",
+    "legacy": "L'execució {id} es va mesurar amb el banc de proves substituït: sense canal registrat, paquets compilats a mà, nombres de repeticions barrejats, files sense comprovació. Les seves xifres es conserven tal com es van escriure i no són cap resultat del mètode actual.",
+    "strips": {
+      "eyebrow": "Tires",
+      "title": "omx-strip dins de plugin-hostd contra les tires natives",
+      "lede": "Les mateixes N tires (porta, EQ8, compressor, passa-alts i passa-baixos actius) al motor de la mateixa consola i com a instàncies d'omx-strip dins de plugin-hostd, en cada ubicació, al mateix amfitrió.",
+      "n": "Tires",
+      "perLane": "{us} µs per tira",
+      "unit": "Càrrega de DSP en percentatge del cicle d'àudio i després PSS en MB: per treballador a plugin-hostd, del motor a les tires natives."
+    },
+    "before": {
+      "eyebrow": "Abans i després",
+      "title": "plugin-hostd#377: cadenes i pools abans i després",
+      "lede": "Les mateixes cel·les de cadena i de pool mesurades abans del canvi a l'execució {before} i després a l'execució {after}.",
+      "mode": "Ubicació",
+      "before": "Abans",
+      "after": "Després",
+      "cell": "{dsp} %, {pss} MB",
+      "unit": "Càrrega de DSP en percentatge del cicle d'àudio i després PSS per treballador en MB."
+    }
   }
 }

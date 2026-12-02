@@ -58,27 +58,33 @@ const failing = computed(() => {
   const r = run.value;
   return r ? failingRows(sameDayRuns(all, r)) : [];
 });
-/** What the run's own failing rows mean, when the page has words for that run. */
-const failingWhy = computed(() => {
-  const key = `benchmarks.failing.why.${(run.value?.id ?? '').replace(/-/g, '_')}`;
-  return run.value && te(key) ? t(key) : '';
-});
 const stress = computed(() => (run.value ? stressRows(run.value) : []));
 /** The first clause of a failure note: the rest is the process listing the harness kept. */
 const shortNote = (n?: string) => (n ?? '').split(';')[0] ?? '';
 
+/** The method, read from the run: machine, driver, rates, repeats, window, warm-up and channel. Nothing typed per run. */
 const method = computed(() => {
   const r = run.value;
-  const s = r?.scenarios.find((x) => x.status === 'ok');
-  if (!r || !s) return null;
-  const repeats = Math.max(...r.scenarios.map((x) => x.repeats ?? 1));
-  if (r.jack) {
-    const rates = [...new Set(r.scenarios.map((x) => x.rate))].sort((a, b) => a - b).map(khz).join(', ');
-    return t('benchmarks.method.card', { machine: r.machine.model, governor: r.machine.governor ?? '—', driver: r.jack.driver, device: r.jack.device ?? '—', priority: r.jack.priority ?? '—', periods: r.jack.periods ?? '—', rates, repeats });
-  }
-  return t('benchmarks.method.text', { machine: r.machine.model, governor: r.machine.governor ?? '—', rate: khz(s.rate), frames: s.frames, repeats });
+  if (!r || !r.scenarios.some((x) => x.status === 'ok')) return null;
+  const { low, high } = repeatsOf(r);
+  const rates = [...new Set(r.scenarios.map((x) => x.rate))].sort((a, b) => a - b).map(khz).join(', ');
+  return t('benchmarks.method.card', {
+    machine: r.machine.model, governor: r.machine.governor ?? '—', driver: r.jack?.driver ?? '—', device: r.jack?.device ?? '—',
+    priority: r.jack?.priority ?? '—', periods: r.jack?.periods ?? '—', rates,
+    repeats: low === high ? String(high) : t('benchmarks.family.range', { low, high }),
+    window: r.window_s ?? '—', warmup: r.warmup_s ?? '—', channel: r.channel?.name ?? t('benchmarks.method.noChannel'),
+  });
 });
-const mixedVersions = computed(() => new Set((run.value?.scenarios ?? []).map((s) => s.software?.['omx-clap-core']).filter(Boolean)).size > 1);
+const strips = computed(() => (run.value ? stripLines(run.value) : []));
+const before = computed(() => (run.value ? benchBefore(run.value.machine.class) : null));
+const beforeLines = computed(() => (run.value && before.value ? beforeAfter(run.value, before.value) : []));
+/** One figure of a before/after cell: DSP and PSS per worker, or what the row was instead. */
+const baCell = (s: BenchScenario | null) => {
+  if (!s) return t('benchmarks.family.notMeasured');
+  if (s.status !== 'ok') return t(`benchmarks.status.${s.status}`);
+  if (s.gate?.verdict === 'unstable') return t('benchmarks.acceptance.unstableCell');
+  return t('benchmarks.before.cell', { dsp: show(s.dsp_load_avg), pss: show(pssPerWorker(s) ?? s.pss_mb_total) });
+};
 
 interface Pivot<R> { readonly key: string; readonly label: string; readonly cells: Map<string, R> }
 /** Rows of add times as a table: one line per set (or plugin count), one column per host and mode. */
@@ -119,7 +125,7 @@ const hostName = (h: Instrument['host']) => (h === 'standalone' ? t('benchmarks.
 const machineLine = (r: BenchRun) => t('benchmarks.machine', { model: r.machine.model, os: r.machine.os });
 /** The run's date, from its id (<class>-<yyyymmdd>-<n>): data for the footer, never body text. */
 const runDate = (r: BenchRun) => { const m = /-(\d{4})(\d{2})(\d{2})-/.exec(r.id); return m ? `${m[1]}-${m[2]}-${m[3]}` : ''; };
-const softwareLine = (r: BenchRun) => Object.entries(r.software).map(([k, v]) => `${k} ${v}`).join(', ');
+const softwareLine = (r: BenchRun) => Object.entries(r.software).filter(([, v]) => v != null).map(([k, v]) => `${k} ${v}`).join(', ');
 const harnessUrl = 'https://github.com/Open-Mixer/plugin-hostd/blob/main/README.md';
 const dataUrl = 'https://github.com/Open-Mixer/openmixer-www/tree/main/benchmarks';
 
@@ -154,6 +160,11 @@ useSeoMeta({
     </section>
 
     <template v-else>
+      <section v-if="run.legacy" class="border-b border-edge bg-surface">
+        <div class="mx-auto max-w-6xl px-6 py-6">
+          <p class="max-w-3xl text-sm font-medium leading-relaxed text-warn">{{ t('benchmarks.legacy', { id: run.id }) }}</p>
+        </div>
+      </section>
       <section v-if="lowestGroups.length" class="border-b border-edge">
         <div class="mx-auto max-w-6xl px-6 py-16">
           <SectionHead :eyebrow="t('benchmarks.lowest.eyebrow')" :title="t('benchmarks.lowest.title')">
@@ -195,7 +206,6 @@ useSeoMeta({
         <div class="mx-auto max-w-6xl px-6 py-10">
           <h2 class="font-display text-lg font-semibold text-ink">{{ t('benchmarks.method.title') }}</h2>
           <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-dim">{{ method }}</p>
-          <p v-if="mixedVersions" class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-dim">{{ t('benchmarks.method.versions') }}</p>
         </div>
       </section>
 
@@ -219,6 +229,10 @@ useSeoMeta({
                     <template v-if="!row.cells[variantKey(c)]">
                       <span class="text-ink-faint">{{ t('benchmarks.family.notMeasured') }}</span>
                     </template>
+                    <template v-else-if="row.cells[variantKey(c)]!.status === 'ok' && row.cells[variantKey(c)]!.gate?.verdict === 'unstable'">
+                      <span class="font-medium text-warn">{{ t('benchmarks.acceptance.unstableCell') }}</span>
+                      <span class="block text-xs text-ink-faint">{{ row.cells[variantKey(c)]!.gate!.reasons.join('; ') }}</span>
+                    </template>
                     <template v-else-if="row.cells[variantKey(c)]!.status === 'ok'">
                       <p class="text-ink">
                         <span class="font-medium">{{ show(row.cells[variantKey(c)]!.dsp_load_avg) }} %</span>
@@ -230,6 +244,9 @@ useSeoMeta({
                       <p v-if="row.cells[variantKey(c)]!.pss_mb_total != null" class="mt-1.5 text-xs text-ink-dim">
                         {{ t('benchmarks.family.pss') }} {{ show(row.cells[variantKey(c)]!.pss_mb_total) }} MB
                         <span v-if="spreadOf(row.cells[variantKey(c)]!, 'pss_mb_total')" class="text-ink-faint">{{ range(spreadOf(row.cells[variantKey(c)]!, 'pss_mb_total')) }}</span>
+                      </p>
+                      <p v-if="row.cells[variantKey(c)]!.cycle_end_p99 != null" class="text-xs text-ink-dim">
+                        {{ t('benchmarks.family.cycle', { p99: show(row.cells[variantKey(c)]!.cycle_end_p99), misses: show(row.cells[variantKey(c)]!.misses_per_hour) }) }}
                       </p>
                       <p class="text-xs text-ink-dim">
                         {{ show(row.cells[variantKey(c)]!.xruns) }} {{ t('benchmarks.family.xruns') }}
@@ -254,6 +271,72 @@ useSeoMeta({
         </div>
       </section>
 
+      <section v-if="strips.length" class="border-b border-edge">
+        <div class="mx-auto max-w-6xl px-6 py-16">
+          <SectionHead :eyebrow="t('benchmarks.strips.eyebrow')" :title="t('benchmarks.strips.title')">
+            <p class="mt-3 max-w-3xl text-sm leading-relaxed text-ink-dim">{{ t('benchmarks.strips.lede') }}</p>
+          </SectionHead>
+          <div class="overflow-x-auto rounded border border-edge">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-surface font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-normal">{{ t('benchmarks.strips.n') }}</th>
+                  <th scope="col" class="px-4 py-3 font-normal">{{ t('benchmarks.family.scenario') }}</th>
+                  <th scope="col" class="px-4 py-3 font-normal">{{ variantLabel('H0', '') }}</th>
+                  <th scope="col" class="px-4 py-3 font-normal">{{ t('benchmarks.hosts.H2') }}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-edge">
+                <tr v-for="l in strips" :key="`${l.instances}-${l.rate}-${l.frames}`" class="align-top">
+                  <th scope="row" class="px-4 py-3 font-normal text-ink">{{ l.instances }}</th>
+                  <td class="px-4 py-3 text-ink-dim">{{ where(l.rate, l.frames) }}</td>
+                  <td class="px-4 py-3 text-ink-dim">
+                    <template v-if="l.native">{{ baCell(l.native) }}<small v-if="l.native.us_per_lane != null" class="block text-xs text-ink-faint">{{ t('benchmarks.strips.perLane', { us: show(l.native.us_per_lane) }) }}</small></template>
+                    <template v-else>{{ t('benchmarks.family.notMeasured') }}</template>
+                  </td>
+                  <td class="px-4 py-3 text-ink-dim">
+                    <span v-for="h in l.hosted" :key="variantKey(h)" class="block">{{ variantLabel(h.host, h.mode) }}: {{ baCell(h) }}</span>
+                    <template v-if="!l.hosted.length">{{ t('benchmarks.family.notMeasured') }}</template>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 font-mono text-xs text-ink-faint">{{ t('benchmarks.strips.unit') }}</p>
+        </div>
+      </section>
+
+      <section v-if="beforeLines.length" class="border-b border-edge">
+        <div class="mx-auto max-w-6xl px-6 py-16">
+          <SectionHead :eyebrow="t('benchmarks.before.eyebrow')" :title="t('benchmarks.before.title')">
+            <p class="mt-3 max-w-3xl text-sm leading-relaxed text-ink-dim">{{ t('benchmarks.before.lede', { before: before!.id, after: run.id }) }}</p>
+          </SectionHead>
+          <div class="overflow-x-auto rounded border border-edge">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-surface font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-normal">{{ t('benchmarks.family.scenarioName') }}</th>
+                  <th scope="col" class="px-4 py-3 font-normal">{{ t('benchmarks.family.scenario') }}</th>
+                  <th scope="col" class="px-4 py-3 font-normal">{{ t('benchmarks.before.mode') }}</th>
+                  <th scope="col" class="px-4 py-3 font-normal">{{ t('benchmarks.before.before') }}</th>
+                  <th scope="col" class="px-4 py-3 font-normal">{{ t('benchmarks.before.after') }}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-edge">
+                <tr v-for="l in beforeLines" :key="`${l.id}-${l.mode}-${l.rate}-${l.frames}`">
+                  <th scope="row" class="px-4 py-3 font-normal text-ink">{{ familyTitle({ id: l.id, title: (l.after ?? l.before)!.title }) }}</th>
+                  <td class="px-4 py-3 text-ink-dim">{{ where(l.rate, l.frames) }}</td>
+                  <td class="px-4 py-3 text-ink-dim">{{ variantLabel('H2', l.mode) }}</td>
+                  <td class="px-4 py-3 text-ink-dim">{{ baCell(l.before) }}</td>
+                  <td class="px-4 py-3 text-ink">{{ baCell(l.after) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 font-mono text-xs text-ink-faint">{{ t('benchmarks.before.unit') }}</p>
+        </div>
+      </section>
+
       <section class="border-b border-edge">
         <div class="mx-auto max-w-6xl px-6 py-16">
           <SectionHead :eyebrow="t('benchmarks.failing.eyebrow')" :title="t('benchmarks.failing.title')">
@@ -267,16 +350,12 @@ useSeoMeta({
                 <template v-if="f.reasons.includes('xruns')">
                   {{ t('benchmarks.failing.xrunsOf', { median: show(f.scenario.xruns), low: show(spreadOf(f.scenario, 'xruns')?.[0]), high: show(spreadOf(f.scenario, 'xruns')?.[1]) }) }}
                 </template>
+                <template v-else-if="f.reasons.includes('unstable')">{{ (f.scenario.gate?.reasons ?? []).join('; ') }}</template>
                 <template v-else>{{ shortNote(f.scenario.note) }}</template>
               </span>
             </li>
           </ul>
           <p v-else class="text-sm text-ink-dim">{{ t('benchmarks.failing.none') }}</p>
-          <p v-if="failing.length && failingWhy" class="mt-6 max-w-3xl text-sm leading-relaxed text-ink-dim">{{ failingWhy }}</p>
-          <template v-else-if="failing.length && run.id === 'rpi5-20261102-2'">
-            <p class="mt-6 max-w-3xl text-sm leading-relaxed text-ink-dim">{{ t('benchmarks.failing.cause') }}</p>
-            <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-dim">{{ t('benchmarks.failing.cost') }}</p>
-          </template>
         </div>
       </section>
 
@@ -429,7 +508,7 @@ useSeoMeta({
       <section>
         <div class="mx-auto max-w-6xl px-6 py-10">
           <p class="font-mono text-xs leading-relaxed text-ink-faint">
-            {{ t('benchmarks.footer', { id: run.id, date: runDate(run), machine: machineLine(run), software: softwareLine(run) }) }}
+            {{ t('benchmarks.footer', { id: run.id, date: runDate(run), machine: machineLine(run), software: softwareLine(run), channel: run.channel?.name ?? t('benchmarks.method.noChannel') }) }}
             <template v-if="run.sources">{{ t('benchmarks.sources', { sources: run.sources.join('; ') }) }}</template>
             <a :href="dataUrl" class="text-accent hover:underline">{{ t('benchmarks.data') }}</a>
           </p>

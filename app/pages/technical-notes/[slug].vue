@@ -11,7 +11,7 @@ const { t, locale } = useI18n();
 const sitePath = useSitePath();
 const slug = String(route.params.slug);
 
-type Note = { title: string; summary: string; measured: string; toc: { id: string; title: string }[]; html: string };
+type Note = { title: string; summary: string; measured: string; superseded?: string; toc: { id: string; title: string }[]; html: string };
 const files = import.meta.glob<{ default: Record<string, Note> }>('../../data/notes/*.json');
 const file = files[`../../data/notes/${slug}.json`];
 if (!file) throw createError({ statusCode: 404, statusMessage: `no note ${slug}`, fatal: true });
@@ -22,6 +22,11 @@ const note = computed(() => data.value as Note);
  * the odd ones the name of the drawing GroupingFigure puts there. A note without figures is one part.
  */
 const parts = computed(() => note.value.html.split(/<div data-figure="([a-z-]+)"><\/div>\n?/));
+/**
+ * A note whose front matter says `superseded: benchmarks` gives way to the benchmarks page: the banner names the
+ * newest run of the Pi 5 there, read from benchmarks/runs/ at build, never typed.
+ */
+const supersedingRun = computed(() => (note.value.superseded === 'benchmarks' ? benchLatest().get('rpi5')?.id ?? '' : ''));
 
 useSeoMeta({
   title: () => `${note.value.title} | OpenMixer`,
@@ -36,6 +41,10 @@ useSeoMeta({
       <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 lg:grid-cols-[1fr_16rem]">
         <!-- the note's own text, rendered from this repository's markdown -->
         <div class="min-w-0">
+          <p v-if="supersedingRun" class="mb-8 rounded border border-edge bg-surface px-4 py-3 text-sm font-medium text-warn">
+            {{ t('notes.page.superseded', { id: supersedingRun }) }}
+            <NuxtLink :to="sitePath('/benchmarks')" class="text-accent hover:underline">{{ t('notes.page.benchmarks') }}</NuxtLink>
+          </p>
           <article>
             <template v-for="(part, i) in parts" :key="i">
               <div v-if="i % 2 === 0" class="doc-body" v-html="part" />

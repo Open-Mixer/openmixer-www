@@ -3,6 +3,7 @@ title: "plugin-hostd en una Raspberry Pi 5: què s'ha mesurat i com"
 summary: En una Raspberry Pi 5 amb Zynthian i una interfície d'àudio, una cadena de plugin-hostd té la càrrega DSP més baixa dels quatre amfitrions mesurats (els altres són omx-clap-host, mod-host i jalv), a 48 i a 96 kHz; a més, fa servir més o menys la meitat de memòria que mod-host. Aquesta nota en dona l'aparell, el mètode i totes les taules.
 measured: Raspberry Pi 5 (4 GB) amb ZynthianOS Vangelis i una RME Babyface Pro, 5 de novembre del 2026; plugin-hostd 0.18.0 (protocol 0.3.0), omx-clap-host 0.29.0, omx-plugins 0.18.0, mod-host 0.10.9, jalv 1.6.9. Execucions anteriors, 2 de novembre del 2026; plugin-hostd 0.15.9, omx-clap-core 0.26.4, plugin-qualify 0.18.5, omx-plugins 0.17.0, el mod-host de sèrie de Zynthian.
 topic: zynthian
+superseded: benchmarks
 order: 80
 ---
 
