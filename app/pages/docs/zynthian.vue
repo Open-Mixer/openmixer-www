@@ -79,7 +79,7 @@ const RTA_MODES = ['post', 'pre', 'both', 'delta'] as const;
 const EXAMPLES = ['rack', 'forge', 'stomp', 'strip'] as const;
 
 /** The pull requests prepared for Zynthian, in the order they are to be proposed (one at a time). */
-const SERIES = ['sys2', 'ui1', 'ui2', 'ui3', 'ui4', 'ui5', 'sys3', 'ui6', 'ui7', 'ui8', 'ui10', 'ui12'] as const;
+const SERIES = ['pwdocs', 'sys4', 'sys5', 'ui15', 'ui16', 'sys2', 'ui1a', 'ui1b', 'ui1c', 'ui1d', 'ui1e', 'ui2', 'ui3', 'ui4', 'ui5a', 'ui5b', 'ui5c', 'ui5d', 'sys3', 'ui6', 'ui7', 'ui10', 'ui12', 'ui17', 'instruments', 'midi2'] as const;
 /** The panel additions those pull requests carry. */
 const PANEL_ADDITIONS = ['skin', 'tk', 'meters', 'touch', 'rta', 'layouts', 'bars', 'declared', 'pages'] as const;
 /** The instrument proof (zynthian-proposal chapter 15): the keys of each list, and the load table's rows at 48 kHz, 256 frames, on the card. */
@@ -428,9 +428,29 @@ useSeoMeta({
       </div>
     </section>
 
-    <section id="instruments" class="border-b border-edge">
+    <section id="midi" class="border-b border-edge">
       <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="09" :title="t('docsZynthian.instruments.title')" />
+        <SectionHead eyebrow="09" :title="t('docsZynthian.midi.title')" />
+        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
+          <p>{{ t('docsZynthian.midi.intro') }}</p>
+          <h3 id="midi-mpe" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.midi.mpe.title') }}</h3>
+          <p>{{ t('docsZynthian.midi.mpe.p1') }}</p>
+          <p>{{ t('docsZynthian.midi.mpe.p2') }}</p>
+          <p>{{ t('docsZynthian.midi.mpe.p3') }}</p>
+          <h3 id="midi-2" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.midi.midi2.title') }}</h3>
+          <p>{{ t('docsZynthian.midi.midi2.p1') }}</p>
+          <p>{{ t('docsZynthian.midi.midi2.p2') }}</p>
+          <p>{{ t('docsZynthian.midi.midi2.p3') }}</p>
+          <h3 id="midi-instruments" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.midi.instruments.title') }}</h3>
+          <p>{{ t('docsZynthian.midi.instruments.p1') }}</p>
+          <p>{{ t('docsZynthian.midi.instruments.p2') }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="instruments" class="border-b border-edge bg-surface/40">
+      <div class="mx-auto max-w-4xl px-6 py-16">
+        <SectionHead eyebrow="10" :title="t('docsZynthian.instruments.title')" />
         <div class="space-y-4 text-base leading-relaxed text-ink-dim">
           <p>{{ t('docsZynthian.instruments.p1') }}</p>
           <p>{{ t('docsZynthian.instruments.p2') }}</p>
@@ -555,7 +575,7 @@ useSeoMeta({
 
     <section class="border-b border-edge">
       <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="10" :title="t('docsZynthian.figures.title')" />
+        <SectionHead eyebrow="11" :title="t('docsZynthian.figures.title')" />
         <p class="mb-4 text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.figures.intro') }}</p>
         <ul class="list-disc space-y-3 pl-6 text-base leading-relaxed text-ink-dim">
           <li v-for="f in figures" :key="f.text">
@@ -573,7 +593,7 @@ useSeoMeta({
 
     <section id="status" class="border-b border-edge bg-surface/40">
       <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="11" :title="t('docsZynthian.status.title')" />
+        <SectionHead eyebrow="12" :title="t('docsZynthian.status.title')" />
         <div class="space-y-6 text-base leading-relaxed text-ink-dim">
           <p>{{ t('docsZynthian.status.intro') }}</p>
           <ul class="list-disc space-y-2 pl-6">
@@ -585,7 +605,7 @@ useSeoMeta({
 
     <section class="border-b border-edge">
       <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="12" :title="t('docsZynthian.series.title')" />
+        <SectionHead eyebrow="13" :title="t('docsZynthian.series.title')" />
         <div class="space-y-4 text-base leading-relaxed text-ink-dim">
           <p>{{ t('docsZynthian.series.forks') }}</p>
           <p>{{ t('docsZynthian.series.upstream') }}</p>
@@ -608,7 +628,7 @@ useSeoMeta({
 
     <section id="in-detail" class="border-b border-edge bg-surface/40">
       <div class="mx-auto max-w-6xl px-6 py-16">
-        <SectionHead eyebrow="13" :title="t('docsZynthian.read.detail')" />
+        <SectionHead eyebrow="14" :title="t('docsZynthian.read.detail')" />
         <p class="mb-8 max-w-3xl text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.read.detailIntro') }}</p>
         <FeatureCards surface="zynthian" full explained-on="/docs/zynthian" />
       </div>
@@ -616,7 +636,7 @@ useSeoMeta({
 
     <section id="read-more" class="border-b border-edge">
       <div class="mx-auto max-w-6xl px-6 py-16">
-        <SectionHead eyebrow="13" :title="t('docsZynthian.read.title')" />
+        <SectionHead eyebrow="15" :title="t('docsZynthian.read.title')" />
         <p class="mb-8 max-w-3xl text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.read.intro') }}</p>
         <FeatureCards surface="zynthian" group="released" />
       </div>
@@ -624,7 +644,7 @@ useSeoMeta({
 
     <section id="coming-next">
       <div class="mx-auto max-w-6xl px-6 py-16">
-        <SectionHead eyebrow="14" :title="t('docsZynthian.read.coming')" />
+        <SectionHead eyebrow="16" :title="t('docsZynthian.read.coming')" />
         <p class="mb-8 max-w-3xl text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.read.comingIntro') }}</p>
         <FeatureCards surface="zynthian" group="coming" />
       </div>
