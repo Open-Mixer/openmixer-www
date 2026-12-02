@@ -152,10 +152,6 @@
         "alt": "La pàgina de controls de MDA Piano a Zynthian: la llista de pàgines a l'esquerra i quatre potenciòmetres a la dreta",
         "caption": "Les pàgines de controls de MDA Piano, a partir de les seccions del mateix plugin"
       },
-      "chain": {
-        "alt": "Una cadena de Zynthian: entrada MIDI, MDA Piano, omx eq8, omx comp i la tira del mesclador",
-        "caption": "Una cadena amb un instrument, un equalitzador i un compressor, cadascun un plugin propi"
-      },
       "language": {
         "alt": "Un missatge de plugin-hostd en català, llegit del catàleg del seu responsable",
         "caption": "Un missatge en la llengua de l'aparell, del catàleg del seu responsable"
@@ -267,6 +263,14 @@
       "instrM2": {
         "alt": "Surge XT amb el patch Init, tocat per MIDI 2.0: la cadena a la vista de mescla de Zynthian",
         "caption": "Surge XT amb el patch Init, tocat per MIDI 2.0 (UMP)"
+      },
+      "stripCompV4": {
+        "alt": "omx strip en un Zynthian V4: la pàgina Comp, el compressor activat, llindar -20 dB, ràtio 3 i genoll 6 dB, al costat de la llista de pàgines",
+        "caption": "omx strip a Zynthian V4 (480x320): la pàgina Comp"
+      },
+      "stripCompV5": {
+        "alt": "omx strip en un Zynthian V5: la llista de pàgines amb Comp seleccionada i els quatre controls a la dreta",
+        "caption": "omx strip a Zynthian V5 (800x480): la pàgina Comp"
       }
     },
     "voices": {
@@ -328,9 +332,9 @@
     },
     "series": {
       "title": "On són els canvis a Zynthian.",
-      "forks": "El motor i els canvis del sistema són als forks de zynthian-ui i zynthian-sys de Open-Mixer. A zynthian-ui: el motor plugin-hostd, plugin-hostd per defecte amb un convertidor d'instantànies, menús a partir de la qualificació, cadenes a partir del planificador del dimoni. El fork llegeix la biblioteca de cada responsable i no guarda cap còpia de les seves dades: parla amb el dimoni a través del client en Python de plugin-hostd, llegeix els registres a través del lector de plugin-db, la llei de posició i les frases a través dels lectors d'omx-contract; les paraules dels gestos i els espais de la comparació, a partir d'omx-panel. Aquests darrers noms ja existeixen com a constants a la branca principal dels responsables: quins refusos són transitoris, els verbs i els codis de resposta (a plugin-hostd-protocol) i els motius d'agrupació (a plugin-hostd). El fork hi passa quan es publiqui plugin-hostd-protocol 0.5.10 i se'n mogui el mínim; un refús que no deixa cap marca al connector, com un ancoratge refusat per no passar les comprovacions, té la seva pròpia classe, decidida per a la 0.5.11. Tres tipus de nom més són demanats als seus responsables: les paraules dels gestos i les claus dels ginys d'omx-panel, el prefix dels rols de banda d'omx-dsp i els noms de les lleis de posició d'omx-contract. A zynthian-sys: el repositori d'OpenMixer, plugin-hostd com el mod-host de MOD-UI, MOD GUI generades per omx-panel, OpenMixer a la instal·lació per defecte. Les peticions d'integració acceptades i obertes són a cada fork.",
-      "upstream": "Al projecte original hi ha un canvi petit obert: la construcció de l'entorn de MOD-UI amb Python 3.13 a zynthian-sys (zynthian-sys#229). La correcció de proves proposada a zynthian-ui (zynthian-ui#626) està tancada: el projecte original va corregir les mateixes proves a la seva branca. Els forks porten la branca tomita del projecte original incorporada tal com és ara. La resta està preparada i encara no s'ha proposat.",
-      "proposed": "La resta està preparada com una sèrie de peticions d'incorporació petites, totes opcionals: amb PipeWire desactivat i el motor desactivat, Zynthian es comporta com abans. Cadascuna parteix de la branca tomita del projecte original tal com és ara. Primer va el conjunt de PipeWire, que no necessita cap paquet d'OpenMixer; després les del motor, d'una en una, cadascuna quan s'ha incorporat l'anterior:",
+      "forks": "El motor i els canvis del sistema són als forks de zynthian-ui i zynthian-sys de Open-Mixer. A zynthian-ui: el motor plugin-hostd, plugin-hostd per defecte amb un convertidor d'instantànies, menús a partir de la qualificació, cadenes a partir del planificador del dimoni. El fork llegeix la biblioteca de cada responsable i no guarda cap còpia de les seves dades: parla amb el dimoni a través del client en Python de plugin-hostd, llegeix els registres a través del lector de plugin-db, la llei de posició i les frases a través dels lectors d'omx-contract; les paraules dels gestos i els espais de la comparació, a partir d'omx-panel. Aquests darrers noms ja existeixen com a constants a la branca principal dels responsables: quins refusos són transitoris, els verbs i els codis de resposta (a plugin-hostd-protocol) i els motius d'agrupació (a plugin-hostd). Tres tipus de nom més són demanats als seus responsables: les paraules dels gestos i les claus dels ginys d'omx-panel, el prefix dels rols de banda d'omx-dsp i els noms de les lleis de posició d'omx-contract. A zynthian-sys: el repositori d'OpenMixer, plugin-hostd com el mod-host de MOD-UI, MOD GUI generades per omx-panel, OpenMixer a la instal·lació per defecte. Les peticions d'integració acceptades i obertes són a cada fork.",
+      "upstream": "Al projecte original hi ha un canvi petit obert: la construcció de l'entorn de MOD-UI amb Python 3.13 a zynthian-sys (zynthian-sys#229). Els forks porten la branca tomita del projecte original incorporada tal com és ara.",
+      "proposed": "La resta està preparada com una sèrie de peticions d'incorporació petites, totes opcionals: amb PipeWire desactivat i el motor desactivat, Zynthian es comporta com abans. Cadascuna parteix de la branca tomita del projecte original tal com és ara. Les del motor es proposen d'una en una, cadascuna quan s'ha incorporat l'anterior; quan es publiquen i què espera el conjunt de PipeWire és a El que ve:",
       "prs": {
         "pwdocs": "zynthian-sys: documentació, PipeWire com a servidor d'àudio opcional, amb jack2 i PipeWire mesurats en una Raspberry Pi 5.",
         "sys4": "zynthian-sys: PipeWire com a servidor d'àudio opcional, configurat a partir de JACKD_OPTIONS; jack2 continua sent el valor per defecte.",
@@ -381,7 +385,7 @@
       "detail": "En detall.",
       "detailIntro": "Les funcions que aquesta guia no explica en una pàgina pròpia: què et dona cadascuna, la versió en què va sortir i com s'ha comprovat. Les targetes de més avall enllacen aquí.",
       "coming": "El que ve.",
-      "comingIntro": "Integrat i encara no en una versió o previst. Cada targeta ho diu."
+      "comingIntro": "Les targetes de més avall són funcions integrades que encara no són en cap versió o bé previstes; cada targeta diu quina."
     },
     "languages": {
       "title": "Llengües.",
@@ -781,6 +785,13 @@
           "change": "Què ho canviaria: execucions repetides (cada cel·la d'aquí és una), un dispositiu USB MIDI 2.0 real, una targeta que faci 96 i 192 kHz, més el retard i la memòria per UMP, que no es van mesurar."
         }
       }
+    },
+    "coming": {
+      "production": "plugin-hostd 0.23.9, el lector del magatzem de plugins 0.1.10 i els nostres plugins arriben a producció amb l'onada de desenvolupament que ara està en marxa (n22).",
+      "qualify": "Després, l'eina de qualificació de Zynthian.",
+      "upstream": "La sèrie per al projecte original, 20 peticions d'incorporació a zynthian-ui i 5 a zynthian-sys, està preparada. Es publica després d'una passada a la Pi amb els paquets de producció, amb imatges en directe a Zynthian V4 i V5 i mesures noves.",
+      "pipewire": "El conjunt de PipeWire, cinc peticions d'incorporació, espera una prova amb una interfície d'àudio real (una RME).",
+      "pwRound2": "PipeWire contra jack2, segona ronda, primera part (el rack de guitarra en una Raspberry Pi 5, 48 kHz, 128 mostres, targeta dummy): la mateixa càrrega de DSP; amb PipeWire el servidor fa servir uns 37 MB menys de memòria i els motors uns 24 MB menys; la latència és un període més curta; xruns en tres passades: PipeWire 10, jack2 3. Els resultats complets arriben quan s'hagin mesurat els conjunts deep i wide."
     }
   }
 }
