@@ -583,6 +583,7 @@
       "title": "Playing it as an instrument.",
       "p1": "A keyboard played three synths in a real Zynthian chain on a Raspberry Pi 5 with an Avid Mbox 2 at 48 kHz, 256 frames, three periods. Surge XT (a CLAP plugin) and Helm (an LV2 plugin) ran in plugin-hostd. Pianoteq 9.2.1 Trial ran as Zynthian's own engine. Everything ran on stock jack2 and on PipeWire with MIDI 1.0. MIDI 2.0 (UMP) ran on PipeWire.",
       "p2": "The keyboard was a test program, not a USB keyboard: a JACK client whose MIDI port is marked physical, which Zynthian takes as a keyboard. Each chain was restored from a snapshot. The program plays the same timed MIDI to every synth on both servers, and the figures are read from the chain's outputs.",
+      "p3": "With the installed packages the Pi offered 497 plugins. Two changes still in review carry the existing qualification records over without measuring any plugin again; with them the same Pi offers 1440 (227 CLAP and 1213 LV2). Not offered, by reason: 38 plugins time out in the check, 12 crash in it and 2 stay silent under a note.",
       "works": {
         "title": "What works",
         "notes": "Notes: C4 and A4 sound at 261.6 and 440.0 Hz on Surge XT and Helm. Pianoteq gives 261.6 and 439.7 Hz.",
@@ -607,7 +608,8 @@
           "delay": "Onset delay"
         },
         "spikes": "The maxima and the few xruns are spikes, not steady load. Pianoteq's spikes are not explained: the log does not say whether they come from the Trial, its 67 threads or the Pi.",
-        "rates": "Higher rates ran on a dummy sound card, since the Mbox 2 is 48 kHz only: Surge XT with 16 notes holds at 96 kHz with 512 frames (47.4 percent on jack2, 48.1 percent with 2 xruns on PipeWire) and does not hold at 96 kHz with 256 frames or at 192 kHz with 1024 frames, on either server."
+        "rates": "Higher rates ran on a dummy sound card, since the Mbox 2 is 48 kHz only: Surge XT with 16 notes holds at 96 kHz with 512 frames (47.4 percent on jack2, 48.1 percent with 2 xruns on PipeWire) and does not hold at 96 kHz with 256 frames or at 192 kHz with 1024 frames, on either server.",
+        "bench": "A separate benchmark ran the instruments under the bench harness, with Zynthian stopped, at a constant 5.3 ms buffer: 48 kHz with 256 frames on the card, then 96 kHz with 512 frames and 192 kHz with 1024 frames on a dummy sound card. The Pianoteq demo as an LV2 plugin in plugin-hostd loads 14.0, 19.2 and 32.2 percent and takes about 251 MB, with 2 xruns in each row. mod-host and jalv give the same within a point, with 1 to 3 xruns. Surge XT in omx-clap-host alone loads 2.6, 4.8 and 9.6 percent and takes 67 MB. The harness plays its own scenario, so these are not the 16-note figures above."
       },
       "gaps": {
         "title": "What does not work, and what was not measured",
@@ -617,6 +619,7 @@
         "mpe": "MPE: only Surge XT was run, not Helm or Pianoteq. Pressure and CC 74 changed nothing on the Init patch. On jack2 the two-zone run on the Init patch stopped, because a second test keyboard was not taken within 40 s. The cause was not investigated. It did not happen on PipeWire.",
         "midiout": "MIDI out: the three synths have none. MIDI out through a real Zynthian chain, and into a second chain, is not shown. The x42 midichord plugin put out 40 events through plugin-hostd alone on jack2. On PipeWire no MIDI out event was measured.",
         "ump": "MIDI 2.0: the delay and the memory over UMP were not measured. Helm gets the MIDI 1.0 form, so a per-note bend does nothing there. The UMP input is in draft pull requests. With the option off, Zynthian does not wire a MIDI 2.0 device that PipeWire bridges. Wired by hand, it plays. Only a software client was tried, not a real USB MIDI 2.0 device.",
+        "bench": "In that benchmark Surge XT under plugin-hostd failed at all three rates: a host process exited during the window at every attempt. It is not diagnosed (plugin-hostd issue 383). The same synth loaded and played through the Zynthian service in the runs above.",
         "runs": "The figures are one run each, on one Pi and one card. They show orders of magnitude, not margins. Pianoteq is the Trial version."
       },
       "links": {

@@ -84,7 +84,7 @@ const SERIES = ['pwdocs', 'sys4', 'sys5', 'ui15', 'ui16', 'sys2', 'ui1a', 'ui1b'
 const PANEL_ADDITIONS = ['skin', 'tk', 'meters', 'touch', 'rta', 'layouts', 'bars', 'declared', 'pages'] as const;
 /** The instrument proof (zynthian-proposal chapter 15): the keys of each list, and the load table's rows at 48 kHz, 256 frames, on the card. */
 const INSTR_WORKS = ['notes', 'velocity', 'bend', 'sustain', 'program', 'mpe', 'ump', 'servers'] as const;
-const INSTR_GAPS = ['cc', 'program', 'velocity', 'mpe', 'midiout', 'ump', 'runs'] as const;
+const INSTR_GAPS = ['cc', 'program', 'velocity', 'mpe', 'midiout', 'ump', 'bench', 'runs'] as const;
 const instrRows = [
   { synth: 'Surge XT', server: 'jack2', avg: '27.1', max: '31.2', xruns: '0', delay: '7.83 ms' },
   { synth: 'Surge XT', server: 'PipeWire', avg: '28.2', max: '41.6', xruns: '2', delay: '7.69 ms' },
@@ -454,6 +454,7 @@ useSeoMeta({
         <div class="space-y-4 text-base leading-relaxed text-ink-dim">
           <p>{{ t('docsZynthian.instruments.p1') }}</p>
           <p>{{ t('docsZynthian.instruments.p2') }}</p>
+          <p>{{ t('docsZynthian.instruments.p3') }}</p>
           <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.instruments.works.title') }}</h3>
           <ul class="list-disc space-y-2 pl-6">
             <li v-for="k in INSTR_WORKS" :key="k">{{ t(`docsZynthian.instruments.works.${k}`) }}</li>
@@ -494,6 +495,7 @@ useSeoMeta({
           </div>
           <p>{{ t('docsZynthian.instruments.load.spikes') }}</p>
           <p>{{ t('docsZynthian.instruments.load.rates') }}</p>
+          <p>{{ t('docsZynthian.instruments.load.bench') }}</p>
           <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.instruments.gaps.title') }}</h3>
           <ul class="list-disc space-y-2 pl-6">
             <li v-for="k in INSTR_GAPS" :key="k">{{ t(`docsZynthian.instruments.gaps.${k}`) }}</li>
