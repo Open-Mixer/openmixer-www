@@ -97,6 +97,9 @@
         },
         "lv2-calf-plugins": {
           "type": "string"
+        },
+        "surge-xt": {
+          "type": "string"
         }
       }
     },
