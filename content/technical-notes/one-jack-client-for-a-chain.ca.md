@@ -109,7 +109,7 @@ Amb quatre plugins (omx-eq8, omx-comp, omx-deesser, omx-delay, CLAP):
 Les branques de sèrie i de cadena un altre cop, amb omx-clap-host i el banc compilats d'omx-clap-core 0.36.0, omx-plugins
 0.22.5 i els mateixos plugins de sèrie, en un contenidor Fedora 45 (PipeWire 1.6.12 amb el controlador fictici) limitat a 4
 CPU amb `taskset` a la mateixa màquina compartida. Dues coses canvien respecte de l'execució d'abans: aquest cop els fils de
-dades del graf corrien a SCHED_FIFO 55, i cada branca és una execució de 600 s, l'una darrere l'altra, no intercalades.
+dades del graf corrien a SCHED_FIFO 55; cada branca és una execució de 600 s, l'una darrere l'altra, no intercalades.
 Sèrie / cadena:
 
 | freqüència | quàntum | termini µs | plugins | final del cicle p50 µs | p99 µs | p99,9 µs | excessos | excessos per hora | CPU de l'amfitrió % | RSS MiB |
@@ -122,11 +122,11 @@ Sèrie / cadena:
 - **A 48 kHz i 128 mostres la cadena es queda la cua, no la mediana.** El final del cicle al percentil 99 baixa un 40 i un
   42 %, els excessos baixen un 25 i un 48 % i la CPU i la memòria de l'amfitrió baixen com abans; la mediana ja no baixa
   (puja d'un 5 a un 13 %).
-- **A 96 kHz i 64 mostres cap branca no compleix el termini** (667 µs): milers d'excessos en deu minuts a totes dues, i el
+- **A 96 kHz i 64 mostres cap branca no compleix el termini** (667 µs): milers d'excessos en deu minuts a totes dues i el
   p99 de la cadena és el més alt. La mediana és una cinquena part de la de la primera execució: amb quatre CPU ocupades a
   prioritat de temps real els nuclis no arriben als estats de repòs profunds, que és bona part del que mesurava la xifra
   d'abans.
-- Compareu-ho amb la primera execució amb cura: la prioritat, la durada i l'ordre de les branques han canviat, i una sola
+- Compareu-ho amb la primera execució amb cura: la prioritat, la durada i l'ordre de les branques han canviat; una sola
   execució de 600 s no té dispersió.
 
 ## El que no s'ha mesurat

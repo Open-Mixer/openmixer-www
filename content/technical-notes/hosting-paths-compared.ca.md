@@ -200,12 +200,12 @@ Contra la primera execució (omx-plugins 0.7.0):
 - **Totes les xifres són de dues a tres vegades les de la primera execució, també les dels plugins de sèrie que no han canviat**
   (ZamCompX2 a mod-host de 3,9 a 8,5 µs de mediana, caps CompressX2 de 9,8 a 23,7). El que s'ha mogut, doncs, és per sota
   dels plugins, no un amfitrió ni un plugin nostre. El governador (`powersave`) i la càrrega (de 2 a 4) són els de la primera execució;
-  el nucli (de 7.2 a 7.3.4), PipeWire (d'1.6.9 a 1.6.12) i el Fedora del contenidor (de 44 a 45) no, i no s'ha establert quin
+  el nucli (de 7.2 a 7.3.4), PipeWire (d'1.6.9 a 1.6.12) i el Fedora del contenidor (de 44 a 45) no; no s'ha establert quin
   és. Compareu els camins entre ells dins d'una execució, no entre les dues.
 - **Dins de l'execució els camins continuen costant el mateix per plugin**: per al mateix plugin les medianes queden a 1 a
-  6 µs les unes de les altres, i el node de l'adaptador és el més alt en tots els plugins.
+  6 µs les unes de les altres i el node de l'adaptador és el més alt en tots els plugins.
 - **La cua del conjunt CLAP és Dragonfly Room**: de 2,6 a 2,9 ms en el seu pitjor cicle, per sobre del termini d'1,33 ms a
-  96 kHz i 128 mostres, i és el que fa que el p99,9 i els excessos d'omx-clap-host i del CLAP dins del procés siguin els
+  96 kHz i 128 mostres; és el que fa que el p99,9 i els excessos d'omx-clap-host i del CLAP dins del procés siguin els
   més alts. El conjunt LV2, que no té Dragonfly, té la cua més baixa a tots els camins.
 - **La memòria** és com abans: 40 MiB per als vuit de mod-host, 32 MiB per a l'adaptador, 27,6 MiB dins del procés.
 
