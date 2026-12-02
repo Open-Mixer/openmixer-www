@@ -49,9 +49,13 @@ export default defineNuxtModule<ManualLayerOptions>({
     nuxt.options.nitro.prerender ??= {};
     nuxt.options.nitro.prerender.routes = [...(nuxt.options.nitro.prerender.routes ?? []), ...pages.map((p) => p.route)];
     nuxt.options.routeRules ??= {};
+    // A page's payload (<route>/_payload.json) is a route of its own: under the site's `/docs/manual/**` rule it was
+    // never written, and the page's link to it was broken (check-links refused every publish since the layer landed).
     for (const p of pages) {
-      nuxt.options.routeRules[p.route] = { ...(nuxt.options.routeRules[p.route] ?? {}), prerender: true };
-      if (mount !== '') nuxt.options.routeRules[`${mount}${p.route}`] = { prerender: true };
+      for (const r of [p.route, `${p.route}/_payload.json`]) {
+        nuxt.options.routeRules[r] = { ...(nuxt.options.routeRules[r] ?? {}), prerender: true };
+        if (mount !== '') nuxt.options.routeRules[`${mount}${r}`] = { prerender: true };
+      }
     }
   },
 });
