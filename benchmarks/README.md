@@ -96,6 +96,19 @@ same row measured again alone, unedited. A row of the 128- and 256-frame run say
 a nice value that is not on record. `software` names the Fedora package `lv2-calf-plugins`, the Debian one
 `calf-plugins`.
 
+`rpi5-20261202-2.json` and `rpi5-20261202-1.json` are the Raspberry Pi 5 runs of 2 December on the staging channel
+(plugin-hostd 0.23.4, omx-clap-host 0.37.0), Zynthian and its JACK server stopped for the run, governor `performance`,
+no stress. `-2`, the one the page shows, is 48000 Hz and 256 frames on the audio interface (`hw:M2`, 3 periods), every
+row 3 repeats of 45 s. `-1` holds 96000 Hz at 512 frames and 192000 Hz at 1024 frames on the dummy JACK driver (the
+interface was not driven at those rates), every row one window of 30 s. Each document is composed of two harness runs of
+the same night with the same `machine`, `software` and `jack`, each row unedited: `idle`, `cvp16`, `cvc16` and `pianoteq`
+from the first, `surge`, `pedal7` and `tp10` from a second one, because in the first the unit had no `HOME` (Surge XT
+did not load) and did not search Zynthian's plugin folders (`pedal7` and `tp10` read `unsupported`). `surge` on H2 is
+`failed` at the three rates (a host process exited during the window); on H1 it is measured. `surge` on H3 and H4 and
+`idle` on H4 are `unsupported`. `tp10` on H2 `chain` and `chain-add` at the three rates, and on H1 at 48000 Hz, carry the
+gate verdict `unstable`: their output level differs from the same set run one process per plugin. `pianoteq` is the
+Pianoteq demo LV2 and its rows count 1 to 4 xruns.
+
 `desk-20261202-1.json` is composed from the desk runs of 1 and 2 December: one document per rate and frames, at 48000,
 96000 and 192000 Hz and 128 and 256 frames (no 64-frame rows), six documents of 60 rows, each row unedited. Every row is
 3 repeats of 10 s on the dummy JACK driver at priority 70, no stress, governor `performance`; the six documents agree on
