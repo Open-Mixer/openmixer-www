@@ -106,6 +106,8 @@ const CMP_SAYS = ['avg', 'delay', 'xruns', 'mem', 'one'] as const;
 const CMP_REC = ['play', 'fault', 'place', 'change'] as const;
 const cmpCell = (c: string[]) => t(c[2] === '1' ? 'docsZynthian.instruments.cmp.cell1' : 'docsZynthian.instruments.cmp.cell', { avg: dec(c[0]), max: dec(c[1]), x: c[2], d: dec(c[3]) });
 const dec = (v: string) => (locale.value === 'ca' ? v.replace('.', ',') : v);
+/** What comes next, in the order it lands: today's facts only, a step that is done is deleted, not annotated. */
+const COMING = ['production', 'qualify', 'upstream', 'pipewire', 'pwRound2'] as const;
 const OPEN = ['menu', 'listen', 'presets', 'snapshot', 'mixbus'] as const;
 /** The headline figures come from the proof in the feature records. */
 const { figures } = useFeatureCards();
@@ -186,7 +188,10 @@ useSeoMeta({
           <p><NuxtLink :to="sitePath('/projects/plugin-hostd/groupings')" class="text-accent hover:underline">{{ t('docsZynthian.use.group.more') }}</NuxtLink></p>
           <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.use.strip.title') }}</h3>
           <p>{{ t('docsZynthian.use.strip.p1') }}</p>
-          <ZynthianShot id="s3" />
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s3" />
+            <ZynthianShot id="s32" />
+          </div>
           <p>{{ t('docsZynthian.use.strip.p2') }}</p>
           <h3 id="omx-strip" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.omxStrip.title') }}</h3>
           <p>{{ t('docsZynthian.omxStrip.intro') }}</p>
@@ -647,6 +652,9 @@ useSeoMeta({
     <section id="coming-next">
       <div class="mx-auto max-w-6xl px-6 py-16">
         <SectionHead eyebrow="16" :title="t('docsZynthian.read.coming')" />
+        <ol class="mb-8 max-w-3xl list-decimal space-y-2 pl-6 text-base leading-relaxed text-ink-dim">
+          <li v-for="k in COMING" :key="k">{{ t(`docsZynthian.coming.${k}`) }}</li>
+        </ol>
         <p class="mb-8 max-w-3xl text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.read.comingIntro') }}</p>
         <FeatureCards surface="zynthian" group="coming" />
       </div>

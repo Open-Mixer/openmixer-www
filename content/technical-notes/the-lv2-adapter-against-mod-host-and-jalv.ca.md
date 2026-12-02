@@ -1,7 +1,7 @@
 ---
 title: "L'adaptador LV2 comparat amb mod-host i jalv: mida i estructura"
 summary: L'adaptador LV2 que presenta un plugin LV2 com un plugin CLAP fa les mateixes crides a lilv i en el mateix ordre que mod-host i jalv. El seu codi és més petit i té menys branques que el nucli de mod-host i és 1,4 vegades el de jalv; gairebé tota aquesta diferència són funcions que el contracte CLAP exigeix i que jalv no ofereix.
-measured: L'adaptador LV2 d'omx-clap-core, mod-host 0.10.6 i jalv 1.10.0 (jalv 1.8.0 per a la prova de cobertura), octubre del 2026; mides amb scc 3.5.0 i lizard 1.24.1. Mides i complexitat tornades a mesurar sobre omx-clap-core v0.36.0 (6594ed8) el 30 de novembre del 2026, amb les mateixes eines i les mateixes versions de mod-host i jalv.
+measured: L'adaptador LV2 d'omx-clap-core, mod-host 0.10.6 i jalv 1.10.0 (jalv 1.8.0 per a la prova de cobertura), octubre del 2026; mides amb scc 3.5.0 i lizard 1.24.1. Mides i complexitat tornades a mesurar sobre omx-clap-core v0.36.0 el 30 de novembre del 2026, amb les mateixes eines i les mateixes versions de mod-host i jalv.
 topic: core
 order: 160
 ---
@@ -59,7 +59,7 @@ jalv:
 | jalv | 47 | 5492 | 3970 | 631 | 127 | 5 | 90 | 3,62 | 9 | 21 | 1 |
 
 L'adaptador ha passat de 5648 a 7535 línies de codi i de 273 a 356 funcions, de manera que ara és 1,9 vegades el codi de
-jalv, on abans era 1,4, i continua sent un 8 % més petit que el nucli de mod-host i amb menys branques (CCN mitjà 6,72 contra
+jalv, on abans era 1,4; continua sent un 8 % més petit que el nucli de mod-host i amb menys branques (CCN mitjà 6,72 contra
 9,08). Les seves funcions amb més branques ara són `omx_lv2_log_vformat` (CCN 91), `read_ports` (79), `plugin_process` (52) i
 `read_side` (50). La taula per àrees de sota és la de la primera mesura.
 

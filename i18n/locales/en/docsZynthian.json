@@ -152,10 +152,6 @@
         "alt": "The controller page of MDA Piano in Zynthian: its list of pages on the left and four dials on the right",
         "caption": "MDA Piano's controller pages, from the plugin's own sections"
       },
-      "chain": {
-        "alt": "A Zynthian chain: MIDI input, MDA Piano, omx eq8, omx comp and the mixer strip",
-        "caption": "A chain with an instrument, an equaliser and a compressor, each a plugin of its own"
-      },
       "language": {
         "alt": "A plugin-hostd message in Catalan, read from its owner's catalog",
         "caption": "A message in the device's language, from its owner's catalog"
@@ -267,6 +263,14 @@
       "instrM2": {
         "alt": "Surge XT with the Init patch, played over MIDI 2.0: the chain in Zynthian's mixer view",
         "caption": "Surge XT on the Init patch, played over MIDI 2.0 (UMP)"
+      },
+      "stripCompV4": {
+        "alt": "omx strip on a Zynthian V4: its Comp page, the compressor on, threshold -20 dB, ratio 3 and knee 6 dB, beside the list of its pages",
+        "caption": "omx strip on Zynthian V4 (480x320): the Comp page"
+      },
+      "stripCompV5": {
+        "alt": "omx strip on a Zynthian V5: the list of its pages, Comp selected, and its four controls down the right side",
+        "caption": "omx strip on Zynthian V5 (800x480): the Comp page"
       }
     },
     "voices": {
@@ -328,9 +332,9 @@
     },
     "series": {
       "title": "Where the changes to Zynthian stand.",
-      "forks": "The engine and the system changes are carried on Open-Mixer's forks of zynthian-ui and zynthian-sys. In zynthian-ui: the plugin-hostd engine, plugin-hostd by default with a snapshot converter, menus from qualification, chains from the daemon's planner. The fork reads every owner's library and keeps no copy of their data: it speaks to the daemon through plugin-hostd's Python client, reads the records through plugin-db's reader, the position law and the sentences through omx-contract's readers, and the gesture words and compare slots from omx-panel. Those last names now exist as constants on the owners' main branches: which refusals are transient, the verbs and the reply codes (in plugin-hostd-protocol) and the grouping reasons (in plugin-hostd). The fork switches to them once plugin-hostd-protocol 0.5.10 is released and its floor moves; a refusal that leaves no mark on the plugin, such as a pin refused for failed checks, gets its own class, ruled for 0.5.11. Three more kinds of name are filed with their owners: omx-panel's gesture words and widget keys, omx-dsp's band role prefix and omx-contract's position-law names. In zynthian-sys: the OpenMixer repository, plugin-hostd as the mod-host of MOD-UI, MOD GUIs from omx-panel, OpenMixer in the default install. Merged and open pull requests are listed on each fork.",
-      "upstream": "Upstream, one small change is open: building MOD-UI's environment on Python 3.13 in zynthian-sys (zynthian-sys#229). The test fix proposed for zynthian-ui (zynthian-ui#626) is closed: upstream fixed the same tests in its own branch. The forks carry upstream's tomita branch merged as it stands. The rest is prepared and not yet proposed.",
-      "proposed": "The rest is prepared as a series of small pull requests, all opt-in: with PipeWire off and the engine off, Zynthian behaves as before. Each is cut on upstream's tomita branch as it stands. The PipeWire set comes first and needs no OpenMixer package; then the engine's, one at a time, each after the previous one is merged:",
+      "forks": "The engine and the system changes are carried on Open-Mixer's forks of zynthian-ui and zynthian-sys. In zynthian-ui: the plugin-hostd engine, plugin-hostd by default with a snapshot converter, menus from qualification, chains from the daemon's planner. The fork reads every owner's library and keeps no copy of their data: it speaks to the daemon through plugin-hostd's Python client, reads the records through plugin-db's reader, the position law and the sentences through omx-contract's readers, and the gesture words and compare slots from omx-panel. Those last names now exist as constants on the owners' main branches: which refusals are transient, the verbs and the reply codes (in plugin-hostd-protocol) and the grouping reasons (in plugin-hostd). Three more kinds of name are filed with their owners: omx-panel's gesture words and widget keys, omx-dsp's band role prefix and omx-contract's position-law names. In zynthian-sys: the OpenMixer repository, plugin-hostd as the mod-host of MOD-UI, MOD GUIs from omx-panel, OpenMixer in the default install. Merged and open pull requests are listed on each fork.",
+      "upstream": "Upstream, one small change is open: building MOD-UI's environment on Python 3.13 in zynthian-sys (zynthian-sys#229). The forks carry upstream's tomita branch merged as it stands.",
+      "proposed": "The rest is prepared as a series of small pull requests, all opt-in: with PipeWire off and the engine off, Zynthian behaves as before. Each is cut on upstream's tomita branch as it stands. The engine's are proposed one at a time, each after the previous one is merged; when they are posted and what the PipeWire set waits for is under Coming next:",
       "prs": {
         "pwdocs": "zynthian-sys: documentation, PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Raspberry Pi 5.",
         "sys4": "zynthian-sys: PipeWire as an opt-in audio server, configured from JACKD_OPTIONS; jack2 stays the default.",
@@ -381,7 +385,7 @@
       "detail": "In detail.",
       "detailIntro": "The features this guide has no page of its own for: what each gives you, the version it shipped in and how it was checked. The cards below link here.",
       "coming": "Coming next.",
-      "comingIntro": "Merged and not yet in a release, or planned. Each card says which."
+      "comingIntro": "The cards below are features merged and not yet in a release, or planned; each card says which."
     },
     "languages": {
       "title": "Languages.",
@@ -781,6 +785,13 @@
           "change": "What would change this: repeated runs (each cell here is one), a real USB MIDI 2.0 device, a card that does 96 and 192 kHz, and the delay and memory over UMP, which were not measured."
         }
       }
+    },
+    "coming": {
+      "production": "plugin-hostd 0.23.9, the plugin store reader 0.1.10 and our plugins reach production with the development wave now in progress (n22).",
+      "qualify": "Then the Zynthian qualification tool.",
+      "upstream": "The upstream series, 20 pull requests to zynthian-ui and 5 to zynthian-sys, is prepared. It is posted after one run on the Pi from the production packages, with live pictures on Zynthian V4 and V5 and new benchmarks.",
+      "pipewire": "The PipeWire set, five pull requests, waits for a test on a real audio interface (an RME).",
+      "pwRound2": "PipeWire against jack2, second round, first part (the guitar rack on a Raspberry Pi 5, 48 kHz, 128 frames, dummy card): the same DSP load; with PipeWire the server takes about 37 MB less memory and the engines about 24 MB less, and the latency is one period shorter; xruns over three runs: PipeWire 10, jack2 3. The full results follow once the deep and wide sets are measured."
     }
   }
 }

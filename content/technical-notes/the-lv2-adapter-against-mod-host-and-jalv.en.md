@@ -1,7 +1,7 @@
 ---
 title: "The LV2 adapter against mod-host and jalv: size and structure"
 summary: The LV2 adapter that presents an LV2 plugin as a CLAP plugin makes the same lilv calls in the same order as mod-host and jalv. Its code is smaller and less branched than mod-host's core and 1.4 times jalv's, and nearly all of that difference is features the CLAP contract requires and jalv does not offer.
-measured: omx-clap-core's LV2 adapter, mod-host 0.10.6 and jalv 1.10.0 (jalv 1.8.0 for the coverage run), October 2026; sizes by scc 3.5.0 and lizard 1.24.1. Sizes and complexity measured again on omx-clap-core v0.36.0 (6594ed8) on 30 November 2026, the same tools and the same mod-host and jalv refs.
+measured: omx-clap-core's LV2 adapter, mod-host 0.10.6 and jalv 1.10.0 (jalv 1.8.0 for the coverage run), October 2026; sizes by scc 3.5.0 and lizard 1.24.1. Sizes and complexity measured again on omx-clap-core v0.36.0 on 30 November 2026, the same tools and the same mod-host and jalv refs.
 topic: core
 order: 160
 ---

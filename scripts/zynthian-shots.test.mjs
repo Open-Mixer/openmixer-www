@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Pau Aliagas <linuxnow@gmail.com>
 // The Zynthian docs page carries its pictures, each where its text is: app/data/zynthian-shots.json lists them; a shot
 // taken is a file under public/docs/zynthian/shots/, one still to come a marked slot saying what it waits for. s1..s9
-// were taken on the Pi; s10..s26 are the forks' own pictures, copied with their source (scripts/zynthian-follow.mjs
+// were taken on the Pi, s3 and s32 are omx-strip per kit (v4-/v5- files, one per Zynthian V4 and V5); s10..s26 are the forks' own pictures, copied with their source (scripts/zynthian-follow.mjs
 // holds their bytes and the page's drift from the forks); s27..s31 are the instrument chapter's, taken on the Pi. Every shot has its words in English and Catalan, the page
 // places each once, and the four older pictures it borrowed from a technical note are gone from it.
 import assert from 'node:assert/strict';
@@ -15,11 +15,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const MANIFEST = 'app/data/zynthian-shots.json';
 const PAGE = 'app/pages/docs/zynthian.vue';
-const IDS = Array.from({ length: 31 }, (_, i) => `s${i + 1}`);
+const IDS = Array.from({ length: 32 }, (_, i) => `s${i + 1}`);
 
 const shots = () => JSON.parse(read(MANIFEST)).shots;
 
-test('the page lists the shots s1..s31, every one taken', () => {
+test('the page lists the shots s1..s32, every one taken', () => {
   assert.ok(existsSync(join(ROOT, MANIFEST)), `${MANIFEST} is there`);
   const s = shots();
   assert.deepEqual(s.map((x) => x.id), IDS);
@@ -29,7 +29,7 @@ test('the page lists the shots s1..s31, every one taken', () => {
 
 test('each shot taken is a file the site serves', () => {
   for (const x of shots().filter((x) => x.file !== null)) {
-    assert.match(x.file, /^\/docs\/zynthian\/shots\/s[0-9]+-[a-z0-9-]+\.(png|webp)$/, `${x.id}: ${x.file}`);
+    assert.match(x.file, /^\/docs\/zynthian\/shots\/(s[0-9]+|v4|v5)-[a-z0-9-]+\.(png|webp)$/, `${x.id}: ${x.file}`);
     assert.ok(existsSync(join(ROOT, 'public', x.file)), `${x.id}: public${x.file} is there`);
   }
 });
@@ -63,7 +63,7 @@ test('the page places each shot once, where its text is', () => {
   after('s1', "t('docsZynthian.use.intro')");
   after('s2', "t('docsZynthian.use.intro')");
   after('s5', "t('docsZynthian.use.group.p1')");
-  after('s3', "t('docsZynthian.use.strip.p1')");
+  for (const id of ['s3', 's32']) after(id, "t('docsZynthian.use.strip.p1')");
   after('s7', "t('docsZynthian.use.restore.p1')");
   after('s4', "t('docsZynthian.languages.codes')");
   for (const id of ['s8', 's9']) after(id, "t('docsZynthian.look.p3')");

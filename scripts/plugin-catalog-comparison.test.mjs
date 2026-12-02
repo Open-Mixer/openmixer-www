@@ -34,7 +34,7 @@ function records({ summary = 'publishable', withSummary = true } = {}) {
   mkdirSync(set, { recursive: true });
   writeFileSync(join(set, 'provenance.json'), JSON.stringify({ schema: 'plugin-qualify.distributed-provenance/1', hostProfile: 'omx-clap-host', hostClass: 'x86-64', set: 'demo', measured: '2026-01-01', package: { name: 'p', version: '1' } }));
   for (const [stem, id] of [['a', 'urn:a'], ['b', 'urn:b']]) {
-    writeFileSync(join(set, `${stem}.default.probe.json`), JSON.stringify({ grid: [] }));
+    writeFileSync(join(set, `${stem}.default.probe.json`), JSON.stringify({ format: 'plugin-hostd.probe-output', formatVersion: '2.0', grid: [] }));
     writeFileSync(join(set, `${stem}.default.qualification.json`), JSON.stringify({
       schema: 'plugin-qualify.qualification-record/1',
       plugin: { format: 'lv2', id },
