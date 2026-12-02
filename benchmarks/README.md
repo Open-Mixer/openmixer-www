@@ -96,6 +96,19 @@ same row measured again alone, unedited. A row of the 128- and 256-frame run say
 a nice value that is not on record. `software` names the Fedora package `lv2-calf-plugins`, the Debian one
 `calf-plugins`.
 
+`desk-20261202-1.json` is composed from the desk runs of 1 and 2 December: one document per rate and frames, at 48000,
+96000 and 192000 Hz and 128 and 256 frames (no 64-frame rows), six documents of 60 rows, each row unedited. Every row is
+3 repeats of 10 s on the dummy JACK driver at priority 70, no stress, governor `performance`; the six documents agree on
+`machine`, `software` and `jack`. The machine is not the desk of `desk-20261106-1` (here an Intel Pentium Gold 8505 with 6
+cores, Fedora 45, packages of the openmixer staging channel; Surge XT 1.3.4 is the upstream build), so the two runs are not
+compared row for row. `kill1` reads `failed` with `host process lost` on H1, H3 and H4, by design. The `unsupported` rows are
+`pianoteq` (no Pianoteq bundle on this machine), `tp10` (four of its plugins are not packaged by Fedora), `pedal7` (the
+guitar rack plugins cannot be had on Fedora), `surge` on H3 and H4 (Surge XT has no LV2 build), `idle` on H4 and `clap1` on
+H3 and H4. Three rows failed for a reason of the run and are the same row measured again alone, same settings, in the
+same container, unedited: `idle` on H2 at 48000 Hz and 256 frames and `lv2-1` on H1 at 96000 Hz and 256 frames (JACK did
+not answer), and `surge` on H2 at 48000 Hz and 128 frames (a host process exited during the window). `software` names the
+Fedora package `lv2-calf-plugins` and, new in the schema, `surge-xt`.
+
 ## Versioning
 
 `schema` is the string `omx-bench/1`. Adding an optional field keeps the version; renaming or removing a
