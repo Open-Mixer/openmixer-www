@@ -1,5 +1,5 @@
 {
-  "doc": "The Zynthian page's pictures, each placed with <ZynthianShot id> where its text is, its words in i18n docsZynthian.shots under key. file is the picture under public/, or null for a shot still to come, with after naming what it waits for. s1..s9 were taken on a Raspberry Pi 5 running the Open-Mixer fork. s10..s22 are the forks' own pictures, copied from the fork file and commit `from` names, byte for byte (sha256), taken there by zynthian-ui's tools/shots/capture.sh. follows names each fork the page is written from, the branch, the commit it was last brought up to date with and the documents read at it: scripts/zynthian-follow.mjs --verify is red when one of them, or a copied picture, has changed on the branch since; --sync records the tips and copies the pictures again once the page says what they say.",
+  "doc": "The Zynthian page's pictures, each placed with <ZynthianShot id> where its text is, its words in i18n docsZynthian.shots under key. file is the picture under public/, or null for a shot still to come, with after naming what it waits for. s1, s2 and s4..s9 were taken on a Raspberry Pi 5 running the Open-Mixer fork; s3 and s32 are omx-strip on Zynthian V4 and V5, taken by zynthian-ui's tools/shots/capture.sh with each kit's wiring and size (files named v4-/v5-). s10..s22 are the forks' own pictures, copied from the fork file and commit `from` names, byte for byte (sha256), taken there by zynthian-ui's tools/shots/capture.sh. follows names each fork the page is written from, the branch, the commit it was last brought up to date with and the documents read at it: scripts/zynthian-follow.mjs --verify is red when one of them, or a copied picture, has changed on the branch since; --sync records the tips and copies the pictures again once the page says what they say.",
   "follows": [
     {
       "repo": "zynthian-ui",
@@ -48,8 +48,8 @@
     },
     {
       "id": "s3",
-      "file": "/docs/zynthian/shots/s3-chain-piano-eq8-comp.png",
-      "key": "chain"
+      "file": "/docs/zynthian/shots/v4-omx-strip-comp.png",
+      "key": "stripCompV4"
     },
     {
       "id": "s4",
@@ -275,6 +275,11 @@
       "id": "s31",
       "file": "/docs/zynthian/shots/s31-instr-m2-surge-init.png",
       "key": "instrM2"
+    },
+    {
+      "id": "s32",
+      "file": "/docs/zynthian/shots/v5-omx-strip-comp.png",
+      "key": "stripCompV5"
     }
   ]
 }
