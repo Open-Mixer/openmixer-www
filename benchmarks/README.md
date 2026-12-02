@@ -3,13 +3,31 @@
 What the bench harness of `plugin-hostd` measured: one JSON document per run, format `omx-bench/1`.
 The website's `/benchmarks` page is generated from the newest run of each machine class in `runs/`.
 
-- `schema/omx-bench.v1.schema.json`: the contract (JSON Schema 2020-12), the one the harness writes to.
+- `schema/omx-bench.v1.schema.json`: the contract (JSON Schema 2020-12), the harness's own file
+  (plugin-hostd `bench/schema/omx-bench.v1.schema.json`) copied byte for byte. `schema/SOURCE.json` names the
+  plugin-hostd commit it was copied from and its sha256; the check refuses a schema whose bytes are not that sha256.
+  One schema: nothing of a harness document (`gate`, `repeat_state`, `output`, `process_set`, the cycle and xrun
+  counters) is stripped to make it pass.
 - `runs/<run id>.json`: one run each. The file name is the run id, `<class>-<yyyymmdd>-<seq>`, and the
   class is `rpi5`, `desk` or `ci`.
+- `before-377/<run id>.json`: the plugin-hostd#377 before run of a machine class (chain and pool cells measured on the
+  channel just before the change), held to every rule of a run; the page pairs it with the published run.
+- `legacy-runs.json`: the runs measured with the superseded harness, named one by one, dated on or before its cutoff.
+  They validate against `schema/omx-bench.v1.legacy.schema.json` and the page shows them under a banner that says so.
+
+A published document is ONE harness run, copied as the harness wrote it. A document composed of several runs names
+them in `composed_from`, and that is the only way one document may hold rows of different repeat counts.
 
 `npm run benchmarks:check` validates every run against the schema and refuses a file name that is not
 the run id, a class the id and the machine disagree on, a scenario measured twice, a maximum below its
-average, and a chain or shared process on a host that does not run one. The website build runs it first.
+average, and a chain or shared process on a host that does not run one. A run of the current harness is also
+refused when an ok row has fewer than 3 repeats, when its rows mix repeat counts with no `composed_from`, when
+`machine.model` is a firmware placeholder ("Default string", "To be filled by O.E.M."), when a package is
+"not packaged", when it names no `channel`, when an ok row carries no gate verdict or an unstable verdict names no
+reason, and when more than 10 % of its rows are `unsupported`. The check lists the legacy runs by name on every run,
+refuses a legacy entry dated after the cutoff or with no file, and refuses a legacy entry that meets every current
+rule. It then checks that `content/features/pi-bench.yml` is what `scripts/feature-from-run.mjs` generates from the
+newest Pi 5 run (`npm run benchmarks:feature` writes it). The website build runs it first.
 
 ## The hosts
 
@@ -19,6 +37,8 @@ average, and a chain or shared process on a host that does not run one. The webs
 | H2 | plugin-hostd with omx-clap-host as its worker |
 | H3 | mod-host (LV2 only) |
 | H4 | jalv, one process per plugin |
+| H0 | the console's native strips (the `strips` family only) |
+| H5 | a Zynthian native engine, started as Zynthian starts it |
 
 ## Scenarios
 
@@ -61,6 +81,8 @@ plugin. `mode` names how a host ran them:
 | `shared-process` | H1, H3 | every instance inside the one process |
 | `plan` | H2 | the daemon's planner groups the members; one worker per segment |
 | `pool` | H2 | the same plan, and the members it left alone that may share run in one pool worker |
+| `pool-add` | H2 | every plugin added into one pool worker |
+| `auto` | H2 | the daemon's default: `add ... place=auto`, its `placed` reply kept in `placement_reply` |
 | `individual` | H4 | one jalv process per plugin |
 
 Per row: `processes`, `rss_mb_total`, `pss_mb_total` (sums over the host's processes of `VmRSS` and of the

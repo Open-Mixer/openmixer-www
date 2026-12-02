@@ -19,7 +19,9 @@
       "eyebrow": "Nota tècnica",
       "contents": "Contingut",
       "data": "Dades tècniques",
-      "all": "Totes les notes tècniques"
+      "all": "Totes les notes tècniques",
+      "superseded": "Substituïda per l'execució de mesura {id}: les xifres d'aquí sota es conserven tal com es van mesurar.",
+      "benchmarks": "La pàgina de mesuraments."
     }
   }
 }

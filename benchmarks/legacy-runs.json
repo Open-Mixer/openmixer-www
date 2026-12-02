@@ -1,0 +1,17 @@
+{
+  "about": "The runs measured with the superseded harness (benchmark review 2026-12-02, F11-F15, F23-F25): no channel, packages not from a channel, mixed repeat counts, rows not gated. Each validates against schema/omx-bench.v1.legacy.schema.json and the page shows it under a banner that says so. A run dated after the cutoff can never be listed; a listed run that meets every current rule is refused here until it leaves the list.",
+  "cutoff": "20261202",
+  "runs": [
+    "desk-20261106-1",
+    "desk-20261202-1",
+    "rpi5-20261102-1",
+    "rpi5-20261102-2",
+    "rpi5-20261105-1",
+    "rpi5-20261125-1",
+    "rpi5-20261125-2",
+    "rpi5-20261129-1",
+    "rpi5-20261130-1",
+    "rpi5-20261202-1",
+    "rpi5-20261202-2"
+  ]
+}

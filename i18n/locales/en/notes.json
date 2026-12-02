@@ -19,7 +19,9 @@
       "eyebrow": "Technical note",
       "contents": "Contents",
       "data": "Technical data",
-      "all": "All the technical notes"
+      "all": "All the technical notes",
+      "superseded": "Superseded by benchmark run {id}: the figures below are kept as they were measured.",
+      "benchmarks": "The benchmarks page."
     }
   }
 }

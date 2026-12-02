@@ -3,6 +3,7 @@ title: "plugin-hostd on a Raspberry Pi 5: what was measured and how"
 summary: On a Raspberry Pi 5 running Zynthian with an audio interface, a plugin-hostd chain has the lowest DSP load of the four hosts measured, omx-clap-host, mod-host and jalv being the others, at 48 and at 96 kHz, and uses about half the memory of mod-host. This note gives the device, the method and every table.
 measured: Raspberry Pi 5 (4 GB) with ZynthianOS Vangelis and an RME Babyface Pro, 5 November 2026; plugin-hostd 0.18.0 (protocol 0.3.0), omx-clap-host 0.29.0, omx-plugins 0.18.0, mod-host 0.10.9, jalv 1.6.9. Earlier runs, 2 November 2026; plugin-hostd 0.15.9, omx-clap-core 0.26.4, plugin-qualify 0.18.5, omx-plugins 0.17.0, Zynthian's stock mod-host.
 topic: zynthian
+superseded: benchmarks
 order: 80
 ---
 

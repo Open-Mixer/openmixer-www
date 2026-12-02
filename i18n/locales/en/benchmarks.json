@@ -12,18 +12,23 @@
       "readme": "Read the README."
     },
     "hosts": {
+      "H0": "the console's native strips",
       "H1": "omx-clap-host, one process",
       "H2": "plugin-hostd",
       "H3": "mod-host",
-      "H4": "jalv"
+      "H4": "jalv",
+      "H5": "Zynthian's native engine"
     },
     "hostMeaning": {
+      "H0": "The console's own engine running the same strip stages, the same number of strips, on the same host: the yardstick omx-strip under plugin-hostd is measured against.",
       "H1": "The CLAP host driven directly through the mod-host protocol on its own port. All plugins share its one process.",
       "H2": "The plugin daemon with omx-clap-host as its worker. Plugins run in isolated workers, and a chain is one worker.",
       "H3": "mod-host, the host behind MOD-UI and Zynthian's effect chains. LV2 plugins only; the version is in the footer.",
-      "H4": "One jalv process per plugin, the way plugins ran on a Zynthian before."
+      "H4": "One jalv process per plugin, the way plugins ran on a Zynthian before.",
+      "H5": "A Zynthian engine that is no plugin, started as Zynthian starts it, as a JACK client of its own."
     },
     "variant": {
+      "H2_auto": "plugin-hostd, placed by the daemon (its default)",
       "H2_chain-add": "plugin-hostd, added into one chain",
       "H2_pool-add": "plugin-hostd, every plugin added into one worker",
       "H2_chain": "plugin-hostd, chain built after the adds",
@@ -36,7 +41,9 @@
       "H3_shared-process": "mod-host",
       "H3_default": "mod-host",
       "H4_default": "jalv",
-      "H4_individual": "jalv, one process per plugin"
+      "H4_individual": "jalv, one process per plugin",
+      "H0_default": "native strips (console)",
+      "H5_default": "native engine (Zynthian)"
     },
     "classes": {
       "rpi5": "Pi 5 (Zynthian)",
@@ -71,9 +78,8 @@
     },
     "method": {
       "title": "How it was measured",
-      "text": "{machine}, governor {governor}, a private JACK server on the dummy driver at {rate}, {frames} frames. Every figure is the median of {repeats} repeats, with the lowest and the highest repeat beside it. Nothing is rounded; a figure is shown as the harness wrote it.",
-      "versions": "Rows marked omx-clap-core ran on the version named in the row. The omx-clap-host rows ran on omx-clap-core 0.26.3 and the plugin-hostd rows on 0.26.4, because on 0.26.3 the plugin-hostd chains did not form (see the rows that did not pass).",
-      "card": "{machine}, governor {governor}, JACK on the {driver} driver of the audio interface {device}, real-time priority {priority}, {periods} periods per buffer, at {rates}; each row names its rate and frames. Every figure is the median of {repeats} repeats, with the lowest and the highest repeat beside it. Nothing is rounded; a figure is shown as the harness wrote it. Everything is measured digitally, at the JACK server and its ports."
+      "card": "{machine}, governor {governor}, JACK on the {driver} driver of {device}, real-time priority {priority}, {periods} periods per buffer, at {rates}; each row names its rate and frames. Every figure is the median of {repeats} repeats of {window} s, after {warmup} s of warm-up, with the lowest and the highest repeat beside it; the packages came from the {channel} channel. Nothing is rounded; a figure is shown as the harness wrote it. Everything is measured digitally, at the JACK server and its ports.",
+      "noChannel": "(not recorded)"
     },
     "scenario": {
       "cvp24": "24 plugins, CLAP builds (Calf as LV2; mod-host runs the LV2 builds)",
@@ -94,7 +100,9 @@
     "acceptance": {
       "fail": "Fails acceptance",
       "failed": "the host did not run the scenario",
-      "xruns": "an xrun in at least one repeat"
+      "xruns": "an xrun in at least one repeat",
+      "unstable": "the soundness gate called it unstable",
+      "unstableCell": "Unstable"
     },
     "family": {
       "eyebrow": "Scenario",
@@ -105,7 +113,9 @@
       "xruns": "xruns",
       "range": "{low} to {high}",
       "notMeasured": "Not measured in this run",
-      "unit": "DSP load in percent of the audio cycle, as reported by the JACK server. PSS in MB. Acceptance is 0 xruns in every repeat."
+      "unit": "DSP load in percent of the audio cycle, as reported by the JACK server. PSS in MB. Cycle end in microseconds against the period's deadline. Acceptance is 0 xruns in every repeat and a row the soundness gate did not call unstable; an unstable row shows no figure.",
+      "cycle": "cycle end p99 {p99} µs, {misses} misses an hour",
+      "scenarioName": "Scenario"
     },
     "failing": {
       "eyebrow": "Acceptance",
@@ -113,12 +123,7 @@
       "lede": "Every row of this day's runs that failed to run or had an xrun in a repeat. They are the results too; none is left out.",
       "none": "No row of this run failed.",
       "row": "{run}, {title}, {variant}, {where}",
-      "xrunsOf": "xruns: median {median}, repeats from {low} to {high}",
-      "cause": "On omx-clap-core 0.26.3 none of the plugin-hostd chains formed: Calf and the DPF plugins set the flush-to-zero bit of the FPCR register when their library is opened, and the register guard took it for theirs and moved each such plugin to a worker of its own. 0.26.4 logs that change and no longer isolates the plugin for it.",
-      "cost": "One worker per plugin is the heavy mode: 24 processes and 24 JACK clients on four cores. It is not the default.",
-      "why": {
-        "rpi5_20261105_1": "Two rows failed because the JACK server did not answer within 10 s during one repeat, both at 96 kHz: mod-host with 16 plugins at 256 frames and jalv with 8 at 128. No host refused a plugin. At 96 kHz xruns come back where 48 kHz had none, least in the plugin-hostd chain; under the added load every form has some, the chain and jalv the fewest."
-      }
+      "xrunsOf": "xruns: median {median}, repeats from {low} to {high}"
     },
     "stress": {
       "eyebrow": "Stress",
@@ -175,8 +180,27 @@
       "mod-host": "mod-host",
       "omx-clap-lv2": "LV2 adapter"
     },
-    "footer": "Run {id}, {date}, on {machine}. Software: {software}.",
+    "footer": "Run {id}, {date}, on {machine}. Channel {channel}. Software: {software}.",
     "sources": "Figures read from these records in the plugin-hostd repository: {sources}.",
-    "data": "The run files and their format."
+    "data": "The run files and their format.",
+    "legacy": "Run {id} was measured with the superseded harness: no channel recorded, packages built by hand, repeat counts mixed, rows not gated. Its figures are kept as they were written and are no result of the current method.",
+    "strips": {
+      "eyebrow": "Strips",
+      "title": "omx-strip under plugin-hostd against the native strips",
+      "lede": "The same N strips (gate, EQ8, compressor, high- and low-pass on) on the console's own engine and as omx-strip instances under plugin-hostd, in each placement, on the same host.",
+      "n": "Strips",
+      "perLane": "{us} µs a strip",
+      "unit": "DSP load in percent of the audio cycle, then PSS in MB: per worker for plugin-hostd, of the engine for the native strips."
+    },
+    "before": {
+      "eyebrow": "Before and after",
+      "title": "plugin-hostd#377: chains and pools before and after",
+      "lede": "The same chain and pool cells measured in run {before}, before the change, and in run {after}.",
+      "mode": "Placement",
+      "before": "Before",
+      "after": "After",
+      "cell": "{dsp} %, {pss} MB",
+      "unit": "DSP load in percent of the audio cycle, then PSS per worker in MB."
+    }
   }
 }
