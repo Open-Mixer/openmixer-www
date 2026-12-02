@@ -2,8 +2,8 @@
 // Copyright (C) 2026 Pau Aliagas <linuxnow@gmail.com>
 // The Zynthian docs page carries its pictures, each where its text is: app/data/zynthian-shots.json lists them; a shot
 // taken is a file under public/docs/zynthian/shots/, one still to come a marked slot saying what it waits for. s1..s9
-// were taken on the Pi; s10..s22 are the forks' own pictures, copied with their source (scripts/zynthian-follow.mjs
-// holds their bytes and the page's drift from the forks). Every shot has its words in English and Catalan, the page
+// were taken on the Pi; s10..s26 are the forks' own pictures, copied with their source (scripts/zynthian-follow.mjs
+// holds their bytes and the page's drift from the forks); s27..s31 are the instrument chapter's, taken on the Pi. Every shot has its words in English and Catalan, the page
 // places each once, and the four older pictures it borrowed from a technical note are gone from it.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -15,11 +15,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const MANIFEST = 'app/data/zynthian-shots.json';
 const PAGE = 'app/pages/docs/zynthian.vue';
-const IDS = Array.from({ length: 22 }, (_, i) => `s${i + 1}`);
+const IDS = Array.from({ length: 31 }, (_, i) => `s${i + 1}`);
 
 const shots = () => JSON.parse(read(MANIFEST)).shots;
 
-test('the page lists the shots s1..s22, every one taken', () => {
+test('the page lists the shots s1..s31, every one taken', () => {
   assert.ok(existsSync(join(ROOT, MANIFEST)), `${MANIFEST} is there`);
   const s = shots();
   assert.deepEqual(s.map((x) => x.id), IDS);
@@ -72,6 +72,9 @@ test('the page places each shot once, where its text is', () => {
   for (const id of ['s15', 's16', 's17']) after(id, "t('docsZynthian.panels.tk')");
   for (const id of ['s18', 's19', 's20']) after(id, "t('docsZynthian.rta.pictures')");
   for (const id of ['s21', 's22']) after(id, "t('docsZynthian.v5.p2')");
+  for (const id of ['s23', 's24', 's25', 's26']) after(id, "t('docsZynthian.omxStrip.intro')");
+  for (const id of ['s27', 's28', 's29', 's30']) after(id, "t('docsZynthian.instruments.works.cc')");
+  after('s31', "t('docsZynthian.instruments.cmp.midiNote')");
 });
 
 test('the page says what the forks do: the look is named as zynthian-sys names it, omx-strip has up to 32 EQ bands', () => {
