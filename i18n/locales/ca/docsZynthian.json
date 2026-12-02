@@ -247,6 +247,26 @@
       "stripEq800": {
         "alt": "La primera banda d'EQ d'omx strip a 800x480: tipus, freqüència, guany i Q",
         "caption": "La pàgina d'una banda d'EQ a 800x480"
+      },
+      "instrSurgeBrass": {
+        "alt": "Vista de mescla de Zynthian: una cadena anomenada Surge XT amb el preset Factory/JX-10 Double Brass, al costat de la tira Main",
+        "caption": "Surge XT amb el patch JX-10 Double Brass, el de les proves de velocitat i de canvi de programa"
+      },
+      "instrMpe": {
+        "alt": "Vista de mescla de Zynthian: una cadena anomenada Surge XT MPE amb el canal mostrat com a All",
+        "caption": "La cadena MPE amb el patch Init: el canal mostra All en lloc d'1"
+      },
+      "instrHelm": {
+        "alt": "Vista de mescla de Zynthian: una cadena anomenada Helm al canal 1",
+        "caption": "La cadena de Helm al canal 1"
+      },
+      "instrPianoteq": {
+        "alt": "Vista de mescla de Zynthian: una cadena anomenada Pianoteq al canal 1",
+        "caption": "La cadena de Pianoteq al canal 1"
+      },
+      "instrM2": {
+        "alt": "Surge XT amb el patch Init, tocat per MIDI 2.0: la cadena a la vista de mescla de Zynthian",
+        "caption": "Surge XT amb el patch Init, tocat per MIDI 2.0 (UMP)"
       }
     },
     "voices": {
@@ -475,14 +495,15 @@
       "gaps": {
         "title": "Encara per mesurar",
         "babyface": "No hi ha cap RME Babyface a la Pi de proves: les xifres de targeta són de la Mbox 2 a 48 kHz; les de 96 i 192 kHz són del controlador dummy, no d'una targeta.",
-        "pianoteq": "Pianoteq no està instal·lat a la Pi de proves; per això no s'ha mesurat.",
+        "pianoteq": "Pianoteq s'ha mesurat amb els dos servidors només en la versió Trial 9.2.1 (vegeu la secció d'instruments): el Trial silencia algunes notes; la versió amb llicència no s'ha executat.",
         "bluetooth": "Bluetooth no s'ha provat: no hi havia cap altaveu ni controlador MIDI Bluetooth aparellat.",
         "latency": "La latència és la que informa cada servidor, no una anada i tornada mesurada: no hi havia cap cable de retorn.",
         "missing": "pipewire-jack no té clients interns de JACK ni servidors amb nom. Zynthian no fa servir cap de les dues coses. El transport governat des del JACK-Client de Python peta; el transport del mateix Zynthian és en C i funciona.",
         "filter": "No s'ha vist funcionar un EQ dins el mateix PipeWire a la sortida (un filter-chain)."
       },
       "default": "Mentre això no estigui tancat, jack2 continua sent el valor per defecte. Canviar-lo és una decisió a part.",
-      "more": "La pàgina al fork, amb totes les ordres i les mesures"
+      "more": "La pàgina al fork, amb totes les ordres i les mesures",
+      "see": "La comparació dels dos servidors, amb les xifres una al costat de l'altra, és a la secció sobre tocar-ho com un instrument."
     },
     "midi": {
       "title": "MIDI: MPE, MIDI 2.0 i instruments.",
@@ -556,6 +577,209 @@
         "groups": "Els grups, d'omx-plugins",
         "positions": "Les posicions, d'omx-plugins#265",
         "spec": "La regla (omx-plugins#263)"
+      }
+    },
+    "instruments": {
+      "title": "Tocar-lo com un instrument.",
+      "p1": "Un teclat va tocar tres sintetitzadors en una cadena real de Zynthian, en una Raspberry Pi 5 amb una Avid Mbox 2 a 48 kHz, 256 mostres i tres períodes. Surge XT (un connector CLAP) i Helm (un connector LV2) corrien a plugin-hostd. Pianoteq 9.2.1 Trial corria com a motor propi de Zynthian. Tot va córrer amb jack2 de sèrie i amb PipeWire, amb MIDI 1.0. El MIDI 2.0 (UMP) va córrer amb PipeWire.",
+      "p2": "El teclat era un programa de prova, no un teclat USB: un client JACK amb el port MIDI marcat com a físic, que Zynthian pren per un teclat. Cada cadena es va restaurar des d'una instantània. El programa toca el mateix MIDI cronometrat a cada sintetitzador amb els dos servidors. Les xifres es llegeixen a les sortides de la cadena.",
+      "p3": "Amb els paquets instal·lats la Pi oferia 497 connectors. Dos canvis encara en revisió traslladen els registres de qualificació existents sense tornar a mesurar cap connector; amb ells la mateixa Pi n'ofereix 1440 (227 CLAP i 1213 LV2). No s'ofereixen, per motiu: 38 connectors esgoten el temps de la comprovació, 12 hi fallen i 2 queden en silenci amb una nota.",
+      "works": {
+        "title": "El que funciona",
+        "notes": "Notes: C4 i A4 sonen a 261,6 i 440,0 Hz a Surge XT i a Helm. Pianoteq dona 261,6 i 439,7 Hz.",
+        "velocity": "Velocitat: el patch JX-10 Double Brass de Surge XT i Pianoteq la segueixen. El pic de Pianoteq és de -39,2, -25,8 i -10,0 dBFS amb velocitat 20, 64 i 127.",
+        "bend": "Inflexió de to: a Surge XT i a Helm, l'A4 passa de 440,0 Hz a 493,9 Hz amunt, 392,0 Hz avall i torna a 440,0 Hz. Pianoteq també s'inflexiona.",
+        "sustain": "Sustain (CC 64) i totes les notes apagades (CC 123), als tres: la nota es manté després de l'apagada i queda en silenci en deixar el pedal. El CC 123 la silencia.",
+        "program": "Canvi de programa: el patch Brass de Surge XT canvia amb els programes 0, 1 i 2 quan Zynthian està configurat per seleccionar presets (PROG_CHANGE_ZS3=0).",
+        "mpe": "Inflexió per nota MPE, a Surge XT amb una cadena MPE: amb dues notes mantingudes, l'A4 inflexionada 12 semitons amunt dona 880,0 Hz mentre la segona nota es queda a 220,0 Hz. Amb PipeWire la zona superior i les dues zones alhora també van donar xifres exactes.",
+        "ump": "MIDI 2.0: amb OMX_CLAP_UMP_INPUT=alsa activat, Surge XT i Helm reben notes, inflexió, sustain i CC 123 per UMP, amb els mateixos tons que el MIDI 1.0 (440,0, 493,9 i 392,0 Hz). Les dues proves de punta a punta del carril passen a la Pi. L'opció està desactivada per defecte. El camí del teclat propi de la cadena continua tocant amb ella activada.",
+        "servers": "jack2 i PipeWire donen les mateixes xifres, fins al decimal en la majoria de cel·les.",
+        "cc": "Un connector només rep un CC quan la ruta de CC de la cadena el porta. També el rep quan l'assignes amb l'aprenentatge MIDI. La ruta de Zynthian porta només els pedals (CC 64, 66, 67 i 69). Les cadenes de prova hi van afegir els CC 1, 7 i 74."
+      },
+      "load": {
+        "title": "Què costa",
+        "intro": "16 notes mantingudes durant 20 s, un sintetitzador a la cadena, 48 kHz, 256 mostres, amb la targeta. La càrrega de DSP és en percentatge del període. El retard va des de la nota activada fins a la primera mostra per sobre de -60 dBFS a les sortides de la cadena. El Trial de Pianoteq silencia dues de les 16 notes, de manera que les seves xifres són de 14.",
+        "cols": {
+          "synth": "Sintetitzador",
+          "server": "Servidor",
+          "avg": "DSP mitjana %",
+          "max": "DSP màxima %",
+          "xruns": "Xruns",
+          "delay": "Retard d'inici"
+        },
+        "spikes": "Els màxims i els pocs xruns són pics, no càrrega sostinguda. Els pics de Pianoteq no s'expliquen: el registre no diu si vénen del Trial, dels seus 67 fils o de la Pi.",
+        "rates": "Les taxes més altes van córrer en una targeta de so fictícia, perquè la Mbox 2 només fa 48 kHz: Surge XT amb 16 notes aguanta a 96 kHz amb 512 mostres (47,4 per cent amb jack2, 48,1 per cent amb 2 xruns amb PipeWire) i no aguanta a 96 kHz amb 256 mostres ni a 192 kHz amb 1024 mostres, amb cap dels dos servidors.",
+        "bench": "Una prova de rendiment a part va córrer els instruments amb l'eina de proves, amb Zynthian aturat, amb un búfer constant de 5,3 ms: 48 kHz amb 256 mostres a la targeta, després 96 kHz amb 512 mostres i 192 kHz amb 1024 mostres en una targeta de so fictícia. La demo de Pianoteq com a connector LV2 a plugin-hostd carrega un 14,0, un 19,2 i un 32,2 per cent i ocupa uns 251 MB, amb 2 xruns a cada fila. mod-host i jalv donen el mateix dins d'un punt, amb 1 a 3 xruns. Surge XT a omx-clap-host sol carrega un 2,6, un 4,8 i un 9,6 per cent i ocupa 67 MB. L'eina toca el seu propi escenari; per això no són les xifres de 16 notes de més amunt."
+      },
+      "gaps": {
+        "title": "El que no funciona i el que no es va mesurar",
+        "cc": "El CC 1 (roda de modulació) i el CC 7 (volum) no van canviar res a la sortida del patch Init de Surge XT ni a la de Helm, amb la ruta de CC posada. El CC 1 no va canviar res de clar a Pianoteq. El CC 7 funciona a Pianoteq. El registre no diu per què. Són troballes per seguir, no conclusions.",
+        "program": "Canvi de programa: el patch Brass de Surge XT no canvia en el mode per defecte de Zynthian (PROG_CHANGE_ZS3=1). Helm dona un sol so amb els programes 0, 1 i 2 en els dos modes. Pianoteq queda obert: els nivells difereixen, però una repetició del programa 0 també difereix. No se sap si el preset va canviar. Per MIDI 2.0 no es va mostrar que el patch Brass canviï.",
+        "velocity": "Velocitat: el patch Init de Surge XT i el patch per defecte de Helm donen el mateix nivell amb velocitat 20, 64 i 127. El registre no diu si aquests patches lliguen la velocitat al nivell.",
+        "mpe": "MPE: només es va provar Surge XT, no Helm ni Pianoteq. La pressió i el CC 74 no van canviar res al patch Init. Amb jack2 la prova de dues zones al patch Init es va aturar, perquè un segon teclat de prova no es va prendre en 40 s. No es va investigar la causa. Amb PipeWire no va passar.",
+        "midiout": "MIDI de sortida: els tres sintetitzadors no en tenen. No es mostra el MIDI de sortida a través d'una cadena real de Zynthian ni cap a una segona cadena. El connector x42 midichord va emetre 40 esdeveniments només a través de plugin-hostd amb jack2. Amb PipeWire no es va mesurar cap esdeveniment de MIDI de sortida.",
+        "ump": "MIDI 2.0: no es van mesurar el retard ni la memòria per UMP. Helm rep la forma MIDI 1.0, de manera que una inflexió per nota no hi fa res. L'entrada UMP és en pull requests en esborrany. Amb l'opció desactivada, Zynthian no connecta un dispositiu MIDI 2.0 que PipeWire fa de pont. Connectat a mà, toca. Només es va provar un client de programari, no un dispositiu USB MIDI 2.0 real.",
+        "bench": "En aquella prova Surge XT amb plugin-hostd va fallar a les tres taxes: un procés amfitrió va sortir durant la finestra a cada intent. No s'ha diagnosticat (issue 383 de plugin-hostd). El mateix sintetitzador es va carregar i va sonar a través del servei de Zynthian a les execucions de més amunt.",
+        "runs": "Les xifres són una sola execució, en una Pi i una targeta. Mostren ordres de magnitud, no marges. Pianoteq és la versió Trial."
+      },
+      "links": {
+        "clap": "omx-clap-core, pull request 294: l'entrada UMP",
+        "hostd": "plugin-hostd, pull request 379: la seva part de plugin-hostd",
+        "bridge": "zynthian-ui, issue 212: el dispositiu amb pont no es connecta"
+      },
+      "pics": "Les imatges mostren la cadena carregada i amb nom a la vista de mescla de Zynthian. No mostren res del so.",
+      "cmp": {
+        "title": "jack2 o PipeWire: els dos, un al costat de l'altre",
+        "intro": "Una Pi, una targeta, les mateixes cadenes, la mateixa sonda, el mateix dia. A l'esquerra: jack2 de sèrie amb MIDI 1.0. A la dreta: PipeWire amb pipewire-jack i, a sobre, el MIDI 2.0 (UMP). Cada xifra és una sola execució, de manera que una diferència d'un o dos xruns o d'uns pocs per cent en un màxim, queda dins del que una execució pot mostrar.",
+        "loadTitle": "Càrrega, xruns i retard",
+        "loadIntro": "Cada cel·la és la mitjana i el màxim de DSP en percentatge, els xruns d'un manteniment de 20 s amb 16 notes. Després ve el retard de la tecla al so. La fila de 48 kHz és la Mbox 2; la de 96 kHz és una targeta fictícia.",
+        "cell": "{avg} / {max}, {x} xruns, {d} ms",
+        "cell1": "{avg} / {max}, {x} xrun, {d} ms",
+        "cols": {
+          "rate": "Taxa / període",
+          "synth": "Sintetitzador",
+          "jack": "jack2",
+          "pw": "PipeWire"
+        },
+        "hold": "A 96 kHz amb 256 mostres i a 192 kHz amb 1024 mostres, Surge XT amb 16 veus no aguanta amb cap dels dos servidors (65 i 51 xruns a 96 kHz; 1072 i 3090 a 192 kHz). Els dos servidors compten un cicle de sobrecàrrega de manera diferent, així que aquests recomptes no es comparen.",
+        "says": {
+          "avg": "La càrrega mitjana és la mateixa amb els dos servidors, dins d'un 1 per cent a 48 kHz amb els tres sintetitzadors.",
+          "delay": "El retard és el mateix: fins a la centèsima de mil·lisegon amb Helm i Pianoteq, dins de 0,3 ms amb Surge XT tret d'una fila (96 kHz amb 512 mostres: 9,14 contra 7,93 ms).",
+          "xruns": "Els xruns no trien guanyador. PipeWire en té 2 on jack2 en té 0 amb Surge XT; jack2 en té 7 on PipeWire en té 1 amb Pianoteq a 96 kHz. Tots vénen amb un sol màxim alt, no amb càrrega.",
+          "mem": "Memòria: els treballadors són més petits amb PipeWire (Surge XT 59 contra 74 MB, Helm 36 contra 52, Pianoteq 240 contra 256 MB de PSS). El servidor pipewire mateix fa 47 a 50 MB; jackd no es va mesurar, així que el total no es coneix.",
+          "one": "Cada xifra és una sola execució."
+        },
+        "midiTitle": "MIDI, MPE i MIDI 2.0",
+        "mcols": {
+          "what": "Què",
+          "jack": "jack2",
+          "pw": "PipeWire"
+        },
+        "midi": {
+          "1": {
+            "l": "Notes, inflexió, sustain, CC 123, velocitat",
+            "j": "funcionen",
+            "p": "funcionen, amb les mateixes xifres"
+          },
+          "2": {
+            "l": "CC 1 i CC 7 a Surge Init i a Helm",
+            "j": "cap canvi a les sortides",
+            "p": "cap canvi a les sortides"
+          },
+          "3": {
+            "l": "Canvi de programa",
+            "j": "només Surge Brass, en mode de preset",
+            "p": "el mateix; la repetició del programa 0 és 1,9 dB diferent"
+          },
+          "4": {
+            "l": "MPE, inflexió per nota",
+            "j": "funciona a la zona inferior; la prova de dues zones al patch Init es va aturar (la sonda no va rebre cap port de teclat)",
+            "p": "funciona a la zona inferior, a la superior i a les dues; cap sonda es va aturar"
+          },
+          "5": {
+            "l": "MPE, pressió i CC 74 al patch Init",
+            "j": "cap canvi",
+            "p": "cap canvi"
+          },
+          "6": {
+            "l": "MIDI de sortida d'un connector",
+            "j": "40 esdeveniments de midichord, abans dels canvis de qualificació",
+            "p": "no es va mesurar; la causa no és el servidor (plugin-qualify, issue 243)"
+          },
+          "7": {
+            "l": "MIDI 2.0 UMP cap a un connector CLAP allotjat (el carril, opcional)",
+            "j": "la prova de punta a punta del carril amb la biblioteca pròpia de jack2 passa a la Pi; no es va tocar cap cadena real",
+            "p": "cadenes reals tocades: notes, inflexió, sustain, velocitat de 16 bits, inflexió per nota en un canal"
+          },
+          "8": {
+            "l": "Un dispositiu MIDI 2.0 sense el carril",
+            "j": "no es va provar",
+            "p": "el pont de PipeWire el mostra com a port MIDI 1.0; Zynthian no el connecta sol (zynthian-ui, issue 212); connectat a mà, toca"
+          }
+        },
+        "midiNote": "L'entrada UMP llegeix el seqüenciador ALSA, no el servidor d'àudio, així que no necessita PipeWire. El que PipeWire afegeix és el pont: un dispositiu MIDI 2.0 arriba als motors que no són connectors allotjats, Pianoteq per exemple, com a MIDI 1.0.",
+        "setupTitle": "Com posar-ne en marxa cadascun",
+        "setup": {
+          "1": {
+            "l": "Passos",
+            "j": "cap: és el que corre una imatge de Zynthian",
+            "p": "instal·lar pipewire, pipewire-jack i wireplumber; executar la recepta install_pipewire-jack.sh, que reconstrueix pipewire-jack a la Pi; zynthian_pipewire.sh enable; reiniciar jack2 i zynthian"
+          },
+          "2": {
+            "l": "Tornar enrere",
+            "j": "no cal fer res",
+            "p": "zynthian_pipewire.sh disable i el mateix reinici. Fet al final d'aquesta prova: jack2 va tornar a 48000 amb 256 mostres"
+          },
+          "3": {
+            "l": "El que va trobar en aquesta Pi",
+            "j": "res",
+            "p": "tres errors, cadascun arreglat a zynthian-sys PR 83 i demostrat aquí: la reconstrucció s'aturava (issue 81), la targeta no apareixia (issue 82), una taxa que la targeta no pot fer es donava per en marxa (issue 86)"
+          },
+          "4": {
+            "l": "Taxa i període",
+            "j": "JACKD_OPTIONS; jackd es nega a arrencar amb una taxa que la targeta no pot fer",
+            "p": "les mateixes JACKD_OPTIONS, llegides a cada arrencada; amb l'issue 86 arreglat, també es refusa una taxa fora de l'interval de la targeta"
+          },
+          "5": {
+            "l": "MIDI 2.0 UMP per a connectors allotjats",
+            "j": "les compilacions dels dos PR en esborrany, clap_host a la configuració del dimoni més OMX_CLAP_UMP_INPUT=alsa en un drop-in de zynthian.service",
+            "p": "el mateix"
+          }
+        },
+        "fcols": {
+          "f": "A favor",
+          "a": "En contra"
+        },
+        "jackFA": "jack2",
+        "pwFA": "PipeWire amb pipewire-jack",
+        "jf": {
+          "1": {
+            "f": "És el servidor de sèrie: cap pas, cap reconstrucció, res a mantenir",
+            "a": "Un dispositiu MIDI 2.0 no té camí cap a un motor que no sigui un connector allotjat (no es va provar aquí; no hi ha cap pont)"
+          },
+          "2": {
+            "f": "Totes les xifres d'aquesta prova hi valen. És el que tota Zynthian ha corregut durant anys",
+            "a": "Un sol món de clients d'àudio: res fora de JACK comparteix la targeta"
+          },
+          "3": {
+            "f": "Es nega a una taxa que la targeta no pot fer en lloc de córrer a una altra",
+            "a": "La sonda MPE de dues zones va perdre el port de teclat dues vegades (causa no mirada; pot ser la sonda)"
+          },
+          "4": {
+            "f": "Cap error trobat en aquesta prova",
+            "a": "Cap trobat en aquesta prova"
+          }
+        },
+        "pf": {
+          "1": {
+            "f": "Mateixa càrrega i mateix retard que jack2 a totes les taxes mesurades",
+            "a": "Tres errors a l'entrada, tots al PR 83, cap fusionat encara"
+          },
+          "2": {
+            "f": "El seu pont dona un dispositiu MIDI 2.0 a tots els motors com a MIDI 1.0, Pianoteq inclòs",
+            "a": "Zynthian no connecta el port del pont (zynthian-ui, issue 212)"
+          },
+          "3": {
+            "f": "Treballadors de connectors més petits (15 a 16 MB menys cadascun)",
+            "a": "Un servidor més (47 a 50 MB) i WirePlumber per mantenir al pas amb l'autoconnexió de Zynthian"
+          },
+          "4": {
+            "f": "Les cadenes MIDI 2.0 reals d'aquesta prova hi van córrer",
+            "a": "pipewire-jack s'ha de reconstruir a la Pi, uns deu minuts. Es repeteix a cada actualització de PipeWire"
+          },
+          "5": {
+            "f": "Cap sonda va perdre el port; l'MPE va córrer a les dues zones",
+            "a": "Xruns en files on jack2 no en tenia (2 amb Surge XT a 48 kHz i a 96 kHz amb 512 mostres; 2 amb Pianoteq a la targeta fictícia)"
+          }
+        },
+        "recTitle": "Recomanació",
+        "rec": "Mantenir jack2 com a valor per defecte i oferir PipeWire com a opció, que és com ho té zynthian-sys avui.",
+        "recWhy": {
+          "play": "Per tocar, els dos són iguals en aquesta prova: mateixa càrrega, mateix retard, cap diferència clara en xruns. No hi ha cap motiu de rendiment per canviar, ni per refusar.",
+          "fault": "jack2 no necessita res i no va trobar cap error. PipeWire va necessitar tres arranjaments abans que la targeta fes cap so. Fins que el PR 83 estigui fusionat i les proves es repeteixin, canviar el valor per defecte seria bescanviar un servidor sense cap error conegut per un amb tres errors recents.",
+          "place": "PipeWire es guanya el lloc quan un dispositiu MIDI 2.0 ha d'arribar a Pianoteq o a un altre motor propi, un cop tancat l'issue 212 de zynthian-ui. Per als connectors CLAP allotjats l'entrada UMP és el camí millor amb qualsevol servidor: conserva la velocitat de 16 bits i la inflexió per nota, on el pont lliura MIDI 1.0.",
+          "change": "Què ho canviaria: execucions repetides (cada cel·la d'aquí és una), un dispositiu USB MIDI 2.0 real, una targeta que faci 96 i 192 kHz, més el retard i la memòria per UMP, que no es van mesurar."
+        }
       }
     }
   }

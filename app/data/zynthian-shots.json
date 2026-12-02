@@ -250,6 +250,31 @@
         "path": "docs/panels/omx-strip-800x480-stock-06-eq-eq-1.png",
         "sha256": "2c5fc5aa6666e7cce4f90e1c860e6379b660784da3bbfd7930c042a09cc47384"
       }
+    },
+    {
+      "id": "s27",
+      "file": "/docs/zynthian/shots/s27-instr-a-surge-brass.png",
+      "key": "instrSurgeBrass"
+    },
+    {
+      "id": "s28",
+      "file": "/docs/zynthian/shots/s28-instr-a-surge-mpe-init.png",
+      "key": "instrMpe"
+    },
+    {
+      "id": "s29",
+      "file": "/docs/zynthian/shots/s29-instr-a-helm-after-210.png",
+      "key": "instrHelm"
+    },
+    {
+      "id": "s30",
+      "file": "/docs/zynthian/shots/s30-instr-a-pianoteq.png",
+      "key": "instrPianoteq"
+    },
+    {
+      "id": "s31",
+      "file": "/docs/zynthian/shots/s31-instr-m2-surge-init.png",
+      "key": "instrM2"
     }
   ]
 }
