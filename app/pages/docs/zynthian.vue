@@ -517,6 +517,17 @@ useSeoMeta({
           <ul class="list-disc space-y-2 pl-6">
             <li v-for="k in INSTR_ENGINES" :key="k">{{ t(`docsZynthian.instruments.engines.${k}`) }}</li>
           </ul>
+          <p>{{ t('docsZynthian.instruments.engines.pictures') }}</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s33" />
+            <ZynthianShot id="s34" />
+            <ZynthianShot id="s35" />
+            <ZynthianShot id="s36" />
+            <ZynthianShot id="s37" />
+            <ZynthianShot id="s38" />
+            <ZynthianShot id="s39" />
+            <ZynthianShot id="s40" />
+          </div>
         </div>
         <div id="jack2-or-pipewire" class="mt-12 space-y-4 text-base leading-relaxed text-ink-dim">
           <h3 class="font-display text-xl font-semibold text-ink">{{ t('docsZynthian.instruments.cmp.title') }}</h3>

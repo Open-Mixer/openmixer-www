@@ -271,6 +271,38 @@
       "stripCompV5": {
         "alt": "omx strip en un Zynthian V5: la llista de pàgines amb Comp seleccionada i els quatre controls a la dreta",
         "caption": "omx strip a Zynthian V5 (800x480): la pàgina Comp"
+      },
+      "instrEnginesV4": {
+        "alt": "Zynthian V4: la llista MIDI Instrument/Synth, amb Dexed (PH) seleccionat; cada fila PH diu qualified, shared i la seva latència; la fitxa de la dreta dona la descripció de Dexed, que és LV2 executat per plugin-hostd, amb la seva qualificació",
+        "caption": "La llista d'instruments i la fitxa de Dexed (PH) a Zynthian V4 (480x320)"
+      },
+      "instrEnginesV5": {
+        "alt": "Zynthian V5: la llista MIDI Instrument/Synth, amb Dexed (PH) seleccionat i la seva fitxa a la dreta: descripció, LV2 executat per plugin-hostd, qualificat en un procés compartit, latència de 0 ms davant la línia de 5 ms a 48000 Hz i 256 mostres",
+        "caption": "La llista d'instruments i la fitxa de Dexed (PH) a Zynthian V5 (800x480)"
+      },
+      "instrSfizzFileV4": {
+        "alt": "Zynthian V4: Sfizz (PH), amb la pàgina Files seleccionada; el controlador del fitxer SFZ mostra AccurateSalamanderGrand-Z.sfz i el fitxer Scala None",
+        "caption": "El controlador del fitxer SFZ de Sfizz a Zynthian V4 (480x320)"
+      },
+      "instrSfizzFileV5": {
+        "alt": "Zynthian V5: Sfizz (PH), amb la pàgina Files seleccionada; el controlador del fitxer SFZ, a la dreta, mostra AccurateSalamanderGrand-Z.sfz",
+        "caption": "El controlador del fitxer SFZ de Sfizz a Zynthian V5 (800x480)"
+      },
+      "instrDexedV4": {
+        "alt": "Zynthian V4: Dexed com a plugin PH, la pàgina General del seu panell (cutoff, resonance, gain, motor MSFA, veus, algorisme 5, feedback 6, transpose 12) entre els quatre controladors de Zynthian",
+        "caption": "Dexed (PH) a Zynthian V4 (480x320)"
+      },
+      "instrDexedV5": {
+        "alt": "Zynthian V5: Dexed com a plugin PH, la pàgina General del seu panell a l'esquerra i els quatre controladors de Zynthian a la dreta",
+        "caption": "Dexed (PH) a Zynthian V5 (800x480)"
+      },
+      "instrLayerV4": {
+        "alt": "Zynthian V4: el mesclador amb Sfizz i Pianoteq tots dos al canal MIDI 1 i Dexed al canal 2",
+        "caption": "Sfizz (PH) i Pianoteq en capes en un mateix canal MIDI, Zynthian V4 (480x320)"
+      },
+      "instrLayerV5": {
+        "alt": "Zynthian V5: el mesclador amb Sfizz i Pianoteq tots dos al canal MIDI 1 i Dexed al canal 2",
+        "caption": "Sfizz (PH) i Pianoteq en capes en un mateix canal MIDI, Zynthian V5 (800x480)"
       }
     },
     "voices": {
@@ -804,7 +836,8 @@
         "sfizz": "Sfizz: el motor PH dona un controlador al seu fitxer SFZ, de manera que es pot triar un piano i una instantània el conserva en desar i restaurar. L'Accurate Salamander Grand fa un pic de -47,3, -29,0 i -15,0 dBFS a velocitat 20, 64 i 127; sense fitxer, Sfizz toca la seva sinusoide per defecte. En revisió: la pull request 214 de zynthian-ui.",
         "linuxsampler": "LinuxSampler: els paquets 2.1.1 que instal·la Zynthian cauen en carregar un piano SFZ amb regions que depenen de dos controladors, com el soroll de pedal de l'Accurate Salamander Grand. La correcció del mateix LinuxSampler (r3593, publicada a la 2.2.0) aplicada a la 2.1.1 el toca a -37,8, -22,0 i -9,1 dBFS a velocitat 20, 64 i 127, en natiu i com a LV2. Cal recompilar els dos paquets amb la correcció; la comprovació a l'aparell és la pull request 96 de zynthian-sys.",
         "waiting": "Un plugin que espera la seva comprovació del primer ús es mostra com a pendent, no com un dimoni mort. Amb el llindar per defecte s'aprova i sona en un procés propi; amb Qualified only, el menú diu que encara no s'ha comprovat. En revisió: les pull requests 210 i 215 de zynthian-ui.",
-        "gxtape": "Entre els efectes, Gx Tape Stereo sona a -2,8 dBFS en un procés propi i a -2,6 dBFS en una cadena: la recepta de guitarix li dona el generador de soroll estèreo de guitarix, sense el qual cau al primer bloc a la Pi. Al zynthian-sys de la bifurcació."
+        "gxtape": "Entre els efectes, Gx Tape Stereo sona a -2,8 dBFS en un procés propi i a -2,6 dBFS en una cadena: la recepta de guitarix li dona el generador de soroll estèreo de guitarix, sense el qual cau al primer bloc a la Pi. Al zynthian-sys de la bifurcació.",
+        "pictures": "Les imatges, a Zynthian V4 i Zynthian V5: la llista d'instruments amb la fitxa d'un plugin PH, el controlador del fitxer SFZ de Sfizz, Dexed com a plugin PH; Sfizz i Pianoteq en capes, que avui és cosa del mateix Zynthian (dues cadenes en un mateix canal MIDI sonen juntes)."
       }
     },
     "coming": {

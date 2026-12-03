@@ -271,6 +271,38 @@
       "stripCompV5": {
         "alt": "omx strip on a Zynthian V5: the list of its pages, Comp selected, and its four controls down the right side",
         "caption": "omx strip on Zynthian V5 (800x480): the Comp page"
+      },
+      "instrEnginesV4": {
+        "alt": "Zynthian V4: the MIDI Instrument/Synth list, Dexed (PH) selected; each PH row says qualified, shared and its latency, and the card on the right gives Dexed's description, LV2, run by plugin-hostd, and its qualification",
+        "caption": "The instrument list and Dexed (PH)'s card on Zynthian V4 (480x320)"
+      },
+      "instrEnginesV5": {
+        "alt": "Zynthian V5: the MIDI Instrument/Synth list, Dexed (PH) selected, its card on the right: description, LV2 run by plugin-hostd, qualified in a shared worker, latency 0 ms against the 5 ms line at 48000 Hz and 256 frames",
+        "caption": "The instrument list and Dexed (PH)'s card on Zynthian V5 (800x480)"
+      },
+      "instrSfizzFileV4": {
+        "alt": "Zynthian V4: Sfizz (PH), its Files page selected; the SFZ file controller shows AccurateSalamanderGrand-Z.sfz and the Scala file None",
+        "caption": "Sfizz's SFZ file controller on Zynthian V4 (480x320)"
+      },
+      "instrSfizzFileV5": {
+        "alt": "Zynthian V5: Sfizz (PH), its Files page selected; the SFZ file controller on the right shows AccurateSalamanderGrand-Z.sfz",
+        "caption": "Sfizz's SFZ file controller on Zynthian V5 (800x480)"
+      },
+      "instrDexedV4": {
+        "alt": "Zynthian V4: Dexed as a PH plugin, its panel's General page (cutoff, resonance, gain, engine MSFA, voices, algorithm 5, feedback 6, transpose 12) between Zynthian's four controllers",
+        "caption": "Dexed (PH) on Zynthian V4 (480x320)"
+      },
+      "instrDexedV5": {
+        "alt": "Zynthian V5: Dexed as a PH plugin, its panel's General page on the left and Zynthian's four controllers down the right side",
+        "caption": "Dexed (PH) on Zynthian V5 (800x480)"
+      },
+      "instrLayerV4": {
+        "alt": "Zynthian V4: the mixer with Sfizz and Pianoteq both on MIDI channel 1 and Dexed on channel 2",
+        "caption": "Sfizz (PH) and Pianoteq layered on one MIDI channel, Zynthian V4 (480x320)"
+      },
+      "instrLayerV5": {
+        "alt": "Zynthian V5: the mixer with Sfizz and Pianoteq both on MIDI channel 1 and Dexed on channel 2",
+        "caption": "Sfizz (PH) and Pianoteq layered on one MIDI channel, Zynthian V5 (800x480)"
       }
     },
     "voices": {
@@ -804,7 +836,8 @@
         "sfizz": "Sfizz: the PH engine gives its SFZ file a controller, so a piano can be chosen and a snapshot keeps it through a save and a restore. The Accurate Salamander Grand peaks at -47.3, -29.0 and -15.0 dBFS at velocity 20, 64 and 127; with no file, Sfizz plays its default sine. In review: zynthian-ui pull request 214.",
         "linuxsampler": "LinuxSampler: the 2.1.1 packages Zynthian installs crash loading an SFZ piano whose regions depend on two controllers, as the Accurate Salamander Grand's pedal noise does. LinuxSampler's own fix (r3593, released in 2.2.0) applied to 2.1.1 plays it at -37.8, -22.0 and -9.1 dBFS at velocity 20, 64 and 127, natively and as LV2. It needs the two packages rebuilt with the fix; the device check is zynthian-sys pull request 96.",
         "waiting": "A plugin waiting for its first-use check is shown as waiting, not as a dead daemon. With the default bar it is approved and plays in a worker of its own; with Qualified only, the menu says it has not been checked yet. In review: zynthian-ui pull requests 210 and 215.",
-        "gxtape": "Among the effects, Gx Tape Stereo plays at -2.8 dBFS in a worker of its own and -2.6 dBFS in a chain: the guitarix recipe gives it guitarix's stereo noise generator, without which it crashes on its first block on the Pi. On the fork's zynthian-sys."
+        "gxtape": "Among the effects, Gx Tape Stereo plays at -2.8 dBFS in a worker of its own and -2.6 dBFS in a chain: the guitarix recipe gives it guitarix's stereo noise generator, without which it crashes on its first block on the Pi. On the fork's zynthian-sys.",
+        "pictures": "The pictures, on Zynthian V4 and Zynthian V5: the instrument list with a PH plugin's card, Sfizz's SFZ file controller, Dexed as a PH plugin, and Sfizz and Pianoteq layered, which today is Zynthian's own (two chains on one MIDI channel play together)."
       }
     },
     "coming": {
