@@ -363,6 +363,16 @@
         "instruments": "zynthian-ui: documentation, instruments on the PH engine (Surge XT, Helm) beside Pianoteq in real chains, measured on a Raspberry Pi 5.",
         "midi2": "MIDI 2.0 input for PH plugins, opt-in; run on a Raspberry Pi with unreleased builds, the Zynthian setting not built yet."
       },
+      "enginesIntro": "Beside that series, small fixes for Zynthian's own engines are prepared, each of one or two files and measured on a Raspberry Pi 5:",
+      "engines": {
+        "guitarix": "guitarix: Gx Tape Stereo uses the stereo noise generator, as guitarix's other stereo plugins do, and no longer crashes on its first block when built without SSE.",
+        "sysGxtape": "zynthian-sys: the guitarix recipe carries that patch until guitarix has it.",
+        "sysNativeLv2": "zynthian-sys: the LV2 forms of ZynAddSubFX (from Debian trixie, held) and setBfree (b_synth) are installed.",
+        "dexed": "dexed.lv2: Dexed's engine pointer starts empty, so its first note no longer crashes the host.",
+        "sysDexed": "zynthian-sys: the Dexed recipe builds a dexed.so that loads, with that fix.",
+        "linuxsampler": "KXStudio: an issue asking for linuxsampler and linuxsampler-plugins 2.1.1 rebuilt with LinuxSampler's own r3593, so SFZ pianos whose regions depend on two controllers load."
+      },
+      "enginesPh": "Sfizz's SFZ file controller and the waiting state are the PH engine's, so they go in the engine's own pull request of the series.",
       "panelsIntro": "What the series adds to the panels, for a Zynthian user:",
       "panels": {
         "skin": "One skin, two looks: the same panel and controllers drawn in Zynthian's stock look or a vintage one, chosen with one setting.",
@@ -784,14 +794,27 @@
           "place": "PipeWire earns its place when a MIDI 2.0 device must reach Pianoteq or another engine of its own, once zynthian-ui issue 212 is closed. For hosted CLAP plugins the UMP input is the better path on either server: it keeps the 16-bit velocity and the per-note bend, where the bridge hands on MIDI 1.0.",
           "change": "What would change this: repeated runs (each cell here is one), a real USB MIDI 2.0 device, a card that does 96 and 192 kHz, and the delay and memory over UMP, which were not measured."
         }
+      },
+      "engines": {
+        "title": "Zynthian's own engines, as plugins",
+        "intro": "Every engine on Zynthian's engine page is run as an LV2 or CLAP plugin under plugin-hostd wherever such a build exists, beside its native form and beside Pianoteq. The Pi's sound card is a USB Audio CODEC at 48 kHz and 256 frames; the figures above this list were taken with the Mbox 2. Each figure below is the peak at the output, from one run.",
+        "zyn": "ZynAddSubFX: its LV2 form, 3.0.6-7 from Debian trixie, is installed and held, so an older package with a higher epoch cannot replace it. Three notes at velocity 100 through plugin-hostd peak at -15.7 dBFS in a worker of its own, and a held C4 in a Zynthian chain at -10.6 dBFS. A shared chain refuses it until instrument chains ship (below). On the fork's zynthian-sys.",
+        "setbfree": "setBfree: its LV2 synth, b_synth, is installed by the setBfree recipe again and plays at -9.2 dBFS through plugin-hostd, in a worker of its own. On the fork's zynthian-sys.",
+        "dexed": "Dexed: a held C4 peaks at -25.4 dBFS in a Zynthian chain, beside ZynAddSubFX at -10.6 and Pianoteq at -23.0 dBFS, with nothing approved by hand. Its binary is named only in Dexed.ttl, a file its manifest points to; plugin-hostd reads that file for the plugin's pin, and the qualification sync measures again an entry whose bytes have no record. In review: plugin-hostd pull request 399, plugin-qualify pull request 261, and zynthian-sys pull request 94, whose recipe builds Dexed from source with a fix for a crash on its first note.",
+        "sfizz": "Sfizz: the PH engine gives its SFZ file a controller, so a piano can be chosen and a snapshot keeps it through a save and a restore. The Accurate Salamander Grand peaks at -47.3, -29.0 and -15.0 dBFS at velocity 20, 64 and 127; with no file, Sfizz plays its default sine. In review: zynthian-ui pull request 214.",
+        "linuxsampler": "LinuxSampler: the 2.1.1 packages Zynthian installs crash loading an SFZ piano whose regions depend on two controllers, as the Accurate Salamander Grand's pedal noise does. LinuxSampler's own fix (r3593, released in 2.2.0) applied to 2.1.1 plays it at -37.8, -22.0 and -9.1 dBFS at velocity 20, 64 and 127, natively and as LV2. It needs the two packages rebuilt with the fix; the device check is zynthian-sys pull request 96.",
+        "waiting": "A plugin waiting for its first-use check is shown as waiting, not as a dead daemon. With the default bar it is approved and plays in a worker of its own; with Qualified only, the menu says it has not been checked yet. In review: zynthian-ui pull requests 210 and 215.",
+        "gxtape": "Among the effects, Gx Tape Stereo plays at -2.8 dBFS in a worker of its own and -2.6 dBFS in a chain: the guitarix recipe gives it guitarix's stereo noise generator, without which it crashes on its first block on the Pi. On the fork's zynthian-sys."
       }
     },
     "coming": {
       "production": "plugin-hostd 0.23.9, the plugin store reader 0.1.10 and our plugins reach production with the development wave now in progress (n22).",
-      "qualify": "Then the Zynthian qualification tool.",
+      "qualify": "Qualification moves to plugin-hostd's level: one engine, used by the prequalifier ahead of time and by plugin-hostd to complete a plugin's check on its first use, writing one store.",
       "upstream": "The upstream series, 20 pull requests to zynthian-ui and 5 to zynthian-sys, is prepared. It is posted after one run on the Pi from the production packages, with live pictures on Zynthian V4 and V5 and new benchmarks.",
       "pipewire": "The PipeWire set, five pull requests, waits for a test on a real audio interface (an RME).",
-      "pwRound2": "PipeWire against jack2, second round, first part (the guitar rack on a Raspberry Pi 5, 48 kHz, 128 frames, dummy card): the same DSP load; with PipeWire the server takes about 37 MB less memory and the engines about 24 MB less, and the latency is one period shorter; xruns over three runs: PipeWire 10, jack2 3. The full results follow once the deep and wide sets are measured."
+      "pwRound2": "PipeWire against jack2, second round, first part (the guitar rack on a Raspberry Pi 5, 48 kHz, 128 frames, dummy card): the same DSP load; with PipeWire the server takes about 37 MB less memory and the engines about 24 MB less, and the latency is one period shorter; xruns over three runs: PipeWire 10, jack2 3. The full results follow once the deep and wide sets are measured.",
+      "chains": "In development wave n27 (plugin-hostd 0.23.11, omx-clap-core 0.38.2, plugin-hostd-protocol 0.22.4): instrument chains and layering (Sfizz and Pianoteq in one chain peak at -24.3 dBFS), the LV2 instrument class, rack segments past 64, a held instance's state declared by the protocol, pins read only at load so an idle daemon spends no CPU, and an LV2 worker that sleeps between requests (a Zynthian set wakes 16.6 times per block at 48 kHz instead of 26.6).",
+      "placement": "Plugins that share a binary are grouped when they are placed: a Zynthian set holds up to seven Sfizz or LinuxSampler instances, and setBfree three times (plugin-hostd issue 400)."
     }
   }
 }
