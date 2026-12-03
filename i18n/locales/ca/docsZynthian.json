@@ -161,8 +161,8 @@
         "caption": "Les opcions d'una cadena, encapçalades pel que costa: latència, CPU, memòria i workers"
       },
       "modgui": {
-        "alt": "El pedalboard de MOD-UI amb cada plugin dibuixat per la seva MOD GUI, entre ells MDA ePiano",
-        "caption": "El pedalboard de MOD-UI, cada plugin dibuixat per la seva MOD GUI"
+        "alt": "El pedalboard de MOD-UI a la Pi amb cinc plugins omx, omx tone, drive, chorus, delay i reverb, cadascun dibuixat per la MOD GUI que en genera omx-panel",
+        "caption": "El pedalboard de MOD-UI amb els nostres plugins, cadascun amb la MOD GUI que en genera omx-panel"
       },
       "restart": {
         "alt": "La mateixa cadena després d'un reinici: MDA Piano, omx eq8 i omx comp tornen a ser al seu lloc",

@@ -161,8 +161,8 @@
         "caption": "A chain's options, headed by what the chain costs: latency, CPU, memory and workers"
       },
       "modgui": {
-        "alt": "MOD-UI's pedalboard with each plugin drawn by its MOD GUI, MDA ePiano among them",
-        "caption": "MOD-UI's pedalboard, each plugin drawn by its MOD GUI"
+        "alt": "MOD-UI's pedalboard on the Pi with five omx plugins, omx tone, drive, chorus, delay and reverb, each drawn by the MOD GUI omx-panel generates for it",
+        "caption": "MOD-UI's pedalboard with our plugins, each in the MOD GUI omx-panel generates"
       },
       "restart": {
         "alt": "The same chain after a restart: MDA Piano, omx eq8 and omx comp back in their places",
