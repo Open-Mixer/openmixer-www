@@ -79,12 +79,14 @@ const RTA_MODES = ['post', 'pre', 'both', 'delta'] as const;
 const EXAMPLES = ['rack', 'forge', 'stomp', 'strip'] as const;
 
 /** The pull requests prepared for Zynthian, in the order they are to be proposed (one at a time). */
+const ENGINE_SERIES = ['guitarix', 'sysGxtape', 'sysNativeLv2', 'dexed', 'sysDexed', 'linuxsampler'] as const;
 const SERIES = ['pwdocs', 'sys4', 'sys5', 'ui15', 'ui16', 'sys2', 'ui1a', 'ui1b', 'ui1c', 'ui1d', 'ui1e', 'ui2', 'ui3', 'ui4', 'ui5a', 'ui5b', 'ui5c', 'ui5d', 'sys3', 'ui6', 'ui7', 'ui10', 'ui12', 'ui17', 'instruments', 'midi2'] as const;
 /** The panel additions those pull requests carry. */
 const PANEL_ADDITIONS = ['skin', 'tk', 'meters', 'touch', 'rta', 'layouts', 'bars', 'declared', 'pages'] as const;
 /** The instrument proof (zynthian-proposal chapter 15): the keys of each list, and the load table's rows at 48 kHz, 256 frames, on the card. */
 const INSTR_WORKS = ['notes', 'velocity', 'bend', 'sustain', 'program', 'mpe', 'ump', 'servers'] as const;
 const INSTR_GAPS = ['cc', 'program', 'velocity', 'mpe', 'midiout', 'ump', 'bench', 'runs'] as const;
+const INSTR_ENGINES = ['zyn', 'setbfree', 'dexed', 'sfizz', 'linuxsampler', 'waiting', 'gxtape'] as const;
 const instrRows = [
   { synth: 'Surge XT', server: 'jack2', avg: '27.1', max: '31.2', xruns: '0', delay: '7.83 ms' },
   { synth: 'Surge XT', server: 'PipeWire', avg: '28.2', max: '41.6', xruns: '2', delay: '7.69 ms' },
@@ -107,7 +109,7 @@ const CMP_REC = ['play', 'fault', 'place', 'change'] as const;
 const cmpCell = (c: string[]) => t(c[2] === '1' ? 'docsZynthian.instruments.cmp.cell1' : 'docsZynthian.instruments.cmp.cell', { avg: dec(c[0]), max: dec(c[1]), x: c[2], d: dec(c[3]) });
 const dec = (v: string) => (locale.value === 'ca' ? v.replace('.', ',') : v);
 /** What comes next, in the order it lands: today's facts only, a step that is done is deleted, not annotated. */
-const COMING = ['production', 'qualify', 'upstream', 'pipewire', 'pwRound2'] as const;
+const COMING = ['production', 'chains', 'placement', 'qualify', 'upstream', 'pipewire', 'pwRound2'] as const;
 const OPEN = ['menu', 'listen', 'presets', 'snapshot', 'mixbus'] as const;
 /** The headline figures come from the proof in the feature records. */
 const { figures } = useFeatureCards();
@@ -510,6 +512,11 @@ useSeoMeta({
             <a href="https://github.com/Open-Mixer/plugin-hostd/pull/379" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.hostd') }}</a>
             <a href="https://github.com/Open-Mixer/zynthian-ui/issues/212" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.bridge') }}</a>
           </p>
+          <h3 id="engines" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.instruments.engines.title') }}</h3>
+          <p>{{ t('docsZynthian.instruments.engines.intro') }}</p>
+          <ul class="list-disc space-y-2 pl-6">
+            <li v-for="k in INSTR_ENGINES" :key="k">{{ t(`docsZynthian.instruments.engines.${k}`) }}</li>
+          </ul>
         </div>
         <div id="jack2-or-pipewire" class="mt-12 space-y-4 text-base leading-relaxed text-ink-dim">
           <h3 class="font-display text-xl font-semibold text-ink">{{ t('docsZynthian.instruments.cmp.title') }}</h3>
@@ -620,6 +627,11 @@ useSeoMeta({
           <ol class="list-decimal space-y-1 pl-6">
             <li v-for="k in SERIES" :key="k">{{ t(`docsZynthian.series.prs.${k}`) }}</li>
           </ol>
+          <p>{{ t('docsZynthian.series.enginesIntro') }}</p>
+          <ul class="list-disc space-y-1 pl-6">
+            <li v-for="k in ENGINE_SERIES" :key="k">{{ t(`docsZynthian.series.engines.${k}`) }}</li>
+          </ul>
+          <p>{{ t('docsZynthian.series.enginesPh') }}</p>
           <p>{{ t('docsZynthian.series.panelsIntro') }}</p>
           <ul class="list-disc space-y-1 pl-6">
             <li v-for="k in PANEL_ADDITIONS" :key="k">{{ t(`docsZynthian.series.panels.${k}`) }}</li>
