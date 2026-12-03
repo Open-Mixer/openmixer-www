@@ -273,11 +273,11 @@
         "caption": "omx strip a Zynthian V5 (800x480): la pàgina Comp"
       },
       "instrEnginesV4": {
-        "alt": "Zynthian V4: la llista MIDI Instrument/Synth, amb Dexed (PH) seleccionat; cada fila PH diu qualified, shared i la seva latència; la fitxa de la dreta dona la descripció de Dexed, que és LV2 executat per plugin-hostd, amb la seva qualificació",
+        "alt": "Zynthian V4: la llista MIDI Instrument/Synth, amb Dexed (PH) seleccionat, cada fila el nom d'un plugin; la fitxa de la dreta comença per qualified · shared · within · 0 ms of 5 ms; després, LV2 executat per plugin-hostd, per què un membre de la cadena és desconegut; al final, la descripció de Dexed; sota les llistes, les xifres de la cadena",
         "caption": "La llista d'instruments i la fitxa de Dexed (PH) a Zynthian V4 (480x320)"
       },
       "instrEnginesV5": {
-        "alt": "Zynthian V5: la llista MIDI Instrument/Synth, amb Dexed (PH) seleccionat i la seva fitxa a la dreta: descripció, LV2 executat per plugin-hostd, qualificat en un procés compartit, latència de 0 ms davant la línia de 5 ms a 48000 Hz i 256 mostres",
+        "alt": "Zynthian V5: la llista MIDI Instrument/Synth, amb Dexed (PH) seleccionat, cada fila el nom d'un plugin; la seva fitxa a la dreta: qualificat, en un procés compartit, dins la línia amb 0 ms de 5 ms, LV2 executat per plugin-hostd, per què un membre de la cadena és desconegut, la descripció; sota les llistes, les xifres de la cadena",
         "caption": "La llista d'instruments i la fitxa de Dexed (PH) a Zynthian V5 (800x480)"
       },
       "instrSfizzFileV4": {
@@ -289,11 +289,11 @@
         "caption": "El controlador del fitxer SFZ de Sfizz a Zynthian V5 (800x480)"
       },
       "instrDexedV4": {
-        "alt": "Zynthian V4: Dexed com a plugin PH, la pàgina General del seu panell (cutoff, resonance, gain, motor MSFA, veus, algorisme 5, feedback 6, transpose 12) entre els quatre controladors de Zynthian",
+        "alt": "Zynthian V4: Dexed com a plugin PH, la pàgina General del seu panell, onze controls en quatre columnes (cutoff, resonance, gain, motor MSFA, veus 16, poly/mono, master tune, algorisme 5, feedback 6, OSC key sync, transpose 12), entre els quatre controladors de Zynthian",
         "caption": "Dexed (PH) a Zynthian V4 (480x320)"
       },
       "instrDexedV5": {
-        "alt": "Zynthian V5: Dexed com a plugin PH, la pàgina General del seu panell a l'esquerra i els quatre controladors de Zynthian a la dreta",
+        "alt": "Zynthian V5: Dexed com a plugin PH, la pàgina General del seu panell a l'esquerra, onze controls en dues files de sis amb poms grans; a la dreta, els quatre controladors de Zynthian",
         "caption": "Dexed (PH) a Zynthian V5 (800x480)"
       },
       "instrLayerV4": {

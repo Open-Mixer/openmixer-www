@@ -273,11 +273,11 @@
         "caption": "omx strip on Zynthian V5 (800x480): the Comp page"
       },
       "instrEnginesV4": {
-        "alt": "Zynthian V4: the MIDI Instrument/Synth list, Dexed (PH) selected; each PH row says qualified, shared and its latency, and the card on the right gives Dexed's description, LV2, run by plugin-hostd, and its qualification",
+        "alt": "Zynthian V4: the MIDI Instrument/Synth list, Dexed (PH) selected, each row a plugin's name; the card on the right leads with qualified · shared · within · 0 ms of 5 ms, then LV2, run by plugin-hostd, why a member of the chain is unknown, and Dexed's description; under the lists the chain's figures",
         "caption": "The instrument list and Dexed (PH)'s card on Zynthian V4 (480x320)"
       },
       "instrEnginesV5": {
-        "alt": "Zynthian V5: the MIDI Instrument/Synth list, Dexed (PH) selected, its card on the right: description, LV2 run by plugin-hostd, qualified in a shared worker, latency 0 ms against the 5 ms line at 48000 Hz and 256 frames",
+        "alt": "Zynthian V5: the MIDI Instrument/Synth list, Dexed (PH) selected, each row a plugin's name; its card on the right: qualified, shared, within the line at 0 ms of 5 ms, LV2 run by plugin-hostd, why a member of the chain is unknown, the description; under the lists the chain's figures",
         "caption": "The instrument list and Dexed (PH)'s card on Zynthian V5 (800x480)"
       },
       "instrSfizzFileV4": {
@@ -289,11 +289,11 @@
         "caption": "Sfizz's SFZ file controller on Zynthian V5 (800x480)"
       },
       "instrDexedV4": {
-        "alt": "Zynthian V4: Dexed as a PH plugin, its panel's General page (cutoff, resonance, gain, engine MSFA, voices, algorithm 5, feedback 6, transpose 12) between Zynthian's four controllers",
+        "alt": "Zynthian V4: Dexed as a PH plugin, its panel's General page, eleven controls in four columns (cutoff, resonance, gain, engine MSFA, voices 16, poly/mono, master tune, algorithm 5, feedback 6, OSC key sync, transpose 12), between Zynthian's four controllers",
         "caption": "Dexed (PH) on Zynthian V4 (480x320)"
       },
       "instrDexedV5": {
-        "alt": "Zynthian V5: Dexed as a PH plugin, its panel's General page on the left and Zynthian's four controllers down the right side",
+        "alt": "Zynthian V5: Dexed as a PH plugin, its panel's General page on the left, eleven controls in two rows of six with large knobs, and Zynthian's four controllers down the right side",
         "caption": "Dexed (PH) on Zynthian V5 (800x480)"
       },
       "instrLayerV4": {
