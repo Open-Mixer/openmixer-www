@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test runs of cut t20261204 · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="test-runs-of-cut-t20261204">Test runs of cut t20261204</h1>
+<p>zynthian-ui: upstream's CI steps without the native build, in upstream's CI image (<code>ruff check .</code>;
+<code>xvfb-run -a python -m pytest -ra -q --ignore=tests/native</code>), on each head exported clean. One line per run in
+[results.txt], the full output in [logs/]:</p>
+<ul>
+<li><code>base-tomita</code>, <code>base-vangelis</code>: the upstream bases, 001ee44d and 17064108.</li>
+<li><code>&lt;branch&gt;</code>: each zynthian-ui part, none of our packages (PH tests skip, naming what is missing).</li>
+<li><code>pkg-&lt;branch&gt;</code>: the same with our packages installed from the testing source (plugin-hostd 0.23.9). The two
+  failures in every <code>pkg-</code> run of a PH head are <code>tests/test_owner_sentences.py</code>, the Catalan sentences of
+  plugin-hostd's newest reply codes, which the packages' catalogues do not carry yet. <code>pkg-old-*</code> are the previous
+  cut's heads under the same packages, for comparison: the same two failures.</li>
+</ul>
+<p>zynthian-sys has no CI suite; [sys-results.txt] holds the shell checks each part carries.
+<code>modhost-backend-check.sh</code> needs plugin-hostd installed and stops with exit 2 without it. <code>ui-looks-check.sh</code> compares
+the looks with zynthian-ui's defaults and needs <code>ZYNTHIAN_GUI_CONFIG</code> to name zynthian-ui's
+<code>zyngui/zynthian_gui_config.py</code>; given part 17's, every check passes.</p>
+<p>Part 29 (<code>18-placement-card</code>): <code>18-placement-card</code> and <code>pkg-18-placement-card</code> ran beside other jobs on a loaded host
+(load average about 50), and <code>18-placement-card-r2</code> once more. Their reds are timing reds in files the part does not
+touch: the spectrum reader's deadline and one Tk sabotage subtest pass run on their own (the <code>rerun-*</code> logs), and
+<code>zyngine.deconvolve</code>'s import (scipy) passes its 60 s timeout in <code>-r2</code> but not under the heaviest load, where ui-12
+itself times out the same way. <code>pkg-18-placement-card-r2</code> (16 minutes under that load) adds pytest-timeout reds in <code>test_protocol_03</code>, <code>tests/test_pages_conformance.py</code> and the Tk sabotage arms; <code>rerun-pkg-18-r2</code> runs those three on their own: 21 passed.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

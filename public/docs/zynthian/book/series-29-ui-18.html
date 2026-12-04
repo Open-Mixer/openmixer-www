@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 29 of 29: PH engine: the plugin card&#x27;s Placement, Auto, Alone, In chain or Shared pool, with plugin-hostd&#x27;s reason · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-29-of-29-ph-engine-the-plugin-cards-placement-auto-alone-in-chain-or-shared-pool-with-plugin-hostds-reason">Part 29 of 29: PH engine: the plugin card's Placement, Auto, Alone, In chain or Shared pool, with plugin-hostd's reason</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-ui, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/18-placement-card"><code>upstream-series-t20261204/18-placement-card</code></a> on Open-Mixer/zynthian-ui, head <code>e04a0a36</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/11-docs...upstream-series-t20261204/18-placement-card">11-docs...18-placement-card</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...Open-Mixer:zynthian-ui:upstream-series-t20261204/18-placement-card">tomita 001ee44d...18-placement-card</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td><a href="series-24-ui-12.html">part 24 (ui-12)</a></td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td>nothing in the series</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>It needs plugin-hostd 0.23.4 or later and plugin-hostd-protocol 0.22.2 or later, the first with one add command and a placement. With older packages nothing is offered and nothing changes. Not yet run on a device: the Pi run and the V4 and V5 pictures follow the production packages.</td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 824 passed, 68 skipped, 17 xfailed (ui-12 itself: 821 passed, 68 skipped, 17 xfailed). On a loaded build host two runs had timing reds in files this part does not touch (<code>zyngine.deconvolve</code>'s import past the 60 s timeout, which ui-12 shows under the same load and which passes in a quieter run; one subtest of <code>tests/test_tk_controller_sabotage.py</code> and the spectrum reader's start deadline, which pass run on their own). With our packages installed (testing source, plugin-hostd 0.23.9, plugin-hostd-protocol 0.22.4): 1161 passed, 53 skipped; the 14 placement tests run, and the only reds are the two <code>tests/test_owner_sentences.py</code> Catalan sentences every PH head shows (a package fix) and the two timing reds above. Not yet run on a device.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/18-placement-card</code> on Open-Mixer/zynthian-ui, head e04a0a36, on <code>tomita</code> 001ee44d. It is stacked: GitHub shows 20 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/e04a0a36">e04a0a36</a> PH engine: the plugin card's Placement, Auto, Alone, In chain or Shared pool, with plugin-hostd's reason</p>
+<p>The commits before it are ui-12 and the parts below it.</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>With PH, a plugin runs wherever plugin-hostd decides: in its chain's worker, alone, or in a worker shared by several
+chains. The user can't ask for anything else, and is never told why the plugin landed where it did. The only place the
+reason shows today is the Grouping line of the processor options (ui-3), and nothing there can be changed.</p>
+<h2 id="what-changes">What changes</h2>
+<p>The processor options of a PH plugin get <strong>Advanced: Placement</strong>, with four rows:</p>
+<table>
+<thead>
+<tr>
+<th>On the card</th>
+<th>plugin-hostd</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auto (recommended)</td>
+<td><code>auto</code></td>
+<td>plugin-hostd decides from the plugin's qualification: its pin, whether it needs isolation, its cost</td>
+</tr>
+<tr>
+<td>Alone</td>
+<td><code>own</code></td>
+<td>a worker of its own</td>
+</tr>
+<tr>
+<td>In chain</td>
+<td><code>chain</code></td>
+<td>the chain's shared worker</td>
+</tr>
+<tr>
+<td>Shared pool</td>
+<td><code>pool</code></td>
+<td>a worker shared by several chains</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>One add command.</strong> Every add says <code>place=&lt;mode&gt;</code>, <code>auto</code> unless the user chose. The reply names the placement and
+  its reasons.</li>
+<li><strong>The reason line.</strong> After every add and every move, Auto included, the card shows plugin-hostd's reason, for
+  example <code>Placed own: person-choice, needs-isolation (2026-11-20)</code>.</li>
+<li><strong>A move</strong> is sent as <code>place &lt;instance&gt; &lt;mode&gt;</code>, after a warning: moving a running plugin restarts it, a short gap
+  in its audio.</li>
+<li><strong>A choice that would be unsafe is refused by name.</strong> In chain or Shared pool for a plugin whose qualification
+  requires isolation is answered with plugin-hostd's own sentence, for example
+  <code>REFUSED placement pool: plugin requires own (needs-isolation:2026-11-20).</code>, and the plugin stays where it was. It is never placed somewhere else
+  without saying so. A choice that only costs more is honoured.</li>
+<li><strong>In chain</strong> is sent once the chain's plan has made its rack, since the plan's add is Auto.</li>
+<li><strong>Persistence.</strong> An explicit choice is saved with the snapshot. Auto is not, so it is decided again at every load
+  and a new verdict or cost can move the plugin. A saved choice refused on load is said on the card, and the plugin
+  loads where plugin-hostd decides.</li>
+<li><strong>No word is typed here.</strong> The modes, the <code>place=</code> key, the reason words and their separators come from the
+  installed plugin-hostd protocol file, and each mode's name from its Python client. Only the rows' titles and help
+  are this UI's.</li>
+<li><strong>Older plugin-hostd.</strong> A protocol file that declares no placement, or a daemon that does not answer <code>place</code> (it is
+  asked once per connection), gets no Placement rows and the add line it got before.</li>
+</ul>
+<p>Files: <code>zyngine/zynthian_engine_plugin_hostd.py</code> (the add, the move, the reason line, the snapshot),
+<code>zyngine/zynthian_plugin_hostd_protocol.py</code> (<code>placement_words()</code>, 10 lines),
+<code>zyngui/zynthian_gui_processor_options.py</code> (the rows and the confirm, 14 lines), and their tests.</p>
+<h2 id="why-this-way">Why this way</h2>
+<ul>
+<li>One command, <code>add &lt;plugin&gt; &lt;instance&gt; [place=...]</code>, takes the place of the separate placement verbs: the engine
+  sends one word and reads one reply.</li>
+<li>With Auto as the default, a user who never opens Advanced keeps today's behaviour.</li>
+<li>Refusing by name, rather than overriding quietly, follows every other PH refusal (ui-1d, ui-7).</li>
+<li>Placement belongs to one plugin, so it lives on that plugin's card, not on an admin page.</li>
+</ul>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<p>Preparation: Preparing a Zynthian to test, at the end.</p>
+<ol>
+<li>With the PH engine on, add an effect chain with a PH plugin. Open its options: Advanced: Placement shows four
+   rows, Auto checked, and each row's help ends with the reason line.</li>
+<li>Choose Alone: the card asks first, then shows <code>Placed own: person-choice, ...</code>. The plugin keeps playing after a
+   short gap.</li>
+<li>On a plugin whose qualification requires isolation, choose In chain: the refusal is shown by name and the plugin
+   stays alone.</li>
+<li>Save a snapshot with Alone chosen and load it: Alone is still checked. Save one with Auto and load it: the reason
+   line is decided again.</li>
+<li>Back to plugin-hostd 0.23.3 or older: no Placement rows, and the add line is the one it was.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p>Fourteen new tests: eleven in <code>tests/test_engine_plugin_hostd.py</code> (the four modes are the installed protocol's words;
+an add says auto and the card shows the reason line; a move names the placement and its reasons; a refused move is
+said by name and the plugin stays; an explicit choice persists with the snapshot and Auto does not; a snapshot's pool
+that the qualification refuses is reported and the plugin still loads; a chain is sent after the plan made the rack; a
+chain outside a rack is refused by name; a mode that is no placement never reaches the wire; an older plugin-hostd,
+and an older daemon beside a newer protocol, get no place and no rows) and three in <code>tests/test_processor_options.py</code>
+(the rows follow the heading and a choice asks before it moves; a refusal is shown by name; an engine with no
+placement lists no heading). The test daemon decides as plugin-hostd 0.23.4 does on its verdicts.</p>
+<table>
+<thead>
+<tr>
+<th>Tree</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>this branch, upstream's CI steps in its image, without the native build</td>
+<td>ruff clean; 824 passed, 68 skipped, 17 xfailed (ui-12: 821 passed); the three processor-options tests run, the engine's placement tests skip without plugin-hostd as the other PH tests do</td>
+</tr>
+<tr>
+<td>this branch, with the PH packages installed (plugin-hostd-protocol 0.22.4 declares the placement)</td>
+<td>the four touched test files: 185 passed, 10 skipped, 0 failed; the whole <code>tests/</code> (not native): 1161 passed, 53 skipped, and the two Catalan sentences of every PH head</td>
+</tr>
+<tr>
+<td>this branch with the three source files as they were in ui-12</td>
+<td>the four touched test files: 19 failed, 166 passed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
+<p>The rows sit under Advanced, and Auto is today's behaviour. A move restarts the plugin, and the card warns before it.
+With PH off, or with an older plugin-hostd, nothing is asked and nothing is sent. Back out: revert the commit.
+Snapshots that hold an explicit placement then load as Auto.</p>
+<h2 id="what-upstream-must-decide">What upstream must decide</h2>
+<p>Whether Zynthian wants the placement on the plugin card, or only Auto with its reason line shown in the processor
+options.</p>
+<h2 id="what-builds-on-it">What builds on it</h2>
+<p>Nothing depends on it.</p>
+<h2 id="preparing-a-zynthian-to-test">Preparing a Zynthian to test</h2>
+<ol>
+<li>A Zynthian on trixie (V4 or V5).</li>
+<li>The OpenMixer deb channel added and these installed: <code>plugin-hostd plugin-hostd-contract python3-plugin-hostd-protocol
+   plugin-hostd-protocol-contract python3-omx-contract omx-contract-data python3-plugin-db omx-clap-host omx-panel
+   omx-panel-contract omx-dsp-contract omx-rta-read libomxdsp-view0 plugin-hostd-protocol-l10n-&lt;lang&gt;</code> (<code>&lt;lang&gt;</code> is the device's language, for example <code>plugin-hostd-protocol-l10n-ca</code>: the owner sentences of plugin-hostd's replies ship per language, and without that package <code>tests/test_owner_sentences.py</code> fails twice) (and <code>omx-plugins</code> for the plugins in the
+   pictures). The channel is one signed apt source for Debian trixie (arm64 and amd64). The package
+   <code>openmixer-release</code> installs the source file and the key:
+   <code>https://www.openmixer.org/deb/debian/trixie/all/openmixer-release_1-15_all.deb</code>
+   (sha256 <code>7be70d6a1e8d8f9247ce763aa72daac7a3b26acc8890d07425abb604ce278273</code>). What it writes:</li>
+</ol>
+<p><code>Types: deb
+   URIs: https://www.openmixer.org/deb/debian/trixie/
+   Suites: ./
+   Signed-By: /usr/share/keyrings/openmixer-archive-keyring.asc</code></p>
+<p>The index is signed by the key <code>6AF1 C62F F70B D10D 5CA9  DDE5 8A27 6553 23BA DDA6</code>. Versions it serves (4 December 2026): omx-clap-host 0.37.0, omx-panel 0.17.6, omx-dsp (libomxdsp-view0,
+   omx-rta-read, omx-dsp-contract) 0.34.11, plugin-db 0.5.4.
+   plugin-hostd, plugin-qualify and omx-plugins are not on that source yet: they are on its testing source, which openmixer-release also installs, off (<code>/usr/share/openmixer-release/testing/openmixer-testing-trixie.sources</code>; copy it to <code>/etc/apt/sources.list.d/</code> with <code>Enabled: yes</code>). There: plugin-hostd 0.23.9, plugin-qualify 0.23.6, plugin-qualification-db 0.1.11, omx-plugins 0.22.11, omx-clap-host 0.38.2, mod-host 0.10.11 (the testing channel, read 4 December 2026).
+3. The zynthian-ui and zynthian-sys checkouts switched to the pull request's branch, then <code>systemctl restart zynthian</code>.
+4. Back to stock: check out <code>tomita</code> again in both and restart.</p>
+<p>Runs on e04a0a36, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 824 passed, 68 skipped, 17 xfailed.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

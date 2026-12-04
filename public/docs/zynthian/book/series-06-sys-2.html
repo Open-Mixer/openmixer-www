@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 6 of 29: plugin-hostd as an opt-in mod-host backend for MOD-UI, and the start helper the UI&#x27;s PH engine uses · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-6-of-29-plugin-hostd-as-an-opt-in-mod-host-backend-for-mod-ui-and-the-start-helper-the-uis-ph-engine-uses">Part 6 of 29: plugin-hostd as an opt-in mod-host backend for MOD-UI, and the start helper the UI's PH engine uses</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-sys, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/02-plugin-hostd-backend"><code>upstream-series-t20261204/02-plugin-hostd-backend</code></a> on Open-Mixer/zynthian-sys, head <code>578fb235</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/upstream-series-t20261204/01-mod-ui-python313...upstream-series-t20261204/02-plugin-hostd-backend">01-mod-ui-python313...02-plugin-hostd-backend</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...Open-Mixer:zynthian-sys:upstream-series-t20261204/02-plugin-hostd-backend">tomita 7ae846bc...02-plugin-hostd-backend</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td>zynthian/zynthian-sys#229, re-cut (branch <code>upstream-series-t20261204/01-mod-ui-python313</code>)</td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td><a href="series-20-sys-3.html">part 20 (sys-3)</a></td>
+</tr>
+<tr>
+<td>Note</td>
+<td>Stacks on zynthian/zynthian-sys#229 (install_mod-ui.sh on Python 3.13, open upstream), re-cut on the same tomita as branch <code>upstream-series-t20261204/01-mod-ui-python313</code>.</td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td><code>tests/plugin-hostd-ready-check.sh</code> (stand-in daemon): 0 failed. <code>tests/modhost-backend-check.sh</code> needs plugin-hostd installed and stops at once without it (exit 2, "missing: plugin-hostd").</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/02-plugin-hostd-backend</code> on Open-Mixer/zynthian-sys, head 578fb235, on <code>tomita</code> 7ae846bc. It is stacked: GitHub shows 2 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/578fb23">578fb23</a> Add plugin-hostd as a mod-host backend and as the UI's plugin engine</p>
+<p>The commits before it are zynthian/zynthian-sys#229 (install_mod-ui.sh on Python 3.13), re-cut on today's tomita.</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>MOD-UI's pedalboards run in mod-host, one LV2 host inside jackd: a plugin that crashes takes the whole pedalboard
+(and jackd's internal client) with it, and there is no way to run CLAP plugins in a pedalboard. The UI's optional PH
+engine (ui-1) needs plugin-hostd started and ready before it adds plugins, and nothing on the image starts it.</p>
+<h2 id="what-changes">What changes</h2>
+<p>Nothing on an image without plugin-hostd, and nothing on one with it until the user chooses:</p>
+<ul>
+<li><code>sbin/mod-host-backend.sh</code> is what <code>mod-host.service</code> now runs: mod-host loaded with <code>jack_load</code> exactly as before,
+  or, with <code>ZYNTHIAN_MODHOST_BACKEND=plugin-hostd</code>, plugin-hostd speaking mod-host's protocol to MOD-UI on 5555.
+  A backend of plugin-hostd falls back to <code>jack_load</code> when the binary is absent, and no setting at all is <code>jack_load</code>.
+  The unit keeps tomita's <code>ExecStartPre=jack_wait -w</code> in front of the script, for both backends.</li>
+<li><code>sbin/set_modhost_backend.sh jack_load|plugin-hostd</code> switches and restarts MOD-UI if it was running; without an
+  argument it prints the setting and what runs.</li>
+<li><code>sbin/plugin-hostd-start.sh &lt;port&gt;</code> starts plugin-hostd and returns only when the daemon prints the ready line its
+  package declares (or says why not); a daemon already on the port is success. The UI's PH engine uses it.</li>
+<li><code>config/plugin-hostd.conf</code>: the daemon's defaults, copied to <code>/zynthian/config</code> once so the user edits the copy.
+  Pins are off (<code>require_pins 0</code>: every plugin is added, as jalv and mod-host add it). Turned on, pins and verdicts
+  come from plugin-hostd's qualification store, the one plugin-qualify writes: there is no pin file to install, and
+  <code>pin_mode first-use</code> (the default) still loads a plugin the store has no record of yet.</li>
+<li><code>scripts/zynthian_envars.sh</code>: <code>ZYNTHIAN_MODHOST_BACKEND</code>, <code>ZYNTHIAN_PLUGIN_ENGINE</code> (the UI's engine for LV2) and
+  <code>ZYNTHIAN_PLUGIN_HOSTD_PORT</code> (5570), with the stock values.</li>
+</ul>
+<h2 id="the-default-stays-stock">The default stays stock</h2>
+<p><code>ZYNTHIAN_MODHOST_BACKEND="jack_load"</code> and <code>ZYNTHIAN_PLUGIN_ENGINE="jalv"</code>: plugin-hostd is opt-in, and an image that
+installs it changes nothing until the user switches (<code>set_modhost_backend.sh plugin-hostd</code> for MOD-UI,
+<code>ZYNTHIAN_PLUGIN_ENGINE=plugin-hostd</code> for the UI). A <code>zynthian_envars.sh</code> written before this PR has no backend
+setting; the backend script then also takes <code>jack_load</code>. Making plugin-hostd the default where it is installed would
+be one line in <code>zynthian_envars.sh</code>, after a release cycle of reports.</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>plugin-hostd speaks mod-host's socket protocol, so MOD-UI needs no change: only what <code>mod-host.service</code> starts. The
+ready line is read from the protocol file plugin-hostd's package installs, so this script keeps no copy of it.</p>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<p>Preparation: Preparing a Zynthian to test, at the end. V4 or V5:</p>
+<ol>
+<li><code>/zynthian/zynthian-sys/sbin/set_modhost_backend.sh</code>: prints <code>jack_load</code> and that mod-host runs in jackd.</li>
+<li><code>set_modhost_backend.sh plugin-hostd</code>; open MOD-UI, load a pedalboard: it plays. <code>pgrep -a plugin-hostd</code> shows the
+   daemon on port 5555; <code>jack_lsp</code> shows <code>effect_N</code> clients.</li>
+<li>Kill one worker (<code>pkill -f omx-clap-host</code>): the pedalboard comes back; MOD-UI stays up.</li>
+<li><code>set_modhost_backend.sh jack_load</code>: MOD-UI restarts on mod-host as before.</li>
+<li>With the zynthian-ui PH engine, set <code>ZYNTHIAN_PLUGIN_ENGINE=plugin-hostd</code> and restart the UI: <code>pgrep -a plugin-hostd</code> shows a second
+   daemon on 5570, started through <code>plugin-hostd-start.sh</code>.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<ul>
+<li><code>tests/plugin-hostd-ready-check.sh</code> (a stand-in daemon: start, readiness, a daemon that never answers, a second
+  start, the PID): 19 checks, 0 failed (needs <code>ss</code> and <code>pgrep</code>).</li>
+<li><code>tests/modhost-backend-check.sh</code>, end to end as MOD-UI drives it (add, param_set, param_get, remove for one CLAP and
+  one LV2 plugin over the mod-host protocol on 5555, the JACK clients, nothing left after stop): 25/25 passed with
+  plugin-hostd 0.22.4 and omx-clap-host 0.36.0 on JACK's dummy driver. Two faults of the earlier cut were found by it
+  and fixed here: the config set <code>qualification_dir</code>, which plugin-hostd 0.22 refuses (the backend did not start), and
+  required pins the image does not have (every add answered <code>no pin</code>); pins are off by default now. On a Raspberry Pi 5 with the
+  UI stopped (its own PH daemon's workers would otherwise be counted as left behind): 25/25.</li>
+</ul>
+<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
+<p>Nothing changes until the user switches; the backend falls back to <code>jack_load</code> without the binary.
+Back out on a device: <code>set_modhost_backend.sh jack_load</code>; in the tree: revert the commit (mod-host.service returns to
+its previous ExecStart).</p>
+<h2 id="what-it-needs">What it needs</h2>
+<p>plugin-hostd 0.23.9 or later with its contract and protocol packages, plugin-qualification-db 0.1.10 or later, omx-clap-host for CLAP and the LV2 worker, only when the
+backend is chosen. Where to install them from: Preparing a Zynthian to test, below.</p>
+<h2 id="what-builds-on-it">What builds on it</h2>
+<p>The zynthian-ui PH engine (its engine starts plugin-hostd through <code>plugin-hostd-start.sh</code>).</p>
+<h2 id="preparing-a-zynthian-to-test">Preparing a Zynthian to test</h2>
+<ol>
+<li>A Zynthian on trixie (V4 or V5).</li>
+<li>The OpenMixer deb channel added and these installed: <code>plugin-hostd plugin-hostd-contract python3-plugin-hostd-protocol
+   plugin-hostd-protocol-contract python3-omx-contract omx-contract-data python3-plugin-db omx-clap-host omx-panel
+   omx-panel-contract omx-dsp-contract omx-rta-read libomxdsp-view0 plugin-hostd-protocol-l10n-&lt;lang&gt;</code> (<code>&lt;lang&gt;</code> is the device's language, for example <code>plugin-hostd-protocol-l10n-ca</code>: the owner sentences of plugin-hostd's replies ship per language, and without that package <code>tests/test_owner_sentences.py</code> fails twice) (and <code>omx-plugins</code> for the plugins in the
+   pictures). The channel is one signed apt source for Debian trixie (arm64 and amd64). The package
+   <code>openmixer-release</code> installs the source file and the key:
+   <code>https://www.openmixer.org/deb/debian/trixie/all/openmixer-release_1-15_all.deb</code>
+   (sha256 <code>7be70d6a1e8d8f9247ce763aa72daac7a3b26acc8890d07425abb604ce278273</code>). What it writes:</li>
+</ol>
+<p><code>Types: deb
+   URIs: https://www.openmixer.org/deb/debian/trixie/
+   Suites: ./
+   Signed-By: /usr/share/keyrings/openmixer-archive-keyring.asc</code></p>
+<p>The index is signed by the key <code>6AF1 C62F F70B D10D 5CA9  DDE5 8A27 6553 23BA DDA6</code>. Versions it serves (4 December 2026): omx-clap-host 0.37.0, omx-panel 0.17.6, omx-dsp (libomxdsp-view0,
+   omx-rta-read, omx-dsp-contract) 0.34.11, plugin-db 0.5.4.
+   plugin-hostd, plugin-qualify and omx-plugins are not on that source yet: they are on its testing source, which openmixer-release also installs, off (<code>/usr/share/openmixer-release/testing/openmixer-testing-trixie.sources</code>; copy it to <code>/etc/apt/sources.list.d/</code> with <code>Enabled: yes</code>). There: plugin-hostd 0.23.9, plugin-qualify 0.23.6, plugin-qualification-db 0.1.11, omx-plugins 0.22.11, omx-clap-host 0.38.2, mod-host 0.10.11 (the testing channel, read 4 December 2026).
+3. The zynthian-ui and zynthian-sys checkouts switched to the pull request's branch, then <code>systemctl restart zynthian</code>.
+4. Back to stock: check out <code>tomita</code> again in both and restart.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

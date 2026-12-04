@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The panel additions: what each does for a Zynthian user · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="the-panel-additions-what-each-does-for-a-zynthian-user">The panel additions: what each does for a Zynthian user</h1>
+<p>Every panel feature added since the last write-up for Zynthian, what it gives a user, a screenshot at 480x320 and
+800x480 and the pull request of the series that carries it. The screenshots were taken on 2026-11-29 with the fork's
+<code>tools/shots/capture.sh</code> on the series tip, in an image of the packages published that day (staging and devel wave n12,
+no overlay). With those packages plugin-hostd computes no curve for omx-plugins 0.22.5: curve frames are empty until
+plugin-qualify#229 (n13) and omx-clap 0.36.1 (n14). Values were set through the engine and read back.</p>
+<h2 id="one-skin-two-looks-stock-and-vintage">One skin, two looks (stock and vintage)</h2>
+<p><strong>For the user:</strong> The same panel and controllers drawn in Zynthian's stock look or a vintage one (aluminium knobs, pill switches), chosen with one setting; every proportion and colour comes from the look file, a short one is refused by name.</p>
+<p><strong>Carried by:</strong> ui-5 (drawing), sys-3 (look files)</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-comp in the vintage look, Zynthian V4" src="img/annex-panels-v4-omx-comp-vintage-02-comp.png" /></td>
+<td><img alt="omx-comp in the vintage look, Zynthian V5" src="img/annex-panels-v5-omx-comp-vintage-02-comp.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-comp in the vintage look.</em></p>
+<h2 id="the-panel-drawn-by-zynthian-in-tk-the-renderer-gone">The panel drawn by Zynthian in Tk (the renderer gone)</h2>
+<p><strong>For the user:</strong> Zynthian's own toolkit draws the panel from the description read as data: no second toolkit in the UI process, no image per value, nothing drawn off Tk's thread.</p>
+<p><strong>Carried by:</strong> ui-5</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-eq8, its bands page: the curve and two bands, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-02-bands-band-1-band-2.png" /></td>
+<td><img alt="omx-eq8, its bands page: the curve and two bands, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-02-bands-band-1-band-2.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-eq8, its bands page: the curve and two bands.</em></p>
+<h2 id="meters-through-omx-dsps-meter-view-library">Meters through omx-dsp's meter view library</h2>
+<p><strong>For the user:</strong> Meters fall and hold their peak exactly as on every other surface of the libraries; a gain reduction hangs from the top; without the library no raw reading is shown as a meter.</p>
+<p><strong>Carried by:</strong> ui-5</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-comp: its curve and meters (gain reduction from the top), Zynthian V4" src="img/annex-panels-v4-omx-comp-stock-02-comp.png" /></td>
+<td><img alt="omx-comp: its curve and meters (gain reduction from the top), Zynthian V5" src="img/annex-panels-v5-omx-comp-stock-02-comp.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-comp: its curve and meters (gain reduction from the top).</em></p>
+<h2 id="touch-drag-pinch">Touch, drag, pinch</h2>
+<p><strong>For the user:</strong> A finger drags a knob in its own unit and taper; a tap flips a switch, twice on one spot too; a second finger on a held band handle pinches its Q; a second touch elsewhere never steals the drag; a screen that goes away is dropped, said once.</p>
+<p><strong>Carried by:</strong> ui-5</p>
+<p>No container picture (touch is a gesture): on the Pi:</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>a finger drags band 2 of omx-eq8 from 0 to +15 dB.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="a finger drags band 2 of omx-eq8 from 0 to +15 dB, HDMI display" src="img/annex-panels-pi-02-finger-drag-band2-gain-0-to-15.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>a tap on a switch: off, on, off.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="a tap on a switch: off, on, off, HDMI display" src="img/annex-panels-pi-03-switch-tap-off-on-off.png" /></p>
+<h2 id="the-rta-mode-chooser">The RTA mode chooser</h2>
+<p><strong>For the user:</strong> The spectrum's mode (post, pre, both, delta) chosen in the processor's options where Compare already is; a snapshot keeps it.</p>
+<p><strong>Carried by:</strong> ui-10</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="the spectrum rows in the processor options, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-rta-post-options.png" /></td>
+<td><img alt="the spectrum rows in the processor options, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-rta-post-options.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>the spectrum rows in the processor options.</em></p>
+<h2 id="spectrum-modes">Spectrum modes</h2>
+<p><strong>For the user:</strong> post and pre filled; both fills the output with the input as a line over it; delta shows the EQ's boost and cut per band in two colours, within omx-dsp's deadband as none.</p>
+<p><strong>Carried by:</strong> ui-10</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="both spectra, before and after, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-rta-both-00-easy.png" /></td>
+<td><img alt="both spectra, before and after, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-rta-both-00-easy.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>both spectra, before and after.</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="both spectra with their difference, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-rta-both-delta-00-easy.png" /></td>
+<td><img alt="both spectra with their difference, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-rta-both-delta-00-easy.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>both spectra with their difference.</em></p>
+<h2 id="the-compressors-meters">The compressor's meters</h2>
+<p><strong>For the user:</strong> omx-comp's input, output, gain-reduction and key meters in a column beside its controls.</p>
+<p><strong>Carried by:</strong> ui-5</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-comp: its curve and meters (gain reduction from the top), Zynthian V4" src="img/annex-panels-v4-omx-comp-stock-02-comp.png" /></td>
+<td><img alt="omx-comp: its curve and meters (gain reduction from the top), Zynthian V5" src="img/annex-panels-v5-omx-comp-stock-02-comp.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-comp: its curve and meters (gain reduction from the top).</em></p>
+<h2 id="omx-eq8s-layout">omx-eq8's layout</h2>
+<p><strong>For the user:</strong> The bands as one matrix: a column per band, a row per parameter; the column heads measured and shortened to fit a small screen (HPF 1 2 ... 8 LPF at 480x320).</p>
+<p><strong>Carried by:</strong> ui-5</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-eq8, its bands page: the curve and two bands, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-02-bands-band-1-band-2.png" /></td>
+<td><img alt="omx-eq8, its bands page: the curve and two bands, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-02-bands-band-1-band-2.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-eq8, its bands page: the curve and two bands.</em></p>
+<h2 id="bar-groups-omx-geq-omx-multiband">Bar groups (omx-geq, omx-multiband)</h2>
+<p><strong>For the user:</strong> 31 bands of a graphic EQ as faders in one group; a drag in a column moves it, a drag across columns paints a curve.</p>
+<p><strong>Carried by:</strong> ui-5</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-geq: its bands as bars, Zynthian V4" src="img/annex-panels-v4-omx-geq-stock-02-geq.png" /></td>
+<td><img alt="omx-geq: its bands as bars, Zynthian V5" src="img/annex-panels-v5-omx-geq-stock-02-geq.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-geq: its bands as bars.</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-multiband: its split points, Zynthian V4" src="img/annex-panels-v4-omx-multiband-stock-02-split.png" /></td>
+<td><img alt="omx-multiband: its split points, Zynthian V5" src="img/annex-panels-v5-omx-multiband-stock-02-split.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-multiband: its split points.</em></p>
+<h2 id="the-plugins-own-panel-from-omx-plugins">The plugin's own panel (from omx-plugins)</h2>
+<p><strong>For the user:</strong> Each omx plugin declares its panel (family, roles, displays, meters); plugin-hostd files it and the screen uses it, so omx-eq8 has its response curve and omx-delay its taps.</p>
+<p><strong>Carried by:</strong> ui-5</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-delay: its taps, Zynthian V4" src="img/annex-panels-v4-omx-delay-stock-03-taps.png" /></td>
+<td><img alt="omx-delay: its taps, Zynthian V5" src="img/annex-panels-v5-omx-delay-stock-03-taps.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-delay: its taps.</em></p>
+<h2 id="controller-pages-that-follow-the-plugins-sections">Controller pages that follow the plugin's sections</h2>
+<p><strong>For the user:</strong> Pages of four by the plugin's own sections, n/m pages, empty slots kept; the same on Mackie Control.</p>
+<p><strong>Carried by:</strong> ui-4</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-strip, its home page, Zynthian V4" src="img/annex-panels-v4-omx-strip-stock-home.png" /></td>
+<td><img alt="omx-strip, its home page, Zynthian V5" src="img/annex-panels-v5-omx-strip-stock-home.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-strip, its home page.</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-strip, its gate page, Zynthian V4" src="img/annex-panels-v4-omx-strip-stock-03-gate.png" /></td>
+<td><img alt="omx-strip, its gate page, Zynthian V5" src="img/annex-panels-v5-omx-strip-stock-03-gate.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-strip, its gate page.</em></p>
+<h2 id="omx-reverb">omx-reverb</h2>
+<p><strong>For the user:</strong> A reverb's panel: its sections and controls, its decay display when curves are answered.</p>
+<p><strong>Carried by:</strong> ui-5</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-reverb, Zynthian V4" src="img/annex-panels-v4-omx-reverb-stock-01-reverb.png" /></td>
+<td><img alt="omx-reverb, Zynthian V5" src="img/annex-panels-v5-omx-reverb-stock-01-reverb.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-reverb.</em></p>
+<h2 id="wide-panels-omx-panel312">Wide panels (omx-panel#312)</h2>
+<p><strong>For the user:</strong> A panel with room grows its widgets, not its frame, and a tall panel flows into columns.</p>
+<p><strong>Carried by:</strong> not in this series: omx-panel#312 is not released; it goes in a later series once released</p>
+<p>no picture taken on the series (the fork's notes keep the pictures taken with the unreleased build)</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

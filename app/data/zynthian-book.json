@@ -1,0 +1,350 @@
+{
+ "parts": [
+  {
+   "id": "what",
+   "title": "What it is, and the problem it solves",
+   "pages": [
+    {
+     "slug": "overview",
+     "title": "Zynthian and OpenMixer: what we propose to Zynthian"
+    },
+    {
+     "slug": "research",
+     "title": "The upstream map: what each piece answers"
+    }
+   ]
+  },
+  {
+   "id": "try",
+   "title": "Try it: install and enable",
+   "pages": [
+    {
+     "slug": "00-ph-engine-install",
+     "title": "PH: install, turn on, turn off"
+    }
+   ]
+  },
+  {
+   "id": "chapters",
+   "title": "The chapters, in reading order",
+   "pages": [
+    {
+     "slug": "00-ph-engine-readme",
+     "title": "The PH engine: plugin-hostd as a Zynthian engine"
+    },
+    {
+     "slug": "00-ph-engine-architecture",
+     "title": "PH: the architecture"
+    },
+    {
+     "slug": "00-ph-engine-code",
+     "title": "PH: the code"
+    },
+    {
+     "slug": "00-ph-engine-failure-modes",
+     "title": "PH: what goes wrong, and what the user sees"
+    },
+    {
+     "slug": "00-ph-engine-tests",
+     "title": "PH: the tests"
+    },
+    {
+     "slug": "01-plugin-menus",
+     "title": "Plugin menus: one row per plugin, its standing and cost, a plugin bar"
+    },
+    {
+     "slug": "02-processor-options",
+     "title": "Processor options: the plugin's own window, and Compare A/B/C/D"
+    },
+    {
+     "slug": "03-controller-pages",
+     "title": "Controller pages that follow the plugin's own sections, on screen and on Mackie Control"
+    },
+    {
+     "slug": "04-panel-screen",
+     "title": "The panel screen for PH plugins, drawn with Tk, and an optional vintage look"
+    },
+    {
+     "slug": "05-snapshot-converter",
+     "title": "A tool that moves a snapshot's jalv plugins to PH, never in place"
+    },
+    {
+     "slug": "06-chain-survives-restart",
+     "title": "A restored chain is never silent for want of its mixer strip; a PH chain survives a slow daemon start"
+    },
+    {
+     "slug": "07-restated-declarations",
+     "title": "A check that the PH modules never copy a word their libraries declare (optional)"
+    },
+    {
+     "slug": "08-rta-spectrum",
+     "title": "The measured spectrum under an EQ curve, with its mode in the processor's options"
+    },
+    {
+     "slug": "09-user-docs",
+     "title": "User documentation for the PH plugin panels, with pictures and the tools that take them"
+    },
+    {
+     "slug": "10-sys-plugin-hostd-backend",
+     "title": "plugin-hostd as an opt-in mod-host backend for MOD-UI, and the start helper the PH engine uses"
+    },
+    {
+     "slug": "11-sys-ui-looks",
+     "title": "The controller looks as config files, and the script that applies one"
+    },
+    {
+     "slug": "12-panel-additions",
+     "title": "The panel additions: what each does for a Zynthian user"
+    },
+    {
+     "slug": "13-placement-card",
+     "title": "The plugin card's Placement option: Auto, Alone, In chain or Shared pool, with plugin-hostd's reason"
+    },
+    {
+     "slug": "14-thread-pool-and-memory",
+     "title": "A rack's heavy synth on all four cores while staying one cheap chain, and smaller instances"
+    },
+    {
+     "slug": "15-instruments-midi-mpe",
+     "title": "Zynthian plays as an instrument on a Pi: notes, bend, sustain, MPE and MIDI out, and what it costs under load"
+    },
+    {
+     "slug": "16-sfizz",
+     "title": "Sfizz on the Pi through plugin-hostd, and Zynthian's other native engines as plugins"
+    },
+    {
+     "slug": "17-native-engines-as-plugins",
+     "title": "Zynthian's native engines as LV2 and CLAP plugins, so they run in plugin-hostd"
+    },
+    {
+     "slug": "18-zynthian-engines-in-plugin-hostd",
+     "title": "Every engine and effect on zynthian.org/engines, run in plugin-hostd on the Pi 5"
+    }
+   ]
+  },
+  {
+   "id": "series",
+   "title": "The series, part by part",
+   "pages": [
+    {
+     "slug": "series-01-sys-pw-docs",
+     "title": "Part 1 of 29: docs: PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Pi 5"
+    },
+    {
+     "slug": "series-02-sys-4",
+     "title": "Part 2 of 29: PipeWire as an opt-in audio server, configured from JACKD_OPTIONS (jack2 stays the default)"
+    },
+    {
+     "slug": "series-03-sys-5",
+     "title": "Part 3 of 29: PipeWire option: require pipewire-jack with the jack_client_close fix, and a recipe that builds it"
+    },
+    {
+     "slug": "series-04-ui-15",
+     "title": "Part 4 of 29: zynautoconnect: find the audio card when the JACK server is PipeWire"
+    },
+    {
+     "slug": "series-05-ui-16",
+     "title": "Part 5 of 29: zynautoconnect: the same MIDI devices on PipeWire as on jack2"
+    },
+    {
+     "slug": "series-06-sys-2",
+     "title": "Part 6 of 29: plugin-hostd as an opt-in mod-host backend for MOD-UI, and the start helper the UI's PH engine uses"
+    },
+    {
+     "slug": "series-07-ui-1p",
+     "title": "Part 7 of 29: Controllers: follow the position law a plugin declares for a control"
+    },
+    {
+     "slug": "series-08-ui-1a",
+     "title": "Part 8 of 29: Controllers: three hooks an engine can use for a plugin's own control names and pages"
+    },
+    {
+     "slug": "series-09-ui-1b",
+     "title": "Part 9 of 29: plugin-hostd: the modules that read its protocol, catalogue and plugin records"
+    },
+    {
+     "slug": "series-10-ui-1c",
+     "title": "Part 10 of 29: zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes"
+    },
+    {
+     "slug": "series-11-ui-1d",
+     "title": "Part 11 of 29: Add an optional plugin engine (PH): LV2 chains in shared worker processes, and CLAP plugins, run by plugin-hostd"
+    },
+    {
+     "slug": "series-12-ui-1e",
+     "title": "Part 12 of 29: PH engine: tests of the signal path, refusals, samples and MPE, and two proof tools"
+    },
+    {
+     "slug": "series-13-ui-2",
+     "title": "Part 13 of 29: Engine list: one row per plugin, with what is known about it, and a plugin bar"
+    },
+    {
+     "slug": "series-14-ui-3",
+     "title": "Part 14 of 29: Processor options: show a plugin's own window, and compare four settings while tuning"
+    },
+    {
+     "slug": "series-15-ui-4",
+     "title": "Part 15 of 29: A plugin's controls in pages of four that follow its own grouping, on screen and on Mackie Control"
+    },
+    {
+     "slug": "series-16-ui-5a",
+     "title": "Part 16 of 29: Gestures and multi-touch for a plugin's controls, from the table omx-panel installs"
+    },
+    {
+     "slug": "series-17-ui-5b",
+     "title": "Part 17 of 29: An optional vintage look for the controllers, drawn with Tk and PIL"
+    },
+    {
+     "slug": "series-18-ui-5c",
+     "title": "Part 18 of 29: PH engine: give a plugin's declared panel to omx-panel, and read its curve from plugin-hostd"
+    },
+    {
+     "slug": "series-19-ui-5d",
+     "title": "Part 19 of 29: A panel screen for PH plugins, drawn with Tk: curves, meters, bars and touch"
+    },
+    {
+     "slug": "series-20-sys-3",
+     "title": "Part 20 of 29: The two controller looks as config files, stock and vintage, and the script that applies one"
+    },
+    {
+     "slug": "series-21-ui-6",
+     "title": "Part 21 of 29: tools/convert_snapshots_to_ph.py: move saved snapshots from jalv to PH, never in place"
+    },
+    {
+     "slug": "series-22-ui-7",
+     "title": "Part 22 of 29: A restored chain is never silent for want of its mixer strip, and a PH chain survives a slow daemon start"
+    },
+    {
+     "slug": "series-23-ui-10",
+     "title": "Part 23 of 29: Panel screen: the measured spectrum under a curve, with its mode chosen in the processor's options"
+    },
+    {
+     "slug": "series-24-ui-12",
+     "title": "Part 24 of 29: docs: plugin panels on the PH engine, with pictures, and the tools that take them"
+    },
+    {
+     "slug": "series-25-ui-17",
+     "title": "Part 25 of 29: MPE for any PH plugin whose note input says it reads MPE, not only the plugins named in the code"
+    },
+    {
+     "slug": "series-26-sys-gxtape",
+     "title": "Part 26 of 29: install_guitarix.sh: Gx Tape Stereo no longer crashes on its first block"
+    },
+    {
+     "slug": "series-27-sys-dexed",
+     "title": "Part 27 of 29: install_dexed_lv2.sh: Dexed loads, and plays on its first note"
+    },
+    {
+     "slug": "series-28-ui-categories-fit",
+     "title": "Part 28 of 29: Engine selector: fit the category list's font to its column"
+    },
+    {
+     "slug": "series-29-ui-18",
+     "title": "Part 29 of 29: PH engine: the plugin card's Placement, Auto, Alone, In chain or Shared pool, with plugin-hostd's reason"
+    },
+    {
+     "slug": "series-readme",
+     "title": "The series, cut t20261204: 29 parts and one patch for dexed.lv2"
+    },
+    {
+     "slug": "series-dexed-lv2",
+     "title": "dexed.lv2: Controllers: start with no engine, so the first setEngineType picks one"
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "title": "Benchmarks and pictures",
+   "pages": [
+    {
+     "slug": "pictures",
+     "title": "Every picture, per kit"
+    },
+    {
+     "slug": "benchmarks",
+     "title": "Every benchmark table"
+    },
+    {
+     "slug": "00-ph-engine-benchmarks",
+     "title": "PH: the benchmarks"
+    },
+    {
+     "slug": "annex-ci-readme",
+     "title": "Test runs of cut t20261204"
+    },
+    {
+     "slug": "annex-packs-sys-2-evidence",
+     "title": "sys-2 evidence: plugin-hostd as an opt-in mod-host backend, and its start helper"
+    },
+    {
+     "slug": "annex-packs-sys-3-evidence",
+     "title": "sys-3 evidence: the two controller looks as config files, and the script that applies one"
+    },
+    {
+     "slug": "annex-packs-ui-10-evidence",
+     "title": "ui-10 evidence: the measured spectrum under a curve, its mode in the processor's options"
+    },
+    {
+     "slug": "annex-packs-ui-12-evidence",
+     "title": "ui-12 evidence"
+    },
+    {
+     "slug": "annex-packs-ui-2-evidence",
+     "title": "ui-2 evidence"
+    },
+    {
+     "slug": "annex-packs-ui-3-evidence",
+     "title": "ui-3 evidence"
+    },
+    {
+     "slug": "annex-packs-ui-4-evidence",
+     "title": "ui-4 evidence"
+    },
+    {
+     "slug": "annex-packs-ui-5-evidence",
+     "title": "ui-5 evidence: a panel screen for PH plugins, drawn with Tk, and an optional vintage look"
+    },
+    {
+     "slug": "annex-packs-ui-6-evidence",
+     "title": "ui-6 evidence"
+    },
+    {
+     "slug": "annex-packs-ui-7-evidence",
+     "title": "ui-7 evidence"
+    },
+    {
+     "slug": "annex-packs-ui-8-evidence",
+     "title": "ui-8 evidence"
+    }
+   ]
+  },
+  {
+   "id": "coming",
+   "title": "What is coming",
+   "pages": [
+    {
+     "slug": "coming",
+     "title": "What is coming"
+    }
+   ]
+  }
+ ],
+ "versions": {
+  "channel": "testing",
+  "read": "4 December 2026",
+  "packages": {
+   "plugin-hostd": "0.23.9",
+   "plugin-qualify": "0.23.6",
+   "plugin-qualification-db": "0.1.11",
+   "omx-plugins": "0.22.11",
+   "omx-clap-host": "0.38.2",
+   "mod-host": "0.10.11"
+  }
+ },
+ "banner": null,
+ "pending": 60,
+ "pack": {
+  "tar.zst": "https://github.com/Open-Mixer/openmixer-www/releases/download/zynthian-proposal-t20261204/zynthian-proposal-t20261204.tar.zst",
+  "zip": "https://github.com/Open-Mixer/openmixer-www/releases/download/zynthian-proposal-t20261204/zynthian-proposal-t20261204.zip"
+ }
+}

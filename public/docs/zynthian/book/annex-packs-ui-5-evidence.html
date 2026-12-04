@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ui-5 evidence: a panel screen for PH plugins, drawn with Tk, and an optional vintage look · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="ui-5-evidence-a-panel-screen-for-ph-plugins-drawn-with-tk-and-an-optional-vintage-look">ui-5 evidence: a panel screen for PH plugins, drawn with Tk, and an optional vintage look</h1>
+<p>State: <strong>COMPLETE for this PR's own gaps</strong>; remaining items are other waves' (listed at the end). Branch <code>zynthian-ui:upstream-series-t20261130/06-panel-screen</code>
+f510561b on ui-4 (3eaee989). Holds the 11-28 cut's ui-5, ui-9 and ui-11.</p>
+<h2 id="the-users-problem">The user's problem</h2>
+<p>A plugin is four knobs per page and a number on each: no EQ curve to look at while turning a band, no gain-reduction
+meter on a compressor, no way to move a band with a finger. Some users also want hardware-looking controls.</p>
+<h2 id="what-changes">What changes</h2>
+<p>The panel screen in the place of the page list for a PH plugin whose panel has a curve, meter or bar group, drawn by
+Zynthian in Tk and PIL from omx-panel's description; meters by omx-dsp's meter view law through its view library;
+touch and gestures by omx-panel's gesture table; the plugin's own declared panel given to omx-panel; the vintage look,
+opt-in. Details: PR.md.</p>
+<h2 id="test-steps-on-a-stock-zynthian">Test steps on a stock Zynthian</h2>
+<p>Preparation (SERIES.md): trixie Zynthian, the packages, ui-1 to ui-4 merged or this branch checked out,
+<code>ZYNTHIAN_PLUGIN_ENGINE=plugin-hostd</code>, and omx-dsp's meter view library for meters.</p>
+<ol>
+<li>Chain with omx-eq8 then omx-comp; open omx-eq8's control screen: the panel (curve on top, the bands' knobs,
+   switches and type selectors below), the four side knobs.</li>
+<li>Drag Band 2's gain on the panel with a finger: the panel and the side knob read the new value; no menu opens on
+   release.</li>
+<li>Tap Band 2's On switch, then tap the same spot again: on, then off.</li>
+<li>Long-press on the panel: the processor's options.</li>
+<li>omx-comp: the transfer curve; with the meter view library, four meters at the right, the gain reduction growing
+   down from the top while audio plays.</li>
+<li><code>set_ui_look.sh vintage</code>, restart: side knobs and panel knobs are aluminium; <code>stock</code> goes back.</li>
+</ol>
+<h2 id="data">Data</h2>
+<h3 id="test-suites-counts-reds-named">Test suites (counts; reds named)</h3>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Upstream CI image (tests.yml: Python 3.13, ruff, native libs, <code>xvfb-run pytest -ra</code>), none of our packages</th>
+<th>With our packages (plugin-hostd 0.22.4, protocol 0.21.4, omx-contract 0.24.1, omx-dsp-contract 0.34.4, omx-panel-contract 0.17.3, plugin-db 0.5.3), <code>tests/</code> but native</th>
+<th>Panel suites in the shots image (omx-panel 0.17.4 with its gesture table, PIL, the meter view door built from omx-dsp 0.34.6's header)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tomita 560185fc</td>
+<td>ruff clean; 5 failed (tomita's own <code>test_jack.py</code> timing reds), 1024 passed</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>ui-4 (05) 3eaee989</td>
+<td>ruff clean; 4 failed (the same timing reds), 1077 passed, 22 skipped</td>
+<td>937 passed, 38 skipped, 0 failed</td>
+<td>-</td>
+</tr>
+<tr>
+<td>ui-5 (06) f510561b</td>
+<td>ruff clean; 5 failed (the same timing reds only), 1145 passed, 57 skipped, 117 subtests</td>
+<td>1035 passed, 66 skipped, 0 failed</td>
+<td>274 passed, 10 skipped</td>
+</tr>
+</tbody>
+</table>
+<p>The timing reds of <code>tests/native/zynaudio2midi/test_jack.py</code> are red on bare tomita (3 to 7 per run) and fixed by the
+separate ui-0. In upstream's CI image the PH tests skip, naming the missing package. Logs: <code>data/</code>.</p>
+<p>Red before green, on this cut: the Tk panel tests went red (3 failed: <code>BarGroup</code> missing from the gesture module) on
+the first port and green once it was taken; <code>tests/test_panel_gestures_codes.py</code> was red (3) where the PH libraries are
+installed without omx-panel, now skipped saying so.</p>
+<h3 id="raspberry-pi-5-zynthian-trixie-1024x768-touch-screen-v5-wiring-vintage-look-this-branchs-code-series-tip">Raspberry Pi 5 (Zynthian, trixie, 1024x768 touch screen, V5 wiring, vintage look), this branch's code (series tip)</h3>
+<p>Packages from the staging channel: plugin-hostd 0.22.4, omx-clap-host 0.36.0, omx-panel 0.17.5, omx-plugins 0.22.5,
+omx-dsp-contract 0.34.6; the meter view library built from the installed omx-dsp header (it is not packaged yet). Touch
+by a virtual multi-touch screen (uinput) in the Pi's own X session; no real finger.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UI starts, PH chain (omx-eq8, omx-comp) restored</td>
+<td>yes; journal clean but upstream's own SyntaxWarnings</td>
+</tr>
+<tr>
+<td>omx-eq8 panel drawn in Tk, vintage</td>
+<td>yes (picture 01)</td>
+</tr>
+<tr>
+<td>Finger drag on Band 2 gain</td>
+<td>0.0 -&gt; 15.0, panel and side knob agree, no stray menu (picture 02)</td>
+</tr>
+<tr>
+<td>Switch tap, twice on the same spot</td>
+<td>off -&gt; on -&gt; off (picture 03)</td>
+</tr>
+<tr>
+<td>Long press</td>
+<td>the processor's options (picture 04)</td>
+</tr>
+<tr>
+<td>Swipe over the options menu</td>
+<td><strong>moves the panel hidden under it: Band 5 Q 1.0 -&gt; 116</strong> (picture 05; fork fix #179 not merged yet)</td>
+</tr>
+<tr>
+<td>omx-eq8 curve, band handles, pinch</td>
+<td>not testable: plugin-hostd answers <code>curve_points</code> with curve-term-missing (-537) for omx-plugins 0.22.5</td>
+</tr>
+<tr>
+<td>omx-comp curve</td>
+<td>not drawn: <code>curve_bind</code> answered invalid-operation (-902) (picture 06)</td>
+</tr>
+<tr>
+<td>omx-comp meters</td>
+<td>drawn through omx-dsp 0.34.10's packaged door (<code>libomxdsp-view0</code>, devel wave n12) once plugin-hostd's stored descriptor of omx-comp was scanned again: the one filed earlier on the Pi (<code>/var/lib/omx/descriptors/org.openmixer.comp@0.22.5-*.json</code>) carried no <code>meters</code>, the re-scan carries four (picture 07)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pictures">Pictures</h3>
+<p>Taken with the fork's capture tool (<code>tools/shots/capture.sh</code>) on the series tip, in an image of the packages published
+on 2026-11-29 (staging and devel wave n12: plugin-hostd 0.22.5, omx-panel 0.17.5, omx-plugins 0.22.5, omx-dsp 0.34.10
+with its packaged meter view library). With those packages plugin-hostd computes no curve for omx-plugins 0.22.5: the
+curve frames are empty and omx-delay gets no panel (its page list shows); the curves come with wave n13
+(plugin-qualify#229) and n14 (omx-clap 0.36.1).</p>
+<p>Before (tomita: a plugin is a page list and four knobs):</p>
+<p><img alt="before" src="img/annex-packs-ui-5-pictures-before-a-plugin-is-a-page-list-omx-strip.png" /></p>
+<p>After:</p>
+<p>[omx-eq8] [omx-comp, its meters through the door]
+[omx-geq's bars] [omx-delay]
+[omx-eq8 V5]
+[omx-comp V5 vintage]
+[omx-eq8 V5 vintage]</p>
+<p>What the curves look like when plugin-hostd answers them (the same series code, omx-plugins 0.22.4, taken earlier
+today; kept as the reference for n13/n14): [omx-eq8],
+[omx-comp],
+[omx-delay's taps].</p>
+<p>On the Pi: [01], [02],
+[03], <a href="img/annex-packs-ui-5-pictures-pi-04-long-press-options.png">04</a>,
+<a href="img/annex-packs-ui-5-pictures-pi-05-swipe-on-options-moved-band5-q-to-116.png">05</a>, [06 before n12],
+[07 meters through n12's door].</p>
+<h2 id="docs-touched">Docs touched</h2>
+<p><code>docs/ui-look-vintage.md</code> (new; says the panel draws its knobs with the same faces). The user guide with pictures is
+ui-12's <code>docs/plugin-panels.md</code>.</p>
+<h2 id="fixed-in-this-re-cut-fork-prs-first-then-carried">Fixed in this re-cut (fork PRs first, then carried)</h2>
+<ul>
+<li>A touch screen that goes away is dropped, said once, and the pointer goes on (fork PR #180,
+  <code>tests/test_panel_touch_device_gone.py</code>, red first, sabotage red). On the Pi: the virtual screen stopped under the
+  running UI gave one warning, <code>omx-vtouch cannot be read any more ([Errno 19] No such device): the panel takes no more
+  touch</code>, no traceback, the UI stayed up.</li>
+<li>A matrix's column heads are measured and shortened to fit (fork PR #181, <code>test_a_matrixs_heads_never_overlap_on_a_
+  small_screen</code>, red first, sabotage red). omx-eq8 at 480x320 now reads <code>HPF 1 2 ... 8 LPF</code>
+  ([picture]).</li>
+</ul>
+<h2 id="not-proven-missing-recorded-carried-by-other-waves">Not proven / missing (recorded, carried by other waves)</h2>
+<ul>
+<li>Curves, band handles and a real pinch on the device: wait for plugin-qualify#229 (wave n13) and omx-clap 0.36.1
+  (wave n14); the reference pictures show them with omx-plugins 0.22.4.</li>
+<li>A stale stored descriptor without meters hides the meters (seen on the Pi; a re-scan fixed it): raised as
+  <a href="https://github.com/Open-Mixer/plugin-hostd/issues/349">plugin-hostd#349</a>.</li>
+<li>A swipe over the options menu still reaches the hidden panel: fork #179 (the touch lane), not in this cut.</li>
+<li>Real finger touch: pending (the touch lane; the virtual touch runs are accepted).</li>
+<li>At 480x320 the matrix's value texts and row labels still crowd (the heads are fixed): cosmetic.</li>
+</ul>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sfizz on the Pi through plugin-hostd, and Zynthian&#x27;s other native engines as plugins · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="sfizz-on-the-pi-through-plugin-hostd-and-zynthians-other-native-engines-as-plugins">Sfizz on the Pi through plugin-hostd, and Zynthian's other native engines as plugins</h1>
+<p><strong>Series PR:</strong> none. This is a proof run, not a change to zynthian-ui. The gaps it found each have an issue (see "Gaps
+found"); the fixes are separate lanes.
+<strong>State:</strong> run on the Zynthian Pi 5 on 2026-12-03, 00:49Z to 02:55Z. Evidence in <code>evidence/sfizz/</code>.
+<strong>Answer:</strong> Sfizz fits. Its LV2 plays through plugin-hostd at <code>place=own</code>, <code>pool</code> and <code>auto</code> with the same sound as
+Zynthian's native Sfizz engine, takes its SFZ file through its file property, keeps it across a state save and a
+Zynthian snapshot, and costs 5 to 10 percent DSP for 16 held piano notes at 48 to 192 kHz with no xrun; since
+4 December it also plays in a chain (chapter 18). Two things stand in the way today: the image has no Sfizz LV2 at all,
+and the PH engine never shows the file controller.</p>
+<h2 id="the-problem">The problem</h2>
+<p>Sfizz is the SFZ sample player Zynthian lists on zynthian.org/engines. Zynthian runs it as its own engine (<code>SF</code>, the
+<code>sfizz_jack</code> program). The desk check said plugin-hostd could host its LV2 form: omx-clap-core's LV2 adapter has the
+worker extension (Sfizz loads samples on a worker thread), state <code>mapPath</code> and <code>makePath</code> (portable sample paths) and
+<code>patch:Path</code> properties (choosing the <code>.sfz</code> file). None of that had run: Sfizz was not installed as a plugin on the Pi,
+it had no qualification record, and it had never been through plugin-hostd.</p>
+<h2 id="what-was-run">What was run</h2>
+<p><strong>Hardware and software.</strong> Raspberry Pi 5, kernel <code>6.18.50+rpt-rpi-2712</code>, Digidesign Mbox 2 at 48 kHz / 256 frames,
+three periods (stock jack2). plugin-hostd 0.23.4, omx-clap-host 0.37.0, plugin-qualify 0.23.1,
+plugin-qualification-records 0.1.7, zynthian-ui fork at 6da7eb2f. Rates other than 48 kHz use jackd's dummy backend,
+as in chapter 15: the card is 48 kHz only.</p>
+<p><strong>How Zynthian installs Sfizz.</strong> <code>zynthian-sys/scripts/recipes/install_sfizz.sh</code> clones <code>sfztools/sfizz</code> and runs
+<code>cmake .. &amp;&amp; make install</code>. Since sfizz 1.2.x the plugins live in another repository, <code>sfztools/sfizz-ui</code>, so the
+recipe installs <code>sfizz_jack</code>, <code>sfizz_render</code> and <code>libsfizz.so.1.2.3</code>, and no LV2. The setup scripts keep the OBS
+package commented out ("repo version segfaults"); that OBS project no longer serves Debian or Raspbian, and Debian trixie
+has no sfizz package. The Pi had <code>sfizz_jack</code> (September 2024) and no <code>sfizz.lv2</code> anywhere.</p>
+<p><strong>The LV2 that was built.</strong> sfizz-ui 1.2.3, its release tarball (sha256 <code>ae1a0ea0…581c76</code>), the same Sfizz version as
+the Pi's <code>libsfizz.so.1.2.3</code>. Built in an arm64 Debian trixie container, LV2 only and without its UI
+(<code>tool/build-sfizz.sh</code>: <code>-DPLUGIN_LV2=ON -DPLUGIN_LV2_UI=OFF</code>, no VST3, no Pd, no JACK program, libsfizz static). The
+bundle needs no library beyond libc and libstdc++. <code>sfizz.so</code> sha256 <code>74679a59…d3c0bd</code>. It was installed as
+<code>/usr/local/lib/lv2/sfizz.lv2</code> and stays there.</p>
+<p><strong>CLAP.</strong> No CLAP build of Sfizz exists for arm64 or any other platform. sfizz-ui offers LV2, VST3, AU and Pd; CLAP is
+an open request in its tracker. A third-party fork, <code>marcin-koziol/sfizzous</code>, says it builds a CLAP; it is not Sfizz and
+was not tried.</p>
+<p><strong>The instruments</strong>, both already on the Pi in zynthian-data:</p>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>What it proves</th>
+<th>Source and licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zynthian Salamander Grand (<code>Pianos/Zynthian Salamander Grand/AccurateSalamanderGrand-Z.sfz</code>, 199 MB of FLAC)</td>
+<td>16 velocity layers, sustain, load time, cost</td>
+<td>Salamander Grand Piano by Alexander Holm, CC-BY 3.0; Accurate Salamander Grand by C. Yamauchi; Zynthian's reduction (README.md in the folder)</td>
+</tr>
+<tr>
+<td>gmkit (<code>Drums/gmkit/gmkit.sfz</code>)</td>
+<td>round robin: snare, key 38, <code>seq_length=2</code></td>
+<td>ships with zynthian-data; the folder states no licence</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Method.</strong> The scripts are in <code>evidence/sfizz/tool/</code>.</p>
+<ul>
+<li><code>sfizz-proof.py</code> starts a plugin-hostd of its own (instrument-proof.py's <code>hostd</code>: no pins, its own state), adds Sfizz
+  with <code>add &lt;uri&gt; 1 place=&lt;own|pool:sfz|auto&gt;</code> or <code>add &lt;uri&gt; 1 to 1 place=chain</code>, gives it the file with
+  <code>patch_set 1 http://sfztools.github.io/sfizz:sfzfile "&lt;file&gt;"</code>, and plays timed MIDI into the instance's note input
+  while recording its two outputs: per window peak, RMS, strongest partials, centroid, xruns, JACK's DSP load.</li>
+<li><strong>Load time</strong> is read from the audio: a C4 every 50 ms from before the file is given; the time from the <code>patch_set</code>
+  to the first sample over -60 dBFS. The instance first gets an SFZ with no region, since Sfizz with no file plays a
+  sine. "Cold" drops the page cache first, as after a boot.</li>
+<li><strong>Load</strong> is 16 notes held for 20 s (MIDI 36 to 81 in steps of three, the Salamander's sampled keys), the worker's PSS
+  read from <code>/proc/&lt;pid&gt;/smaps_rollup</code> in the middle of the hold.</li>
+<li><strong>State</strong> is <code>state_save</code>, <code>remove</code>, <code>add</code>, <code>state_load</code>, then the same note again.</li>
+<li><strong>Combined</strong>: Sfizz and Pianoteq 9's LV2 (<code>https://www.modartt.com/lv2/Pianoteq9</code>, the Trial) as two instances, with
+  ZynAddSubFX's native engine started beside them (<code>zynaddsubfx -O jack -I jack -U</code>, as Zynthian starts it). The load
+  plays 16 notes on each of the three at once.</li>
+<li><code>run6.sh</code> does the Zynthian part: a snapshot with three chains (Sfizz through PH, Pianoteq <code>PT</code>, ZynAddSubFX <code>ZY</code>),
+  Zynthian's own save and reload (CUIA <code>RESTART_UI</code> saves the last state and loads it again), and the same notes before
+  and after. Zynthian's engine list and last state were backed up first and put back at the end.</li>
+<li><code>native-smoke.py</code> plays the same notes through an engine as a plugin or as Zynthian's native program (see "Zynthian's
+  native engines as plugins").</li>
+</ul>
+<h2 id="what-it-shows">What it shows</h2>
+<h3 id="qualification">Qualification</h3>
+<p><code>plugin-qualify-sync --system --plugin http://sfztools.github.io/sfizz</code>, the store the Pi's plugin-hostd reads, 496 s,
+16 cells (44.1 to 192 kHz, 128 to 1024 frames), every cell <code>probe.ok</code>. Record in <code>sfizz-record.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verdict</td>
+<td><strong>conditional</strong> for both host profiles (omx-clap-host, openmixer-console); not qualified</td>
+</tr>
+<tr>
+<td>Deciding reason</td>
+<td><code>hosting.rt-safety.violations-in-run</code>: 20 480 allocations and 4 080 lock calls in the run; <code>hosting.rt-safety.clean-under-notes</code>: clean over 8 192 blocks</td>
+</tr>
+<tr>
+<td>Tier</td>
+<td>offered <strong>isolated</strong> only (<code>runsAlone</code>): a worker of its own</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>median 1 777 ns, p95 2 781 ns a block at 48 kHz / 256; 16 voices give a core fraction p95 of 0.186 at 48 kHz / 128, over the 0.05 ceiling (<code>hosting.cost.above-ceiling</code>)</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td><code>mem_first_kb</code> 9 568, 1 968 kB an instance, at 48 kHz / 256</td>
+</tr>
+</tbody>
+</table>
+<p>The record measured Sfizz with no file, that is its sine. With the Salamander loaded the worker holds 175 to 212 MB
+(below), twenty times the record's figure. That is a gap: <a href="https://github.com/Open-Mixer/plugin-qualify/issues/253">plugin-qualify#253</a>.
+plugin-hostd now places Sfizz with the reason <code>measured-cost:0.186</code>.</p>
+<h3 id="what-works-at-each-placement">What works, at each placement</h3>
+<p>48 kHz / 256 on the card. Sources: <code>p48/&lt;place&gt;/rows.tsv</code> and the JSON beside each recording.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>own</th>
+<th>pool</th>
+<th>auto</th>
+<th>chain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add</td>
+<td><code>resp 1 own</code>, 489 ms</td>
+<td><code>resp 1 pool:sfz</code>, 563 ms</td>
+<td><code>resp 1 own pins-off,no-rack</code>, 426 ms</td>
+<td><strong>refused, -501</strong></td>
+</tr>
+<tr>
+<td>File (<code>sfizz_sfzfile</code>, listed by <code>property_list</code> as a path)</td>
+<td>OK</td>
+<td>OK</td>
+<td>OK</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Velocity: C4 at 8, 24, 40 … 127</td>
+<td>OK. Peak -47.1, -41.4, -32.8, -26.8, -21.8, -17.5, -14.4, -11.1, -10.2 dBFS; centroid 548 to 1 211 Hz</td>
+<td>the same figures</td>
+<td>the same figures</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Pitch</td>
+<td>OK. A4 439.8 Hz; C4 has 260.6 Hz under its strongest partial at 522.3 Hz</td>
+<td>the same</td>
+<td>the same</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Sustain (CC 64)</td>
+<td>OK. Released without the pedal: silent; under the pedal: -35.2 dBFS; pedal up: silent</td>
+<td>the same (-35.3)</td>
+<td>the same</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Round robin (gmkit snare, 8 strikes)</td>
+<td>OK. Peaks alternate -16.5 / -18.2 dBFS; each strike's first 60 ms correlate 0.798 with the next and 1.000 with the one after</td>
+<td>the same</td>
+<td>the same</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>State save and load</td>
+<td>OK. The same note before and after: -17.8 / -30.7 dBFS. The state names the file as <code>file:///zynthian/…/AccurateSalamanderGrand-Z.sfz</code></td>
+<td>OK</td>
+<td>OK</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>chain.</strong> When this chapter was measured (2 December), plugin-hostd refused an instrument in a chain: the worker
+  refused the <code>chain</code> line (-902) for a member with no audio input, so "Sfizz and Pianoteq in one chain" ran as one
+  <strong>pool</strong> worker instead (below). That is fixed: the walk from an instrument's output
+  (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/300">omx-clap-core#300</a>) lets an instrument head a chain, and the
+  chapter 18 rerun on 4 December plays Sfizz in a chain as well as on its own
+  (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/299">omx-clap-core#299</a>, closed).</li>
+<li><strong>auto</strong> placed Sfizz own, because this private daemon had no rack and no pins.</li>
+<li><strong>The file is not portable yet.</strong> <code>mapPath</code> gave an absolute path: the SFZ sits outside the state folder, so the
+  state names it where it is. A library moved elsewhere loses it, as Zynthian's native engine does. The tuning file is
+  named inside the plugin's bundle.</li>
+<li><strong>patch_get does not tell the truth.</strong> It answered the new path 1 to 7 ms after <code>patch_set</code>, while the plugin was
+  still loading, and nothing at all after a <code>state_load</code> although the instrument was back:
+  <a href="https://github.com/Open-Mixer/plugin-hostd/issues/396">plugin-hostd#396</a>.</li>
+</ul>
+<h3 id="load-time-of-the-instrument">Load time of the instrument</h3>
+<p>From the <code>patch_set</code> to the first sound, Salamander Grand, <code>place=own</code>. Sources: <code>p48/loadtime</code>, <code>p&lt;rate&gt;-&lt;period&gt;/own</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Rate / period / backend</th>
+<th>Cold (page cache dropped)</th>
+<th>Warm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48 kHz / 256 / card</td>
+<td>777 ms</td>
+<td>399 ms</td>
+</tr>
+<tr>
+<td>96 kHz / 256 / dummy</td>
+<td>829 ms</td>
+<td>288 ms</td>
+</tr>
+<tr>
+<td>96 kHz / 512 / dummy</td>
+<td>723 ms</td>
+<td>291 ms</td>
+</tr>
+<tr>
+<td>192 kHz / 1024 / dummy</td>
+<td>723 ms</td>
+<td>291 ms</td>
+</tr>
+<tr>
+<td>192 kHz / 512 / dummy</td>
+<td>775 ms</td>
+<td>289 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The add itself takes 0.3 to 0.6 s. A first piano after a boot plays within about 1.4 s of the add.</p>
+<h3 id="cost-sfizz-alone">Cost: Sfizz alone</h3>
+<p>16 notes held 20 s, <code>place=own</code> (48 kHz rows: own, pool and auto). DSP is JACK's load, mean / max, in percent of the
+period; PSS is the worker's. Sources: <code>p48/*/rows.tsv</code>, <code>p&lt;rate&gt;-&lt;period&gt;/own/rows.tsv</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Rate / period / backend</th>
+<th>DSP mean / max</th>
+<th>Xruns</th>
+<th>Worker PSS (RSS)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48 kHz / 256 / card, own</td>
+<td>6.5 / 8.4</td>
+<td>0</td>
+<td>175 MB (261 MB)</td>
+</tr>
+<tr>
+<td>48 kHz / 256 / card, pool</td>
+<td>6.0 / 8.6</td>
+<td>0</td>
+<td>190 MB (268 MB)</td>
+</tr>
+<tr>
+<td>48 kHz / 256 / card, auto</td>
+<td>4.8 / 7.1</td>
+<td>0</td>
+<td>174 MB (251 MB)</td>
+</tr>
+<tr>
+<td>96 kHz / 256 / dummy</td>
+<td>6.0 / 10.4</td>
+<td>0</td>
+<td>199 MB (276 MB)</td>
+</tr>
+<tr>
+<td>96 kHz / 512 / dummy</td>
+<td>5.2 / 8.0</td>
+<td>0</td>
+<td>206 MB (283 MB)</td>
+</tr>
+<tr>
+<td>192 kHz / 1024 / dummy</td>
+<td>9.4 / 13.5</td>
+<td>0</td>
+<td>212 MB (290 MB)</td>
+</tr>
+<tr>
+<td>192 kHz / 512 / dummy</td>
+<td>10.4 / 17.9</td>
+<td>0</td>
+<td>198 MB (276 MB)</td>
+</tr>
+</tbody>
+</table>
+<p>plugin-hostd itself holds 4 to 7 MB PSS. Sfizz is light on the CPU and heavy on memory: the memory is the preload of
+every sample's start (Sfizz's <code>preload_size</code>, 8 192 frames by default), so it grows with the instrument, not with the
+notes.</p>
+<h3 id="cost-sfizz-pianoteq-and-zynaddsubfx-together">Cost: Sfizz, Pianoteq and ZynAddSubFX together</h3>
+<p>Sfizz and Pianoteq's LV2 in one pool worker (<code>pool:sfz</code>), ZynAddSubFX's native engine beside them, 16 notes held on each
+of the three. Sources: <code>p48/combined-zyn</code>, <code>p&lt;rate&gt;-&lt;period&gt;/combined</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Rate / period / backend</th>
+<th>DSP mean / max</th>
+<th>Xruns</th>
+<th>Shared worker PSS</th>
+<th>ZynAddSubFX PSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48 kHz / 256 / card</td>
+<td>27.1 / 62.2</td>
+<td>1</td>
+<td>402 MB</td>
+<td>93 MB</td>
+</tr>
+<tr>
+<td>96 kHz / 256 / dummy</td>
+<td>24.3 / 62.2</td>
+<td>2</td>
+<td>402 MB</td>
+<td>94 MB</td>
+</tr>
+<tr>
+<td>96 kHz / 512 / dummy</td>
+<td>23.1 / 61.2</td>
+<td>1</td>
+<td>409 MB</td>
+<td>94 MB</td>
+</tr>
+<tr>
+<td>192 kHz / 1024 / dummy</td>
+<td>32.9 / 67.0</td>
+<td>1</td>
+<td>423 MB</td>
+<td>97 MB</td>
+</tr>
+<tr>
+<td>192 kHz / 512 / dummy</td>
+<td>34.6 / 41.7</td>
+<td>0</td>
+<td>408 MB</td>
+<td>96 MB</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>With ZynAddSubFX idle beside them (<code>p48/combined</code>, run2b), the pool worker alone holding 32 notes was 18.3 / 22.1
+  percent with no xrun at 48 kHz.</li>
+<li>The maxima of 61 to 67 percent with one or two xruns are the same single-window spikes chapter 15 measured on
+  Pianoteq (58 to 63 percent, 1 to 7 xruns). Sfizz alone never went above 18 percent.</li>
+<li>Pianoteq's LV2 took 2.7 to 5.7 s to add. Its first add, cold, passed plugin-hostd's 5 s <code>rpc_timeout_ms</code>: the worker
+  was killed and the add answered -102. The runs above set <code>rpc_timeout_ms 60000</code>. This is
+  <a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a>.</li>
+<li>Pianoteq through this LV2 is not what Zynthian runs: Zynthian runs Pianoteq's standalone program (<code>PT</code>), and its
+  recipe leaves the LV2 out (<a href="https://github.com/Open-Mixer/zynthian-sys/issues/79">zynthian-sys#79</a>).</li>
+</ul>
+<h3 id="in-a-zynthian-chain-and-through-a-snapshot">In a Zynthian chain, and through a snapshot</h3>
+<p>Sources: <code>zyn/</code> (as the image is), <code>zyn2/</code> (with the PH engine's file property fixed for the run), <code>run6.log</code>,
+<code>run6b.log</code>, <code>zyn2/three-loaded.png</code>.</p>
+<ol>
+<li>Zynthian's engine list was regenerated as its webconf does: it found <code>JV/sfizz</code> and <code>JV/sfizz-multi</code>, and the PH
+   catalogue offers <code>PH/sfizz</code>.</li>
+<li><strong>As the image is, the SFZ cannot be chosen.</strong> The PH engine reads the plugin's file properties with
+   <code>zynthian_lv2.get_plugin_ports(uri).values()</code>, and that function returns a list: <code>'list' object has no attribute
+   'values'</code>, no file controller, and the snapshot's <code>sfizz_sfzfile</code> is refused (<code>Invalid controller</code>). The chain plays
+   Sfizz's built-in sine (261.6 Hz at C4, -4.2 dBFS at velocity 127):
+   <a href="https://github.com/Open-Mixer/zynthian-ui/issues/213">zynthian-ui#213</a>.</li>
+<li><strong>With those two lines fixed</strong> (a temporary edit, put back after the run), the same snapshot loads the Salamander:
+   velocity 20, 64, 127 give -47.3, -29.0, -15.0 dBFS, centroid 682, 938, 1 183 Hz; A4 439.9 Hz; the pedal holds the
+   note at -33.4 dBFS and silence follows the pedal up and CC 123.</li>
+<li>Zynthian's own save wrote the file twice: as the controller (<code>sfizz_sfzfile</code> = the Salamander path) and inside the
+   PH state blob (<code>effect_X.clapstate</code> names <code>AccurateSalamanderGrand-Z.sfz</code>).</li>
+<li><strong>After the restore</strong> the same notes gave the same figures to the decimal (-47.3, -29.0, -15.0 dBFS). The sample
+   path came back.</li>
+<li>Pianoteq (<code>PT</code>) and ZynAddSubFX (<code>ZY</code>) ran in their own chains beside it, their JACK clients up through the save and
+   the restore. Their sound in Zynthian was not measured: the probe's keyboard reached only the active chain (Sfizz),
+   and their outputs stayed silent. All three playing at once is the private-daemon run above.</li>
+</ol>
+<h3 id="sfizz-as-a-plugin-against-sfizz-as-zynthians-engine">Sfizz as a plugin against Sfizz as Zynthian's engine</h3>
+<p>The same 8 notes, 48 kHz / 256. Source: <code>native/ph-sfizz</code>, <code>native/native-sfizz</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>PH (LV2, own)</th>
+<th>Native (<code>sfizz_jack</code>, Zynthian's command)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sound</td>
+<td>A4 439.8 Hz; C4 partials 522.3 / 1 574.5 / 260.6 Hz</td>
+<td>identical partials and centroids</td>
+</tr>
+<tr>
+<td>Level</td>
+<td>velocity 40 / 120: -35.6 / -13.7 dBFS</td>
+<td>-42.9 / -21.1 dBFS: 7.3 dB lower, the two programs' default gains</td>
+</tr>
+<tr>
+<td>DSP mean / max, 8 notes</td>
+<td>5.4 / 6.4</td>
+<td>6.9 / 52.7 (one spike)</td>
+</tr>
+<tr>
+<td>PSS</td>
+<td>160 MB (worker)</td>
+<td>237 MB (<code>--preload_size 32768</code>, Zynthian's setting, against the LV2's 8 192)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="zynthians-native-engines-as-plugins">Zynthian's native engines as plugins</h2>
+<p>Which of Zynthian's other native engines have a plugin form, and whether it plays through plugin-hostd next to the
+native engine. Each was added to a private plugin-hostd (<code>place=own</code>) from its package or build tree, and its native
+engine started with Zynthian's own command line; the same notes, 48 kHz / 256 on the card, 8 notes held 10 s for the
+load. Sources: <code>native/&lt;tag&gt;/rows.tsv</code>, <code>run4.log</code>, <code>run5.log</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Plugin form</th>
+<th>On the image</th>
+<th>Through plugin-hostd</th>
+<th>Velocity 40 / 120, peak dBFS: PH and native</th>
+<th>DSP mean / max, 8 notes: PH and native</th>
+<th>PSS: PH worker and native</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ZynAddSubFX</td>
+<td>LV2 <code>zynaddsubfx-lv2</code> 3.0.6-7 (Debian trixie)</td>
+<td>no</td>
+<td>OK: A4 440.0 Hz</td>
+<td>-33.3 / -23.7 and -33.3 / -23.7</td>
+<td>3.0 / 4.0 and 3.1 / 4.1, no xrun</td>
+<td>57 MB and 103 MB</td>
+</tr>
+<tr>
+<td>FluidSynth</td>
+<td>LV2 FluidPlug (<code>FluidGM.lv2</code>, FluidR3 GM)</td>
+<td>yes (<code>install_fluidplug.sh</code>)</td>
+<td>OK: A4 440.0 Hz</td>
+<td>-33.2 / -13.8 and -33.1 / -13.7 (fluidsynth 2.4.4 with FluidR3_GM.sf2)</td>
+<td>4.2 / 5.2 and 2.0 / 2.9, no xrun</td>
+<td>206 MB and 205 MB</td>
+</tr>
+<tr>
+<td>setBfree</td>
+<td>LV2 <code>b_synth</code></td>
+<td>built by the recipe, not installed</td>
+<td>OK: A4 220.2 Hz fundamental with its drawbars</td>
+<td>-13.7 / -12.1 and -12.3 / -11.0 (an organ: no velocity)</td>
+<td>2.9 / 4.4 and 4.4 / 5.1, no xrun</td>
+<td>42 MB and 44 MB</td>
+</tr>
+<tr>
+<td>LinuxSampler</td>
+<td>LV2 <code>linuxsampler-lv2</code> 2.1.1 (KXStudio)</td>
+<td>no</td>
+<td>not proven</td>
+<td>the Salamander FLAC SFZ ends both processes; a WAV SFZ loads and the probe hears silence from both</td>
+<td>n/a</td>
+<td>192 MB and 167 MB (silent)</td>
+</tr>
+<tr>
+<td>Aeolus</td>
+<td>none exists</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Sfizz</td>
+<td>LV2 from sfizz-ui</td>
+<td>no</td>
+<td>OK (above)</td>
+<td>-35.6 / -13.7 and -42.9 / -21.1</td>
+<td>5.4 / 6.4 and 6.9 / 52.7</td>
+<td>160 MB and 237 MB</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Each plugin form gives the native engine's sound: the same partials, and levels within 1.4 dB (Sfizz's 7.3 dB is
+  the two programs' default gains).</li>
+<li><code>place=chain</code> refused every one of these when they were measured, being instruments; since 4 December an instrument
+  heads a chain (omx-clap-core#299 closed, above), so <code>own</code>, <code>pool</code> and <code>chain</code> are all open to them.</li>
+<li>How the missing ones reach the image is <a href="https://github.com/Open-Mixer/zynthian-sys/issues/92">zynthian-sys#92</a>:
+  <code>apt-get install zynaddsubfx-lv2</code> would pick KXStudio's <code>5:3.0.5-1kxstudio7</code> (arch <code>all</code>, bionic) over Debian's
+  <code>3.0.6-7</code> by its epoch, the trap mod-host fell into; <code>install_setbfree.sh</code> copies <code>b_whirl</code> and leaves <code>b_synth</code>
+  commented out; <code>linuxsampler-lv2</code> is not installed. LinuxSampler is
+  <a href="https://github.com/Open-Mixer/zynthian-sys/issues/93">zynthian-sys#93</a>.</li>
+</ul>
+<h2 id="gaps-found">Gaps found</h2>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>What</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/issues/91">zynthian-sys#91</a></td>
+<td><code>install_sfizz.sh</code> installs no LV2: the plugins moved to sfizz-ui; no package of it in Debian or in our channels</td>
+<td>open; the build that fits is <code>tool/build-sfizz.sh</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/issues/213">zynthian-ui#213</a></td>
+<td>the PH engine shows no file controller for any LV2 <code>atom:Path</code> property (<code>get_plugin_ports()</code> is a list, <code>.values()</code> raises): the SFZ cannot be chosen and a snapshot cannot carry it</td>
+<td>open; the two-line fix proven on the Pi for the run and reverted</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/plugin-hostd/issues/396">plugin-hostd#396</a></td>
+<td><code>patch_get</code> answers the ledger, not the plugin: the path before the plugin loaded it, nothing after a <code>state_load</code></td>
+<td>open</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/plugin-qualify/issues/253">plugin-qualify#253</a></td>
+<td>a sampler is qualified with nothing loaded: Sfizz's record holds its sine (9.5 MB) where a real SFZ takes 175 to 212 MB</td>
+<td>open</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/omx-clap-core/issues/299">omx-clap-core#299</a>, <a href="https://github.com/Open-Mixer/omx-clap-core/issues/300">#300</a>, <a href="https://github.com/Open-Mixer/plugin-hostd/issues/390">plugin-hostd#390</a></td>
+<td>an instrument could not be a chain member (<code>place=chain</code> answered -501), so Sfizz and Pianoteq could not share one chain</td>
+<td>closed 2026-12-04: the chapter 18 rerun plays Sfizz in a chain</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a></td>
+<td>Pianoteq's LV2, cold, takes longer than <code>rpc_timeout_ms</code> (5 s) to add: the worker is killed, -102</td>
+<td>open, filed 2026-12-02; seen again here</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/issues/92">zynthian-sys#92</a></td>
+<td>the native engines' LV2 forms are missing from the image (ZynAddSubFX LV2 and the KXStudio epoch, setBfree <code>b_synth</code>, LinuxSampler LV2)</td>
+<td>open</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/issues/93">zynthian-sys#93</a></td>
+<td>LinuxSampler 2.1.1, native and LV2, dies on the Salamander FLAC SFZ and is silent with a WAV SFZ in the probe</td>
+<td>open, not diagnosed</td>
+</tr>
+</tbody>
+</table>
+<p>Not gaps of ours: no CLAP build of Sfizz exists upstream; Aeolus has no plugin form.</p>
+<h2 id="what-was-left-on-the-pi">What was left on the Pi</h2>
+<p>Sfizz's LV2 at <code>/usr/local/lib/lv2/sfizz.lv2</code> and its qualification record in the system store. The test chains are
+gone: Zynthian's engine list and last state were put back from the backup, the PH engine file was checked out again
+(<code>git status</code> clean), jack2 runs on the card at 48 kHz and Zynthian is up. The other bundles stayed in
+<code>/root/sfz-2026-12-02/lv2</code>, outside every search path.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

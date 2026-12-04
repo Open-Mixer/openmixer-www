@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 2 of 29: PipeWire as an opt-in audio server, configured from JACKD_OPTIONS (jack2 stays the default) · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-2-of-29-pipewire-as-an-opt-in-audio-server-configured-from-jackd_options-jack2-stays-the-default">Part 2 of 29: PipeWire as an opt-in audio server, configured from JACKD_OPTIONS (jack2 stays the default)</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-sys, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/04-pipewire-option"><code>upstream-series-t20261204/04-pipewire-option</code></a> on Open-Mixer/zynthian-sys, head <code>5d498928</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...upstream-series-t20261204/04-pipewire-option">7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...04-pipewire-option</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...Open-Mixer:zynthian-sys:upstream-series-t20261204/04-pipewire-option">tomita 7ae846bc...04-pipewire-option</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td>the upstream base, <code>tomita</code> 7ae846bc</td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td><a href="series-03-sys-5.html">part 3 (sys-5)</a></td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td><code>tests/pipewire-option-check.sh</code>: all ok.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/04-pipewire-option</code> on Open-Mixer/zynthian-sys, head 5d498928, on <code>tomita</code> 7ae846bc. Its commit, all its own:
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/5d49892">5d49892</a> zynthian_pipewire.sh: PipeWire as an opt-in audio server</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>Users who want PipeWire (a second card, Bluetooth, ordinary ALSA apps beside Zynthian, a USB interface that can be
+unplugged and plugged back) set it up by hand, as the forum threads show. jack2.service and <code>JACKD_OPTIONS</code> have no
+PipeWire counterpart, so a hand-made PipeWire ignores webconf's audio settings, opens every card at its own rate and
+buffer, and names the ports <code>&lt;card&gt;:playback_AUX0</code>, which zynautoconnect does not wire. Going back is by hand too.</p>
+<h2 id="what-changes">What changes</h2>
+<p>Nothing, until a user runs <code>sbin/zynthian_pipewire.sh enable</code>. Then:</p>
+<ul>
+<li>a jack2.service drop-in runs <code>pipewire -c zynthian.conf</code> in jackd's place, so every unit that needs jack2.service
+  (zynthian, mod-host, a2jmidid, ...) gets PipeWire unchanged;</li>
+<li>before every start the configuration is written from <code>JACKD_OPTIONS</code>: <code>-P</code> is the real-time priority, <code>-r</code> the
+  rate, <code>-p</code> the quantum and ALSA period, <code>-n</code> the periods, <code>-d hw:CARD</code> the one card WirePlumber enables (pro-audio,
+  never suspended, every other card disabled). Ports keep jack2's names (<code>jack.default-as-system</code>);</li>
+<li><code>ld.so.conf.d</code> puts pipewire-jack's libjack first, so every JACK client uses it;</li>
+<li>a login session's own PipeWire units are masked so they cannot take the card.</li>
+</ul>
+<p><code>disable</code> removes all of it: jack2.service is jackd again. <code>status</code> prints <code>pipewire</code> or <code>jack2</code>; <code>config</code> writes the
+configuration again. <code>enable</code> is refused, writing nothing, without pipewire, pipewire-jack and wireplumber.</p>
+<h2 id="why-this-way">Why this way</h2>
+<p><code>JACKD_OPTIONS</code> stays the one audio setting, so webconf's audio page works on both servers with no change. The unit
+name stays <code>jack2.service</code>, so no other unit or script needs to know which server runs. A webconf switch could call
+this script later.</p>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<ol>
+<li><code>apt-get install --no-install-recommends pipewire pipewire-jack wireplumber</code> (with the next PR: the fixed
+   pipewire-jack).</li>
+<li><code>sbin/zynthian_pipewire.sh enable &amp;&amp; systemctl restart jack2 zynthian</code>: <code>pw-top</code> shows the card at
+   <code>JACKD_OPTIONS</code>' rate and period; <code>jack_lsp</code> lists <code>system:playback_1</code>...; the main bus plays.</li>
+<li>Change the buffer in webconf's audio page, reboot: PipeWire runs at the new one.</li>
+<li><code>sbin/zynthian_pipewire.sh disable &amp;&amp; systemctl restart jack2 zynthian</code>: jackd again, as before.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p><code>tests/pipewire-option-check.sh</code>: 24 checks over a scratch tree (no PipeWire needed); shellcheck clean at warning
+level. Without the script, 20 of them fail. Breaking <code>disable</code> so it leaves the <code>ld.so.conf.d</code> file behind turns
+"disable gives the tree back exactly" red.</p>
+<p>In a debian:trixie container with systemd, PipeWire 1.4.2, jack2 1.9.22 and Zynthian's jack2.service with
+<code>JACKD_OPTIONS="-P 70 -s -S -d dummy -r 96000 -p 128"</code>, a JACK client in a system unit read: by default jackd,
+jack2's libjack, 96000 Hz, 128 frames; after <code>enable</code> PipeWire, pipewire-jack's libjack, 96000 Hz, 128 frames
+(PipeWire's own default is 48000/1024); after <code>disable</code> jackd again. The units and <code>/etc</code> were identical before
+<code>enable</code> and after <code>disable</code>.</p>
+<p>The script itself is proven in that container; on the Pi the configuration it writes was applied by hand. On a
+Raspberry Pi 5 with an Mbox 2 that configuration ran Zynthian: 0 xruns on both servers at 48 kHz/256 x3,
+Zynthian's start to sound 2.09-2.10 s on PipeWire against 2.73-2.78 s on jack2, the USB interface unplugged and
+plugged back while running (PipeWire back within 0.9 s; jackd stopped answering until restarted), memory lower, DSP
+load slightly higher (mostly 0.2 to 1.5 points). The full comparison is in the docs PR.</p>
+<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
+<p>Opt-in: no file changes until <code>enable</code>. Do not merge without the next PR (sys-5): on today's Debian pipewire-jack,
+<code>enable</code> would switch a device to a libjack that can crash when mod-host removes a plugin. Back out on a device:
+<code>disable</code>; in the tree: revert.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

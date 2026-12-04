@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every engine and effect on zynthian.org/engines, run in plugin-hostd on the Pi 5 · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="every-engine-and-effect-on-zynthianorgengines-run-in-plugin-hostd-on-the-pi-5">Every engine and effect on zynthian.org/engines, run in plugin-hostd on the Pi 5</h1>
+<p><strong>Series PR:</strong> none. This chapter is a smoke run, not a change to zynthian-ui. Each failure it found has its own issue.
+<strong>State:</strong> run on 4 December 2026 on a Zynthian Pi 5, on Zynthian's own JACK server and its sound card, with the
+staging packages plugin-hostd 0.23.9 and omx-clap-host 0.38.2. The evidence is in <code>evidence/engines-smoke/</code>.</p>
+<h2 id="the-answer">The answer</h2>
+<p>The page names 42 engines. Behind them are 463 plugins: 448 PASS, 13 FAIL and 2 NO-BUILD.</p>
+<ul>
+<li><strong>Every synth on the page plays in plugin-hostd at both placements</strong>: in a worker of its own (<code>place=own</code>) and in a
+  chain (<code>place=chain</code>). That includes Pianoteq, ZynAddSubFX, Dexed, setBfree, Sfizz and the 25 FluidSynth sound
+  sets. The one exception is Surge XT as CLAP; its LV2 build plays.</li>
+<li><strong>Each synth peaks at the same level in plugin-hostd as in jalv</strong>, Zynthian's own engine for these plugins. The
+  levels agree within 0.7 dB, except Calf Wavetable at 2.9 dB, a wavetable whose phase differs from one start to
+  the next. SynthV1 has no reference: jalv brings up no JACK ports for it on this Pi. The comparison is in
+  <code>refall.tsv</code>.</li>
+<li><strong>Zynthian's own engines, as plugins.</strong> ZynAddSubFX and its seven effects, setBfree (b_synth), FluidSynth (the 25
+  FluidPlug sets) and Sfizz all pass. LinuxSampler and Aeolus have no LV2 or CLAP build on Zynthian, so they are
+  NO-BUILD here; <a href="17-native-engines-as-plugins.html">chapter 17</a> covers them.</li>
+<li><strong>The 13 failures have 4 causes:</strong></li>
+<li>9 LSP samplers are silent in a chain and pass their input in a worker of their own
+    (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/310">omx-clap-core#310</a>). They are instruments with an
+    audio input, and a chain feeds such a member silence.</li>
+<li>Surge XT as CLAP: its file name has a space, and the <code>%20</code> in its URI reaches the scan undecoded
+    (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/414">plugin-hostd#414</a>).</li>
+<li>GxDetune and LSP Multi-Sampler x48 DirectOut (LV2) take longer to load than plugin-hostd waits, 5 s. The fix is
+    merged (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a>) and ships after 0.23.9.</li>
+<li>Gx Tape Stereo: the build this Pi carries crashes on its first block. The guitarix recipe on the Open-Mixer
+    fork of zynthian-sys builds it with the stereo noise generator it needs
+    (<a href="https://github.com/Open-Mixer/zynthian-sys/pull/90">zynthian-sys#90</a>). That build is not on this Pi.</li>
+<li><strong>No xrun</strong> in the whole run, on the card at 48 kHz and 256 frames.</li>
+</ul>
+<p>Per item (one row per page item and format; a collection shows its spread):</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Format</th>
+<th>Plugins</th>
+<th>Verdict</th>
+<th>Qualification (omx-clap-host)</th>
+<th>Load ms (own)</th>
+<th>DSP mean % own/chain</th>
+<th>PSS MB (own)</th>
+<th>Output</th>
+<th>Xruns</th>
+<th>Issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dexed</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>suitable</td>
+<td>544</td>
+<td>2.0 / 2.7</td>
+<td>59</td>
+<td>peak -9.9 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>OBX-D</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>conditional</td>
+<td>529</td>
+<td>3.2 / 3.3</td>
+<td>59</td>
+<td>peak -5.9 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>MDA ePiano</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>suitable</td>
+<td>502</td>
+<td>2.2 / 2.3</td>
+<td>58</td>
+<td>peak -6.2 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>TAL NoizeMaker</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>conditional</td>
+<td>586</td>
+<td>2.5 / 2.8</td>
+<td>70</td>
+<td>peak -11.2 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Helm</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>conditional</td>
+<td>1325</td>
+<td>2.9 / 2.4</td>
+<td>88</td>
+<td>peak -1.1 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Pianoteq</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>unknown</td>
+<td>3241</td>
+<td>11.4 / 12.2</td>
+<td>274</td>
+<td>peak -6.2 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Raffo</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>conditional</td>
+<td>498</td>
+<td>1.9 / 1.9</td>
+<td>58</td>
+<td>peak -4.9 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>AMSynth</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>conditional</td>
+<td>541</td>
+<td>2.7 / 3.0</td>
+<td>62</td>
+<td>peak -4.2 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>SynthV1</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>unknown</td>
+<td>692</td>
+<td>3.1 / 2.8</td>
+<td>75</td>
+<td>peak 0.0 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>MDA JX-10</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>suitable</td>
+<td>504</td>
+<td>2.1 / 2.1</td>
+<td>58</td>
+<td>peak -0.6 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Calf Monosynth</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>suitable</td>
+<td>678</td>
+<td>2.1 / 1.7</td>
+<td>70</td>
+<td>peak -8.4 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Surge</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>no record</td>
+<td>799</td>
+<td>3.4 / 3.5</td>
+<td>96</td>
+<td>peak -5.9 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Odin2</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>conditional</td>
+<td>1334</td>
+<td>5.8 / 5.8</td>
+<td>117</td>
+<td>peak -4.0 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>JC303</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>conditional</td>
+<td>564</td>
+<td>4.5 / 4.5</td>
+<td>63</td>
+<td>peak -12.4 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Monique</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>conditional</td>
+<td>684</td>
+<td>11.3 / 11.6</td>
+<td>78</td>
+<td>peak -4.9 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>TAL-U-NO-LX</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>conditional</td>
+<td>578</td>
+<td>3.8 / 3.8</td>
+<td>68</td>
+<td>peak -15.4 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Surge</td>
+<td>CLAP</td>
+<td>1</td>
+<td>FAIL</td>
+<td>conditional</td>
+<td>-</td>
+<td>- / -</td>
+<td>-</td>
+<td>no ports</td>
+<td>0</td>
+<td><a href="https://github.com/Open-Mixer/plugin-hostd/issues/414">plugin-hostd#414</a></td>
+</tr>
+<tr>
+<td>Arpeggiator</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>suitable</td>
+<td>499</td>
+<td>2.2 / 2.2</td>
+<td>57</td>
+<td>MIDI 1127 events</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>x42 MIDI-filters</td>
+<td>LV2</td>
+<td>33</td>
+<td>33 PASS</td>
+<td>33 suitable</td>
+<td>510 to 535</td>
+<td>1.6 to 2.0 / 1.6 to 2.1</td>
+<td>58 to 59</td>
+<td>MIDI 3 to 21 events</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Argotlunar</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>conditional</td>
+<td>510</td>
+<td>2.4 / 2.1</td>
+<td>59</td>
+<td>peak -6.9 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Calf Studio Gear</td>
+<td>LV2</td>
+<td>50</td>
+<td>50 PASS</td>
+<td>44 suitable, 4 conditional, 2 unknown</td>
+<td>601 to 1613</td>
+<td>1.7 to 7.0 / 1.7 to 7.1</td>
+<td>65 to 112</td>
+<td>peak -157.3 to -3.8 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Guitarix</td>
+<td>LV2</td>
+<td>119</td>
+<td>117 PASS, 2 FAIL</td>
+<td>116 suitable, 2 unknown, 1 conditional</td>
+<td>493 to 793</td>
+<td>1.6 to 8.2 / 1.6 to 8.3</td>
+<td>57 to 122</td>
+<td>peak -27.2 to 2.3 dBFS</td>
+<td>0</td>
+<td><a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a>, <a href="https://github.com/Open-Mixer/zynthian-sys/pull/90">zynthian-sys#90</a></td>
+</tr>
+<tr>
+<td>ArtyFX</td>
+<td>LV2</td>
+<td>11</td>
+<td>11 PASS</td>
+<td>11 suitable</td>
+<td>499 to 528</td>
+<td>1.6 to 2.4 / 1.6 to 2.3</td>
+<td>57 to 58</td>
+<td>peak -16.1 to -9.0 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>ZAM Plugins</td>
+<td>LV2</td>
+<td>18</td>
+<td>18 PASS</td>
+<td>15 suitable, 2 conditional, 1 unknown</td>
+<td>495 to 679</td>
+<td>1.6 to 16.0 / 1.6 to 15.8</td>
+<td>57 to 65</td>
+<td>peak -25.0 to -7.1 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>ZAM Plugins</td>
+<td>CLAP</td>
+<td>16</td>
+<td>16 PASS</td>
+<td>16 conditional</td>
+<td>471 to 533</td>
+<td>1.4 to 7.7 / 1.5 to 7.5</td>
+<td>58 to 64</td>
+<td>peak -25.0 to -7.1 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>MVerb</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>suitable</td>
+<td>512</td>
+<td>2.2 / 2.2</td>
+<td>63</td>
+<td>peak -13.8 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>MVerb</td>
+<td>CLAP</td>
+<td>1</td>
+<td>PASS</td>
+<td>conditional</td>
+<td>503</td>
+<td>2.4 / 2.4</td>
+<td>70</td>
+<td>peak -13.8 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>dRowAudio</td>
+<td>LV2</td>
+<td>5</td>
+<td>5 PASS</td>
+<td>4 conditional, 1 unknown</td>
+<td>514 to 525</td>
+<td>1.4 to 2.8 / 1.6 to 2.6</td>
+<td>59 to 60</td>
+<td>peak -18.1 to -1.9 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>x42 Whirl Speaker</td>
+<td>LV2</td>
+<td>2</td>
+<td>2 PASS</td>
+<td>2 suitable</td>
+<td>498 to 504</td>
+<td>2.7 to 3.1 / 2.9 to 3.1</td>
+<td>59 to 59</td>
+<td>peak -9.2 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>x42 Autotune</td>
+<td>LV2</td>
+<td>3</td>
+<td>3 PASS</td>
+<td>3 suitable</td>
+<td>504 to 510</td>
+<td>2.2 to 2.3 / 2.2 to 2.5</td>
+<td>59 to 59</td>
+<td>peak -12.0 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>x42 Compressor</td>
+<td>LV2</td>
+<td>2</td>
+<td>2 PASS</td>
+<td>2 suitable</td>
+<td>500 to 510</td>
+<td>1.7 to 1.9 / 1.5</td>
+<td>59 to 59</td>
+<td>peak -12.0 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>abGate</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>suitable</td>
+<td>497</td>
+<td>1.6 / 1.3</td>
+<td>57</td>
+<td>peak -12.0 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>x42 Equalizer</td>
+<td>LV2</td>
+<td>2</td>
+<td>2 PASS</td>
+<td>2 suitable</td>
+<td>502 to 504</td>
+<td>1.8 / 1.8 to 2.0</td>
+<td>59 to 59</td>
+<td>peak -12.0 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Dragonfly</td>
+<td>LV2</td>
+<td>4</td>
+<td>4 PASS</td>
+<td>4 conditional</td>
+<td>499 to 515</td>
+<td>1.9 to 4.7 / 2.2 to 5.0</td>
+<td>58 to 59</td>
+<td>peak -15.1 to -11.0 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Dragonfly</td>
+<td>CLAP</td>
+<td>4</td>
+<td>4 PASS</td>
+<td>4 conditional</td>
+<td>486 to 500</td>
+<td>2.1 to 4.4 / 1.9 to 5.6</td>
+<td>59 to 61</td>
+<td>peak -15.1 to -11.0 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>YK Chorus</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>suitable</td>
+<td>495</td>
+<td>2.0 / 1.6</td>
+<td>57</td>
+<td>peak -12.0 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>LSP</td>
+<td>LV2</td>
+<td>65</td>
+<td>60 PASS, 5 FAIL</td>
+<td>37 suitable, 21 conditional, 7 unknown</td>
+<td>2852 to 4477</td>
+<td>2.9 to 19.3 / 2.7 to 19.1</td>
+<td>160 to 727</td>
+<td>peak -19.9 to 2.0 dBFS</td>
+<td>0</td>
+<td><a href="https://github.com/Open-Mixer/omx-clap-core/issues/310">omx-clap-core#310</a>, <a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a></td>
+</tr>
+<tr>
+<td>LSP</td>
+<td>CLAP</td>
+<td>65</td>
+<td>60 PASS, 5 FAIL</td>
+<td>40 suitable, 25 conditional</td>
+<td>508 to 702</td>
+<td>1.5 to 23.9 / 1.6 to 24.4</td>
+<td>65 to 630</td>
+<td>peak -19.9 to 2.0 dBFS</td>
+<td>0</td>
+<td><a href="https://github.com/Open-Mixer/omx-clap-core/issues/310">omx-clap-core#310</a></td>
+</tr>
+<tr>
+<td>AIDA-X</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>suitable</td>
+<td>520</td>
+<td>4.3 / 4.5</td>
+<td>60</td>
+<td>peak -5.8 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>NAM</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>suitable</td>
+<td>520</td>
+<td>1.6 / 1.8</td>
+<td>58</td>
+<td>peak -12.0 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Ratatouille</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>conditional</td>
+<td>526</td>
+<td>2.0 / 1.7</td>
+<td>59</td>
+<td>peak -12.0 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>ZynAddSubFX</td>
+<td>LV2</td>
+<td>8</td>
+<td>8 PASS</td>
+<td>6 suitable, 1 conditional, 1 unknown</td>
+<td>499 to 2246</td>
+<td>1.6 to 2.2 / 1.7 to 2.5</td>
+<td>58 to 75</td>
+<td>peak -15.7 to -6.6 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>setBfree</td>
+<td>LV2</td>
+<td>1</td>
+<td>PASS</td>
+<td>suitable</td>
+<td>567</td>
+<td>3.4 / 3.2</td>
+<td>60</td>
+<td>peak -9.4 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>FluidSynth</td>
+<td>LV2</td>
+<td>25</td>
+<td>25 PASS</td>
+<td>25 unknown</td>
+<td>530 to 2103</td>
+<td>2.1 to 10.1 / 2.1 to 10.1</td>
+<td>69 to 221</td>
+<td>peak -158.6 to -1.2 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Sfizz</td>
+<td>LV2</td>
+<td>2</td>
+<td>2 PASS</td>
+<td>2 conditional</td>
+<td>587 to 613</td>
+<td>2.1 to 2.2 / 2.2 to 2.3</td>
+<td>65 to 65</td>
+<td>peak 1.2 dBFS</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>LinuxSampler</td>
+<td>LV2</td>
+<td>1</td>
+<td>NO-BUILD</td>
+<td>-</td>
+<td>-</td>
+<td>- / -</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>no plugin build; <a href="17-native-engines-as-plugins.html">chapter 17</a></td>
+</tr>
+<tr>
+<td>Aeolus</td>
+<td>LV2</td>
+<td>1</td>
+<td>NO-BUILD</td>
+<td>-</td>
+<td>-</td>
+<td>- / -</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>no plugin build; <a href="17-native-engines-as-plugins.html">chapter 17</a></td>
+</tr>
+</tbody>
+</table>
+<p>Notes on the table:</p>
+<ul>
+<li><strong>Qualification</strong> is the verdict for omx-clap-host that the Pi's store holds at 48 kHz / 256
+  (<code>plugin-qualification-db</code>, system scope, records 0.1.11). A plugin with no row at that cell falls back to any
+  cell it has. "no record" means the store has nothing for the plugin: Surge XT LV2. The 25 FluidPlug sets are
+  <code>unknown</code>.</li>
+<li><strong>Load ms</strong> is the time from the <code>add</code> to the instance's JACK ports being up.</li>
+<li><strong>DSP mean</strong> is JACK's DSP load at <code>place=own</code> and at <code>place=chain</code>, sampled every 100 ms over the 2.2 s play.
+  <strong>PSS</strong> is that of the worker process.</li>
+<li><strong>LSP loads about 6 times faster as CLAP than as LV2</strong>: 0.5 to 0.7 s against 2.9 to 4.5 s, because every LV2
+  worker reads the whole <code>lsp-plugins.lv2</code> bundle. It also takes less memory as CLAP: 65 to 630 MB against 160 to
+  727 MB. For LSP, the CLAP build is the better choice on a Pi.</li>
+<li><strong>The memory outliers</strong> are LSP Slapback Delay (630 to 727 MB), Pianoteq (274 MB), LSP Multi-Sampler x24 and
+  x48 (256 MB), the two LSP multiband limiters (226 MB), FluidPlug FluidGM (221 MB) and LSP Multi-Sampler x12
+  (208 MB). Everything else is between 57 and 122 MB.</li>
+</ul>
+<h2 id="silent-by-default-counted-as-pass-against-jalv">Silent by default: counted as PASS, against jalv</h2>
+<p>Some plugins give no sound from a plain note or a plain signal, in any host. For each LV2 plugin whose output was
+silent (or sent no MIDI), the same plugin was played the same way in jalv, as Zynthian's jalv engine runs it.</p>
+<ul>
+<li><strong>When jalv is silent too</strong>, plugin-hostd does what the reference does, and the placement counts as PASS. The
+  row's note says "jalv reference: ... too". This covers:</li>
+<li>Calf Fluidsynth, which has no sound font loaded.</li>
+<li>FluidPlug AVL Drumkits Perc, whose kit has no sound on C4, E4 or G4.</li>
+<li>Calf X-Over 4 Band, whose default leaves the test pair below -60 dBFS.</li>
+<li>LSP Latency Meter, Profiler and A/B Tester.</li>
+</ul>
+<p>An LSP CLAP plugin takes the reference of its LV2 twin, since it is the same code.
+- <strong>When jalv plays, the failure belongs to the host.</strong> That is the case for the LSP samplers in a chain:
+  jalv gives -12.0 dBFS, as plugin-hostd does at <code>place=own</code>.</p>
+<p>The neural amp plugins (AIDA-X, NAM, Ratatouille) were tested <strong>without a model loaded</strong>. They load, pass the signal
+through and are removed cleanly. Loading a model (a file property) was not part of this smoke.</p>
+<h2 id="the-issues">The issues</h2>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>What</th>
+<th>Items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Open-Mixer/omx-clap-core/issues/310">omx-clap-core#310</a></td>
+<td>A chain feeds silence to an instrument's audio input, so a sampler that passes its input is silent at <code>place=chain</code> and audible at <code>place=own</code></td>
+<td>LSP Sampler, Multi-Sampler x12, x12 DirectOut, x24 DirectOut (LV2 and CLAP), x48 DirectOut (CLAP)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/plugin-hostd/issues/414">plugin-hostd#414</a></td>
+<td>A <code>clap:</code> URI with <code>%20</code> reaches omx-clap-scan and the worker undecoded: the add is accepted, the worker backs off, no ports</td>
+<td>Surge XT (CLAP)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a></td>
+<td>An add that takes longer than <code>rpc_timeout_ms</code> (5 s) is refused -102; fixed after 0.23.9</td>
+<td>GxDetune, LSP Multi-Sampler x48 DirectOut (LV2)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/pull/90">zynthian-sys#90</a></td>
+<td>Gx Tape Stereo needs guitarix's stereo noise generator; the fork's recipe builds it, this Pi's build lacks it</td>
+<td>Gx Tape Stereo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-was-run">What was run</h2>
+<p><strong>Rig.</strong> A Raspberry Pi 5 with 4 GB of memory, kernel <code>6.18.50+rpt-rpi-2712</code>.</p>
+<ul>
+<li><strong>Packages</strong>, from the staging source: plugin-hostd 0.23.9, omx-clap-host and libomx-clap 0.38.2,
+  plugin-hostd-protocol 0.22.4, plugin-qualification-db and records 0.1.11, plugin-qualify 0.23.6 and omx-plugins
+  0.22.11. Also jalv 1.6.8, mod-host 0.10.11 and jackd2 1.9.22. The full list is in <code>versions.txt</code>.</li>
+<li><strong>Audio.</strong> Zynthian's own jackd ran on its sound card, a USB Audio CODEC, at 48 kHz, 256 frames and 3 periods.
+  zynthian-ui was stopped while the smoke ran, so that nothing else connected to the plugins' ports, and was started
+  again afterwards.</li>
+<li><strong>Environment.</strong> The run's service had no <code>HOME</code>. Two plugins need one: GxLiveLooper does not instantiate
+  without it, and Surge XT LV2 is silent without it, in jalv too. Both were run again with <code>HOME</code> set, and those
+  records stand in the results: GxLiveLooper peaks at -12.0 dBFS at both placements and Surge XT LV2 at -5.9 dBFS,
+  with jalv at -5.8 dBFS. The records without <code>HOME</code> are kept beside them (<code>*.nohome.json</code>). Zynthian runs its
+  engines with <code>HOME</code> set.</li>
+<li><strong>CPU.</strong> Until the middle of the first pass, a stale process held one of the Pi's four cores. Every item recorded
+  before then was run again; those are the 167 items listed in <code>rerun-ids.txt</code>, and their results are the ones from
+  the second pass.</li>
+</ul>
+<p><strong>The list.</strong> The list is the page (read on 4 December 2026) and the Pi's installed LV2 world (lilv, Zynthian's
+<code>LV2_PATH</code> plus Pianoteq's bundle). It also takes the CLAP builds that a maker ships and that are installed: Surge XT,
+Dragonfly, MVerb, ZAM and LSP. <code>mkitems.py</code> writes <code>items.tsv</code>.</p>
+<ul>
+<li><strong>Taken whole:</strong></li>
+<li>Calf: 50 plugins; Monosynth is its own page item.</li>
+<li>Guitarix: 119 plugins.</li>
+<li>ArtyFX: 11 plugins.</li>
+<li>ZAM: 18 LV2 and 16 CLAP plugins.</li>
+<li>dRowAudio: 5 plugins.</li>
+<li>x42 MIDI-filters: 33 plugins.</li>
+<li>Every variant of x42 Whirl, Autotune, Compressor (darc) and Equalizer (fil4).</li>
+<li>ZynAddSubFX and its seven effects.</li>
+<li>The 25 FluidPlug sets.</li>
+<li>Sfizz and Sfizz multi.</li>
+<li><strong>LSP, one per family:</strong> LSP has 194 plugins in 65 families. Each family is represented by its stereo member,
+  else its mono member, else its first, as LV2 and as CLAP.</li>
+</ul>
+<p><strong>Per plugin.</strong> <code>smoke.py</code> runs each plugin in a transient systemd scope of its own, with a hard limit of 150 s. It
+writes one record per item in <code>out/items/&lt;id&gt;.json</code>, so a run resumes where it stops.</p>
+<ol>
+<li>The qualification record (<code>plugin-qualification-db query --rate 48000 --quantum 256</code>).</li>
+<li>A fresh plugin-hostd, with no pins and a private state and descriptor directory. It runs
+   <code>add &lt;uri&gt; 1 place=own</code>, the play, the worker's PSS, then <code>remove</code>, and checks that the ports are gone.</li>
+<li>The same in another fresh daemon with <code>add &lt;uri&gt; 2 to 7 place=chain</code>, which must land in a chain worker.</li>
+<li><strong>What is played:</strong>
+   - <strong>Synths</strong> get C4, E4 and G4 at velocity 100. PASS when the output peaks above -60 dBFS with no NaN or Inf.
+   - <strong>Effects</strong> get 220 Hz plus 1250 Hz at -18 dBFS each into every audio input, and the notes into any MIDI
+     input. PASS when the output is between -60 and +12 dBFS with no NaN or Inf.
+   - <strong>MIDI plugins</strong> get the notes. PASS when MIDI comes out.</li>
+<li><strong>The jalv reference.</strong> Every LV2 synth is played the same way in jalv, so its level can be compared
+   (<code>out/refall/</code>, <code>refall.tsv</code>). Any LV2 plugin that fails on a silent output is played in jalv too.</li>
+</ol>
+<p><strong>Verdicts.</strong></p>
+<ul>
+<li><strong>PASS:</strong> both placements ran.</li>
+<li><strong>REFUSED:</strong> a placement answered the chain's -501. No plugin is in this case.</li>
+<li><strong>FAIL:</strong> anything else. That is silence that jalv does not share, no ports, an add that timed out or was refused
+  with another code, or a remove that left ports behind.</li>
+<li><strong>NO-BUILD:</strong> the engine has no LV2 or CLAP build on the Pi.</li>
+</ul>
+<p><strong>Files.</strong></p>
+<ul>
+<li><code>smoke.py</code>: the run (<code>run</code>, <code>refs</code>, <code>item-ref</code> and <code>table</code>).</li>
+<li><code>run.sh</code> and <code>rerun.sh</code>: the service that ran it, and the second pass with the jalv reference.</li>
+<li><code>mkitems.py</code> and <code>items.tsv</code>: the list.</li>
+<li><code>results.tsv</code>: one row per plugin. <code>refall.tsv</code>: each synth's level in plugin-hostd and in jalv.</li>
+<li><code>summary.py</code> and <code>summary.md</code>: the table above.</li>
+<li><code>out/items/</code>: the per-plugin records, protocol logs and daemon logs.</li>
+<li><code>diag/</code>: the checks behind the Surge XT, GxLiveLooper and <code>HOME</code> findings.</li>
+<li><code>run.log</code> and <code>versions.txt</code>: the run's log and the packages installed.</li>
+</ul>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

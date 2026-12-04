@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 14 of 29: Processor options: show a plugin&#x27;s own window, and compare four settings while tuning · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-14-of-29-processor-options-show-a-plugins-own-window-and-compare-four-settings-while-tuning">Part 14 of 29: Processor options: show a plugin's own window, and compare four settings while tuning</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-ui, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/04-processor-options"><code>upstream-series-t20261204/04-processor-options</code></a> on Open-Mixer/zynthian-ui, head <code>39b2d8c2</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/03-plugin-menus...upstream-series-t20261204/04-processor-options">03-plugin-menus...04-processor-options</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...Open-Mixer:zynthian-ui:upstream-series-t20261204/04-processor-options">tomita 001ee44d...04-processor-options</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td><a href="series-13-ui-2.html">part 13 (ui-2)</a></td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td><a href="series-15-ui-4.html">part 15 (ui-4)</a></td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 716 passed, 18 skipped, 17 xfailed, 0 failed (tomita 001ee44d itself: 662 passed, 4 skipped, 17 xfailed). Upstream's full <code>tests.yml</code>, native tier included, on the fork: no red that the base does not show itself.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/04-processor-options</code> on Open-Mixer/zynthian-ui, head 39b2d8c2, on <code>tomita</code> 001ee44d. It is stacked: GitHub shows 8 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/39b2d8c2">39b2d8c2</a> Processor options: show the plugin's own window, and Compare A/B/C/D</p>
+<p>The commits before it are ui-2 and the parts below it.</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>On the device a user cannot open a plugin's own GUI window (on an HDMI screen or over VNC), and cannot try a change
+and go back to the setting before it: tuning means remembering the old values.</p>
+<h2 id="what-changes">What changes</h2>
+<p>For a PH processor the processor options offer "Show the plugin's window" / "Hide it", and a Compare section with
+four slots (A/B/C/D): the current settings are kept in the chosen slot, another slot recalls its settings, "Copy A to
+B" duplicates, Undo and Redo step back and forth (moves closer than a second are one step). Other engines' options
+are unchanged.</p>
+<p>File: <code>zyngui/zynthian_gui_processor_options.py</code> (30 lines); the engine side is in ui-1.</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>The processor options are where Zynthian already puts per-processor actions (bypass, replace, MIDI learn clean), so
+nothing new to learn. Compare is offered only when the installed omx-panel says it supports it; the slots are kept by
+the engine, so a snapshot keeps them.</p>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<p>Preparation: Preparing a Zynthian to test, at the end. ui-1's setting. V4 or V5.</p>
+<ol>
+<li>On a PH processor's control screen, open its options (the long press of the select key, or the menu): you see
+   "Show the plugin's window" and, under "Compare", A, B, C and D with A checked.</li>
+<li>With an HDMI screen or VNC: "Show the plugin's window" opens the plugin's GUI; the entry now reads "Hide it".</li>
+<li>Move a control, choose B, move it again, choose A: the first value comes back; B brings the second.</li>
+<li>Save a snapshot, load it again: the slots are kept.</li>
+<li>The options of a jalv processor: no window entry, no Compare.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p><code>tests/test_processor_options.py</code>, <code>tests/test_screen_calls.py</code>. Runs on 39b2d8c2, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 716 passed, 18 skipped, 17 xfailed.</p>
+<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
+<p>The entries appear only for PH processors. Back out: revert the commit.</p>
+<h2 id="what-builds-on-it">What builds on it</h2>
+<p>ui-10 adds its Spectrum section to the same menu.</p>
+<h2 id="preparing-a-zynthian-to-test">Preparing a Zynthian to test</h2>
+<ol>
+<li>A Zynthian on trixie (V4 or V5).</li>
+<li>The OpenMixer deb channel added and these installed: <code>plugin-hostd plugin-hostd-contract python3-plugin-hostd-protocol
+   plugin-hostd-protocol-contract python3-omx-contract omx-contract-data python3-plugin-db omx-clap-host omx-panel
+   omx-panel-contract omx-dsp-contract omx-rta-read libomxdsp-view0 plugin-hostd-protocol-l10n-&lt;lang&gt;</code> (<code>&lt;lang&gt;</code> is the device's language, for example <code>plugin-hostd-protocol-l10n-ca</code>: the owner sentences of plugin-hostd's replies ship per language, and without that package <code>tests/test_owner_sentences.py</code> fails twice) (and <code>omx-plugins</code> for the plugins in the
+   pictures). The channel is one signed apt source for Debian trixie (arm64 and amd64). The package
+   <code>openmixer-release</code> installs the source file and the key:
+   <code>https://www.openmixer.org/deb/debian/trixie/all/openmixer-release_1-15_all.deb</code>
+   (sha256 <code>7be70d6a1e8d8f9247ce763aa72daac7a3b26acc8890d07425abb604ce278273</code>). What it writes:</li>
+</ol>
+<p><code>Types: deb
+   URIs: https://www.openmixer.org/deb/debian/trixie/
+   Suites: ./
+   Signed-By: /usr/share/keyrings/openmixer-archive-keyring.asc</code></p>
+<p>The index is signed by the key <code>6AF1 C62F F70B D10D 5CA9  DDE5 8A27 6553 23BA DDA6</code>. Versions it serves (4 December 2026): omx-clap-host 0.37.0, omx-panel 0.17.6, omx-dsp (libomxdsp-view0,
+   omx-rta-read, omx-dsp-contract) 0.34.11, plugin-db 0.5.4.
+   plugin-hostd, plugin-qualify and omx-plugins are not on that source yet: they are on its testing source, which openmixer-release also installs, off (<code>/usr/share/openmixer-release/testing/openmixer-testing-trixie.sources</code>; copy it to <code>/etc/apt/sources.list.d/</code> with <code>Enabled: yes</code>). There: plugin-hostd 0.23.9, plugin-qualify 0.23.6, plugin-qualification-db 0.1.11, omx-plugins 0.22.11, omx-clap-host 0.38.2, mod-host 0.10.11 (the testing channel, read 4 December 2026).
+3. The zynthian-ui and zynthian-sys checkouts switched to the pull request's branch, then <code>systemctl restart zynthian</code>.
+4. Back to stock: check out <code>tomita</code> again in both and restart.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

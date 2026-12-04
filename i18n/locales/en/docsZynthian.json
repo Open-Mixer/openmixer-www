@@ -271,6 +271,38 @@
       "stripCompV5": {
         "alt": "omx strip on a Zynthian V5: the list of its pages, Comp selected, and its four controls down the right side",
         "caption": "omx strip on Zynthian V5 (800x480): the Comp page"
+      },
+      "instrEnginesV4": {
+        "alt": "Zynthian V4: the MIDI Instrument/Synth list, Dexed (PH) selected, each row a plugin's name; the card on the right leads with qualified · shared · within · 0 ms of 5 ms, then LV2, run by plugin-hostd, why a member of the chain is unknown, and Dexed's description; under the lists the chain's figures",
+        "caption": "The instrument list and Dexed (PH)'s card on Zynthian V4 (480x320)"
+      },
+      "instrEnginesV5": {
+        "alt": "Zynthian V5: the MIDI Instrument/Synth list, Dexed (PH) selected, each row a plugin's name; its card on the right: qualified, shared, within the line at 0 ms of 5 ms, LV2 run by plugin-hostd, why a member of the chain is unknown, the description; under the lists the chain's figures",
+        "caption": "The instrument list and Dexed (PH)'s card on Zynthian V5 (800x480)"
+      },
+      "instrSfizzFileV4": {
+        "alt": "Zynthian V4: Sfizz (PH), its Files page selected; the SFZ file controller shows AccurateSalamanderGrand-Z.sfz and the Scala file None",
+        "caption": "Sfizz's SFZ file controller on Zynthian V4 (480x320)"
+      },
+      "instrSfizzFileV5": {
+        "alt": "Zynthian V5: Sfizz (PH), its Files page selected; the SFZ file controller on the right shows AccurateSalamanderGrand-Z.sfz",
+        "caption": "Sfizz's SFZ file controller on Zynthian V5 (800x480)"
+      },
+      "instrDexedV4": {
+        "alt": "Zynthian V4: Dexed as a PH plugin, its panel's General page, eleven controls in four columns (cutoff, resonance, gain, engine MSFA, voices 16, poly/mono, master tune, algorithm 5, feedback 6, OSC key sync, transpose 12), between Zynthian's four controllers",
+        "caption": "Dexed (PH) on Zynthian V4 (480x320)"
+      },
+      "instrDexedV5": {
+        "alt": "Zynthian V5: Dexed as a PH plugin, its panel's General page on the left, eleven controls in two rows of six with large knobs, and Zynthian's four controllers down the right side",
+        "caption": "Dexed (PH) on Zynthian V5 (800x480)"
+      },
+      "instrLayerV4": {
+        "alt": "Zynthian V4: the mixer with Sfizz and Pianoteq both on MIDI channel 1 and Dexed on channel 2",
+        "caption": "Sfizz (PH) and Pianoteq layered on one MIDI channel, Zynthian V4 (480x320)"
+      },
+      "instrLayerV5": {
+        "alt": "Zynthian V5: the mixer with Sfizz and Pianoteq both on MIDI channel 1 and Dexed on channel 2",
+        "caption": "Sfizz (PH) and Pianoteq layered on one MIDI channel, Zynthian V5 (800x480)"
       }
     },
     "voices": {
@@ -805,10 +837,12 @@
         "linuxsampler": "LinuxSampler: the 2.1.1 packages Zynthian installs crash loading an SFZ piano whose regions depend on two controllers, as the Accurate Salamander Grand's pedal noise does. LinuxSampler's own fix (r3593, released in 2.2.0) applied to 2.1.1 plays it at -37.8, -22.0 and -9.1 dBFS at velocity 20, 64 and 127, natively and as LV2. It needs the two packages rebuilt with the fix; the device check is zynthian-sys pull request 96.",
         "waiting": "A plugin waiting for its first-use check is shown as waiting, not as a dead daemon. With the default bar it is approved and plays in a worker of its own; with Qualified only, the menu says it has not been checked yet. In review: zynthian-ui pull requests 210 and 215.",
         "gxtape": "Among the effects, Gx Tape Stereo plays at -2.8 dBFS in a worker of its own and -2.6 dBFS in a chain: the guitarix recipe gives it guitarix's stereo noise generator, without which it crashes on its first block on the Pi. On the fork's zynthian-sys.",
-        "native": "The native engines stay. A plugin form runs beside its native engine, for a chain that wants it with effects, in a worker that is respawned if it crashes. Five of Zynthian's seven sound engines already play through plugin-hostd as LV2 with the native engine's sound; none of the seven ships a CLAP form for a Pi.",
+        "native": "The native engines stay. A plugin form runs beside its native engine, for a chain that wants it with effects, in a worker that is respawned if it crashes. Five of Zynthian's seven sound engines already play through plugin-hostd as LV2 with the native engine's sound, in a worker of its own and in a chain; none of the seven ships a CLAP form for a Pi.",
         "pianoteq": "Pianoteq: its LV2, in Modartt's own archive beside the program, plays through plugin-hostd as it plays under mod-host and jalv. Zynthian keeps it out of the LV2 path, so that jalv offers only the native Pianoteq; a prepared change gives its directory to plugin-hostd alone, and the same add that was refused then answers in 1.4 s. Its LV2 has no musical controls, no presets and no MPE declaration, so the native Pianoteq stays the one to play it with.",
-        "fluidsynth": "FluidSynth: FluidPlug's 26 fixed sound fonts play through plugin-hostd with the native engine's sound. For a user's own SF2, Fluida is the one plugin form whose sound font a host can choose; it has no package and no arm64 build yet, and has not run on a Pi.",
-        "aeolus": "Aeolus: no plugin form of Aeolus itself exists. A JUCE re-implementation with CLAP and LV2 builds sounds different and has no arm64 build, so Aeolus stays a native engine."
+        "fluidsynth": "FluidSynth: FluidPlug's 25 fixed sound sets play through plugin-hostd, in a worker of its own and in a chain, with the native engine's sound. For a user's own SF2, Fluida is the one plugin form whose sound font a host can choose; it has no package and no arm64 build yet, and has not run on a Pi.",
+        "aeolus": "Aeolus: no plugin form of Aeolus itself exists. A JUCE re-implementation with CLAP and LV2 builds sounds different and has no arm64 build, so Aeolus stays a native engine.",
+        "smoke": "Every engine on the page, run in plugin-hostd on the Pi on Zynthian's own JACK and card (48 kHz, 256 frames), with plugin-hostd 0.23.9 and omx-clap-host 0.38.2: of 463 plugins, 448 pass, 13 fail and 2 have no plugin build on the Pi (LinuxSampler and Aeolus). Every synth plays in a worker of its own and in a chain, except Surge XT as CLAP (plugin-hostd issue 414), and at the level jalv gives within 0.7 dB, but for Calf Wavetable at 2.9 dB, a wavetable whose phase differs from one start to the next. The other failures are LSP's samplers in a chain (omx-clap-core issue 310), two slow loads whose fix ships after 0.23.9, and Gx Tape Stereo without the fork's guitarix recipe. No xrun in the whole run.",
+        "pictures": "The pictures, on Zynthian V4 and Zynthian V5: the instrument list with a PH plugin's card, Sfizz's SFZ file controller, Dexed as a PH plugin, and Sfizz and Pianoteq layered, which today is Zynthian's own (two chains on one MIDI channel play together)."
       }
     },
     "coming": {
@@ -819,6 +853,21 @@
       "pwRound2": "PipeWire against jack2, second round, first part (the guitar rack on a Raspberry Pi 5, 48 kHz, 128 frames, dummy card): the same DSP load; with PipeWire the server takes about 37 MB less memory and the engines about 24 MB less, and the latency is one period shorter; xruns over three runs: PipeWire 10, jack2 3. The full results follow once the deep and wide sets are measured.",
       "chains": "In development wave n27 (plugin-hostd 0.23.11, omx-clap-core 0.38.2, plugin-hostd-protocol 0.22.4): instrument chains and layering (Sfizz and Pianoteq in one chain peak at -24.3 dBFS), the LV2 instrument class, rack segments past 64, a held instance's state declared by the protocol, pins read only at load so an idle daemon spends no CPU, and an LV2 worker that sleeps between requests (a Zynthian set wakes 16.6 times per block at 48 kHz instead of 26.6).",
       "placement": "Plugins that share a binary are grouped when they are placed: a Zynthian set holds up to seven Sfizz or LinuxSampler instances, and setBfree three times (plugin-hostd issue 400)."
+    },
+    "book": {
+      "title": "The book: read it in order.",
+      "intro": "Everything we propose to Zynthian, as one book: the problem, how to try it, the chapters that explain each piece, every part of the series with its pull request text and evidence, the benchmarks and pictures, and what is coming. Every page of it is listed here.",
+      "installHere": "The install steps are on this page, below.",
+      "english": "The book's pages are in English.",
+      "parts": {
+        "what": "What it is, and the problem it solves",
+        "try": "Try it: install and enable",
+        "chapters": "The chapters, in reading order",
+        "series": "The series, part by part, with each pull request's text",
+        "data": "Benchmarks and pictures",
+        "coming": "What is coming"
+      },
+      "pack": "The whole book in one archive, for reading offline or sending on:"
     }
   }
 }

@@ -14,6 +14,8 @@ const onExisting = [
   'sudo apt install ./openmixer-release.deb',
   'sudo apt update',
   'sudo apt install plugin-hostd omx-clap-host omx-panel omx-plugins plugin-qualify plugin-qualification-records',
+  '# the replies in the device\'s language: plugin-hostd-protocol-l10n-<lang>, for example',
+  'sudo apt install plugin-hostd-protocol-l10n-ca',
 ];
 const switches = [
   '# the plugin engine: in /zynthian/config/zynthian_envars.sh, then restart the UI',
@@ -86,7 +88,7 @@ const PANEL_ADDITIONS = ['skin', 'tk', 'meters', 'touch', 'rta', 'layouts', 'bar
 /** The instrument proof (zynthian-proposal chapter 15): the keys of each list, and the load table's rows at 48 kHz, 256 frames, on the card. */
 const INSTR_WORKS = ['notes', 'velocity', 'bend', 'sustain', 'program', 'mpe', 'ump', 'servers'] as const;
 const INSTR_GAPS = ['cc', 'program', 'velocity', 'mpe', 'midiout', 'ump', 'bench', 'runs'] as const;
-const INSTR_ENGINES = ['native', 'zyn', 'setbfree', 'dexed', 'sfizz', 'pianoteq', 'fluidsynth', 'linuxsampler', 'aeolus', 'waiting', 'gxtape'] as const;
+const INSTR_ENGINES = ['native', 'zyn', 'setbfree', 'dexed', 'sfizz', 'pianoteq', 'fluidsynth', 'linuxsampler', 'aeolus', 'waiting', 'gxtape', 'smoke'] as const;
 const instrRows = [
   { synth: 'Surge XT', server: 'jack2', avg: '27.1', max: '31.2', xruns: '0', delay: '7.83 ms' },
   { synth: 'Surge XT', server: 'PipeWire', avg: '28.2', max: '41.6', xruns: '2', delay: '7.69 ms' },
@@ -127,6 +129,8 @@ useSeoMeta({
       :title="t('docsZynthian.hero.title')"
       :lede="t('docsZynthian.hero.lede')"
     />
+
+    <ZynthianBook />
 
     <section class="border-b border-edge">
       <div class="mx-auto max-w-4xl px-6 py-16">
@@ -517,6 +521,17 @@ useSeoMeta({
           <ul class="list-disc space-y-2 pl-6">
             <li v-for="k in INSTR_ENGINES" :key="k">{{ t(`docsZynthian.instruments.engines.${k}`) }}</li>
           </ul>
+          <p>{{ t('docsZynthian.instruments.engines.pictures') }}</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s33" />
+            <ZynthianShot id="s34" />
+            <ZynthianShot id="s35" />
+            <ZynthianShot id="s36" />
+            <ZynthianShot id="s37" />
+            <ZynthianShot id="s38" />
+            <ZynthianShot id="s39" />
+            <ZynthianShot id="s40" />
+          </div>
         </div>
         <div id="jack2-or-pipewire" class="mt-12 space-y-4 text-base leading-relaxed text-ink-dim">
           <h3 class="font-display text-xl font-semibold text-ink">{{ t('docsZynthian.instruments.cmp.title') }}</h3>

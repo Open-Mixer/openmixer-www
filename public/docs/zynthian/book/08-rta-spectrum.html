@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The measured spectrum under an EQ curve, with its mode in the processor&#x27;s options · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="the-measured-spectrum-under-an-eq-curve-with-its-mode-in-the-processors-options">The measured spectrum under an EQ curve, with its mode in the processor's options</h1>
+<p><strong>Series PR:</strong> ui-10, <a href="series-23-ui-10.html">part 23</a>. Branch: Open-Mixer/zynthian-ui <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/10-rta-spectrum"><code>upstream-series-t20261204/10-rta-spectrum</code></a> (6e963608, three commits on ui-7: the spectrum, the Draw choice of bars or line, the line style's colours). On tomita 001ee44d.
+<strong>State:</strong> COMPLETE (remaining device items are other waves', listed at the end) (<a href="annex-packs-ui-10-evidence.html">evidence</a>).
+<strong>The pull request text:</strong> the part's file in <a href="series-readme.html">series/</a>.</p>
+<h2 id="the-problem">The problem</h2>
+<p>An EQ's response curve shows what the EQ is set to do, not what it does to the signal. To see the audio, a Zynthian
+user has to route it to an external analyser. Mixing desks show the measured spectrum under the EQ curve (an RTA).</p>
+<h2 id="the-change">The change</h2>
+<p>While a panel with a response curve is shown, the panel runs a reader (<code>omx-rta-read</code>, from omx-dsp) that listens to
+the processor's JACK ports (it never feeds the mix) and, ten times a second, hands the levels of log-spaced bands to
+the panel, which draws them as bars under the curve on the console analyser's axes (20 Hz to 20 kHz, the level window
+omx-dsp declares). Four modes, chosen in the processor's options under <strong>Spectrum</strong> (the shown one checked):</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What is drawn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>post (default)</td>
+<td>the output's spectrum, filled</td>
+</tr>
+<tr>
+<td>pre</td>
+<td>the input's spectrum, filled</td>
+</tr>
+<tr>
+<td>both</td>
+<td>the output filled, the input as a line over it: where the fill rises above the line the EQ boosts</td>
+</tr>
+<tr>
+<td>delta</td>
+<td>the output less the input per band, as bars about the middle: up in one colour where the EQ boosts, down in another where it cuts, none within omx-dsp's deadband</td>
+</tr>
+</tbody>
+</table>
+<p>Under the modes, <strong>Draw</strong> chooses how the spectrum is drawn (owner 2026-12-02):</p>
+<table>
+<thead>
+<tr>
+<th>Draw</th>
+<th>What is drawn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bars (default)</td>
+<td>a bar per band, as in the table above</td>
+</tr>
+<tr>
+<td>line</td>
+<td>a line joining the band levels, in the bars' colours: delta runs about the middle (a boost above, a cut below, flat within the deadband); in both the output is the line and the input stays the thin line in its own colour</td>
+</tr>
+</tbody>
+</table>
+<p>The reader gives log-spaced bands only, so the line joins those; it is no full-FFT trace. These are the console's
+BARS and LINE (as the OpenMixer console draws them) without its FFT trace.</p>
+<p>The mode and the drawing are the processor's: a snapshot keeps them beside the Compare slots. The reader stops when the panel is hidden,
+its control screen is left for another screen, or it is destroyed, and starts again when it is back. Post is the processor's output ports and pre its input ports, told apart
+by each port's direction. A plugin inside a grouped chain (ui-1) that has no ports of its own shows no spectrum, and
+the log says why.</p>
+<p>Files: <code>zyngine/zynthian_omx_panel_data.py</code> (the reader and its wiring, the level window from omx-dsp's <code>rta.json</code>),
+<code>zyngui/zynthian_omx_panel_tk.py</code> (the bars, or the line, under a log-frequency curve), <code>zyngui/zynthian_widget_omx_panel.py</code>
+(start, stop, frames),
+<code>zyngui/zynthian_gui_processor_options.py</code> (the Spectrum section and its Draw rows, 16 lines), the engine (the mode and the drawing, kept by snapshots).</p>
+<p>Tests of the Draw choice: <code>tests/test_omx_panel_tk.py</code> (the line drawn, the bars hidden, and back; delta about the
+middle and flat in the deadband; both with the input as the thin line), <code>tests/test_processor_options.py</code> (the Draw
+rows under the modes, the chosen one checked), <code>tests/test_engine_plugin_hostd.py</code> (the rows, and the drawing kept by
+a snapshot). Sabotage: with the bars left shown in the line style, two of the Tk tests go red.</p>
+<p>Modelled pictures of the four modes in both styles, drawn by the branch's own panel code (stand-in data, stamped
+"modelled"; the Pi pictures are still to be taken): [../evidence/panels/],
+<code>v4-omx-eq8-rta-draw-styles.png</code> and <code>v5-omx-eq8-rta-draw-styles.png</code>.</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>The reader is a small separate process: a crash or a stall there cannot touch the UI or the audio, and it reads JACK
+ports like any meter. The level window and the analyser's axes are omx-dsp's, so the device shows what the desktop
+analyser shows. The mode lives in the processor's options, where Compare already is. Alternatives considered: a
+global RTA screen (loses the curve it is meant to be read against); computing the FFT in the UI process (CPU on the
+Tk thread).</p>
+<h2 id="alternatives-refused">Alternatives refused</h2>
+<p>Refused, from the reasoning above: Alternatives considered: a global RTA screen (loses the curve it is meant to be read against); computing the FFT in the UI process (CPU on the Tk thread).</p>
+<h2 id="risk-and-how-to-back-it-out">Risk, and how to back it out</h2>
+<p>Only a shown panel with a response curve starts a reader; without the reader or omx-dsp's <code>rta.json</code>, the panel
+draws as before, with no spectrum, said once. Back out: revert the commit.</p>
+<h2 id="test-data">Test data</h2>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Upstream CI image</th>
+<th>With our packages (tests/, not native)</th>
+<th>Panel suites, shots image with the meter door</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ui-10 10-rta-spectrum 6e963608</td>
+<td>ruff 0; 821 passed, 68 skipped, 17 xfailed, 0 failed</td>
+<td>with our packages, part 24 (the top of the stack, which carries this code): 1148 passed, 53 skipped, 2 failed, the Catalan sentences the packages' catalogues do not carry yet</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>Cut t20261204 in upstream's CI steps (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff 0, 821 passed, 68 skipped, 17 xfailed, 0 failed. Upstream's full <code>tests.yml</code>, native tier included: no red that tomita does not show itself.</p>
+<p>Raspberry Pi 5 (series tip, staging packages):</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The options list the Spectrum rows for omx-eq8, none for omx-comp (linear transfer curve)</td>
+<td>yes (<a href="img/annex-packs-ui-10-pictures-pi-spectrum-rows-in-options.png">picture</a>)</td>
+</tr>
+<tr>
+<td>Panel shown: one reader with the post taps</td>
+<td><code>omx-rta-read --post effect_1000:out_1 --post effect_1000:out_2 --bands 64</code></td>
+</tr>
+<tr>
+<td>Panel hidden by going to another screen (main menu)</td>
+<td>first cut: the reader kept running; this re-cut: ended within 3 s, started again when the panel came back</td>
+</tr>
+<tr>
+<td>Bars under the curve</td>
+<td>not visible on the device: no curve (plugin-hostd refuses omx-eq8's curve terms with omx-plugins 0.22.5) and no audio at the chain input</td>
+</tr>
+</tbody>
+</table>
+<p>Pictures, pink noise at -18 dBFS through omx-eq8 at 800x480, taken with the fork's capture tool on the series tip in
+an image of the packages published on 2026-11-29 (staging and devel n12; no curve is drawn until n13 and n14):</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td><img alt="omx-eq8 with the curve and no spectrum (ui-5 alone), Zynthian V5" src="img/annex-packs-ui-10-pictures-before-curve-without-spectrum.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-eq8 with the curve and no spectrum (ui-5 alone).</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="the spectrum after the plugin, under the curve, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-rta-post-00-easy.png" /></td>
+<td><img alt="the spectrum after the plugin, under the curve, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-rta-post-00-easy.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>the spectrum after the plugin, under the curve.</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="the spectrum before the plugin, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-rta-pre-00-easy.png" /></td>
+<td><img alt="the spectrum before the plugin, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-rta-pre-00-easy.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>the spectrum before the plugin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="both spectra, before and after, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-rta-both-00-easy.png" /></td>
+<td><img alt="both spectra, before and after, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-rta-both-00-easy.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>both spectra, before and after.</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="both spectra with their difference, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-rta-both-delta-00-easy.png" /></td>
+<td><img alt="both spectra with their difference, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-rta-both-delta-00-easy.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>both spectra with their difference.</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="the spectrum rows in the processor options, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-rta-post-options.png" /></td>
+<td><img alt="the spectrum rows in the processor options, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-rta-post-options.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>the spectrum rows in the processor options.</em></p>
+<h2 id="docs-touched">Docs touched</h2>
+<p>ui-12's <code>docs/plugin-panels.md</code> (The measured spectrum under a curve), corrected for what the Tk panel draws.</p>
+<h2 id="not-proven-yet">Not proven yet</h2>
+<ul>
+<li>The spectrum on the device with real audio: needs the curves (plugin-qualify#229 in wave n13, omx-clap 0.36.1 in n14) and a source at the chain's input; shown in
+  the container with pink noise.</li>
+<li>Real finger: virtual touch only (the touch lane).</li>
+</ul>
+<h2 id="what-upstream-must-decide">What upstream must decide</h2>
+<p>Whether a separate reader process (omx-rta-read) is acceptable, and whether the spectrum should later serve jalv's EQs too.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>
