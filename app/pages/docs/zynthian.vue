@@ -88,7 +88,7 @@ const PANEL_ADDITIONS = ['skin', 'tk', 'meters', 'touch', 'rta', 'layouts', 'bar
 /** The instrument proof (zynthian-proposal chapter 15): the keys of each list, and the load table's rows at 48 kHz, 256 frames, on the card. */
 const INSTR_WORKS = ['notes', 'velocity', 'bend', 'sustain', 'program', 'mpe', 'ump', 'servers'] as const;
 const INSTR_GAPS = ['cc', 'program', 'velocity', 'mpe', 'midiout', 'ump', 'bench', 'runs'] as const;
-const INSTR_ENGINES = ['zyn', 'setbfree', 'dexed', 'sfizz', 'linuxsampler', 'waiting', 'gxtape'] as const;
+const INSTR_ENGINES = ['zyn', 'setbfree', 'dexed', 'sfizz', 'linuxsampler', 'waiting', 'gxtape', 'smoke'] as const;
 const instrRows = [
   { synth: 'Surge XT', server: 'jack2', avg: '27.1', max: '31.2', xruns: '0', delay: '7.83 ms' },
   { synth: 'Surge XT', server: 'PipeWire', avg: '28.2', max: '41.6', xruns: '2', delay: '7.69 ms' },
