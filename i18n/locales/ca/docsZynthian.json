@@ -856,10 +856,11 @@
     },
     "book": {
       "title": "El llibre: llegiu-lo en ordre.",
-      "intro": "Tot el que proposem a Zynthian, com un sol llibre: el problema, com provar-ho, els capítols que expliquen cada peça, cada part de la sèrie amb el text de la seva sol·licitud d'incorporació i les proves, les mesures i les imatges i el que ve. Totes les pàgines hi són llistades.",
+      "intro": "Tot el que proposem a Zynthian, com un sol llibre, amb els instruments primer: tocar Pianoteq, ZynAddSubFX, Sfizz i Surge amb MIDI i MPE a plugin-hostd, després el problema, com provar-ho, els capítols que expliquen cada peça, cada part de la sèrie amb el text de la seva sol·licitud d'incorporació i les proves, les mesures i les imatges i el que ve. Totes les pàgines hi són llistades.",
       "installHere": "Els passos d'instal·lació són en aquesta pàgina, més avall.",
       "english": "Les pàgines del llibre són en anglès.",
       "parts": {
+        "instruments": "Instruments: toqueu-los primer",
         "what": "Què és i quin problema resol",
         "try": "Proveu-ho: instal·lar i activar",
         "chapters": "Els capítols, en ordre de lectura",

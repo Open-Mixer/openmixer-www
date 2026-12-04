@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <script setup lang="ts">
 /**
- * The Zynthian book's contents, in reading order: six parts, every page of the book under each. The pages and the
+ * The Zynthian book's contents, in reading order: seven parts, the instrument chapters first, every page of
+ * the book under each. The pages and the
  * versions come from app/data/zynthian-book.json, which the book's generator writes with the pages themselves
  * (public/docs/zynthian/book/); nothing here is typed by hand, and a page the generator wrote is always listed.
  */

@@ -856,10 +856,11 @@
     },
     "book": {
       "title": "The book: read it in order.",
-      "intro": "Everything we propose to Zynthian, as one book: the problem, how to try it, the chapters that explain each piece, every part of the series with its pull request text and evidence, the benchmarks and pictures, and what is coming. Every page of it is listed here.",
+      "intro": "Everything we propose to Zynthian, as one book, the instruments first: playing Pianoteq, ZynAddSubFX, Sfizz and Surge with MIDI and MPE in plugin-hostd, then the problem, how to try it, the chapters that explain each piece, every part of the series with its pull request text and evidence, the benchmarks and pictures, and what is coming. Every page of it is listed here.",
       "installHere": "The install steps are on this page, below.",
       "english": "The book's pages are in English.",
       "parts": {
+        "instruments": "Instruments: play them first",
         "what": "What it is, and the problem it solves",
         "try": "Try it: install and enable",
         "chapters": "The chapters, in reading order",
