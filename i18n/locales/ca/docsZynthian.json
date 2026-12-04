@@ -629,7 +629,7 @@
       "title": "Tocar-lo com un instrument.",
       "p1": "Un teclat va tocar tres sintetitzadors en una cadena real de Zynthian, en una Raspberry Pi 5 amb una Avid Mbox 2 a 48 kHz, 256 mostres i tres períodes. Surge XT (un connector CLAP) i Helm (un connector LV2) corrien a plugin-hostd. Pianoteq 9.2.1 Trial corria com a motor propi de Zynthian. Tot va córrer amb jack2 de sèrie i amb PipeWire, amb MIDI 1.0. El MIDI 2.0 (UMP) va córrer amb PipeWire.",
       "p2": "El teclat era un programa de prova, no un teclat USB: un client JACK amb el port MIDI marcat com a físic, que Zynthian pren per un teclat. Cada cadena es va restaurar des d'una instantània. El programa toca el mateix MIDI cronometrat a cada sintetitzador amb els dos servidors. Les xifres es llegeixen a les sortides de la cadena.",
-      "p3": "Amb els paquets instal·lats la Pi oferia 497 connectors. Dos canvis encara en revisió traslladen els registres de qualificació existents sense tornar a mesurar cap connector; amb ells la mateixa Pi n'ofereix 1440 (227 CLAP i 1213 LV2). No s'ofereixen, per motiu: 38 connectors esgoten el temps de la comprovació, 12 hi fallen i 2 queden en silenci amb una nota.",
+      "p3": "Quants connectors ofereix la Pi es torna a mesurar amb els paquets de producció a la propera prova a la Pi; aleshores aquesta pàgina en dona el nombre, amb els motius pels quals els altres no s'ofereixen.",
       "works": {
         "title": "El que funciona",
         "notes": "Notes: C4 i A4 sonen a 261,6 i 440,0 Hz a Surge XT i a Helm. Pianoteq dona 261,6 i 439,7 Hz.",

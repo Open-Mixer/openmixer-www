@@ -629,7 +629,7 @@
       "title": "Playing it as an instrument.",
       "p1": "A keyboard played three synths in a real Zynthian chain on a Raspberry Pi 5 with an Avid Mbox 2 at 48 kHz, 256 frames, three periods. Surge XT (a CLAP plugin) and Helm (an LV2 plugin) ran in plugin-hostd. Pianoteq 9.2.1 Trial ran as Zynthian's own engine. Everything ran on stock jack2 and on PipeWire with MIDI 1.0. MIDI 2.0 (UMP) ran on PipeWire.",
       "p2": "The keyboard was a test program, not a USB keyboard: a JACK client whose MIDI port is marked physical, which Zynthian takes as a keyboard. Each chain was restored from a snapshot. The program plays the same timed MIDI to every synth on both servers, and the figures are read from the chain's outputs.",
-      "p3": "With the installed packages the Pi offered 497 plugins. Two changes still in review carry the existing qualification records over without measuring any plugin again; with them the same Pi offers 1440 (227 CLAP and 1213 LV2). Not offered, by reason: 38 plugins time out in the check, 12 crash in it and 2 stay silent under a note.",
+      "p3": "How many plugins the Pi offers is measured again from the production packages in the next Pi run; this page then states the count, with the reasons the others are not offered.",
       "works": {
         "title": "What works",
         "notes": "Notes: C4 and A4 sound at 261.6 and 440.0 Hz on Surge XT and Helm. Pianoteq gives 261.6 and 439.7 Hz.",
