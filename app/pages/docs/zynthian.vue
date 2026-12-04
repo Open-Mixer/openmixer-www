@@ -80,7 +80,7 @@ const EXAMPLES = ['rack', 'forge', 'stomp', 'strip'] as const;
 
 /** The pull requests prepared for Zynthian, in the order they are to be proposed (one at a time). */
 const ENGINE_SERIES = ['guitarix', 'sysGxtape', 'sysNativeLv2', 'dexed', 'sysDexed', 'linuxsampler'] as const;
-const SERIES = ['pwdocs', 'sys4', 'sys5', 'ui15', 'ui16', 'sys2', 'ui1a', 'ui1b', 'ui1c', 'ui1d', 'ui1e', 'ui2', 'ui3', 'ui4', 'ui5a', 'ui5b', 'ui5c', 'ui5d', 'sys3', 'ui6', 'ui7', 'ui10', 'ui12', 'ui17', 'instruments', 'midi2'] as const;
+const SERIES = ['pwdocs', 'sys4', 'sys5', 'ui15', 'ui16', 'sys2', 'ui1a', 'ui1b', 'ui1c', 'ui1d', 'ui1e', 'ui2', 'ui3', 'ui4', 'ui5a', 'ui5b', 'ui5c', 'ui5d', 'sys3', 'ui6', 'ui7', 'ui10', 'ui12', 'ui17', 'ui18', 'instruments', 'midi2'] as const;
 /** The panel additions those pull requests carry. */
 const PANEL_ADDITIONS = ['skin', 'tk', 'meters', 'touch', 'rta', 'layouts', 'bars', 'declared', 'pages'] as const;
 /** The instrument proof (zynthian-proposal chapter 15): the keys of each list, and the load table's rows at 48 kHz, 256 frames, on the card. */
