@@ -55,7 +55,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 <tr>
 <td>Tests on the upstream base</td>
-<td>TESTS_ROW</td>
+<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 824 passed, 68 skipped, 17 xfailed (ui-12 itself: 821 passed, 68 skipped, 17 xfailed). On a loaded build host two runs had timing reds in files this part does not touch (<code>zyngine.deconvolve</code>'s import past the 60 s timeout, which ui-12 shows under the same load and which passes in a quieter run; one subtest of <code>tests/test_tk_controller_sabotage.py</code> and the spectrum reader's start deadline, which pass run on their own). With our packages installed (testing source, plugin-hostd 0.23.9, plugin-hostd-protocol 0.22.4): 1161 passed, 53 skipped; the 14 placement tests run, and the only reds are the two <code>tests/test_owner_sentences.py</code> Catalan sentences every PH head shows (a package fix) and the two timing reds above. Not yet run on a device.</td>
 </tr>
 </tbody>
 </table>
@@ -155,7 +155,28 @@ chain outside a rack is refused by name; a mode that is no placement never reach
 and an older daemon beside a newer protocol, get no place and no rows) and three in <code>tests/test_processor_options.py</code>
 (the rows follow the heading and a choice asks before it moves; a refusal is shown by name; an engine with no
 placement lists no heading). The test daemon decides as plugin-hostd 0.23.4 does on its verdicts.</p>
-<p>TESTS_TABLE</p>
+<table>
+<thead>
+<tr>
+<th>Tree</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>this branch, upstream's CI steps in its image, without the native build</td>
+<td>ruff clean; 824 passed, 68 skipped, 17 xfailed (ui-12: 821 passed); the three processor-options tests run, the engine's placement tests skip without plugin-hostd as the other PH tests do</td>
+</tr>
+<tr>
+<td>this branch, with the PH packages installed (plugin-hostd-protocol 0.22.4 declares the placement)</td>
+<td>the four touched test files: 185 passed, 10 skipped, 0 failed; the whole <code>tests/</code> (not native): 1161 passed, 53 skipped, and the two Catalan sentences of every PH head</td>
+</tr>
+<tr>
+<td>this branch with the three source files as they were in ui-12</td>
+<td>the four touched test files: 19 failed, 166 passed</td>
+</tr>
+</tbody>
+</table>
 <h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
 <p>The rows sit under Advanced, and Auto is today's behaviour. A move restarts the plugin, and the card warns before it.
 With PH off, or with an older plugin-hostd, nothing is asked and nothing is sent. Back out: revert the commit.
@@ -185,6 +206,6 @@ options.</p>
    plugin-hostd, plugin-qualify and omx-plugins are not on that source yet: they are on its testing source, which openmixer-release also installs, off (<code>/usr/share/openmixer-release/testing/openmixer-testing-trixie.sources</code>; copy it to <code>/etc/apt/sources.list.d/</code> with <code>Enabled: yes</code>). There: plugin-hostd 0.23.9, plugin-qualify 0.23.6, plugin-qualification-db 0.1.11, omx-plugins 0.22.11, omx-clap-host 0.38.2, mod-host 0.10.11 (the testing channel, read 4 December 2026).
 3. The zynthian-ui and zynthian-sys checkouts switched to the pull request's branch, then <code>systemctl restart zynthian</code>.
 4. Back to stock: check out <code>tomita</code> again in both and restart.</p>
-<p>RUNS_LINE</p>
+<p>Runs on e04a0a36, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 824 passed, 68 skipped, 17 xfailed.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

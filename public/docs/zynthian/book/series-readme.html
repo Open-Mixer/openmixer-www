@@ -347,7 +347,11 @@ zynthian-sys#229 -&gt; 6 sys-2 -&gt; 20 sys-3 (with 17)
 </tr>
 <tr>
 <td>every zynthian-ui part (4, 5, 7 to 19, 21 to 25, 28)</td>
-<td>ruff clean; 0 failed (each file gives its counts; part 24, the top of the stack: 821 passed, 68 skipped, 17 xfailed)</td>
+<td>ruff clean; 0 failed (each file gives its counts; part 24: 821 passed, 68 skipped, 17 xfailed)</td>
+</tr>
+<tr>
+<td>part 29, the top of the stack</td>
+<td>ruff clean; 824 passed, 68 skipped, 17 xfailed, 0 failed of its own (timing reds of a loaded host in files it does not touch, each green alone: see its file)</td>
 </tr>
 </tbody>
 </table>

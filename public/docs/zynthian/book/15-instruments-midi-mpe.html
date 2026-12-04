@@ -43,7 +43,7 @@ port, through Zynthian's MIDI router and chain, into a hosted plugin, and out as
 <p><strong>Hardware and software.</strong> A Raspberry Pi 5 (kernel <code>6.18.50+rpt-rpi-2712</code>) with a Digidesign Mbox 2 as the audio
 card. The card runs at 48 kHz and 256 frames, three periods (<code>jackd -P 70 -s -S -d alsa -d hw:M2 -r 48000 -p 256 -n 3
 -X raw</code>). Packages: plugin-hostd 0.23.4, plugin-qualify 0.23.1 (plus a lane build for #239), plugin-qualification-records
-0.1.7, zynthian-ui fork branch <code>openmixer</code> at d5ffeb6a (then <code>lane/207</code> at 6da7eb2f), zynthian-sys 4ecd1b0.</p>
+0.1.7, zynthian-ui fork branch <code>openmixer</code> at d5ffeb6a (then the head of zynthian-ui#210, 6da7eb2f), zynthian-sys 4ecd1b0.</p>
 <p><strong>Method.</strong> The scripts are in <code>evidence/instruments/tool/</code>.</p>
 <ul>
 <li>A chain is a snapshot made by <code>mksnap.py</code> and restored as Zynthian's last state by <code>zynload.sh</code>. That script stops
@@ -1559,7 +1559,7 @@ in 40 s</code> after an MPE scenario; the Pianoteq and Pi load spikes.</p>
 <h2 id="risk">Risk</h2>
 <ul>
 <li>The proof changes nothing in Zynthian. It ran with the changes on the Pi listed in <code>logs/22-pi-changes.txt</code>: the
-  <code>audio_cpus</code> lane build (#239), <code>lane/207</code> of the fork (PR #210), and linger enabled for root (#241). Linger is a
+  <code>audio_cpus</code> lane build (#239), the fork's zynthian-ui#210, and linger enabled for root (#241). Linger is a
   workaround, to be turned off with <code>loginctl disable-linger root</code> unless the fix says otherwise.</li>
 <li>The load figures are one run each on one Pi and one card. They show orders of magnitude, not margins. The spikes on
   Helm and Pianoteq can only be told from a real fault by repeating the runs.</li>

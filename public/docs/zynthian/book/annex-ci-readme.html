@@ -32,5 +32,10 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <code>modhost-backend-check.sh</code> needs plugin-hostd installed and stops with exit 2 without it. <code>ui-looks-check.sh</code> compares
 the looks with zynthian-ui's defaults and needs <code>ZYNTHIAN_GUI_CONFIG</code> to name zynthian-ui's
 <code>zyngui/zynthian_gui_config.py</code>; given part 17's, every check passes.</p>
+<p>Part 29 (<code>18-placement-card</code>): <code>18-placement-card</code> and <code>pkg-18-placement-card</code> ran beside other jobs on a loaded host
+(load average about 50), and <code>18-placement-card-r2</code> once more. Their reds are timing reds in files the part does not
+touch: the spectrum reader's deadline and one Tk sabotage subtest pass run on their own (the <code>rerun-*</code> logs), and
+<code>zyngine.deconvolve</code>'s import (scipy) passes its 60 s timeout in <code>-r2</code> but not under the heaviest load, where ui-12
+itself times out the same way.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>
