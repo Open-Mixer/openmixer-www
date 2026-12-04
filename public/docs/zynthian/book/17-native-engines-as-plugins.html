@@ -313,13 +313,12 @@ state blob.</p>
 </tr>
 </tbody>
 </table>
-<p>Two gaps are common to all of them and are ours:</p>
+<p>Two gaps were common to all of them and are ours; the first is closed:</p>
 <ul>
-<li><strong>An instrument cannot be a member of a shared chain.</strong> <code>place=chain</code> answers -501 for any plugin with no audio input,
-  so every engine above runs in a worker of its own or in a pool
-  (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/299">omx-clap-core#299</a>,
-  <a href="https://github.com/Open-Mixer/plugin-hostd/issues/390">plugin-hostd#390</a>; the walk from an instrument's output is
-  merged as <a href="https://github.com/Open-Mixer/omx-clap-core/issues/300">omx-clap-core#300</a>).</li>
+<li><strong>An instrument heads a shared chain</strong> (closed 4 December 2026). <code>place=chain</code> used to answer -501 for a plugin with
+  no audio input; the walk from an instrument's output (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/300">omx-clap-core#300</a>)
+  fixed it, and the chapter 18 rerun plays every synth both in a worker of its own and in a chain
+  (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/299">omx-clap-core#299</a>, closed).</li>
 <li><strong>A slow instrument is killed while it loads.</strong> An add that takes longer than <code>rpc_timeout_ms</code> (5 s by default) kills
   the worker: Pianoteq cold, and the large LSP samplers
   (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a>).</li>
@@ -361,8 +360,7 @@ without the LV2 adapter, and its MPE comes through CLAP's note dialects.</p>
 <ol>
 <li><strong>Packaging, ready</strong>: #230 (ZynAddSubFX, setBfree), then the two prepared parts below (Sfizz; Pianoteq once part 6
    is in).</li>
-<li><strong>Ours, in plugin-hostd and omx-clap-core</strong>: an instrument heading a chain
-   (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/299">omx-clap-core#299</a>), a longer wait for a slow add
+<li><strong>Ours, in plugin-hostd and omx-clap-core</strong>: a longer wait for a slow add
    (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a>), <code>patch_get</code> after a load
    (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/396">plugin-hostd#396</a>), a sampler qualified with a file
    (<a href="https://github.com/Open-Mixer/plugin-qualify/issues/253">plugin-qualify#253</a>).</li>

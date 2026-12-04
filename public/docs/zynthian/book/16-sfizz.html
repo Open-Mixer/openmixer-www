@@ -22,9 +22,9 @@ found"); the fixes are separate lanes.
 <strong>State:</strong> run on the Zynthian Pi 5 on 2026-12-03, 00:49Z to 02:55Z. Evidence in <code>evidence/sfizz/</code>.
 <strong>Answer:</strong> Sfizz fits. Its LV2 plays through plugin-hostd at <code>place=own</code>, <code>pool</code> and <code>auto</code> with the same sound as
 Zynthian's native Sfizz engine, takes its SFZ file through its file property, keeps it across a state save and a
-Zynthian snapshot, and costs 5 to 10 percent DSP for 16 held piano notes at 48 to 192 kHz with no xrun. Three things
-stand in the way today: the image has no Sfizz LV2 at all, the PH engine never shows the file controller, and an
-instrument cannot be a chain member.</p>
+Zynthian snapshot, and costs 5 to 10 percent DSP for 16 held piano notes at 48 to 192 kHz with no xrun; since
+4 December it also plays in a chain (chapter 18). Two things stand in the way today: the image has no Sfizz LV2 at all,
+and the PH engine never shows the file controller.</p>
 <h2 id="the-problem">The problem</h2>
 <p>Sfizz is the SFZ sample player Zynthian lists on zynthian.org/engines. Zynthian runs it as its own engine (<code>SF</code>, the
 <code>sfizz_jack</code> program). The desk check said plugin-hostd could host its LV2 form: omx-clap-core's LV2 adapter has the
@@ -194,13 +194,12 @@ plugin-hostd now places Sfizz with the reason <code>measured-cost:0.186</code>.<
 </tbody>
 </table>
 <ul>
-<li><strong>chain.</strong> plugin-hostd refuses an instrument in a chain: the worker refuses the <code>chain</code> line (-902) for a member with
-  no audio input, and the add is lost. Helm is refused the same way. This is known and filed:
-  <a href="https://github.com/Open-Mixer/omx-clap-core/issues/299">omx-clap-core#299</a>,
-  <a href="https://github.com/Open-Mixer/omx-clap-core/issues/300">#300</a>,
-  <a href="https://github.com/Open-Mixer/plugin-hostd/issues/390">plugin-hostd#390</a>. So the owner's "Sfizz and Pianoteq in one
-  chain" ran as one <strong>pool</strong> worker instead (below): Pianoteq's LV2 has one audio input and could head a chain, Sfizz
-  cannot be in one.</li>
+<li><strong>chain.</strong> When this chapter was measured (2 December), plugin-hostd refused an instrument in a chain: the worker
+  refused the <code>chain</code> line (-902) for a member with no audio input, so "Sfizz and Pianoteq in one chain" ran as one
+  <strong>pool</strong> worker instead (below). That is fixed: the walk from an instrument's output
+  (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/300">omx-clap-core#300</a>) lets an instrument head a chain, and the
+  chapter 18 rerun on 4 December plays Sfizz in a chain as well as on its own
+  (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/299">omx-clap-core#299</a>, closed).</li>
 <li><strong>auto</strong> placed Sfizz own, because this private daemon had no rack and no pins.</li>
 <li><strong>The file is not portable yet.</strong> <code>mapPath</code> gave an absolute path: the SFZ sits outside the state folder, so the
   state names it where it is. A library moved elsewhere loses it, as Zynthian's native engine does. The tuning file is
@@ -502,8 +501,8 @@ load. Sources: <code>native/&lt;tag&gt;/rows.tsv</code>, <code>run4.log</code>, 
 <ul>
 <li>Each plugin form gives the native engine's sound: the same partials, and levels within 1.4 dB (Sfizz's 7.3 dB is
   the two programs' default gains).</li>
-<li><code>place=chain</code> refuses every one of these, being instruments (the omx-clap-core#299 family above). <code>own</code> and <code>pool</code>
-  are the placements an instrument has today.</li>
+<li><code>place=chain</code> refused every one of these when they were measured, being instruments; since 4 December an instrument
+  heads a chain (omx-clap-core#299 closed, above), so <code>own</code>, <code>pool</code> and <code>chain</code> are all open to them.</li>
 <li>How the missing ones reach the image is <a href="https://github.com/Open-Mixer/zynthian-sys/issues/92">zynthian-sys#92</a>:
   <code>apt-get install zynaddsubfx-lv2</code> would pick KXStudio's <code>5:3.0.5-1kxstudio7</code> (arch <code>all</code>, bionic) over Debian's
   <code>3.0.6-7</code> by its epoch, the trap mod-host fell into; <code>install_setbfree.sh</code> copies <code>b_whirl</code> and leaves <code>b_synth</code>
@@ -542,8 +541,8 @@ load. Sources: <code>native/&lt;tag&gt;/rows.tsv</code>, <code>run4.log</code>, 
 </tr>
 <tr>
 <td><a href="https://github.com/Open-Mixer/omx-clap-core/issues/299">omx-clap-core#299</a>, <a href="https://github.com/Open-Mixer/omx-clap-core/issues/300">#300</a>, <a href="https://github.com/Open-Mixer/plugin-hostd/issues/390">plugin-hostd#390</a></td>
-<td>an instrument cannot be a chain member (<code>place=chain</code> answers -501), so Sfizz and Pianoteq cannot share one chain</td>
-<td>open, filed 2026-12-02 by the engines lane; seen again here</td>
+<td>an instrument could not be a chain member (<code>place=chain</code> answered -501), so Sfizz and Pianoteq could not share one chain</td>
+<td>closed 2026-12-04: the chapter 18 rerun plays Sfizz in a chain</td>
 </tr>
 <tr>
 <td><a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a></td>
