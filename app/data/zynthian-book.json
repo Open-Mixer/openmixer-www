@@ -1,6 +1,28 @@
 {
  "parts": [
   {
+   "id": "instruments",
+   "title": "Instruments: play them first",
+   "pages": [
+    {
+     "slug": "15-instruments-midi-mpe",
+     "title": "Zynthian plays as an instrument on a Pi: notes, bend, sustain, MPE and MIDI out, and what it costs under load"
+    },
+    {
+     "slug": "16-sfizz",
+     "title": "Sfizz on the Pi through plugin-hostd, and Zynthian's other native engines as plugins"
+    },
+    {
+     "slug": "17-native-engines-as-plugins",
+     "title": "Zynthian's native engines as LV2 and CLAP plugins, so they run in plugin-hostd"
+    },
+    {
+     "slug": "18-zynthian-engines-in-plugin-hostd",
+     "title": "Every engine and effect on zynthian.org/engines, run in plugin-hostd on the Pi 5"
+    }
+   ]
+  },
+  {
    "id": "what",
    "title": "What it is, and the problem it solves",
    "pages": [
@@ -103,22 +125,6 @@
     {
      "slug": "14-thread-pool-and-memory",
      "title": "A rack's heavy synth on all four cores while staying one cheap chain, and smaller instances"
-    },
-    {
-     "slug": "15-instruments-midi-mpe",
-     "title": "Zynthian plays as an instrument on a Pi: notes, bend, sustain, MPE and MIDI out, and what it costs under load"
-    },
-    {
-     "slug": "16-sfizz",
-     "title": "Sfizz on the Pi through plugin-hostd, and Zynthian's other native engines as plugins"
-    },
-    {
-     "slug": "17-native-engines-as-plugins",
-     "title": "Zynthian's native engines as LV2 and CLAP plugins, so they run in plugin-hostd"
-    },
-    {
-     "slug": "18-zynthian-engines-in-plugin-hostd",
-     "title": "Every engine and effect on zynthian.org/engines, run in plugin-hostd on the Pi 5"
     }
    ]
   },
@@ -342,7 +348,7 @@
   }
  },
  "banner": null,
- "pending": 60,
+ "pending": 61,
  "pack": {
   "tar.zst": "https://github.com/Open-Mixer/openmixer-www/releases/download/zynthian-proposal-t20261204/zynthian-proposal-t20261204.tar.zst",
   "zip": "https://github.com/Open-Mixer/openmixer-www/releases/download/zynthian-proposal-t20261204/zynthian-proposal-t20261204.zip"

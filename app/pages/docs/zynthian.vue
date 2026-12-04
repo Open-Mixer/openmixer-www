@@ -131,337 +131,9 @@ useSeoMeta({
     />
 
     <ZynthianBook />
-
-    <section class="border-b border-edge">
-      <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="01" :title="t('docsZynthian.what.title')" />
-        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
-          <p>{{ t('docsZynthian.what.p1') }}</p>
-          <p>{{ t('docsZynthian.what.p2') }}</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="border-b border-edge bg-surface/40">
-      <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="02" :title="t('docsZynthian.changes.title')" />
-        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
-          <p>{{ t('docsZynthian.changes.p1') }}</p>
-          <p>{{ t('docsZynthian.changes.p2') }}</p>
-          <ZynthianShot id="s6" />
-          <p>{{ t('docsZynthian.changes.p3') }}</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="install" class="border-b border-edge">
-      <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="03" :title="t('docsZynthian.install.title')" />
-        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
-          <h3 class="font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.image.title') }}</h3>
-          <p>{{ t('docsZynthian.install.image.where') }}</p>
-          <p>{{ t('docsZynthian.install.image.firstBoot') }}</p>
-          <h3 class="pt-4 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.existing.title') }}</h3>
-          <p>{{ t('docsZynthian.install.existing.p1') }}</p>
-          <CodeBlock :lines="onExisting" />
-          <p>{{ t('docsZynthian.install.existing.records') }}</p>
-          <p>{{ t('docsZynthian.install.existing.p2') }}</p>
-          <h3 class="pt-4 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.switch.title') }}</h3>
-          <p>{{ t('docsZynthian.install.switch.p1') }}</p>
-          <CodeBlock :lines="switches" />
-          <h3 id="qualification-store" class="pt-4 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.store.title') }}</h3>
-          <p>{{ t('docsZynthian.install.store.p1') }}</p>
-          <CodeBlock :lines="storeFix" />
-          <p>{{ t('docsZynthian.install.store.p2') }}</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="use" class="border-b border-edge bg-surface/40">
-      <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="04" :title="t('docsZynthian.use.title')" />
-        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
-          <p>{{ t('docsZynthian.use.intro') }}</p>
-          <div class="grid gap-5 sm:grid-cols-2">
-            <ZynthianShot id="s1" />
-            <ZynthianShot id="s2" />
-          </div>
-          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.use.group.title') }}</h3>
-          <p>{{ t('docsZynthian.use.group.p1') }}</p>
-          <ZynthianShot id="s5" />
-          <GroupingFigure name="chain" />
-          <p>{{ t('docsZynthian.use.group.p2') }}</p>
-          <p><NuxtLink :to="sitePath('/projects/plugin-hostd/groupings')" class="text-accent hover:underline">{{ t('docsZynthian.use.group.more') }}</NuxtLink></p>
-          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.use.strip.title') }}</h3>
-          <p>{{ t('docsZynthian.use.strip.p1') }}</p>
-          <div class="grid gap-5 sm:grid-cols-2">
-            <ZynthianShot id="s3" />
-            <ZynthianShot id="s32" />
-          </div>
-          <p>{{ t('docsZynthian.use.strip.p2') }}</p>
-          <h3 id="omx-strip" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.omxStrip.title') }}</h3>
-          <p>{{ t('docsZynthian.omxStrip.intro') }}</p>
-          <div class="grid gap-5 sm:grid-cols-2">
-            <ZynthianShot id="s23" />
-            <ZynthianShot id="s24" />
-            <ZynthianShot id="s25" />
-            <ZynthianShot id="s26" />
-          </div>
-          <OmxStripDetail />
-          <h3 id="panels" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.panels.title') }}</h3>
-          <p>{{ t('docsZynthian.panels.pages') }}</p>
-          <p>{{ t('docsZynthian.panels.encoders') }}</p>
-          <div class="grid gap-5 sm:grid-cols-2">
-            <ZynthianShot id="s13" />
-            <ZynthianShot id="s14" />
-          </div>
-          <p>{{ t('docsZynthian.panels.screen') }}</p>
-          <p>{{ t('docsZynthian.panels.tk') }}</p>
-          <ZynthianShot id="s15" />
-          <div class="grid gap-5 sm:grid-cols-2">
-            <ZynthianShot id="s16" />
-            <ZynthianShot id="s17" />
-          </div>
-          <p>{{ t('docsZynthian.panels.meters') }}</p>
-          <p>{{ t('docsZynthian.panels.touch') }}</p>
-          <p><a href="https://github.com/Open-Mixer/zynthian-ui/blob/openmixer/docs/openmixer-panels-on-zynthian.md" class="text-accent hover:underline">{{ t('docsZynthian.panels.more') }}</a></p>
-          <h3 id="spectrum" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.rta.title') }}</h3>
-          <p>{{ t('docsZynthian.rta.p1') }}</p>
-          <p>{{ t('docsZynthian.rta.modes.intro') }}</p>
-          <ul class="list-disc space-y-2 pl-6">
-            <li v-for="m in RTA_MODES" :key="m">{{ t(`docsZynthian.rta.modes.${m}`) }}</li>
-          </ul>
-          <p>{{ t('docsZynthian.rta.choose') }}</p>
-          <p>{{ t('docsZynthian.rta.needs') }}</p>
-          <p>{{ t('docsZynthian.rta.pictures') }}</p>
-          <div class="grid gap-5 sm:grid-cols-2">
-            <ZynthianShot id="s18" />
-            <ZynthianShot id="s19" />
-          </div>
-          <ZynthianShot id="s20" />
-          <h3 id="v5" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.v5.title') }}</h3>
-          <p>{{ t('docsZynthian.v5.p1') }}</p>
-          <p>{{ t('docsZynthian.v5.p2') }}</p>
-          <div class="grid gap-5 sm:grid-cols-2">
-            <ZynthianShot id="s21" />
-            <ZynthianShot id="s22" />
-          </div>
-          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.use.restore.title') }}</h3>
-          <p>{{ t('docsZynthian.use.restore.p1') }}</p>
-          <ZynthianShot id="s7" />
-          <p><a href="https://github.com/Open-Mixer/zynthian-ui/blob/openmixer/docs/mixer-strip-on-restore.md" class="text-accent hover:underline">{{ t('docsZynthian.use.restore.more') }}</a></p>
-          <h3 id="look" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.look.title') }}</h3>
-          <p>{{ t('docsZynthian.look.p1') }}</p>
-          <p>{{ t('docsZynthian.look.p2') }}</p>
-          <CodeBlock :lines="lookLines" />
-          <p>{{ t('docsZynthian.look.p3') }}</p>
-          <div class="grid gap-5 sm:grid-cols-2">
-            <ZynthianShot id="s8" />
-            <ZynthianShot id="s9" />
-          </div>
-          <p>{{ t('docsZynthian.look.p4') }}</p>
-          <div class="grid gap-5 sm:grid-cols-3">
-            <ZynthianShot id="s10" />
-            <ZynthianShot id="s11" />
-            <ZynthianShot id="s12" />
-          </div>
-          <p>{{ t('docsZynthian.look.p5') }}</p>
-          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.mixbus.title') }}</h3>
-          <p>{{ t('docsZynthian.mixbus.p1') }}</p>
-          <ol class="list-decimal space-y-2 pl-6">
-            <li>{{ t('docsZynthian.mixbus.step1') }}</li>
-            <li>{{ t('docsZynthian.mixbus.step2') }}</li>
-          </ol>
-          <p>{{ t('docsZynthian.mixbus.p2') }}</p>
-          <div class="overflow-x-auto">
-            <table class="w-full border-collapse text-sm">
-              <thead>
-                <tr>
-                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.mixbus.cols.slots') }}</th>
-                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.mixbus.cols.runs') }}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="r in slots" :key="r.slots">
-                  <td class="border border-edge px-3 py-2 font-mono">{{ r.slots }}</td>
-                  <td class="border border-edge px-3 py-2">{{ r.runs }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>{{ t('docsZynthian.mixbus.p3') }}</p>
-          <h3 id="examples" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.examples.title') }}</h3>
-          <p>{{ t('docsZynthian.examples.p1') }}</p>
-          <ul class="list-disc space-y-2 pl-6">
-            <li v-for="e in EXAMPLES" :key="e">{{ t(`docsZynthian.examples.${e}`) }}</li>
-          </ul>
-          <p>{{ t('docsZynthian.examples.needs') }}</p>
-          <h3 id="surfaces" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.surfaces.title') }}</h3>
-          <p>{{ t('docsZynthian.surfaces.p1') }}</p>
-          <p>{{ t('docsZynthian.surfaces.p2') }}</p>
-          <p>{{ t('docsZynthian.surfaces.p3') }}</p>
-        </div>
-        <p class="mt-8 text-base leading-relaxed">
-          <NuxtLink :to="sitePath('/technical-notes/from-a-plugin-file-to-a-page')" class="text-accent hover:underline">{{ t('docsZynthian.use.note') }}</NuxtLink>
-        </p>
-      </div>
-    </section>
-
-    <section class="border-b border-edge">
-      <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="05" :title="t('docsZynthian.voices.title')" />
-        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
-          <h3 class="font-display text-lg font-semibold text-ink">{{ t('docsZynthian.voices.why.title') }}</h3>
-          <p>{{ t('docsZynthian.voices.why.p1') }}</p>
-          <p>{{ t('docsZynthian.voices.why.p2') }}</p>
-          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.voices.how.title') }}</h3>
-          <p>{{ t('docsZynthian.voices.how.p1') }}</p>
-          <p>{{ t('docsZynthian.voices.how.p2') }}</p>
-          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.voices.gate.title') }}</h3>
-          <p>{{ t('docsZynthian.voices.gate.p1') }}</p>
-          <p>{{ t('docsZynthian.voices.gate.p2') }}</p>
-          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.voices.switch.title') }}</h3>
-          <p>{{ t('docsZynthian.voices.switch.p1') }}</p>
-          <CodeBlock :lines="poolOptions" />
-          <ul class="list-disc space-y-2 pl-6">
-            <li>{{ t('docsZynthian.voices.switch.qualified') }}</li>
-            <li>{{ t('docsZynthian.voices.switch.on') }}</li>
-            <li>{{ t('docsZynthian.voices.switch.off') }}</li>
-          </ul>
-          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.voices.measured.title') }}</h3>
-          <p>{{ t('docsZynthian.voices.measured.p1') }}</p>
-          <div class="overflow-x-auto">
-            <table class="w-full border-collapse text-sm">
-              <thead>
-                <tr>
-                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.voices.measured.cols.voices') }}</th>
-                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.voices.measured.cols.off') }}</th>
-                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.voices.measured.cols.on') }}</th>
-                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.voices.measured.cols.gain') }}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="r in poolRows" :key="r.voices">
-                  <td class="border border-edge px-3 py-2 font-mono">{{ r.voices }}</td>
-                  <td class="border border-edge px-3 py-2 font-mono">{{ r.off }}</td>
-                  <td class="border border-edge px-3 py-2 font-mono">{{ r.on }}</td>
-                  <td class="border border-edge px-3 py-2 font-mono">{{ r.gain }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>{{ t('docsZynthian.voices.measured.p2') }}</p>
-          <p>{{ t('docsZynthian.voices.measured.p3') }}</p>
-          <p>
-            <NuxtLink :to="sitePath('/technical-notes/instruments-on-a-pi-5')" class="text-accent hover:underline">{{ t('docsZynthian.voices.measured.more') }}</NuxtLink>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="languages" class="border-b border-edge bg-surface/40">
-      <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="06" :title="t('docsZynthian.languages.title')" />
-        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
-          <p>{{ t('docsZynthian.languages.upstream') }}</p>
-          <p>{{ t('docsZynthian.languages.codes') }}</p>
-          <LanguagesFigure />
-          <ZynthianShot id="s4" />
-          <p>{{ t('docsZynthian.languages.packs') }}</p>
-          <p>{{ t('docsZynthian.languages.review') }}</p>
-          <p>{{ t('docsZynthian.languages.plugins') }}</p>
-          <p>{{ t('docsZynthian.languages.notYet') }}</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="libraries" class="border-b border-edge">
-      <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="07" :title="t('docsZynthian.libraries.title')" />
-        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
-          <p>{{ t('docsZynthian.libraries.p1') }}</p>
-          <p>
-            <NuxtLink :to="sitePath('/technical-notes/the-libraries-that-read-our-plugins')" class="text-accent hover:underline">{{ t('docsZynthian.libraries.more') }}</NuxtLink>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="pipewire" class="border-b border-edge bg-surface/40">
-      <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="08" :title="t('docsZynthian.pipewire.title')" />
-        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
-          <p>{{ t('docsZynthian.pipewire.p1') }}</p>
-          <p>{{ t('docsZynthian.pipewire.p2') }}</p>
-          <p>{{ t('docsZynthian.pipewire.p3') }}</p>
-          <p><a href="#jack2-or-pipewire" class="text-accent hover:underline">{{ t('docsZynthian.pipewire.see') }}</a></p>
-          <h3 id="pipewire-switch" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.switch.title') }}</h3>
-          <p>{{ t('docsZynthian.pipewire.switch.enable') }}</p>
-          <CodeBlock :lines="pwEnable" />
-          <p>{{ t('docsZynthian.pipewire.switch.disable') }}</p>
-          <CodeBlock :lines="pwDisable" />
-          <p>{{ t('docsZynthian.pipewire.switch.status') }}</p>
-          <h3 id="pipewire-refuses" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.refuses.title') }}</h3>
-          <ul class="list-disc space-y-2 pl-6">
-            <li v-for="k in PW_REFUSES" :key="k">{{ t(`docsZynthian.pipewire.refuses.${k}`) }}</li>
-          </ul>
-          <h3 id="pipewire-measured" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.measured.title') }}</h3>
-          <p>{{ t('docsZynthian.pipewire.measured.intro') }}</p>
-          <div class="overflow-x-auto">
-            <table class="w-full border-collapse text-sm">
-              <thead>
-                <tr>
-                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.pipewire.measured.cols.what') }}</th>
-                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">jack2</th>
-                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">PipeWire</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="k in PW_ROWS" :key="k">
-                  <td class="border border-edge px-3 py-2">{{ t(`docsZynthian.pipewire.measured.rows.${k}.what`) }}</td>
-                  <td class="border border-edge px-3 py-2">{{ t(`docsZynthian.pipewire.measured.rows.${k}.jack2`) }}</td>
-                  <td class="border border-edge px-3 py-2">{{ t(`docsZynthian.pipewire.measured.rows.${k}.pw`) }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>{{ t('docsZynthian.pipewire.measured.zynthian') }}</p>
-          <p>{{ t('docsZynthian.pipewire.measured.gains') }}</p>
-          <h3 id="pipewire-gaps" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.gaps.title') }}</h3>
-          <ul class="list-disc space-y-2 pl-6">
-            <li v-for="k in PW_GAPS" :key="k">{{ t(`docsZynthian.pipewire.gaps.${k}`) }}</li>
-          </ul>
-          <p>{{ t('docsZynthian.pipewire.default') }}</p>
-          <p>
-            <a href="https://github.com/Open-Mixer/zynthian-sys/blob/openmixer/docs/pipewire.md" class="text-accent hover:underline">{{ t('docsZynthian.pipewire.more') }}</a>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="midi" class="border-b border-edge">
-      <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="09" :title="t('docsZynthian.midi.title')" />
-        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
-          <p>{{ t('docsZynthian.midi.intro') }}</p>
-          <h3 id="midi-mpe" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.midi.mpe.title') }}</h3>
-          <p>{{ t('docsZynthian.midi.mpe.p1') }}</p>
-          <p>{{ t('docsZynthian.midi.mpe.p2') }}</p>
-          <p>{{ t('docsZynthian.midi.mpe.p3') }}</p>
-          <h3 id="midi-2" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.midi.midi2.title') }}</h3>
-          <p>{{ t('docsZynthian.midi.midi2.p1') }}</p>
-          <p>{{ t('docsZynthian.midi.midi2.p2') }}</p>
-          <p>{{ t('docsZynthian.midi.midi2.p3') }}</p>
-          <h3 id="midi-instruments" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.midi.instruments.title') }}</h3>
-          <p>{{ t('docsZynthian.midi.instruments.p1') }}</p>
-          <p>{{ t('docsZynthian.midi.instruments.p2') }}</p>
-        </div>
-      </div>
-    </section>
-
     <section id="instruments" class="border-b border-edge bg-surface/40">
       <div class="mx-auto max-w-4xl px-6 py-16">
-        <SectionHead eyebrow="10" :title="t('docsZynthian.instruments.title')" />
+        <SectionHead eyebrow="01" :title="t('docsZynthian.instruments.title')" />
         <div class="space-y-4 text-base leading-relaxed text-ink-dim">
           <p>{{ t('docsZynthian.instruments.p1') }}</p>
           <p>{{ t('docsZynthian.instruments.p2') }}</p>
@@ -604,6 +276,334 @@ useSeoMeta({
 
     <section class="border-b border-edge">
       <div class="mx-auto max-w-4xl px-6 py-16">
+        <SectionHead eyebrow="02" :title="t('docsZynthian.what.title')" />
+        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
+          <p>{{ t('docsZynthian.what.p1') }}</p>
+          <p>{{ t('docsZynthian.what.p2') }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-edge bg-surface/40">
+      <div class="mx-auto max-w-4xl px-6 py-16">
+        <SectionHead eyebrow="03" :title="t('docsZynthian.changes.title')" />
+        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
+          <p>{{ t('docsZynthian.changes.p1') }}</p>
+          <p>{{ t('docsZynthian.changes.p2') }}</p>
+          <ZynthianShot id="s6" />
+          <p>{{ t('docsZynthian.changes.p3') }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="border-b border-edge">
+      <div class="mx-auto max-w-4xl px-6 py-16">
+        <SectionHead eyebrow="04" :title="t('docsZynthian.install.title')" />
+        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
+          <h3 class="font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.image.title') }}</h3>
+          <p>{{ t('docsZynthian.install.image.where') }}</p>
+          <p>{{ t('docsZynthian.install.image.firstBoot') }}</p>
+          <h3 class="pt-4 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.existing.title') }}</h3>
+          <p>{{ t('docsZynthian.install.existing.p1') }}</p>
+          <CodeBlock :lines="onExisting" />
+          <p>{{ t('docsZynthian.install.existing.records') }}</p>
+          <p>{{ t('docsZynthian.install.existing.p2') }}</p>
+          <h3 class="pt-4 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.switch.title') }}</h3>
+          <p>{{ t('docsZynthian.install.switch.p1') }}</p>
+          <CodeBlock :lines="switches" />
+          <h3 id="qualification-store" class="pt-4 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.store.title') }}</h3>
+          <p>{{ t('docsZynthian.install.store.p1') }}</p>
+          <CodeBlock :lines="storeFix" />
+          <p>{{ t('docsZynthian.install.store.p2') }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="use" class="border-b border-edge bg-surface/40">
+      <div class="mx-auto max-w-4xl px-6 py-16">
+        <SectionHead eyebrow="05" :title="t('docsZynthian.use.title')" />
+        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
+          <p>{{ t('docsZynthian.use.intro') }}</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s1" />
+            <ZynthianShot id="s2" />
+          </div>
+          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.use.group.title') }}</h3>
+          <p>{{ t('docsZynthian.use.group.p1') }}</p>
+          <ZynthianShot id="s5" />
+          <GroupingFigure name="chain" />
+          <p>{{ t('docsZynthian.use.group.p2') }}</p>
+          <p><NuxtLink :to="sitePath('/projects/plugin-hostd/groupings')" class="text-accent hover:underline">{{ t('docsZynthian.use.group.more') }}</NuxtLink></p>
+          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.use.strip.title') }}</h3>
+          <p>{{ t('docsZynthian.use.strip.p1') }}</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s3" />
+            <ZynthianShot id="s32" />
+          </div>
+          <p>{{ t('docsZynthian.use.strip.p2') }}</p>
+          <h3 id="omx-strip" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.omxStrip.title') }}</h3>
+          <p>{{ t('docsZynthian.omxStrip.intro') }}</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s23" />
+            <ZynthianShot id="s24" />
+            <ZynthianShot id="s25" />
+            <ZynthianShot id="s26" />
+          </div>
+          <OmxStripDetail />
+          <h3 id="panels" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.panels.title') }}</h3>
+          <p>{{ t('docsZynthian.panels.pages') }}</p>
+          <p>{{ t('docsZynthian.panels.encoders') }}</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s13" />
+            <ZynthianShot id="s14" />
+          </div>
+          <p>{{ t('docsZynthian.panels.screen') }}</p>
+          <p>{{ t('docsZynthian.panels.tk') }}</p>
+          <ZynthianShot id="s15" />
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s16" />
+            <ZynthianShot id="s17" />
+          </div>
+          <p>{{ t('docsZynthian.panels.meters') }}</p>
+          <p>{{ t('docsZynthian.panels.touch') }}</p>
+          <p><a href="https://github.com/Open-Mixer/zynthian-ui/blob/openmixer/docs/openmixer-panels-on-zynthian.md" class="text-accent hover:underline">{{ t('docsZynthian.panels.more') }}</a></p>
+          <h3 id="spectrum" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.rta.title') }}</h3>
+          <p>{{ t('docsZynthian.rta.p1') }}</p>
+          <p>{{ t('docsZynthian.rta.modes.intro') }}</p>
+          <ul class="list-disc space-y-2 pl-6">
+            <li v-for="m in RTA_MODES" :key="m">{{ t(`docsZynthian.rta.modes.${m}`) }}</li>
+          </ul>
+          <p>{{ t('docsZynthian.rta.choose') }}</p>
+          <p>{{ t('docsZynthian.rta.needs') }}</p>
+          <p>{{ t('docsZynthian.rta.pictures') }}</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s18" />
+            <ZynthianShot id="s19" />
+          </div>
+          <ZynthianShot id="s20" />
+          <h3 id="v5" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.v5.title') }}</h3>
+          <p>{{ t('docsZynthian.v5.p1') }}</p>
+          <p>{{ t('docsZynthian.v5.p2') }}</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s21" />
+            <ZynthianShot id="s22" />
+          </div>
+          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.use.restore.title') }}</h3>
+          <p>{{ t('docsZynthian.use.restore.p1') }}</p>
+          <ZynthianShot id="s7" />
+          <p><a href="https://github.com/Open-Mixer/zynthian-ui/blob/openmixer/docs/mixer-strip-on-restore.md" class="text-accent hover:underline">{{ t('docsZynthian.use.restore.more') }}</a></p>
+          <h3 id="look" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.look.title') }}</h3>
+          <p>{{ t('docsZynthian.look.p1') }}</p>
+          <p>{{ t('docsZynthian.look.p2') }}</p>
+          <CodeBlock :lines="lookLines" />
+          <p>{{ t('docsZynthian.look.p3') }}</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <ZynthianShot id="s8" />
+            <ZynthianShot id="s9" />
+          </div>
+          <p>{{ t('docsZynthian.look.p4') }}</p>
+          <div class="grid gap-5 sm:grid-cols-3">
+            <ZynthianShot id="s10" />
+            <ZynthianShot id="s11" />
+            <ZynthianShot id="s12" />
+          </div>
+          <p>{{ t('docsZynthian.look.p5') }}</p>
+          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.mixbus.title') }}</h3>
+          <p>{{ t('docsZynthian.mixbus.p1') }}</p>
+          <ol class="list-decimal space-y-2 pl-6">
+            <li>{{ t('docsZynthian.mixbus.step1') }}</li>
+            <li>{{ t('docsZynthian.mixbus.step2') }}</li>
+          </ol>
+          <p>{{ t('docsZynthian.mixbus.p2') }}</p>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.mixbus.cols.slots') }}</th>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.mixbus.cols.runs') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="r in slots" :key="r.slots">
+                  <td class="border border-edge px-3 py-2 font-mono">{{ r.slots }}</td>
+                  <td class="border border-edge px-3 py-2">{{ r.runs }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>{{ t('docsZynthian.mixbus.p3') }}</p>
+          <h3 id="examples" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.examples.title') }}</h3>
+          <p>{{ t('docsZynthian.examples.p1') }}</p>
+          <ul class="list-disc space-y-2 pl-6">
+            <li v-for="e in EXAMPLES" :key="e">{{ t(`docsZynthian.examples.${e}`) }}</li>
+          </ul>
+          <p>{{ t('docsZynthian.examples.needs') }}</p>
+          <h3 id="surfaces" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.surfaces.title') }}</h3>
+          <p>{{ t('docsZynthian.surfaces.p1') }}</p>
+          <p>{{ t('docsZynthian.surfaces.p2') }}</p>
+          <p>{{ t('docsZynthian.surfaces.p3') }}</p>
+        </div>
+        <p class="mt-8 text-base leading-relaxed">
+          <NuxtLink :to="sitePath('/technical-notes/from-a-plugin-file-to-a-page')" class="text-accent hover:underline">{{ t('docsZynthian.use.note') }}</NuxtLink>
+        </p>
+      </div>
+    </section>
+
+    <section class="border-b border-edge">
+      <div class="mx-auto max-w-4xl px-6 py-16">
+        <SectionHead eyebrow="06" :title="t('docsZynthian.voices.title')" />
+        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
+          <h3 class="font-display text-lg font-semibold text-ink">{{ t('docsZynthian.voices.why.title') }}</h3>
+          <p>{{ t('docsZynthian.voices.why.p1') }}</p>
+          <p>{{ t('docsZynthian.voices.why.p2') }}</p>
+          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.voices.how.title') }}</h3>
+          <p>{{ t('docsZynthian.voices.how.p1') }}</p>
+          <p>{{ t('docsZynthian.voices.how.p2') }}</p>
+          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.voices.gate.title') }}</h3>
+          <p>{{ t('docsZynthian.voices.gate.p1') }}</p>
+          <p>{{ t('docsZynthian.voices.gate.p2') }}</p>
+          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.voices.switch.title') }}</h3>
+          <p>{{ t('docsZynthian.voices.switch.p1') }}</p>
+          <CodeBlock :lines="poolOptions" />
+          <ul class="list-disc space-y-2 pl-6">
+            <li>{{ t('docsZynthian.voices.switch.qualified') }}</li>
+            <li>{{ t('docsZynthian.voices.switch.on') }}</li>
+            <li>{{ t('docsZynthian.voices.switch.off') }}</li>
+          </ul>
+          <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.voices.measured.title') }}</h3>
+          <p>{{ t('docsZynthian.voices.measured.p1') }}</p>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.voices.measured.cols.voices') }}</th>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.voices.measured.cols.off') }}</th>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.voices.measured.cols.on') }}</th>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.voices.measured.cols.gain') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="r in poolRows" :key="r.voices">
+                  <td class="border border-edge px-3 py-2 font-mono">{{ r.voices }}</td>
+                  <td class="border border-edge px-3 py-2 font-mono">{{ r.off }}</td>
+                  <td class="border border-edge px-3 py-2 font-mono">{{ r.on }}</td>
+                  <td class="border border-edge px-3 py-2 font-mono">{{ r.gain }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>{{ t('docsZynthian.voices.measured.p2') }}</p>
+          <p>{{ t('docsZynthian.voices.measured.p3') }}</p>
+          <p>
+            <NuxtLink :to="sitePath('/technical-notes/instruments-on-a-pi-5')" class="text-accent hover:underline">{{ t('docsZynthian.voices.measured.more') }}</NuxtLink>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="languages" class="border-b border-edge bg-surface/40">
+      <div class="mx-auto max-w-4xl px-6 py-16">
+        <SectionHead eyebrow="07" :title="t('docsZynthian.languages.title')" />
+        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
+          <p>{{ t('docsZynthian.languages.upstream') }}</p>
+          <p>{{ t('docsZynthian.languages.codes') }}</p>
+          <LanguagesFigure />
+          <ZynthianShot id="s4" />
+          <p>{{ t('docsZynthian.languages.packs') }}</p>
+          <p>{{ t('docsZynthian.languages.review') }}</p>
+          <p>{{ t('docsZynthian.languages.plugins') }}</p>
+          <p>{{ t('docsZynthian.languages.notYet') }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="libraries" class="border-b border-edge">
+      <div class="mx-auto max-w-4xl px-6 py-16">
+        <SectionHead eyebrow="08" :title="t('docsZynthian.libraries.title')" />
+        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
+          <p>{{ t('docsZynthian.libraries.p1') }}</p>
+          <p>
+            <NuxtLink :to="sitePath('/technical-notes/the-libraries-that-read-our-plugins')" class="text-accent hover:underline">{{ t('docsZynthian.libraries.more') }}</NuxtLink>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipewire" class="border-b border-edge bg-surface/40">
+      <div class="mx-auto max-w-4xl px-6 py-16">
+        <SectionHead eyebrow="09" :title="t('docsZynthian.pipewire.title')" />
+        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
+          <p>{{ t('docsZynthian.pipewire.p1') }}</p>
+          <p>{{ t('docsZynthian.pipewire.p2') }}</p>
+          <p>{{ t('docsZynthian.pipewire.p3') }}</p>
+          <p><a href="#jack2-or-pipewire" class="text-accent hover:underline">{{ t('docsZynthian.pipewire.see') }}</a></p>
+          <h3 id="pipewire-switch" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.switch.title') }}</h3>
+          <p>{{ t('docsZynthian.pipewire.switch.enable') }}</p>
+          <CodeBlock :lines="pwEnable" />
+          <p>{{ t('docsZynthian.pipewire.switch.disable') }}</p>
+          <CodeBlock :lines="pwDisable" />
+          <p>{{ t('docsZynthian.pipewire.switch.status') }}</p>
+          <h3 id="pipewire-refuses" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.refuses.title') }}</h3>
+          <ul class="list-disc space-y-2 pl-6">
+            <li v-for="k in PW_REFUSES" :key="k">{{ t(`docsZynthian.pipewire.refuses.${k}`) }}</li>
+          </ul>
+          <h3 id="pipewire-measured" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.measured.title') }}</h3>
+          <p>{{ t('docsZynthian.pipewire.measured.intro') }}</p>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">{{ t('docsZynthian.pipewire.measured.cols.what') }}</th>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">jack2</th>
+                  <th class="border border-edge bg-surface-2 px-3 py-2 text-left text-ink">PipeWire</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="k in PW_ROWS" :key="k">
+                  <td class="border border-edge px-3 py-2">{{ t(`docsZynthian.pipewire.measured.rows.${k}.what`) }}</td>
+                  <td class="border border-edge px-3 py-2">{{ t(`docsZynthian.pipewire.measured.rows.${k}.jack2`) }}</td>
+                  <td class="border border-edge px-3 py-2">{{ t(`docsZynthian.pipewire.measured.rows.${k}.pw`) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>{{ t('docsZynthian.pipewire.measured.zynthian') }}</p>
+          <p>{{ t('docsZynthian.pipewire.measured.gains') }}</p>
+          <h3 id="pipewire-gaps" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.gaps.title') }}</h3>
+          <ul class="list-disc space-y-2 pl-6">
+            <li v-for="k in PW_GAPS" :key="k">{{ t(`docsZynthian.pipewire.gaps.${k}`) }}</li>
+          </ul>
+          <p>{{ t('docsZynthian.pipewire.default') }}</p>
+          <p>
+            <a href="https://github.com/Open-Mixer/zynthian-sys/blob/openmixer/docs/pipewire.md" class="text-accent hover:underline">{{ t('docsZynthian.pipewire.more') }}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="midi" class="border-b border-edge">
+      <div class="mx-auto max-w-4xl px-6 py-16">
+        <SectionHead eyebrow="10" :title="t('docsZynthian.midi.title')" />
+        <div class="space-y-4 text-base leading-relaxed text-ink-dim">
+          <p>{{ t('docsZynthian.midi.intro') }}</p>
+          <h3 id="midi-mpe" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.midi.mpe.title') }}</h3>
+          <p>{{ t('docsZynthian.midi.mpe.p1') }}</p>
+          <p>{{ t('docsZynthian.midi.mpe.p2') }}</p>
+          <p>{{ t('docsZynthian.midi.mpe.p3') }}</p>
+          <h3 id="midi-2" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.midi.midi2.title') }}</h3>
+          <p>{{ t('docsZynthian.midi.midi2.p1') }}</p>
+          <p>{{ t('docsZynthian.midi.midi2.p2') }}</p>
+          <p>{{ t('docsZynthian.midi.midi2.p3') }}</p>
+          <h3 id="midi-instruments" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.midi.instruments.title') }}</h3>
+          <p>{{ t('docsZynthian.midi.instruments.p1') }}</p>
+          <p>{{ t('docsZynthian.midi.instruments.p2') }}</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="border-b border-edge bg-surface/40">
+      <div class="mx-auto max-w-4xl px-6 py-16">
         <SectionHead eyebrow="11" :title="t('docsZynthian.figures.title')" />
         <p class="mb-4 text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.figures.intro') }}</p>
         <ul class="list-disc space-y-3 pl-6 text-base leading-relaxed text-ink-dim">
@@ -620,7 +620,7 @@ useSeoMeta({
       </div>
     </section>
 
-    <section id="status" class="border-b border-edge bg-surface/40">
+    <section id="status" class="border-b border-edge">
       <div class="mx-auto max-w-4xl px-6 py-16">
         <SectionHead eyebrow="12" :title="t('docsZynthian.status.title')" />
         <div class="space-y-6 text-base leading-relaxed text-ink-dim">
@@ -632,7 +632,7 @@ useSeoMeta({
       </div>
     </section>
 
-    <section class="border-b border-edge">
+    <section class="border-b border-edge bg-surface/40">
       <div class="mx-auto max-w-4xl px-6 py-16">
         <SectionHead eyebrow="13" :title="t('docsZynthian.series.title')" />
         <div class="space-y-4 text-base leading-relaxed text-ink-dim">
@@ -660,7 +660,7 @@ useSeoMeta({
       </div>
     </section>
 
-    <section id="in-detail" class="border-b border-edge bg-surface/40">
+    <section id="in-detail" class="border-b border-edge">
       <div class="mx-auto max-w-6xl px-6 py-16">
         <SectionHead eyebrow="14" :title="t('docsZynthian.read.detail')" />
         <p class="mb-8 max-w-3xl text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.read.detailIntro') }}</p>
@@ -668,7 +668,7 @@ useSeoMeta({
       </div>
     </section>
 
-    <section id="read-more" class="border-b border-edge">
+    <section id="read-more" class="border-b border-edge bg-surface/40">
       <div class="mx-auto max-w-6xl px-6 py-16">
         <SectionHead eyebrow="15" :title="t('docsZynthian.read.title')" />
         <p class="mb-8 max-w-3xl text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.read.intro') }}</p>
