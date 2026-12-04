@@ -861,7 +861,8 @@
         "series": "The series, part by part, with each pull request's text",
         "data": "Benchmarks and pictures",
         "coming": "What is coming"
-      }
+      },
+      "pack": "The whole book in one archive, for reading offline or sending on:"
     }
   }
 }

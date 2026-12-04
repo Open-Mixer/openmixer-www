@@ -342,5 +342,9 @@
   }
  },
  "banner": null,
- "pending": 60
+ "pending": 60,
+ "pack": {
+  "tar.zst": "https://github.com/Open-Mixer/openmixer-www/releases/download/zynthian-proposal-t20261204/zynthian-proposal-t20261204.tar.zst",
+  "zip": "https://github.com/Open-Mixer/openmixer-www/releases/download/zynthian-proposal-t20261204/zynthian-proposal-t20261204.zip"
+ }
 }

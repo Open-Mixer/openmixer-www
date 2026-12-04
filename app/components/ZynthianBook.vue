@@ -30,7 +30,12 @@ const href = (slug: string) => `/docs/zynthian/book/${slug}.html`;
           </ul>
         </li>
       </ol>
-      <p class="mt-8 text-sm text-ink-dim">{{ t('docsZynthian.book.english') }}</p>
+      <p class="mt-8 text-sm text-ink-dim">
+        {{ t('docsZynthian.book.pack') }}
+        <a :href="book.pack['tar.zst']" class="underline">tar.zst</a> ·
+        <a :href="book.pack.zip" class="underline">zip</a>
+      </p>
+      <p class="mt-2 text-sm text-ink-dim">{{ t('docsZynthian.book.english') }}</p>
     </div>
   </section>
 </template>
