@@ -856,19 +856,21 @@
     },
     "book": {
       "title": "El llibre: llegiu-lo en ordre.",
-      "intro": "Tot el que proposem a Zynthian, com un sol llibre, amb els instruments primer: tocar Pianoteq, ZynAddSubFX, Sfizz i Surge amb MIDI i MPE a plugin-hostd, després el problema, com provar-ho, els capítols que expliquen cada peça, cada part de la sèrie amb el text de la seva sol·licitud d'incorporació i les proves, les mesures i les imatges i el que ve. Totes les pàgines hi són llistades.",
-      "installHere": "Els passos d'instal·lació són en aquesta pàgina, més avall.",
+      "intro": "Tot el que proposem a Zynthian, com un sol llibre, organitzat pels usos que presenta el mateix Zynthian: un expansor de teclat, instruments de mostres, una unitat d'efectes, la pantalla i els controladors, les instantànies i com adoptar la sèrie. Cada part comença amb el que hi guanya qui toca i el que s'ha mesurat; els capítols estan numerats en ordre de lectura. Totes les pàgines hi són llistades.",
       "english": "Les pàgines del llibre són en anglès.",
       "parts": {
-        "instruments": "Instruments: toqueu-los primer",
-        "what": "Què és i quin problema resol",
-        "try": "Proveu-ho: instal·lar i activar",
-        "chapters": "Els capítols, en ordre de lectura",
-        "series": "La sèrie, part per part, amb el text de cada sol·licitud d'incorporació",
+        "what": "Què és i què hi guanya Zynthian",
+        "keys": "Expansor de teclat",
+        "samples": "Instruments de mostres",
+        "effects": "Unitat d'efectes",
+        "screen": "La pantalla i els controladors",
+        "snapshots": "Instantànies",
+        "adopt": "Adoptar-ho: la sèrie i les seves comprovacions",
         "data": "Mesures i imatges",
         "coming": "El que ve"
       },
-      "pack": "Tot el llibre en un sol arxiu, per llegir-lo sense connexió o enviar-lo:"
+      "pack": "Tot el llibre en un sol arxiu, per llegir-lo sense connexió o enviar-lo:",
+      "part": "Part {n}"
     }
   }
 }

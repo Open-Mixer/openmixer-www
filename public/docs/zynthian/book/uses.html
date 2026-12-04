@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zynthian&#x27;s uses, and what we bring to each · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="zynthians-uses-and-what-we-bring-to-each">Zynthian's uses, and what we bring to each</h1>
+<p>Zynthian says what it is for in its own words: "a keyboard expander, audio effects unit, MIDI processor &amp; router,
+groovebox and micro-DAW" (<a href="https://zynthian.org/">zynthian.org</a>, "Concept"), with the sections and use cases of its
+home page and the feature list of its wiki (<a href="https://wiki.zynthian.org/Zynthian_Features">Zynthian Features</a>). This
+page takes those uses in that order and says, for each, what the series changes for the player and in technical
+quality, with the measurement and its set, and what is still open. Where the series changes nothing, it says so.</p>
+<p>Every measurement below was taken on a Raspberry Pi 5 running Zynthian. "The 4 December smoke" is
+<a href="18-zynthian-engines-in-plugin-hostd.html">chapter 3</a>: Zynthian's own JACK server and
+sound card at 48 kHz and 256 frames, plugin-hostd 0.23.9 and omx-clap-host 0.38.2. "The bench" is
+<a href="00-ph-engine-benchmarks.html">benchmarks</a>: a private JACK server, 48 kHz on the card and 96 and 192 kHz on the dummy
+driver, plugin-hostd 0.23.4.</p>
+<h2 id="part-i-keyboard-expander">Part I. Keyboard expander</h2>
+<p>Where Zynthian presents it: <a href="https://zynthian.org/">zynthian.org, Use Cases</a>, <a href="https://zynthian.org/">zynthian.org, Over 100 virtual instruments</a>, <a href="https://zynthian.org/engines">zynthian.org/engines</a>.
+Chapters: <a href="15-instruments-midi-mpe.html">1. Instruments, MIDI and MPE on a Pi</a>, <a href="17-native-engines-as-plugins.html">2. Zynthian's native engines as LV2 and CLAP plugins</a>, <a href="18-zynthian-engines-in-plugin-hostd.html">3. Every zynthian.org engine and effect, smoke-tested in plugin-hostd</a>.</p>
+<p>A player today runs each synth as a program of its own or one jalv process per LV2 plugin; a synth that crashes takes
+its sound with it mid-song, and a CLAP synth cannot be used at all. With the PH engine every synth behind the 42 engines
+of zynthian.org/engines plays in plugin-hostd, alone or in a chain with its effects, with the same sound as before:
+463 plugins smoke-tested, 448 PASS, no xrun in the run. Open: Surge XT as CLAP
+(<a href="https://github.com/Open-Mixer/plugin-hostd/issues/414">plugin-hostd#414</a>; its LV2 plays), and CC 1 and CC 7 that did
+not change Surge XT's and Helm's sound in the instrument run (findings to chase).</p>
+<table>
+<thead>
+<tr>
+<th>For the player</th>
+<th>In technical quality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLAP synths can be used at all, beside the LV2 ones (Surge XT as CLAP played in the instrument run of chapter 1)</td>
+<td>each LV2 synth peaks within 0.7 dB of the same synth under jalv (Calf Wavetable 2.9 dB, a wavetable whose phase differs per start); the 4 December smoke</td>
+</tr>
+<tr>
+<td>a synth and its effects in one chain, one process</td>
+<td>every synth plays both <code>own</code> and <code>chain</code>; 0 xruns over the whole run; the 4 December smoke</td>
+</tr>
+<tr>
+<td>notes, bend, sustain, all notes off and MPE work through Zynthian's own MIDI router</td>
+<td>MPE per-note bend exact on Surge XT: A4 bent up 12 semitones reads 880.0 Hz while the held note stays at 220.0 Hz, on jack2 and on PipeWire (chapter 1, plugin-hostd 0.23.4)</td>
+</tr>
+<tr>
+<td>the menu shows a synth's standing and cost on this Pi before it is loaded</td>
+<td>16 held notes, 48 kHz on the card: Helm 4.0 % DSP, Surge XT 27.1 %, 0 xruns (chapter 1)</td>
+</tr>
+<tr>
+<td>a crash takes only that synth's worker, respawned with its settings</td>
+<td>the other workers keep playing (chapter 5, failure modes)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-ii-sample-based-instruments">Part II. Sample-based instruments</h2>
+<p>Where Zynthian presents it: <a href="https://zynthian.org/">zynthian.org, Sample-based Instruments</a>.
+Chapters: <a href="16-sfizz.html">4. Sfizz as a plugin in plugin-hostd</a>.</p>
+<p>Zynthian plays SFZ, SF2 and GIG through its native Sfizz, FluidSynth and LinuxSampler engines. The series runs Sfizz
+and the 25 FluidPlug sound sets as plugins in plugin-hostd with the native engine's sound, in a chain with effects, and
+a Zynthian snapshot brings the sample back: after Zynthian saved and restored its state, the same notes gave the same
+levels to the decimal. Open: the image ships no Sfizz LV2 (a recipe is prepared,
+<a href="17-native-engines-as-plugins.html">chapter 2</a>), a sample library moved elsewhere is
+lost as with the native engine, nine LSP samplers are silent in a chain
+(<a href="https://github.com/Open-Mixer/omx-clap-core/issues/310">omx-clap-core#310</a>), and LinuxSampler's LV2 needs a rebuilt
+package (<a href="https://github.com/KXStudio/Repository/issues/331">KXStudio/Repository#331</a>).</p>
+<table>
+<thead>
+<tr>
+<th>For the player</th>
+<th>In technical quality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>choose the SFZ from the PH engine's file controller (<a href="https://github.com/Open-Mixer/zynthian-ui/issues/213">zynthian-ui#213</a>, on the fork) and get it back after a snapshot</td>
+<td>after Zynthian's own save and restore, velocity 20, 64 and 127 gave -47.3, -29.0 and -15.0 dBFS before and after (chapter 4)</td>
+</tr>
+<tr>
+<td>a sampler in one chain with its effects</td>
+<td>Sfizz plays <code>own</code>, <code>pool</code>, <code>auto</code> and, since 4 December, <code>chain</code>; the 25 FluidPlug sets all PASS (the 4 December smoke)</td>
+</tr>
+<tr>
+<td>a sampled piano that leaves room on the Pi</td>
+<td>Sfizz, 16 held piano notes: 5 to 10 % DSP at 48 to 192 kHz with no xrun (chapter 4)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-iii-effects-unit">Part III. Effects unit</h2>
+<p>Where Zynthian presents it: <a href="https://zynthian.org/">zynthian.org, Use Cases</a>, <a href="https://zynthian.org/">zynthian.org, Over 1,000 audio effects &amp; MIDI tools</a>, <a href="https://wiki.zynthian.org/Zynthian_Features">wiki, FX-Chains</a>.
+Chapters: <a href="00-ph-engine-readme.html">5. The PH engine</a>, <a href="19-placement.html">6. Where a plugin runs: every placement plugin-hostd offers</a>, <a href="13-placement-card.html">7. The plugin card's Placement option</a>, <a href="14-thread-pool-and-memory.html">8. The thread pool and smaller instances</a>, <a href="10-sys-plugin-hostd-backend.html">9. plugin-hostd as a mod-host backend, and its start helper</a>.</p>
+<p>A guitarist today runs a chain of LV2 effects as one jalv process each, or a whole pedalboard in one mod-host process
+inside jackd, where one crash takes the pedalboard. The PH engine runs the chain in one worker that is respawned if it
+crashes, chooses where each plugin runs from its measured qualification, and serves MOD-UI as a backend too. Measured on
+the bench, the seven-plugin guitar rack in one worker used a third of jalv's memory with less DSP load at every rate,
+and the 16-plugin strip had no xrun at 192 kHz where jalv had 26. Open: the rows with isolated members are still to be
+measured, and the Placement card's run on the Pi follows the production packages.</p>
+<table>
+<thead>
+<tr>
+<th>For the player</th>
+<th>In technical quality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a guitar chain or a channel strip in one process, with CLAP effects beside LV2</td>
+<td>guitar rack, 48 kHz on the card: 6.6 % DSP and 44 MB in one worker, 7.3 % and 132 MB under jalv, 7.1 % and 54 MB under mod-host, 0 xruns each (the bench)</td>
+</tr>
+<tr>
+<td>a crashed effect does not silence the pedalboard</td>
+<td>the worker is respawned with its plugins' values, preset and state; a plugin that crashed a chain is quarantined and the chain plays on (chapter 6)</td>
+</tr>
+<tr>
+<td>choose where a plugin runs (Auto, Alone, In chain, Shared pool) and see why</td>
+<td>a placement the qualification forbids is refused by name, never silently moved (chapter 7)</td>
+</tr>
+<tr>
+<td>a heavy synth on all four cores while the rack stays one chain</td>
+<td>48 voices, 256 frames on the Pi 5: 2086 µs a block on one core, 537 µs with the thread pool, which a chain's worker gets since plugin-hostd#355 (chapter 8)</td>
+</tr>
+<tr>
+<td>MOD-UI pedalboards in respawned workers</td>
+<td>plugin-hostd as an opt-in mod-host backend (chapter 9)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="midi-processor-and-router">MIDI processor and router</h2>
+<p>Where Zynthian presents it: <a href="https://zynthian.org/">zynthian.org, Concept</a>, <a href="https://wiki.zynthian.org/Zynthian_Features">wiki, MIDI filter/router and MIDI-learning</a>.
+No chapter of its own in this book.</p>
+<p>The series does not change Zynthian's MIDI router, its MIDI learn or its ZS3s: they work with the PH engine as with
+any engine. What it adds is measured in <a href="15-instruments-midi-mpe.html">chapter 1</a>:
+the router's notes, bend, sustain and all notes off reach a hosted plugin and change its sound; MPE is declared by the
+plugin (part 25); MIDI 2.0 (UMP) is an opt-in input on PipeWire. The delay and the memory over UMP were not measured.</p>
+<h2 id="groovebox-and-micro-daw">Groovebox and micro-DAW</h2>
+<p>Where Zynthian presents it: <a href="https://zynthian.org/">zynthian.org, Use Cases and Production Tools</a>, <a href="https://wiki.zynthian.org/Zynthian_Features">wiki, ZynSeq and Audio Recording</a>.
+No chapter of its own in this book.</p>
+<p>No change from our series. ZynSeq, Clippy, the Launcher, Zynmixer, SooperLooper, the audio and MIDI recorders and Pure
+Data run as they do today. SooperLooper stays a native engine: its LV2 port does one loop on control ports and does
+not do what Zynthian's SL engine does (<a href="17-native-engines-as-plugins.html">chapter 2</a>).</p>
+<h2 id="part-iv-the-screen-and-the-controllers">Part IV. The screen and the controllers</h2>
+<p>Where Zynthian presents it: <a href="https://wiki.zynthian.org/Zynthian_Features">wiki, Hardware/Software Controllers</a>, <a href="https://zynthian.org/">zynthian.org, Production Tools: MIDI controllers</a>.
+Chapters: <a href="01-plugin-menus.html">10. Plugin menus</a>, <a href="02-processor-options.html">11. Processor options</a>, <a href="03-controller-pages.html">12. Controller pages</a>, <a href="04-panel-screen.html">13. The panel screen, drawn in Tk, and the vintage look</a>, <a href="08-rta-spectrum.html">14. The measured spectrum under a curve</a>, <a href="12-panel-additions.html">15. The panel additions, feature by feature</a>, <a href="11-sys-ui-looks.html">16. The look files</a>, <a href="09-user-docs.html">17. User documentation</a>.</p>
+<p>On Zynthian's screen a plugin is four knobs per page with a number on each, paged in parameter order, and nothing tells
+the player before loading whether a plugin runs well on this machine. With the PH engine the menus show each plugin's
+standing and latency on this Pi, the pages follow the plugin's own sections (on a Mackie Control too), and a plugin
+with a curve or meters gets a panel drawn by Zynthian in Tk, with the measured spectrum under an EQ curve. Open: every
+touch claim was checked on a virtual multi-touch screen; a real finger is still to do.</p>
+<table>
+<thead>
+<tr>
+<th>For the player</th>
+<th>In technical quality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one row per plugin, tagged qualified, runs alone or refused, sortable by latency</td>
+<td>read from the qualification store, measured on this device at this rate and block size (chapter 10)</td>
+</tr>
+<tr>
+<td>an EQ band's frequency, gain and Q on one page, the same on Mackie Control</td>
+<td>pages from the plugin's own sections (chapter 12)</td>
+</tr>
+<tr>
+<td>the curve, the gain reduction and a band moved with a finger</td>
+<td>drawn by Zynthian in Tk from the panel's description; a value moves canvas items, no image is made per value (chapter 13)</td>
+</tr>
+<tr>
+<td>the measured spectrum under the EQ curve, no external analyser</td>
+<td>read from the processor's JACK ports ten times a second, never fed into the mix (chapter 14)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-v-snapshots">Part V. Snapshots</h2>
+<p>Where Zynthian presents it: <a href="https://wiki.zynthian.org/Zynthian_Features">wiki, SnapShots</a>.
+Chapters: <a href="05-snapshot-converter.html">18. Snapshot converter</a>, <a href="06-chain-survives-restart.html">19. A chain survives a restart</a>.</p>
+<p>Zynthian saves and restores its whole state as snapshots. The series keeps every snapshot as it is: a tool run once by
+hand writes a PH copy beside each one and never overwrites; a chain restored without its mixer strip, which loaded
+silent for any engine, gets its strip back with a warning; and a PH processor the daemon could not build at restore
+stays in the snapshot instead of being dropped from it.</p>
+<table>
+<thead>
+<tr>
+<th>For the player</th>
+<th>In technical quality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>move to PH without rebuilding a chain, and compare both</td>
+<td><code>foo.ph.zss</code> beside <code>foo.zss</code>; a plugin the store reports refused or absent is listed with its reason (chapter 18)</td>
+</tr>
+<tr>
+<td>a restored chain is never silent for want of its strip</td>
+<td>for any engine, not only PH (chapter 19)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-vi-adopting-it-the-series-and-its-checks">Part VI. Adopting it: the series and its checks</h2>
+<p>Not a use of its own: how this work reaches Zynthian.
+Chapters: <a href="07-restated-declarations.html">20. Restated declarations (optional)</a>.</p>
+<p>Everything is opt-in. With <code>ZYNTHIAN_PLUGIN_ENGINE</code> unset nothing new is imported, no daemon starts and every menu is
+tomita's; jalv and jack2 stay the defaults. The series is a set of small parts on the Open-Mixer forks, each one branch, its
+own commits and its pull request text, cut on today's tomita; the host, its workers and the qualification are Debian
+packages maintained outside zynthian-ui. <a href="series-readme.html">The series index</a> gives the order, and
+<a href="00-ph-engine-install.html">install</a> how to turn it on and off.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

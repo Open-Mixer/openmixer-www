@@ -25,6 +25,21 @@ progress. Every part, with its branch, its own commits, its tests and its pull r
 <a href="series-readme.html">proposals/series/</a>; the thematic chapters that explain the larger pieces are in
 [proposals/] (index below). The upstream map with every link is <a href="research.html">research.md</a>. Data,
 pictures and logs are under [evidence/].</p>
+<h2 id="what-zynthian-gains">What Zynthian gains</h2>
+<p><strong>For a Zynthian user</strong>, the PH engine runs every plugin in plugin-hostd: CLAP synths and effects beside the LV2 ones,
+a synth and its effects in one chain in one process, a plugin's standing and cost on this Pi shown before it is loaded,
+its own panel with curves, meters and the measured spectrum, and a crash that takes only its worker, which is respawned
+with its settings while everything else plays on.</p>
+<p><strong>For the maintainers</strong>, it is opt-in and stock stays the default: with the setting unset nothing new is imported, no
+daemon starts and every menu is tomita's; jalv and jack2 stay the defaults. The host, its workers and the measurement
+of every plugin are Debian packages maintained outside zynthian-ui, and every claim comes with its run.</p>
+<p><strong>The proof</strong>, on a Zynthian Pi 5 on 4 December 2026, on Zynthian's own JACK server and card at 48 kHz and 256 frames
+(<a href="18-zynthian-engines-in-plugin-hostd.html">chapter 3</a>): every synth behind the 42 engines of
+zynthian.org/engines plays alone and in a chain, 448 of 463 plugins pass with no xrun, and each LV2 synth peaks within
+0.7 dB of the same synth under jalv. A seven-plugin guitar rack in one worker takes 44 MB where jalv takes 132 MB, with
+less DSP load (<a href="00-ph-engine-benchmarks.html">benchmarks</a>).</p>
+<p>The book follows Zynthian's own uses, keyboard expander, sample-based instruments, effects unit and the rest, and says
+for each what changes and what is still open: <a href="uses.html">proposals/uses.md</a>.</p>
 <h2 id="the-problem-from-the-users-side">The problem, from the user's side</h2>
 <p><strong>A Zynthian user plays an instrument.</strong> A keyboard or an MPE controller goes into a Raspberry Pi: Pianoteq for the
 piano, ZynAddSubFX or Surge for a pad, Sfizz for a sampled instrument, a reverb after it. Today each of those synths is
@@ -33,7 +48,7 @@ plugin, each with its own JACK client. A synth that crashes takes its chain's so
 CLAP synth cannot be used at all. The user cannot tell, before loading a synth, whether it is safe to run in real time
 on this Pi or what it will cost, and cannot put a synth and its effects in one process.</p>
 <p><strong>What plugin-hostd gives that player</strong>, measured on a Zynthian Pi 5 on 4 December 2026, on Zynthian's own JACK server
-and sound card at 48 kHz and 256 frames (<a href="18-zynthian-engines-in-plugin-hostd.html">chapter 18</a>):</p>
+and sound card at 48 kHz and 256 frames (<a href="18-zynthian-engines-in-plugin-hostd.html">chapter 3</a>):</p>
 <ul>
 <li><strong>Every synth behind the 42 engines of zynthian.org/engines plays in plugin-hostd, both in a worker of its own and in
   a chain</strong> (<code>place=own</code> and <code>place=chain</code>): Pianoteq, ZynAddSubFX, Dexed, setBfree, Sfizz and the 25 FluidSynth sound
@@ -43,13 +58,13 @@ and sound card at 48 kHz and 256 frames (<a href="18-zynthian-engines-in-plugin-
   within 0.7 dB; the one exception is Calf Wavetable at 2.9 dB, a wavetable whose phase differs from one start to the
   next. Five of Zynthian's native engines (ZynAddSubFX, FluidSynth, Sfizz, setBfree, Pianoteq) play through
   plugin-hostd as LV2 with the native engine's sound, and stay beside it
-  (<a href="17-native-engines-as-plugins.html">chapter 17</a>, <a href="16-sfizz.html">chapter 16</a>).</li>
+  (<a href="17-native-engines-as-plugins.html">chapter 2</a>, <a href="16-sfizz.html">chapter 4</a>).</li>
 <li><strong>The whole set behind those 42 engines</strong>, synths, effects and MIDI tools: 463 plugins, 448 PASS, 13 FAIL and
   2 NO-BUILD, with no xrun in the run. Each failure has its issue.</li>
 <li><strong>Playing it</strong>: notes, bend, sustain and MPE reach a hosted synth through Zynthian's own MIDI router and chain. MPE
   per-note bend is exact on Surge XT (A4 bent up 12 semitones reads 880.0 Hz while the other note holds 220.0 Hz), on
   stock jack2 and on PipeWire; MIDI 2.0 (UMP) is an opt-in input on PipeWire
-  (<a href="15-instruments-midi-mpe.html">chapter 15</a>; that run used plugin-hostd 0.23.4).</li>
+  (<a href="15-instruments-midi-mpe.html">chapter 1</a>; that run used plugin-hostd 0.23.4).</li>
 <li><strong>A crash takes only its worker</strong>, which is respawned with its settings; the other workers keep running.</li>
 <li><strong>The plugins this Pi has a qualification record for</strong>, with the production packages installed (the menus are
   built from these records): pending capture.</li>
@@ -67,20 +82,27 @@ behaviour, and a Zynthian that can sit next to the console as a pedal or a synth
 <p>A working host and plugin stack, GPL-3.0-or-later (the Zynthian files we touch stay under their own GPL), in the
 <a href="https://github.com/Open-Mixer">Open-Mixer</a> organisation, offered to Zynthian as an <strong>opt-in</strong> engine and screens that
 change nothing for a user who does not choose them:</p>
+<p>Use by use, in the order Zynthian presents them (<a href="uses.html">proposals/uses.md</a>):</p>
 <ol>
-<li><strong>Instruments first</strong>: Zynthian's synths and its native engines as LV2 and CLAP plugins in plugin-hostd, in a
+<li><strong>Keyboard expander</strong>: Zynthian's synths and its native engines as LV2 and CLAP plugins in plugin-hostd, in a
    worker of their own or in a chain with their effects, with the native engine's sound; notes, bend, sustain, MPE
-   (declared by the plugin, part 25) and MIDI 2.0 on PipeWire. Chapters <a href="15-instruments-midi-mpe.html">15</a>,
-   <a href="16-sfizz.html">16</a>, <a href="17-native-engines-as-plugins.html">17</a> and
-   <a href="18-zynthian-engines-in-plugin-hostd.html">18</a>.</li>
-<li><strong>Effects and the guitar chain</strong>: a chain in one worker instead of one process per plugin, plugin-hostd as a
-   switchable backend for MOD-UI, and menus ordered and tagged from each plugin's measured qualification on the device
-   (chapters <a href="00-ph-engine-readme.html">00</a>, <a href="01-plugin-menus.html">01</a>,
-   <a href="10-sys-plugin-hostd-backend.html">10</a>, <a href="13-placement-card.html">13</a>).</li>
-<li><strong>Panels</strong>: a plugin's controls drawn as a panel in Tk, with curves, meters and the measured spectrum under an EQ
-   curve, and a vintage look (chapters <a href="04-panel-screen.html">04</a>, <a href="08-rta-spectrum.html">08</a>,
-   <a href="12-panel-additions.html">12</a>).</li>
+   (declared by the plugin, part 25) and MIDI 2.0 on PipeWire. Chapters <a href="15-instruments-midi-mpe.html">1</a>,
+   <a href="17-native-engines-as-plugins.html">2</a> and <a href="18-zynthian-engines-in-plugin-hostd.html">3</a>.</li>
+<li><strong>Sample-based instruments</strong>: Sfizz and the FluidPlug sets as plugins, their samples back after a snapshot.
+   Chapter <a href="16-sfizz.html">4</a>.</li>
+<li><strong>Effects unit</strong>: a chain in one worker instead of one process per plugin, every placement plugin-hostd offers,
+   the thread pool, and plugin-hostd as a switchable backend for MOD-UI (chapters
+   <a href="00-ph-engine-readme.html">5</a>, <a href="19-placement.html">6</a>,
+   <a href="13-placement-card.html">7</a>, <a href="14-thread-pool-and-memory.html">8</a>,
+   <a href="10-sys-plugin-hostd-backend.html">9</a>).</li>
+<li><strong>The screen and the controllers</strong>: menus tagged from each plugin's measured qualification, pages that follow the
+   plugin's sections, and a plugin's controls drawn as a panel in Tk with curves, meters and the measured spectrum
+   under an EQ curve (chapters <a href="01-plugin-menus.html">10</a>, <a href="04-panel-screen.html">13</a>,
+   <a href="08-rta-spectrum.html">14</a>).</li>
+<li><strong>Snapshots</strong>: a converter that never overwrites, and a chain that survives a restart (chapters
+   <a href="05-snapshot-converter.html">18</a>, <a href="06-chain-survives-restart.html">19</a>).</li>
 </ol>
+<p>The MIDI router, ZynSeq, the mixer, the looper and the recorders are not changed by the series.</p>
 <table>
 <thead>
 <tr>
@@ -261,17 +283,17 @@ way round.</p>
 <ul>
 <li><strong>plugin-hostd#377</strong>: the memory and CPU pass, profiling first
   (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/377">plugin-hostd#377</a>).</li>
-<li><strong>Zynthian's native engines as plugins</strong> (chapters 16 and 17): two packaging parts are prepared on the fork (Sfizz's
+<li><strong>Zynthian's native engines as plugins</strong> (chapters 4 and 2): two packaging parts are prepared on the fork (Sfizz's
   LV2 recipe, Pianoteq's LV2 for the PH daemon). An instrument heads a chain since omx-clap-host 0.38.2; a longer
   wait for a slow add ships after plugin-hostd 0.23.9.</li>
-<li><strong>The engines smoke, once its three fixes ship</strong> (chapter 18): the LSP samplers in a chain
+<li><strong>The engines smoke, once its three fixes ship</strong> (chapter 3): the LSP samplers in a chain
   (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/310">omx-clap-core#310</a>), Surge XT as CLAP
   (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/414">plugin-hostd#414</a>) and a slow add
   (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a>). Today 448 of the 463 plugins pass.</li>
 <li><strong>The benchmarks, redone</strong> on our latest versions, with our pools and workers measured (the published ones miss
   them, our best cases).</li>
-<li><strong>The Placement card on the Pi</strong> (<a href="13-placement-card.html">13</a>, part 29) <strong>and the thread pool</strong>
-  (<a href="14-thread-pool-and-memory.html">14</a>): built; the run on the Pi and its V4 and V5 pictures follow the
+<li><strong>The Placement card on the Pi</strong> (<a href="13-placement-card.html">chapter 7</a>, part 29) <strong>and the thread pool</strong>
+  (<a href="14-thread-pool-and-memory.html">chapter 8</a>): built; the run on the Pi and its V4 and V5 pictures follow the
   production packages.</li>
 <li><strong>Real-finger touch</strong>: every touch claim was checked on a virtual multi-touch screen; a real finger is still to do.</li>
 </ul>
@@ -281,8 +303,9 @@ way round.</p>
 <li><strong>CLAP</strong>: our proposal is <a href="https://github.com/free-audio/clap/pull/525">free-audio/clap#525</a>, a draft file-paths
   extension.</li>
 </ul>
-<h2 id="the-chapters">The chapters</h2>
-<p>The instrument chapters (15 to 18) are read first; the others follow in their number order.</p>
+<h2 id="the-book-by-zynthians-uses">The book, by Zynthian's uses</h2>
+<p>The parts follow the uses Zynthian presents (<a href="uses.html">proposals/uses.md</a>); the chapters are numbered in
+reading order.</p>
 <table>
 <thead>
 <tr>
@@ -293,99 +316,134 @@ way round.</p>
 </thead>
 <tbody>
 <tr>
-<td>15</td>
+<td><strong>Part I. Keyboard expander</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
 <td><a href="15-instruments-midi-mpe.html">Instruments, MIDI and MPE on a Pi</a></td>
 <td>none (a proof run); ui-17 (part 25) for MPE</td>
 </tr>
 <tr>
-<td>16</td>
-<td><a href="16-sfizz.html">Sfizz as a plugin in plugin-hostd</a></td>
-<td>none</td>
-</tr>
-<tr>
-<td>17</td>
+<td>2</td>
 <td><a href="17-native-engines-as-plugins.html">Zynthian's native engines as LV2 and CLAP plugins</a></td>
 <td>zynthian-sys#230 (open); two prepared branches, not in the cut</td>
 </tr>
 <tr>
-<td>18</td>
+<td>3</td>
 <td><a href="18-zynthian-engines-in-plugin-hostd.html">Every zynthian.org engine and effect, smoke-tested in plugin-hostd</a></td>
 <td>none</td>
 </tr>
 <tr>
-<td>00</td>
+<td><strong>Part II. Sample-based instruments</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="16-sfizz.html">Sfizz as a plugin in plugin-hostd</a></td>
+<td>none</td>
+</tr>
+<tr>
+<td><strong>Part III. Effects unit</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
 <td><a href="00-ph-engine-readme.html">The PH engine</a></td>
 <td>ui-1p, ui-1a to ui-1e</td>
 </tr>
 <tr>
-<td>01</td>
-<td><a href="01-plugin-menus.html">Plugin menus</a></td>
-<td>ui-2</td>
+<td>6</td>
+<td><a href="19-placement.html">Where a plugin runs: every placement plugin-hostd offers</a></td>
+<td>none (plugin-hostd)</td>
 </tr>
 <tr>
-<td>02</td>
-<td><a href="02-processor-options.html">Processor options</a></td>
-<td>ui-3</td>
-</tr>
-<tr>
-<td>03</td>
-<td><a href="03-controller-pages.html">Controller pages</a></td>
-<td>ui-4</td>
-</tr>
-<tr>
-<td>04</td>
-<td><a href="04-panel-screen.html">The panel screen, drawn in Tk, and the vintage look</a></td>
-<td>ui-5a to ui-5d</td>
-</tr>
-<tr>
-<td>05</td>
-<td><a href="05-snapshot-converter.html">Snapshot converter</a></td>
-<td>ui-6</td>
-</tr>
-<tr>
-<td>06</td>
-<td><a href="06-chain-survives-restart.html">A chain survives a restart</a></td>
-<td>ui-7</td>
-</tr>
-<tr>
-<td>07</td>
-<td><a href="07-restated-declarations.html">Restated declarations (optional)</a></td>
-<td>ui-8, not offered: it stays in the fork's CI</td>
-</tr>
-<tr>
-<td>08</td>
-<td><a href="08-rta-spectrum.html">The measured spectrum under a curve</a></td>
-<td>ui-10</td>
-</tr>
-<tr>
-<td>09</td>
-<td><a href="09-user-docs.html">User documentation</a></td>
-<td>ui-12</td>
-</tr>
-<tr>
-<td>10</td>
-<td><a href="10-sys-plugin-hostd-backend.html">plugin-hostd as a mod-host backend, and its start helper</a></td>
-<td>sys-2</td>
-</tr>
-<tr>
-<td>11</td>
-<td><a href="11-sys-ui-looks.html">The look files</a></td>
-<td>sys-3</td>
-</tr>
-<tr>
-<td>12</td>
-<td><a href="12-panel-additions.html">The panel additions, feature by feature</a></td>
-<td>several</td>
-</tr>
-<tr>
-<td>13</td>
+<td>7</td>
 <td><a href="13-placement-card.html">The plugin card's Placement option</a></td>
 <td>ui-18 (part 29)</td>
 </tr>
 <tr>
-<td>14</td>
+<td>8</td>
 <td><a href="14-thread-pool-and-memory.html">The thread pool and smaller instances</a></td>
 <td>none (below Zynthian)</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="10-sys-plugin-hostd-backend.html">plugin-hostd as a mod-host backend, and its start helper</a></td>
+<td>sys-2</td>
+</tr>
+<tr>
+<td><strong>Part IV. The screen and the controllers</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="01-plugin-menus.html">Plugin menus</a></td>
+<td>ui-2</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="02-processor-options.html">Processor options</a></td>
+<td>ui-3</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="03-controller-pages.html">Controller pages</a></td>
+<td>ui-4</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="04-panel-screen.html">The panel screen, drawn in Tk, and the vintage look</a></td>
+<td>ui-5a to ui-5d</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="08-rta-spectrum.html">The measured spectrum under a curve</a></td>
+<td>ui-10</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="12-panel-additions.html">The panel additions, feature by feature</a></td>
+<td>several</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="11-sys-ui-looks.html">The look files</a></td>
+<td>sys-3</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="09-user-docs.html">User documentation</a></td>
+<td>ui-12</td>
+</tr>
+<tr>
+<td><strong>Part V. Snapshots</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="05-snapshot-converter.html">Snapshot converter</a></td>
+<td>ui-6</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="06-chain-survives-restart.html">A chain survives a restart</a></td>
+<td>ui-7</td>
+</tr>
+<tr>
+<td><strong>Part VI. Adopting it: the series and its checks</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="07-restated-declarations.html">Restated declarations (optional)</a></td>
+<td>ui-8, not offered: it stays in the fork's CI</td>
 </tr>
 </tbody>
 </table>

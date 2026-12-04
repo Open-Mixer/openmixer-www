@@ -856,19 +856,21 @@
     },
     "book": {
       "title": "The book: read it in order.",
-      "intro": "Everything we propose to Zynthian, as one book, the instruments first: playing Pianoteq, ZynAddSubFX, Sfizz and Surge with MIDI and MPE in plugin-hostd, then the problem, how to try it, the chapters that explain each piece, every part of the series with its pull request text and evidence, the benchmarks and pictures, and what is coming. Every page of it is listed here.",
-      "installHere": "The install steps are on this page, below.",
+      "intro": "Everything we propose to Zynthian, as one book, organised by the uses Zynthian itself presents: a keyboard expander, sample-based instruments, an effects unit, the screen and its controllers, snapshots, and how to adopt the series. Each part opens with what the player gains and what was measured, and its chapters are numbered in reading order. Every page of it is listed here.",
       "english": "The book's pages are in English.",
       "parts": {
-        "instruments": "Instruments: play them first",
-        "what": "What it is, and the problem it solves",
-        "try": "Try it: install and enable",
-        "chapters": "The chapters, in reading order",
-        "series": "The series, part by part, with each pull request's text",
+        "what": "What it is, and what Zynthian gains",
+        "keys": "Keyboard expander",
+        "samples": "Sample-based instruments",
+        "effects": "Effects unit",
+        "screen": "The screen and the controllers",
+        "snapshots": "Snapshots",
+        "adopt": "Adopting it: the series and its checks",
         "data": "Benchmarks and pictures",
         "coming": "What is coming"
       },
-      "pack": "The whole book in one archive, for reading offline or sending on:"
+      "pack": "The whole book in one archive, for reading offline or sending on:",
+      "part": "Part {n}"
     }
   }
 }

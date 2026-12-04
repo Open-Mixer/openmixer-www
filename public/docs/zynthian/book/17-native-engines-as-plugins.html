@@ -22,7 +22,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 rest of this chapter is a survey and a plan; it changes nothing in zynthian-ui.
 <strong>State:</strong> surveyed on 4 December 2026 against zynthian-ui <code>tomita</code> a8643374 and zynthian-sys <code>tomita</code> 7ae846bc, and
 on the Zynthian Pi 5 (Debian trixie, arm64) with plugin-hostd 0.23.9 and omx-clap-host 0.38.1. The sound and cost
-figures are those of chapter 16, measured on the same Pi on 3 December. Evidence in <code>evidence/native-engines/</code> and
+figures are those of chapter 4, measured on the same Pi on 3 December. Evidence in <code>evidence/native-engines/</code> and
 <code>evidence/sfizz/</code>.</p>
 <h2 id="the-answer-in-short">The answer, in short</h2>
 <p>Zynthian runs seven sound engines of its own beside its LV2 plugins: ZynAddSubFX, FluidSynth, Sfizz, LinuxSampler,
@@ -136,7 +136,7 @@ script of <code>tomita</code> installs. Sources: <code>evidence/native-engines/p
 <td>LV2 from <code>sfztools/sfizz-ui</code> (the library's repository has no plugins since 1.2). No CLAP exists</td>
 <td>no: Debian has no sfizz, and the OBS repository serves no Debian any more</td>
 <td>no: <code>install_sfizz.sh</code> builds <code>sfizz_jack</code> only</td>
-<td>plays (chapter 16)</td>
+<td>plays (chapter 4)</td>
 </tr>
 <tr>
 <td>LinuxSampler</td>
@@ -164,12 +164,12 @@ script of <code>tomita</code> installs. Sources: <code>evidence/native-engines/p
 <td>LV2 and VST3 in Modartt's own archive (<code>arm-64bit/Pianoteq 9.lv2</code>); the arm64 directory holds no CLAP</td>
 <td>Modartt's archive, not a package</td>
 <td>the archive is unpacked, but <code>install_pianoteq_binary.sh</code> stops before linking the LV2 ("to avoid confusion")</td>
-<td>plays (chapters 15 and 16); not offered by the PH menu until its directory reaches the daemon (prepared, below)</td>
+<td>plays (chapters 1 and 4); not offered by the PH menu until its directory reaches the daemon (prepared, below)</td>
 </tr>
 </tbody>
 </table>
 <h3 id="what-each-plays-like-against-its-native-engine">What each plays like, against its native engine</h3>
-<p>Chapter 16 played the same notes through each plugin form in a worker of its own (<code>place=own</code>) and through Zynthian's
+<p>Chapter 4 played the same notes through each plugin form in a worker of its own (<code>place=own</code>) and through Zynthian's
 native engine, started with Zynthian's own command line. 48 kHz / 256 on the card, 8 notes held 10 s for the load.
 Sources: <code>evidence/sfizz/native/&lt;tag&gt;/rows.tsv</code>.</p>
 <table>
@@ -207,7 +207,7 @@ Sources: <code>evidence/sfizz/native/&lt;tag&gt;/rows.tsv</code>.</p>
 <td>160 MB, 237 MB</td>
 </tr>
 <tr>
-<td>Pianoteq 9 (LV2, Trial), the benchmark harness's scenario (chapter 15)</td>
+<td>Pianoteq 9 (LV2, Trial), the benchmark harness's scenario (chapter 1)</td>
 <td>-</td>
 <td>14.0 % under plugin-hostd, 13.7 under mod-host, 13.2 under jalv (averages)</td>
 <td>252 MB (whole process set)</td>
@@ -221,7 +221,7 @@ the lighter.</p>
 <p>plugin-hostd runs an LV2 through omx-clap-core's LV2 adapter. What the adapter gives a plugin, today: the worker
 extension, LV2 state with <code>mapPath</code> and <code>makePath</code>, <code>patch:Path</code> properties (a file chosen by the host), the bundle's
 LV2 presets (<code>pset:Preset</code>, listed and loaded), MIDI in and out, and MPE for a plugin whose note input declares it
-(chapter 15, part 25). It does not read KXStudio's programs extension or an LV2 plugin's MIDNAM.</p>
+(chapter 1, part 25). It does not read KXStudio's programs extension or an LV2 plugin's MIDNAM.</p>
 <p>On the Zynthian side, the PH engine shows a plugin's control ports as controllers, a <code>patch:Path</code> property as a file
 controller (<a href="https://github.com/Open-Mixer/zynthian-ui/issues/213">zynthian-ui#213</a>, fixed on the fork), and two
 preset banks, Factory (the plugin's LV2 presets) and User. A snapshot keeps the controllers, the file and the plugin's
@@ -276,7 +276,7 @@ state blob.</p>
 <td>with <code>mapPath</code>, the <code>.sfz</code> named absolutely</td>
 <td>MIDI 1.0</td>
 <td>none</td>
-<td><code>sfizz:sfzfile</code> and its tuning file: proven, through a snapshot (chapter 16)</td>
+<td><code>sfizz:sfzfile</code> and its tuning file: proven, through a snapshot (chapter 4)</td>
 <td><a href="https://github.com/Open-Mixer/plugin-hostd/issues/396">plugin-hostd#396</a> (<code>patch_get</code> answers before the plugin loaded); <a href="https://github.com/Open-Mixer/plugin-qualify/issues/253">plugin-qualify#253</a> (qualified with no file, 9.5 MB against 175 to 212 MB with a piano)</td>
 </tr>
 <tr>
@@ -317,7 +317,7 @@ state blob.</p>
 <ul>
 <li><strong>An instrument heads a shared chain</strong> (closed 4 December 2026). <code>place=chain</code> used to answer -501 for a plugin with
   no audio input; the walk from an instrument's output (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/300">omx-clap-core#300</a>)
-  fixed it, and the chapter 18 rerun plays every synth both in a worker of its own and in a chain
+  fixed it, and the chapter 3 rerun plays every synth both in a worker of its own and in a chain
   (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/299">omx-clap-core#299</a>, closed).</li>
 <li><strong>A slow instrument is killed while it loads.</strong> An add that takes longer than <code>rpc_timeout_ms</code> (5 s by default) kills
   the worker: Pianoteq cold, and the large LSP samplers
@@ -338,7 +338,7 @@ with effects, in a worker that is respawned if it crashes, with a qualification 
    write it where <code>b_synth</code> reads it, in the worker's configuration directory, before the add. To be designed with the
    maintainers: it is the one engine whose configuration Zynthian writes itself.</li>
 <li><strong>Sfizz</strong>: the LV2 built from sfizz-ui by a new recipe (prepared, below). The file controller is
-   <a href="https://github.com/Open-Mixer/zynthian-ui/issues/213">zynthian-ui#213</a>, proven in a snapshot in chapter 16.</li>
+   <a href="https://github.com/Open-Mixer/zynthian-ui/issues/213">zynthian-ui#213</a>, proven in a snapshot in chapter 4.</li>
 <li><strong>Pianoteq</strong>: its LV2 offered to the PH engine only (prepared, below), with jalv's menus unchanged, so upstream's
    choice not to list a second Pianoteq in jalv stays. What Pianoteq's LV2 lacks (controls, presets, MPE) means the
    native PT engine stays the one to play it with; the LV2 serves a chain that wants Pianoteq beside other plugins in
@@ -365,7 +365,7 @@ without the LV2 adapter, and its MPE comes through CLAP's note dialects.</p>
    (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/396">plugin-hostd#396</a>), a sampler qualified with a file
    (<a href="https://github.com/Open-Mixer/plugin-qualify/issues/253">plugin-qualify#253</a>).</li>
 <li><strong>Ours, in the PH engine</strong>: presets grouped by bank (ZynAddSubFX), setBfree's configuration, a restated MPE
-   declaration for Pianoteq's LV2 (chapter 07's mechanism) if the maintainers want MPE on it.</li>
+   declaration for Pianoteq's LV2 (chapter 20's mechanism) if the maintainers want MPE on it.</li>
 <li><strong>Others' releases</strong>: LinuxSampler with r3593; then a Fluida recipe and its proof run.</li>
 </ol>
 <h2 id="prepared-on-the-fork-not-opened-upstream">Prepared on the fork, not opened upstream</h2>
@@ -384,7 +384,7 @@ the series' parts; neither is opened upstream.</p>
 <tr>
 <td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/sfizz-lv2"><code>upstream-series-t20261204/sfizz-lv2</code></a></td>
 <td><code>tomita</code> 7ae846bc</td>
-<td><code>install_sfizz_lv2.sh</code>: sfizz-ui 1.2.3's release tarball, its sha256 checked, built LV2 only, without its UI and with libsfizz linked in (the flags chapter 16 proved), installed as <code>$ZYNTHIAN_PLUGINS_DIR/lv2/sfizz.lv2</code>; it stops, installing nothing, when the download, the unpacking or the build fails. <code>install_sfizz.sh</code> calls it; patch 20261204.1 of <code>update_zynthian_recipes.sh</code> installs it on an updated device</td>
+<td><code>install_sfizz_lv2.sh</code>: sfizz-ui 1.2.3's release tarball, its sha256 checked, built LV2 only, without its UI and with libsfizz linked in (the flags chapter 4 proved), installed as <code>$ZYNTHIAN_PLUGINS_DIR/lv2/sfizz.lv2</code>; it stops, installing nothing, when the download, the unpacking or the build fails. <code>install_sfizz.sh</code> calls it; patch 20261204.1 of <code>update_zynthian_recipes.sh</code> installs it on an updated device</td>
 <td><code>bash -n</code> clean; the recipe on the Pi, below</td>
 </tr>
 <tr>
@@ -403,9 +403,9 @@ this branch's helper, the same add answers <code>resp 7 own</code> in 1.4 s.</p>
 directories on the SD card, builds in 405 s and installs <code>sfizz.lv2</code>, whose <code>sfizz.so</code> needs only libc, libm and
 libstdc++; lilv lists <code>sfizz</code> and <code>sfizz-multi</code>, and a private plugin-hostd that sees only that bundle answers
 <code>add http://sfztools.github.io/sfizz 8 place=own</code> with <code>resp 8 own</code>. On a 100 MB tmpfs the tarball cannot be
-unpacked: the recipe stops with exit 1 and installs nothing. The sound of these build flags is chapter 16's.</p>
+unpacked: the recipe stops with exit 1 and installs nothing. The sound of these build flags is chapter 4's.</p>
 <h2 id="try-it-on-a-zynthian">Try it on a Zynthian</h2>
-<p>With the PH engine installed (chapter 00, "Install"), on a Pi 5:</p>
+<p>With the PH engine installed (chapter 5, "Install"), on a Pi 5:</p>
 <pre><code class="language-sh"># ZynAddSubFX's LV2 from Debian, held (what #230 does)
 apt-get -y install zynaddsubfx-lv2/trixie &amp;&amp; apt-mark hold zynaddsubfx-lv2
 # setBfree's b_synth, from its build tree
@@ -425,7 +425,7 @@ controller, and save a snapshot: the next load plays the same instrument.</p>
   read with lilv on the Pi (<code>tool/lv2info.sh</code>, <code>tool/counts.sh</code>).</li>
 <li><code>evidence/native-engines/pianoteq-ph.txt</code>: the Pianoteq add, before and after (<code>tool/pianoteq-ph-run.sh</code>).</li>
 <li><code>evidence/native-engines/sfizz-recipe.txt</code>: the Sfizz recipe on the Pi (<code>tool/sfizz-recipe-check.sh</code>).</li>
-<li><code>evidence/sfizz/</code>: chapter 16's runs, the sound and cost of each plugin form against its native engine (<code>native/</code>).</li>
+<li><code>evidence/sfizz/</code>: chapter 4's runs, the sound and cost of each plugin form against its native engine (<code>native/</code>).</li>
 <li>Upstream sources read: zynthian-ui <code>zyngine/</code> and <code>zynconf/zynthian_config.py</code> (ports), zynthian-sys
   <code>scripts/recipes/</code> and <code>setup_system_raspioslite_64bit_trixie.sh</code>, setBfree <code>b_synth/lv2.c</code>, Fluida.lv2
   <code>Fluida/Fluida.ttl</code>, <code>Archie3d/aeolus_plugin</code> (README, CMakeLists.txt), sfizz-ui's 1.2.3 release.</li>

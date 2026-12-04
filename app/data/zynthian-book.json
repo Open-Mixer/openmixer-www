@@ -1,34 +1,16 @@
 {
  "parts": [
   {
-   "id": "instruments",
-   "title": "Instruments: play them first",
-   "pages": [
-    {
-     "slug": "15-instruments-midi-mpe",
-     "title": "Zynthian plays as an instrument on a Pi: notes, bend, sustain, MPE and MIDI out, and what it costs under load"
-    },
-    {
-     "slug": "16-sfizz",
-     "title": "Sfizz on the Pi through plugin-hostd, and Zynthian's other native engines as plugins"
-    },
-    {
-     "slug": "17-native-engines-as-plugins",
-     "title": "Zynthian's native engines as LV2 and CLAP plugins, so they run in plugin-hostd"
-    },
-    {
-     "slug": "18-zynthian-engines-in-plugin-hostd",
-     "title": "Every engine and effect on zynthian.org/engines, run in plugin-hostd on the Pi 5"
-    }
-   ]
-  },
-  {
    "id": "what",
-   "title": "What it is, and the problem it solves",
+   "title": "What it is, and what Zynthian gains",
    "pages": [
     {
      "slug": "overview",
      "title": "Zynthian and OpenMixer: what we propose to Zynthian"
+    },
+    {
+     "slug": "uses",
+     "title": "Zynthian's uses, and what we bring to each"
     },
     {
      "slug": "research",
@@ -37,101 +19,182 @@
    ]
   },
   {
-   "id": "try",
-   "title": "Try it: install and enable",
+   "id": "keys",
+   "title": "Keyboard expander",
    "pages": [
     {
-     "slug": "00-ph-engine-install",
-     "title": "PH: install, turn on, turn off"
+     "slug": "15-instruments-midi-mpe",
+     "title": "Instruments, MIDI and MPE on a Pi",
+     "n": 1
+    },
+    {
+     "slug": "17-native-engines-as-plugins",
+     "title": "Zynthian's native engines as LV2 and CLAP plugins",
+     "n": 2
+    },
+    {
+     "slug": "18-zynthian-engines-in-plugin-hostd",
+     "title": "Every zynthian.org engine and effect, smoke-tested in plugin-hostd",
+     "n": 3
     }
-   ]
+   ],
+   "numeral": "I",
+   "intro": "A player today runs each synth as a program of its own or one jalv process per LV2 plugin; a synth that crashes takes its sound with it mid-song, and a CLAP synth cannot be used at all. With the PH engine every synth behind the 42 engines of zynthian.org/engines plays in plugin-hostd, alone or in a chain with its effects, with the same sound as before: 463 plugins smoke-tested, 448 PASS, no xrun in the run. Open: Surge XT as CLAP (plugin-hostd#414; its LV2 plays), and CC 1 and CC 7 that did not change Surge XT's and Helm's sound in the instrument run (findings to chase)."
   },
   {
-   "id": "chapters",
-   "title": "The chapters, in reading order",
+   "id": "samples",
+   "title": "Sample-based instruments",
+   "pages": [
+    {
+     "slug": "16-sfizz",
+     "title": "Sfizz as a plugin in plugin-hostd",
+     "n": 4
+    }
+   ],
+   "numeral": "II",
+   "intro": "Zynthian plays SFZ, SF2 and GIG through its native Sfizz, FluidSynth and LinuxSampler engines. The series runs Sfizz and the 25 FluidPlug sound sets as plugins in plugin-hostd with the native engine's sound, in a chain with effects, and a Zynthian snapshot brings the sample back: after Zynthian saved and restored its state, the same notes gave the same levels to the decimal. Open: the image ships no Sfizz LV2 (a recipe is prepared, chapter <!-- book:ch 17 -->2<!-- /book -->), a sample library moved elsewhere is lost as with the native engine, nine LSP samplers are silent in a chain (omx-clap-core#310), and LinuxSampler's LV2 needs a rebuilt package (KXStudio/Repository#331)."
+  },
+  {
+   "id": "effects",
+   "title": "Effects unit",
    "pages": [
     {
      "slug": "00-ph-engine-readme",
-     "title": "The PH engine: plugin-hostd as a Zynthian engine"
+     "title": "The PH engine",
+     "n": 5
     },
     {
      "slug": "00-ph-engine-architecture",
-     "title": "PH: the architecture"
+     "title": "PH: the architecture",
+     "sub": true
+    },
+    {
+     "slug": "00-ph-engine-benchmarks",
+     "title": "PH: the benchmarks",
+     "sub": true
     },
     {
      "slug": "00-ph-engine-code",
-     "title": "PH: the code"
+     "title": "PH: the code",
+     "sub": true
     },
     {
      "slug": "00-ph-engine-failure-modes",
-     "title": "PH: what goes wrong, and what the user sees"
+     "title": "PH: what goes wrong, and what the user sees",
+     "sub": true
     },
     {
      "slug": "00-ph-engine-tests",
-     "title": "PH: the tests"
+     "title": "PH: the tests",
+     "sub": true
     },
     {
-     "slug": "01-plugin-menus",
-     "title": "Plugin menus: one row per plugin, its standing and cost, a plugin bar"
-    },
-    {
-     "slug": "02-processor-options",
-     "title": "Processor options: the plugin's own window, and Compare A/B/C/D"
-    },
-    {
-     "slug": "03-controller-pages",
-     "title": "Controller pages that follow the plugin's own sections, on screen and on Mackie Control"
-    },
-    {
-     "slug": "04-panel-screen",
-     "title": "The panel screen for PH plugins, drawn with Tk, and an optional vintage look"
-    },
-    {
-     "slug": "05-snapshot-converter",
-     "title": "A tool that moves a snapshot's jalv plugins to PH, never in place"
-    },
-    {
-     "slug": "06-chain-survives-restart",
-     "title": "A restored chain is never silent for want of its mixer strip; a PH chain survives a slow daemon start"
-    },
-    {
-     "slug": "07-restated-declarations",
-     "title": "A check that the PH modules never copy a word their libraries declare (optional)"
-    },
-    {
-     "slug": "08-rta-spectrum",
-     "title": "The measured spectrum under an EQ curve, with its mode in the processor's options"
-    },
-    {
-     "slug": "09-user-docs",
-     "title": "User documentation for the PH plugin panels, with pictures and the tools that take them"
-    },
-    {
-     "slug": "10-sys-plugin-hostd-backend",
-     "title": "plugin-hostd as an opt-in mod-host backend for MOD-UI, and the start helper the PH engine uses"
-    },
-    {
-     "slug": "11-sys-ui-looks",
-     "title": "The controller looks as config files, and the script that applies one"
-    },
-    {
-     "slug": "12-panel-additions",
-     "title": "The panel additions: what each does for a Zynthian user"
+     "slug": "19-placement",
+     "title": "Where a plugin runs: every placement plugin-hostd offers",
+     "n": 6
     },
     {
      "slug": "13-placement-card",
-     "title": "The plugin card's Placement option: Auto, Alone, In chain or Shared pool, with plugin-hostd's reason"
+     "title": "The plugin card's Placement option",
+     "n": 7
     },
     {
      "slug": "14-thread-pool-and-memory",
-     "title": "A rack's heavy synth on all four cores while staying one cheap chain, and smaller instances"
+     "title": "The thread pool and smaller instances",
+     "n": 8
+    },
+    {
+     "slug": "10-sys-plugin-hostd-backend",
+     "title": "plugin-hostd as a mod-host backend, and its start helper",
+     "n": 9
     }
-   ]
+   ],
+   "numeral": "III",
+   "intro": "A guitarist today runs a chain of LV2 effects as one jalv process each, or a whole pedalboard in one mod-host process inside jackd, where one crash takes the pedalboard. The PH engine runs the chain in one worker that is respawned if it crashes, chooses where each plugin runs from its measured qualification, and serves MOD-UI as a backend too. Measured on the bench, the seven-plugin guitar rack in one worker used a third of jalv's memory with less DSP load at every rate, and the 16-plugin strip had no xrun at 192 kHz where jalv had 26. Open: the rows with isolated members are still to be measured, and the Placement card's run on the Pi follows the production packages."
   },
   {
-   "id": "series",
-   "title": "The series, part by part",
+   "id": "screen",
+   "title": "The screen and the controllers",
    "pages": [
+    {
+     "slug": "01-plugin-menus",
+     "title": "Plugin menus",
+     "n": 10
+    },
+    {
+     "slug": "02-processor-options",
+     "title": "Processor options",
+     "n": 11
+    },
+    {
+     "slug": "03-controller-pages",
+     "title": "Controller pages",
+     "n": 12
+    },
+    {
+     "slug": "04-panel-screen",
+     "title": "The panel screen, drawn in Tk, and the vintage look",
+     "n": 13
+    },
+    {
+     "slug": "08-rta-spectrum",
+     "title": "The measured spectrum under a curve",
+     "n": 14
+    },
+    {
+     "slug": "12-panel-additions",
+     "title": "The panel additions, feature by feature",
+     "n": 15
+    },
+    {
+     "slug": "11-sys-ui-looks",
+     "title": "The look files",
+     "n": 16
+    },
+    {
+     "slug": "09-user-docs",
+     "title": "User documentation",
+     "n": 17
+    }
+   ],
+   "numeral": "IV",
+   "intro": "On Zynthian's screen a plugin is four knobs per page with a number on each, paged in parameter order, and nothing tells the player before loading whether a plugin runs well on this machine. With the PH engine the menus show each plugin's standing and latency on this Pi, the pages follow the plugin's own sections (on a Mackie Control too), and a plugin with a curve or meters gets a panel drawn by Zynthian in Tk, with the measured spectrum under an EQ curve. Open: every touch claim was checked on a virtual multi-touch screen; a real finger is still to do."
+  },
+  {
+   "id": "snapshots",
+   "title": "Snapshots",
+   "pages": [
+    {
+     "slug": "05-snapshot-converter",
+     "title": "Snapshot converter",
+     "n": 18
+    },
+    {
+     "slug": "06-chain-survives-restart",
+     "title": "A chain survives a restart",
+     "n": 19
+    }
+   ],
+   "numeral": "V",
+   "intro": "Zynthian saves and restores its whole state as snapshots. The series keeps every snapshot as it is: a tool run once by hand writes a PH copy beside each one and never overwrites; a chain restored without its mixer strip, which loaded silent for any engine, gets its strip back with a warning; and a PH processor the daemon could not build at restore stays in the snapshot instead of being dropped from it."
+  },
+  {
+   "id": "adopt",
+   "title": "Adopting it: the series and its checks",
+   "pages": [
+    {
+     "slug": "07-restated-declarations",
+     "title": "Restated declarations (optional)",
+     "n": 20
+    },
+    {
+     "slug": "00-ph-engine-install",
+     "title": "PH: install, turn on, turn off"
+    },
+    {
+     "slug": "series-readme",
+     "title": "The series, cut t20261204: 29 parts and one patch for dexed.lv2"
+    },
     {
      "slug": "series-01-sys-pw-docs",
      "title": "Part 1 of 29: docs: PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Pi 5"
@@ -249,14 +312,12 @@
      "title": "Part 29 of 29: PH engine: the plugin card's Placement, Auto, Alone, In chain or Shared pool, with plugin-hostd's reason"
     },
     {
-     "slug": "series-readme",
-     "title": "The series, cut t20261204: 29 parts and one patch for dexed.lv2"
-    },
-    {
      "slug": "series-dexed-lv2",
      "title": "dexed.lv2: Controllers: start with no engine, so the first setEngineType picks one"
     }
-   ]
+   ],
+   "numeral": "VI",
+   "intro": "Everything is opt-in. With ZYNTHIAN_PLUGIN_ENGINE unset nothing new is imported, no daemon starts and every menu is tomita's; jalv and jack2 stay the defaults. The series is a set of small parts on the Open-Mixer forks, each one branch, its own commits and its pull request text, cut on today's tomita; the host, its workers and the qualification are Debian packages maintained outside zynthian-ui. The series index gives the order, and install how to turn it on and off."
   },
   {
    "id": "data",
@@ -269,10 +330,6 @@
     {
      "slug": "benchmarks",
      "title": "Every benchmark table"
-    },
-    {
-     "slug": "00-ph-engine-benchmarks",
-     "title": "PH: the benchmarks"
     },
     {
      "slug": "annex-ci-readme",
