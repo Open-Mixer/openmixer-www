@@ -14,6 +14,8 @@ const onExisting = [
   'sudo apt install ./openmixer-release.deb',
   'sudo apt update',
   'sudo apt install plugin-hostd omx-clap-host omx-panel omx-plugins plugin-qualify plugin-qualification-records',
+  '# the replies in the device\'s language: plugin-hostd-protocol-l10n-<lang>, for example',
+  'sudo apt install plugin-hostd-protocol-l10n-ca',
 ];
 const switches = [
   '# the plugin engine: in /zynthian/config/zynthian_envars.sh, then restart the UI',
@@ -127,6 +129,8 @@ useSeoMeta({
       :title="t('docsZynthian.hero.title')"
       :lede="t('docsZynthian.hero.lede')"
     />
+
+    <ZynthianBook />
 
     <section class="border-b border-edge">
       <div class="mx-auto max-w-4xl px-6 py-16">

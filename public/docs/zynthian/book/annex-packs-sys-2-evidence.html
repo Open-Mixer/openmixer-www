@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sys-2 evidence: plugin-hostd as an opt-in mod-host backend, and its start helper · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="sys-2-evidence-plugin-hostd-as-an-opt-in-mod-host-backend-and-its-start-helper">sys-2 evidence: plugin-hostd as an opt-in mod-host backend, and its start helper</h1>
+<p>State: <strong>COMPLETE</strong> for what this PR claims (plugin-hostd is not yet on the production channel: SERIES.md, owner
+block). Branch <code>zynthian-sys:upstream-series-t20261129/02-plugin-hostd-backend</code> 793d56e, one commit on sys-1
+(<code>upstream-t20261129/mod-ui-python313</code> 24f6ed1, the other lane's), tomita 3032647.</p>
+<h2 id="the-users-problem">The user's problem</h2>
+<p>A plugin that crashes in mod-host takes the whole pedalboard and jackd's internal client with it; no CLAP plugin can
+be used in a pedalboard; the UI's PH engine (ui-1) needs its daemon started and ready, and nothing starts it.</p>
+<h2 id="what-changes">What changes</h2>
+<p><code>mod-host.service</code> runs <code>sbin/mod-host-backend.sh</code>: mod-host by <code>jack_load</code> exactly as before (the default, also when
+the setting is absent), or plugin-hostd speaking mod-host's protocol on 5555. <code>set_modhost_backend.sh</code> switches;
+<code>plugin-hostd-start.sh</code> starts a daemon and waits for the ready line its package declares; <code>config/plugin-hostd.conf</code>;
+three settings in <code>zynthian_envars.sh</code> with the stock values (jack_load, jalv). Details: PR.md.</p>
+<p>Changed since the 11-28 cut: rebased on tomita 3032647, keeping its new <code>jack_wait -w</code> before the script; the script
+falls back to <code>jack_load</code> when no setting exists (an envars file older than this PR), so the default is stock
+everywhere.</p>
+<h2 id="test-steps-on-a-stock-zynthian">Test steps on a stock Zynthian</h2>
+<p>See PR.md, How to test (five steps: the setting printed, MOD-UI on plugin-hostd, a killed worker comes back, back to
+jack_load, the UI's own daemon on 5570).</p>
+<h2 id="data">Data</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trixie container</td>
+<td><code>tests/plugin-hostd-ready-check.sh</code> (stand-in daemon)</td>
+<td>19/19 (<a href="files/annex-packs-sys-2-data-container-plugin-hostd-ready-check.log">log</a>)</td>
+</tr>
+<tr>
+<td>Raspberry Pi 5</td>
+<td><code>tests/plugin-hostd-ready-check.sh</code></td>
+<td>19/19 (<a href="files/annex-packs-sys-2-data-pi-plugin-hostd-ready-check.log">log</a>)</td>
+</tr>
+<tr>
+<td>Raspberry Pi 5, UI stopped</td>
+<td><code>tests/modhost-backend-check.sh</code>: add, param_set, param_get, remove for omx-drive CLAP and its LV2 over the mod-host protocol on 5555, the JACK clients, nothing left after stop (plugin-hostd 0.22.4, omx-clap-host 0.36.0, omx-plugins 0.22.5, JACK on the Mbox 2)</td>
+<td>25/25 (<a href="files/annex-packs-sys-2-data-pi-modhost-backend-check.log">log</a>)</td>
+</tr>
+<tr>
+<td>Raspberry Pi 5, UI running</td>
+<td>the same</td>
+<td>23/25: the two "nothing left" checks count the UI's own PH workers on 5570, and the script then kills them (<a href="files/annex-packs-sys-2-data-pi-modhost-backend-check-ui-running.log">log</a>); the check needs the UI stopped, as its header says for mod-ui</td>
+</tr>
+</tbody>
+</table>
+<p>pedal7 bench and rack proof from today's Pi run (plugin-hostd as the host of a seven-plugin guitar pedalboard,
+against mod-host and jalv; RSS and PSS): ui-1 EVIDENCE, Data; raw data in <code>data/bench/</code>. In short, at 48 kHz/128 on
+the Mbox 2: plugin-hostd with the chain in one worker 11.4 % DSP, 2 processes, 136 MB RSS / 46 MB PSS, 0 xruns;
+mod-host 12.5 %, 1 process, 146 / 63 MB, 0 xruns; jalv 13.1 %, 7 processes, 875 / 194 MB, 6 xruns.</p>
+<p>zynthian-sys has no CI test suite; the checks are shell scripts, run as above.</p>
+<h2 id="pictures">Pictures</h2>
+<p>No screen of its own (MOD-UI is unchanged; the backend is a service).</p>
+<h2 id="docs-touched">Docs touched</h2>
+<p>The headers of the three scripts and <code>config/plugin-hostd.conf</code> (pins, first-use pinning).</p>
+<h2 id="not-proven-missing">Not proven / missing</h2>
+<ul>
+<li>MOD-UI in a browser playing a pedalboard on the plugin-hostd backend: not walked this run (the end-to-end check
+  drives the same protocol MOD-UI uses).</li>
+<li>The check script should skip, or not kill, a PH daemon that is not its own (port 5570): it is documented to need
+  mod-ui stopped; the UI's own engine is a second case worth naming in its header.</li>
+</ul>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

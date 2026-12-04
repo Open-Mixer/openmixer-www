@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 26 of 28: install_guitarix.sh: Gx Tape Stereo no longer crashes on its first block · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-26-of-28-install_guitarixsh-gx-tape-stereo-no-longer-crashes-on-its-first-block">Part 26 of 28: install_guitarix.sh: Gx Tape Stereo no longer crashes on its first block</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-sys, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/guitarix-gxtape-st"><code>upstream-series-t20261204/guitarix-gxtape-st</code></a> on Open-Mixer/zynthian-sys, head <code>171cf9aa</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...upstream-series-t20261204/guitarix-gxtape-st">7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...guitarix-gxtape-st</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...Open-Mixer:zynthian-sys:upstream-series-t20261204/guitarix-gxtape-st">tomita 7ae846bc...guitarix-gxtape-st</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td>the upstream base, <code>tomita</code> 7ae846bc</td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td>nothing in the series</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>Carries the patch of brummer10/guitarix#307 (open) in Zynthian's recipe; not needed once guitarix merges #307.</td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td><code>bash -n scripts/recipes/install_guitarix.sh</code> clean.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/guitarix-gxtape-st</code> on Open-Mixer/zynthian-sys, head 171cf9aa, on <code>tomita</code> 7ae846bc. Its commit, all its own:
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/171cf9a">171cf9a</a> install_guitarix.sh: Gx Tape Stereo no longer crashes on its first block</p>
+<h2 id="the-problem">The problem</h2>
+<p>Gx Tape Stereo is in Zynthian's LV2 list. On a Pi it kills the host on its first block. Built with <code>--disable-sse</code>,
+as this recipe builds Guitarix, the plugin calls the stereo entry of a mono noise generator, and that entry is 0.</p>
+<h2 id="what-changes">What changes</h2>
+<p><code>install_guitarix.sh</code> applies one patch after the clone. The patch makes Gx Tape Stereo use guitarix's stereo noise
+generator, as guitarix's other stereo plugins do. The same patch has been offered to guitarix; once it is merged
+there, this recipe line and the patch file go.</p>
+<h2 id="tested">Tested</h2>
+<p>Raspberry Pi 5, guitarix master 2a357f6, 220 Hz + 1250 Hz at -18 dBFS, 48 kHz / 256. Unpatched: SIGSEGV on the
+first block. Patched: peak -2.8 dBFS. <code>git apply --check</code> is clean on guitarix master. The image build itself was not
+run.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

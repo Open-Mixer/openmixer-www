@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ui-6 evidence · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="ui-6-evidence">ui-6 evidence</h1>
+<p>State: <strong>COMPLETE</strong>. Branch <code>zynthian-ui:upstream-series-t20261130/07-snapshot-converter</code> b62e3082 on ui-5.</p>
+<h2 id="the-users-problem">The user's problem</h2>
+<p>A user who moves to PH has snapshots full of jalv processors and no way to move them but rebuilding each chain by hand.</p>
+<h2 id="what-changes">What changes</h2>
+<p><code>tools/convert_snapshots_to_ph.py</code>, run by hand: each snapshot with jalv processors gets a <code>.ph.zss</code> beside it, same values and preset; nothing is overwritten; Zynthian never converts on load. Details: PR.md.</p>
+<h2 id="test-steps-on-a-stock-zynthian">Test steps on a stock Zynthian</h2>
+<ol>
+<li><code>python3 /zynthian/zynthian-ui/tools/convert_snapshots_to_ph.py &lt;a copy of a snapshot directory&gt;</code></li>
+<li>A <code>NNN-name.ph.zss</code> beside each snapshot with jalv processors; one line per processor moved or left, with the reason.</li>
+<li>With ui-1's setting, load a <code>.ph.zss</code>: the same chains on PH.</li>
+</ol>
+<h2 id="data">Data</h2>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Upstream CI image (tests.yml), none of our packages</th>
+<th>With our packages (tests/, not native)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>07-snapshot-converter b62e3082</td>
+<td>ruff clean; 4 failed, 1146 passed, 58 skipped, 35 xfailed, 117 subtests passed (the failed are tomita's <code>test_jack.py</code> timing reds only)</td>
+<td>1035 passed, 67 skipped, 17 xfailed</td>
+</tr>
+</tbody>
+</table>
+<p>Upstream-image reds are only tomita's own <code>tests/native/zynaudio2midi/test_jack.py</code> timing reds (red on bare tomita
+560185fc too: 5 failed, 1024 passed; fixed by ui-0). With the packages: 0 failed. Logs: <code>data/</code>.</p>
+<p>On the Raspberry Pi 5 with the series tip and staging packages, the whole <code>tests/</code> (not native): 1204 passed, 26 skipped,
+17 xfailed, 0 failed (<a href="files/annex-packs-ui-5-data-pi-pytest-tip.log">log</a>).</p>
+<p>On the Pi, on copies of the Factory snapshots and zynthian-data's examples: 17 snapshots read, 9 written, 81 processors converted, 93 left as they are (MIDI, mixer and processors already on PH), 0 converted processors not loaded (<a href="files/annex-packs-ui-6-data-pi-convert.log">log</a>).</p>
+<h2 id="pictures">Pictures</h2>
+<p>No screen (a hand-run tool).</p>
+<h2 id="docs-touched">Docs touched</h2>
+<p>None.</p>
+<h2 id="not-proven-missing">Not proven / missing</h2>
+<ul>
+<li>Loading every converted snapshot on the device and listening: not done (one was listed, not loaded).</li>
+</ul>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The upstream map: what each piece answers · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="the-upstream-map-what-each-piece-answers">The upstream map: what each piece answers</h1>
+<p>Zynthian's development branch is <code>tomita</code> (zynthian-ui 001ee44d, zynthian-sys 7ae846bc at the cut of 2026-12-04);
+the stable release is Vangelis (2610, 2026-10-15; zynthian-ui <code>vangelis</code> 17064108). The series targets tomita, but for
+part 28 (the engine selector's category column), which targets vangelis; the rest reaches vangelis only through
+Zynthian's own release flow.</p>
+<h2 id="our-posts">Our posts</h2>
+<table>
+<thead>
+<tr>
+<th>Link</th>
+<th>What</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/zynthian/zynthian-sys/pull/229">zynthian-sys#229</a></td>
+<td>install_mod-ui.sh on Python 3.13 (trixie)</td>
+<td>open, no review</td>
+</tr>
+<tr>
+<td><a href="https://github.com/zynthian/zynthian-sys/pull/230">zynthian-sys#230</a></td>
+<td>Install the LV2 forms of ZynAddSubFX and setBfree</td>
+<td>open</td>
+</tr>
+<tr>
+<td><a href="https://github.com/brummer10/guitarix/pull/307">brummer10/guitarix#307</a></td>
+<td>Gx Tape Stereo: use the stereo noiser, as the other stereo plugins do</td>
+<td>open</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KXStudio/Repository/issues/331">KXStudio/Repository#331</a></td>
+<td>linuxsampler 2.1.1 crashes on SFZ files with two-controller regions; rebuild with LinuxSampler r3593</td>
+<td>open</td>
+</tr>
+<tr>
+<td><a href="https://github.com/zynthian/zynthian-ui/pull/626">zynthian-ui#626</a></td>
+<td>tests: a FreewheelRunner counts its run from the server's frame time</td>
+<td>closed: upstream has the fix in tomita (25bc6c01, bae21ad5)</td>
+</tr>
+<tr>
+<td><a href="https://discourse.zynthian.org/t/modhost-compatible-clap-host/13788">forum: Modhost compatible CLAP host</a></td>
+<td>C0d3man pointed at omx-clap-core; riban said he is investigating native plugin GUIs over VNC, comparing Carla, omx-clap-host and mod-host; we answered that plugin-hostd and a native engine are being built for Zynthian</td>
+<td>5 posts</td>
+</tr>
+</tbody>
+</table>
+<h2 id="threads-and-pull-requests-each-piece-answers">Threads and pull requests each piece answers</h2>
+<table>
+<thead>
+<tr>
+<th>Upstream</th>
+<th>What it says</th>
+<th>What of ours answers it, and how</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://discourse.zynthian.org/t/deprecating-mod-ui/13912">forum: Deprecating mod-ui</a> (riban, 2026-11-29)</td>
+<td>Proposes deprecating MOD-UI and removing it in the next major release: the chain manager and per-processor bypass now cover what it gives; its integration is awkward to maintain; its web interface can take ten minutes to load. Two users agree.</td>
+<td>Part 6 (sys-2) has two halves. Its MOD-UI half (plugin-hostd behind MOD-UI on 5555, <code>set_modhost_backend.sh</code>) serves the users who still run MOD-UI and loses its purpose if MOD-UI goes; its other half, the start helper <code>plugin-hostd-start.sh</code> the PH engine uses, does not depend on MOD-UI and can go alone if the maintainers prefer. PH gives MOD-UI's crash isolation and CLAP to the chain manager directly. #229 (mod-ui on Python 3.13) stays useful until the removal.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/zynthian/zynthian-ui/pull/625">zynthian-ui#625</a> (riban, 2026-11-29)</td>
+<td>Prebuilt zynlibs: built in GitHub CI for arm64 and amd64, downloaded on update (256 s build against 11 s download on a Pi 4); local build as the fallback.</td>
+<td>Nothing of the series touches zynlibs, so no conflict. PH's packages (plugin-hostd, omx-clap-host) are Debian packages from our channel, not built on the device, the same idea for our part.</td>
+</tr>
+<tr>
+<td><a href="https://discourse.zynthian.org/t/modhost-compatible-clap-host/13788">forum: Modhost compatible CLAP host</a> and <a href="https://discourse.zynthian.org/t/ca-72-minimoog/13777">CA-72 (minimoog)</a> (jofemodo, 2026-10-22: Carla's LV2 support "probably not enough", its OSC interface ultra-slow against Zynthian's asynchronous jalv)</td>
+<td>Zynthian wants CLAP and native GUIs, and has found Carla wanting.</td>
+<td>ui-1 (PH engine: LV2 and CLAP in worker processes, the same asynchronous model as jalv); ui-3 (show the plugin's own window, where it has one).</td>
+</tr>
+<tr>
+<td><a href="https://discourse.zynthian.org/t/hex-forge-and-hex-chain-plugins/13701">forum: Hex Forge and Hex Chain plugins</a></td>
+<td>A guitar plugin set users run as a chain on Zynthian</td>
+<td>The guitar-rack figures of <a href="00-ph-engine-benchmarks.html">proposals/00-ph-engine/benchmarks.md</a>: the same Hex Chain plugins as one rack through plugin-hostd, mod-host and jalv.</td>
+</tr>
+<tr>
+<td><a href="https://discourse.zynthian.org/t/lv2-synth-how-to-limit-cpu-usage/9116">forum: LV2 synth, how to limit CPU usage</a></td>
+<td>A user cannot tell beforehand what a plugin costs</td>
+<td>ui-2 (menus with each plugin's measured standing and cost, from the qualification store).</td>
+</tr>
+<tr>
+<td><a href="https://github.com/zynthian/zynthian-issue-tracking/issues/104">zynthian-issue-tracking#104</a> (closed)</td>
+<td>Consolidate MOD-UI and jalv</td>
+<td>PH runs both kinds of chain in one host.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/zynthian/zynthian-ui/pull/564">zynthian-ui#564</a>, <a href="https://github.com/zynthian/zynthian-ui/pull/580">#580</a> (open)</td>
+<td>multitouch: defensive capability checks and reconnection; 90/270 rotation</td>
+<td>The panel's touch reader (ui-5) reads the same multi-touch screen through its own evdev source; a device that goes away is dropped, said once (our fork #180). If #580 lands, the panel's touch reader must follow the rotation too: to check when it merges.</td>
+</tr>
+<tr>
+<td>Kernel</td>
+<td>The Pi runs Raspberry Pi OS's kernel (6.18.50+rpt-rpi-2712 on our test Pi); Zynthian does not build its own.</td>
+<td>Nothing in the series depends on the kernel version; plugin-hostd's workers use <code>SCHED_FIFO</code> through JACK as jalv does.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="open-pull-requests-on-tomita-that-touch-files-of-ours">Open pull requests on tomita that touch files of ours</h2>
+<p>None of the open zynthian-ui pull requests touches the files the series changes beyond the engine registry and the
+controller screen. On tomita 001ee44d one part met upstream's change: part 11's MPE list sits beside upstream's
+Pianoteq (PT) entry, as <code>MPE_ENGINES = ("PT",)</code> beside the plugin names.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Processor options: the plugin&#x27;s own window, and Compare A/B/C/D · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="processor-options-the-plugins-own-window-and-compare-abcd">Processor options: the plugin's own window, and Compare A/B/C/D</h1>
+<p><strong>Series PR:</strong> ui-3, <a href="series-14-ui-3.html">part 14</a>. Branch: Open-Mixer/zynthian-ui <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/04-processor-options"><code>upstream-series-t20261204/04-processor-options</code></a> (39b2d8c2). On tomita 001ee44d.
+<strong>State:</strong> COMPLETE (<a href="annex-packs-ui-3-evidence.html">evidence</a>).
+<strong>The pull request text:</strong> the part's file in <a href="series-readme.html">series/</a>.</p>
+<h2 id="the-problem">The problem</h2>
+<p>On the device a user cannot open a plugin's own GUI window (on an HDMI screen or over VNC), and cannot try a change
+and go back to the setting before it: tuning means remembering the old values.</p>
+<h2 id="the-change">The change</h2>
+<p>For a PH processor the processor options offer "Show the plugin's window" / "Hide it", and a Compare section with
+four slots (A/B/C/D): the current settings are kept in the chosen slot, another slot recalls its settings, "Copy A to
+B" duplicates, Undo and Redo step back and forth (moves closer than a second are one step). Other engines' options
+are unchanged.</p>
+<p>File: <code>zyngui/zynthian_gui_processor_options.py</code> (30 lines); the engine side is in ui-1.</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>The processor options are where Zynthian already puts per-processor actions (bypass, replace, MIDI learn clean), so
+nothing new to learn. Compare is offered only when the installed omx-panel says it supports it; the slots are kept by
+the engine, so a snapshot keeps them.</p>
+<h2 id="alternatives-refused">Alternatives refused</h2>
+<p>None considered beyond the reasoning above.</p>
+<h2 id="risk-and-how-to-back-it-out">Risk, and how to back it out</h2>
+<p>The entries appear only for PH processors. Back out: revert the commit.</p>
+<h2 id="test-data">Test data</h2>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Upstream CI image (tests.yml), none of our packages</th>
+<th>With our packages (tests/, not native)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04-processor-options 39b2d8c2</td>
+<td>ruff 0; 716 passed, 18 skipped, 17 xfailed, 0 failed</td>
+<td>with our packages, part 24 (the top of the stack, which carries this code): 1148 passed, 53 skipped, 2 failed, the Catalan sentences the packages' catalogues do not carry yet</td>
+</tr>
+</tbody>
+</table>
+<p>Cut t20261204 in upstream's CI steps (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff 0, 716 passed, 18 skipped, 17 xfailed, 0 failed. Upstream's full <code>tests.yml</code>, native tier included: no red that tomita does not show itself.</p>
+<p>On the Raspberry Pi 5 with the series tip and staging packages, the whole <code>tests/</code> (not native): 1204 passed, 26 skipped,
+17 xfailed, 0 failed (<a href="files/annex-packs-ui-5-data-pi-pytest-tip.log">log</a>).</p>
+<p>On the Pi: the options from the panel's long press; "Show plugin window" on the x42 tuner answered <code>reply.host.external-ui-unavailable (-404)</code>, shown full screen until tapped.</p>
+<h2 id="pictures-per-kit">Pictures, per kit</h2>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>the processor's options, opened from its panel.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="the processor's options, opened from its panel, HDMI display" src="img/annex-packs-ui-3-pictures-pi-options-from-panel-long-press.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>a plugin window refused by name in the options.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="a plugin window refused by name in the options, HDMI display" src="img/annex-packs-ui-3-pictures-pi-plugin-window-refused-by-name.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>the processor's options: compare A and B.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="the processor's options: compare A and B, HDMI display" src="img/annex-packs-ui-3-pictures-pi-processor-options-compare.png" /></p>
+<h2 id="docs-touched">Docs touched</h2>
+<p>None.</p>
+<h2 id="not-proven-yet">Not proven yet</h2>
+<ul>
+<li>Opening a plugin's own window on a display (HDMI or VNC): not run (the Pi run had no plugin with a window).</li>
+<li>The refusal message covers the whole screen until tapped: cosmetic, worth a look.</li>
+<li>Real finger: virtual touch only.</li>
+</ul>
+<h2 id="what-upstream-must-decide">What upstream must decide</h2>
+<p>Whether Compare belongs in the processor options for every engine later (today PH only), and how a refusal message should be shown (today full screen until tapped).</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

@@ -848,6 +848,20 @@
       "pwRound2": "PipeWire contra jack2, segona ronda, primera part (el rack de guitarra en una Raspberry Pi 5, 48 kHz, 128 mostres, targeta dummy): la mateixa càrrega de DSP; amb PipeWire el servidor fa servir uns 37 MB menys de memòria i els motors uns 24 MB menys; la latència és un període més curta; xruns en tres passades: PipeWire 10, jack2 3. Els resultats complets arriben quan s'hagin mesurat els conjunts deep i wide.",
       "chains": "A l'onada de desenvolupament n27 (plugin-hostd 0.23.11, omx-clap-core 0.38.2, plugin-hostd-protocol 0.22.4): cadenes d'instruments i capes (Sfizz i Pianoteq en una cadena fan un pic de -24,3 dBFS), la classe d'instrument LV2, segments de rack més enllà de 64, l'estat d'una instància retinguda declarat pel protocol, fixacions llegides només en carregar perquè un dimoni inactiu no gasti CPU; un fil de treball LV2 que dorm entre peticions (un conjunt de Zynthian es desperta 16,6 vegades per bloc a 48 kHz en lloc de 26,6).",
       "placement": "Els plugins que comparteixen un binari s'agrupen en col·locar-los: un conjunt de Zynthian té fins a set instàncies de Sfizz o LinuxSampler; setBfree hi és tres vegades (issue 400 de plugin-hostd)."
+    },
+    "book": {
+      "title": "El llibre: llegiu-lo en ordre.",
+      "intro": "Tot el que proposem a Zynthian, com un sol llibre: el problema, com provar-ho, els capítols que expliquen cada peça, cada part de la sèrie amb el text de la seva sol·licitud d'incorporació i les proves, les mesures i les imatges i el que ve. Totes les pàgines hi són llistades.",
+      "installHere": "Els passos d'instal·lació són en aquesta pàgina, més avall.",
+      "english": "Les pàgines del llibre són en anglès.",
+      "parts": {
+        "what": "Què és i quin problema resol",
+        "try": "Proveu-ho: instal·lar i activar",
+        "chapters": "Els capítols, en ordre de lectura",
+        "series": "La sèrie, part per part, amb el text de cada sol·licitud d'incorporació",
+        "data": "Mesures i imatges",
+        "coming": "El que ve"
+      }
     }
   }
 }

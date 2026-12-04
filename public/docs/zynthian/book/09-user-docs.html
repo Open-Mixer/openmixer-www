@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User documentation for the PH plugin panels, with pictures and the tools that take them · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="user-documentation-for-the-ph-plugin-panels-with-pictures-and-the-tools-that-take-them">User documentation for the PH plugin panels, with pictures and the tools that take them</h1>
+<p><strong>Series PR:</strong> ui-12, <a href="series-24-ui-12.html">part 24</a>. Branch: Open-Mixer/zynthian-ui <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/11-docs"><code>upstream-series-t20261204/11-docs</code></a> (c6c50473). On tomita 001ee44d.
+<strong>State:</strong> COMPLETE (<a href="annex-packs-ui-12-evidence.html">evidence</a>).
+<strong>The pull request text:</strong> the part's file in <a href="series-readme.html">series/</a>.</p>
+<h2 id="the-problem">The problem</h2>
+<p>A user who switches to PH meets new screens (pages that follow the plugin, the panel screen, the spectrum and its
+modes, the vintage look) with nothing to read that says what they are or how to use them, and a maintainer has no way
+to see them, or to try them by touch, without a device.</p>
+<h2 id="the-change">The change</h2>
+<ul>
+<li><code>docs/plugin-panels.md</code>: how a PH plugin reaches the screen (controller pages and their names, the panel screen
+  drawn by Zynthian in Tk, its meters, the V5 layout, the spectrum and its four modes, the vintage look), with fifteen
+  pictures in <code>docs/panels/</code>, taken on this branch.</li>
+<li><code>tools/panel_screens.py</code>: the tool that takes those pictures. It builds the UI's own control screen on a Tk display
+  of the Zynthian's size, adds each plugin to a running plugin-hostd through the tree's engine, sets controller values
+  through the engine and takes every page from the X display.</li>
+<li><code>tools/panel_touch.py</code>: its touch twin. A virtual multi-touch screen (uinput, the kernel's multi-touch protocol B)
+  read by Zynthian's own touch driver and by the panel, over the same real plugins: a tap and a drag on a knob, a
+  switch and a band handle, a pinch on a handle, and the touch keypad; every value is read back from the daemon.</li>
+<li>Both are run by hand; the test suite does not collect them (<code>testpaths = ["tests"]</code>).</li>
+</ul>
+<h2 id="why-this-way">Why this way</h2>
+<p>Pictures taken by the code they document go stale only when the screens change, and then they are re-taken with one
+command. Tools in the tree let a reviewer see and touch a PR's screens without a Zynthian.</p>
+<h2 id="alternatives-refused">Alternatives refused</h2>
+<p>None considered beyond the reasoning above.</p>
+<h2 id="risk-and-how-to-back-it-out">Risk, and how to back it out</h2>
+<p>Documentation and two hand-run tools; about 0.8 MB of pictures. Back out: revert the commit.</p>
+<h2 id="test-data">Test data</h2>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Upstream CI image (tests.yml), none of our packages</th>
+<th>With our packages (tests/, not native)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11-docs c6c50473</td>
+<td>ruff 0; 821 passed, 68 skipped, 17 xfailed, 0 failed</td>
+<td>1148 passed, 53 skipped, 2 failed: the Catalan sentences the packages' catalogues do not carry yet</td>
+</tr>
+</tbody>
+</table>
+<p>Cut t20261204 in upstream's CI steps (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff 0, 821 passed, 68 skipped, 17 xfailed, 0 failed. Upstream's full <code>tests.yml</code>, native tier included: no red that tomita does not show itself.</p>
+<p>On the Raspberry Pi 5 with the series tip and staging packages, the whole <code>tests/</code> (not native): 1204 passed, 26 skipped,
+17 xfailed, 0 failed (<a href="files/annex-packs-ui-5-data-pi-pytest-tip.log">log</a>).</p>
+<p>The fifteen pictures: taken with the fork's <code>tools/shots/capture.sh</code> (which runs this branch's <code>tools/panel_screens.py</code>)
+in a trixie image of the packages published on 2026-11-29 (staging and devel wave n12: plugin-hostd 0.22.5, omx-panel
+0.17.5, omx-plugins 0.22.5, omx-dsp 0.34.10 with the meter view library), every run <code>pytest 0</code>. No curve is drawn in
+them; the document says why and that the curves wait for plugin-qualify#229 (n13) and omx-clap 0.36.1 (n14). On the Pi the touch checks were driven by a virtual screen of the run's own (ui-5 EVIDENCE).</p>
+<h2 id="screenshots">Screenshots</h2>
+<p>No screen of its own.</p>
+<h2 id="docs-touched">Docs touched</h2>
+<p><code>docs/plugin-panels.md</code> (new).</p>
+<h2 id="not-proven-yet">Not proven yet</h2>
+<ul>
+<li>The curve pictures: to be taken again when n13 and n14 ship (the document says so).</li>
+<li><code>tools/panel_touch.py</code> was not run on this branch on a uinput device here (the Pi run used its own virtual screen script).</li>
+</ul>
+<h2 id="what-upstream-must-decide">What upstream must decide</h2>
+<p>Where Zynthian keeps user documents (the tree's docs/ or the wiki), and whether the capture tools belong in tools/.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

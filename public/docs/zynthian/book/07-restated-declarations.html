@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A check that the PH modules never copy a word their libraries declare (optional) · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="a-check-that-the-ph-modules-never-copy-a-word-their-libraries-declare-optional">A check that the PH modules never copy a word their libraries declare (optional)</h1>
+<p><strong>Series PR:</strong> ui-8. Not offered: it stays in the fork's CI. Its last branch: Open-Mixer/zynthian-ui <code>upstream-series-t20261130/09-restated-declarations</code> (951b8144).
+<strong>State:</strong> COMPLETE (<a href="annex-packs-ui-8-evidence.html">evidence</a>).</p>
+<h2 id="the-problem">The problem</h2>
+<p>The PH modules talk to libraries that declare their own commands, reply codes and tables. A copy of one of those
+words in this tree goes stale silently when the library changes: the day plugin-hostd renames a verb, a module that
+compares a line with its own copy stops seeing it, and nothing fails.</p>
+<h2 id="the-change">The change</h2>
+<p><code>tools/restated_declarations.py</code> reads the installed contract files (the libraries' data files and their domains) and
+reports any string literal of a PH module that equals a word a library declares. What remains is listed in
+<code>tools/restated_literals.left</code>, each with a reason, and the list can only get shorter; today it is empty. Two kinds of
+string are not counted, each a rule written in <code>docs/restated-declarations.md</code> and read by the tool: the name passed
+when asking the library (and a hosts table's ids), and a word a library only mirrors from an external published
+standard (the CLAP plugin features of <code>clap/plugin-features.h</code>).</p>
+<p>Files: <code>tools/restated_declarations.py</code>, <code>tools/restated_declarations.left</code>, <code>tools/restated_literals.left</code>,
+<code>docs/restated-declarations.md</code>, <code>tests/test_restated_declarations.py</code>, <code>tests/test_restated_literals.py</code>, a trimmed
+contract tree under <code>tests/fixtures/restated_contracts/</code>.</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>The libraries already publish their words as data; reading them is cheaper than reviewing every PH change by eye.
+The rules are tested on a small fixture tree that runs everywhere; the check on the real tree needs the contract
+files installed and skips, saying so, where they are not (upstream's CI).</p>
+<h2 id="alternatives-refused">Alternatives refused</h2>
+<p>None considered beyond the reasoning above.</p>
+<h2 id="risk-and-how-to-back-it-out">Risk, and how to back it out</h2>
+<p>Tests and a tool only; no runtime change. It is optional: drop the PR and nothing else changes. Back out: revert.</p>
+<h2 id="test-data">Test data</h2>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Upstream CI image (tests.yml), none of our packages</th>
+<th>With our packages (tests/, not native)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09-restated-declarations 951b8144</td>
+<td>ruff clean; 1190 passed, 64 skipped, 35 xfailed, 119 subtests passed</td>
+<td>1098 passed, 71 skipped, 17 xfailed</td>
+</tr>
+</tbody>
+</table>
+<p>With the packages: 0 failed. Logs: <code>data/</code>.</p>
+<p>On the Raspberry Pi 5 with the series tip and staging packages, the whole <code>tests/</code> (not native): 1204 passed, 26 skipped,
+17 xfailed, 0 failed (<a href="files/annex-packs-ui-5-data-pi-pytest-tip.log">log</a>).</p>
+<p>In the shots image (omx-panel, omx-plugins 0.22.5 installed): the restated tests pass; the check on the real tree skips there for want of omx-plugins' contract files, saying so.</p>
+<h2 id="screenshots">Screenshots</h2>
+<p>No screen of its own.</p>
+<h2 id="docs-touched">Docs touched</h2>
+<p><code>docs/restated-declarations.md</code>.</p>
+<h2 id="not-proven-yet">Not proven yet</h2>
+<ul>
+<li>The full-tree run against every owner's installed contract files: last measured on the 11-28 cut; not repeated on this cut's packages.</li>
+</ul>
+<h2 id="what-upstream-must-decide">What upstream must decide</h2>
+<p>Whether a maintainer wants this check at all; it is optional and touches no runtime code.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

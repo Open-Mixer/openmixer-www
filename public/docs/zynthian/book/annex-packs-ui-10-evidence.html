@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ui-10 evidence: the measured spectrum under a curve, its mode in the processor&#x27;s options · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="ui-10-evidence-the-measured-spectrum-under-a-curve-its-mode-in-the-processors-options">ui-10 evidence: the measured spectrum under a curve, its mode in the processor's options</h1>
+<p>State: <strong>COMPLETE</strong> (remaining device items are other waves', listed at the end). Branch <code>zynthian-ui:upstream-series-t20261130/10-rta-spectrum</code>
+98c4a981 on ui-8 (951b8144).</p>
+<h2 id="the-users-problem">The user's problem</h2>
+<p>An EQ's curve says what the EQ is set to do, not what it does to the audio; seeing the audio needs an external
+analyser.</p>
+<h2 id="what-changes">What changes</h2>
+<p>While a panel with a log-frequency curve is shown, <code>omx-rta-read</code> (omx-dsp) reads the processor's JACK ports and the
+panel draws its bands as bars under the curve; the mode (post, pre, both, delta) is chosen in the processor's options
+and kept by snapshots. Rebased on the Tk panel: no renderer entry is used any more.</p>
+<h2 id="test-steps-on-a-stock-zynthian">Test steps on a stock Zynthian</h2>
+<p>Preparation (SERIES.md): ui-1 to ui-8 merged (or this branch), omx-rta-read on <code>PATH</code>, omx-dsp-contract.</p>
+<ol>
+<li>omx-eq8 in an audio chain, pink noise or music into it; open its panel: bars move under the curve (post).</li>
+<li>Long-press the panel: the options list Spectrum post (checked), pre, both, delta. Choose pre, then delta.</li>
+<li>Save a snapshot and load it: the mode is kept.</li>
+<li>With the panel shown, <code>pgrep -a omx-rta-read</code>: one reader, <code>--post &lt;client&gt;:out_1 --post &lt;client&gt;:out_2</code>.</li>
+<li>Rename omx-rta-read: the curve is drawn with no spectrum and the log says why, once.</li>
+</ol>
+<h2 id="data">Data</h2>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Upstream CI image</th>
+<th>With our packages (tests/, not native)</th>
+<th>Panel suites, shots image with the meter door</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ui-8 (09) 951b8144</td>
+<td>ruff clean; 4 failed, 1190 passed, 64 skipped, 35 xfailed, 119 subtests passed (the failed are tomita's <code>test_jack.py</code> timing reds only)</td>
+<td>1098 passed, 71 skipped, 17 xfailed</td>
+<td>-</td>
+</tr>
+<tr>
+<td>ui-10 (10) 98c4a981</td>
+<td>ruff clean; 6 failed, 1221 passed, 68 skipped, 35 xfailed, 119 subtests passed (the failed are tomita's <code>test_jack.py</code> timing reds only)</td>
+<td>1136 passed, 75 skipped, 17 xfailed</td>
+<td>357 passed, 14 skipped</td>
+</tr>
+</tbody>
+</table>
+<p>Upstream image reds are only tomita's own <code>test_jack.py</code> timing reds (fixed by ui-0). Logs: <code>data/</code>.</p>
+<p>Raspberry Pi 5 (series tip, staging packages):</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The options list the Spectrum rows for omx-eq8, none for omx-comp (linear transfer curve)</td>
+<td>yes (<a href="img/annex-packs-ui-10-pictures-pi-spectrum-rows-in-options.png">picture</a>)</td>
+</tr>
+<tr>
+<td>Panel shown: one reader with the post taps</td>
+<td><code>omx-rta-read --post effect_1000:out_1 --post effect_1000:out_2 --bands 64</code></td>
+</tr>
+<tr>
+<td>Panel hidden by going to another screen (main menu)</td>
+<td>first cut: the reader kept running; this re-cut: ended within 3 s, started again when the panel came back</td>
+</tr>
+<tr>
+<td>Bars under the curve</td>
+<td>not visible on the device: no curve (plugin-hostd refuses omx-eq8's curve terms with omx-plugins 0.22.5) and no audio at the chain input</td>
+</tr>
+</tbody>
+</table>
+<p>Pictures, pink noise at -18 dBFS through omx-eq8 at 800x480, taken with the fork's capture tool on the series tip in
+an image of the packages published on 2026-11-29 (staging and devel n12; no curve is drawn until n13 and n14):</p>
+<p>Before (ui-5 alone: the curve, no spectrum): <img alt="before" src="img/annex-packs-ui-10-pictures-before-curve-without-spectrum.png" /></p>
+<p>After: [post] [pre] [both]
+[delta] [options]</p>
+<h2 id="docs-touched">Docs touched</h2>
+<p>ui-12's <code>docs/plugin-panels.md</code> (The measured spectrum under a curve), corrected for what the Tk panel draws.</p>
+<h2 id="fixed-in-this-re-cut-fork-prs-first-then-carried">Fixed in this re-cut (fork PRs first, then carried)</h2>
+<ul>
+<li><code>both</code> draws the input as a line over the output's fill; <code>delta</code> colours a boost and a cut apart and a gap within
+  omx-dsp's deadband (<code>RTA_DELTA_DEADBAND_DB</code>) as none (fork PR #182; two tests red first, sabotage red;
+  [both], [delta], retaken).</li>
+<li>The reader ends when its control screen is left and starts again on return (fork PR #183; two tests red first,
+  sabotage red). On the Pi with this re-cut: panel shown, 1 reader; main mixer shown over it, 0 after 3 s; panel shown
+  again, 1 (<code>omx-rta-read --post effect_1000:out_1 --post effect_1000:out_2 --bands 64</code>).</li>
+</ul>
+<h2 id="not-proven-missing-recorded-carried-by-other-waves">Not proven / missing (recorded, carried by other waves)</h2>
+<ul>
+<li>The spectrum on the device with real audio: needs the curves (plugin-qualify#229 in wave n13, omx-clap 0.36.1 in n14) and a source at the chain's input; shown in
+  the container with pink noise.</li>
+<li>Real finger: virtual touch only (the touch lane).</li>
+</ul>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

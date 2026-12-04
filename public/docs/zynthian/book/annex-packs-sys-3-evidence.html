@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sys-3 evidence: the two controller looks as config files, and the script that applies one · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="sys-3-evidence-the-two-controller-looks-as-config-files-and-the-script-that-applies-one">sys-3 evidence: the two controller looks as config files, and the script that applies one</h1>
+<p>State: <strong>COMPLETE</strong> for what this PR claims. Branch <code>zynthian-sys:upstream-series-t20261129/03-ui-looks</code> 086a6c8 on
+tomita 3032647.</p>
+<h2 id="the-users-problem">The user's problem</h2>
+<p>The vintage look (zynthian-ui ui-5) reads seven colours and 42 geometry numbers. Typed by hand, one missing number
+makes the UI refuse the look and draw stock. A user needs one command to choose a look and one to go back.</p>
+<h2 id="what-changes">What changes</h2>
+<p><code>config/ui-looks/stock.sh</code> (zynthian-ui's own defaults), <code>config/ui-looks/vintage.sh</code> (the palette, the knob and switch
+colours, the 42 numbers), <code>sbin/set_ui_look.sh &lt;look&gt;</code> (writes a look's keys into <code>zynthian_envars.sh</code>, leaves every
+other setting; <code>--keep-changed</code> keeps a colour changed by hand), <code>tests/ui-looks-check.sh</code>.</p>
+<h2 id="test-steps-on-a-stock-zynthian-with-ui-5">Test steps on a stock Zynthian (with ui-5)</h2>
+<ol>
+<li><code>/zynthian/zynthian-sys/sbin/set_ui_look.sh vintage &amp;&amp; systemctl restart zynthian</code></li>
+<li>Any control screen: aluminium knobs, pill switches, segmented selectors; a PH plugin's panel draws its knobs the
+   same way.</li>
+<li><code>set_ui_look.sh stock &amp;&amp; systemctl restart zynthian</code>: the arcs again; <code>diff</code> the envars file against its backup:
+   only the look's keys changed.</li>
+<li><code>set_ui_look.sh nosuchlook</code>: refused, exit 2, nothing written.</li>
+</ol>
+<h2 id="data">Data</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trixie container, against ui-5's <code>zynthian_gui_config.py</code></td>
+<td><code>tests/ui-looks-check.sh</code></td>
+<td>14/14 (<a href="files/annex-packs-sys-3-data-container-ui-looks-check.log">log</a>)</td>
+</tr>
+<tr>
+<td>Raspberry Pi 5, the series tip checked out</td>
+<td><code>tests/ui-looks-check.sh</code></td>
+<td>14/14 (<a href="files/annex-packs-sys-3-data-pi-ui-looks-check.log">log</a>)</td>
+</tr>
+<tr>
+<td>Raspberry Pi 5</td>
+<td>the UI with <code>ZYNTHIAN_UI_LOOK=vintage</code></td>
+<td>starts, clean journal; knobs drawn vintage (picture)</td>
+</tr>
+</tbody>
+</table>
+<p>zynthian-sys has no CI test suite; the check is a shell script, run as above.</p>
+<h2 id="pictures">Pictures</h2>
+<p>Before (stock) and after (vintage), omx-comp's panel at 480x320, taken on the series tip:</p>
+<p>[stock] [vintage]</p>
+<p>On the device (Raspberry Pi 5, 1024x768 touch screen, V5 wiring, vintage):</p>
+<p>[Pi]</p>
+<h2 id="docs-touched">Docs touched</h2>
+<p>None in zynthian-sys; zynthian-ui's <code>docs/ui-look-vintage.md</code> (ui-5) says how to choose a look with this script.</p>
+<h2 id="not-proven">Not proven</h2>
+<ul>
+<li><code>set_ui_look.sh</code> from the webconf (no webconf page in this PR).</li>
+<li>Real finger: the touch checks of the series used a virtual touch screen (accepted).</li>
+</ul>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

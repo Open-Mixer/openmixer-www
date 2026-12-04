@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A restored chain is never silent for want of its mixer strip; a PH chain survives a slow daemon start · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="a-restored-chain-is-never-silent-for-want-of-its-mixer-strip-a-ph-chain-survives-a-slow-daemon-start">A restored chain is never silent for want of its mixer strip; a PH chain survives a slow daemon start</h1>
+<p><strong>Series PR:</strong> ui-7, <a href="series-22-ui-7.html">part 22</a>. Branch: Open-Mixer/zynthian-ui <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/08-chain-survives-restart"><code>upstream-series-t20261204/08-chain-survives-restart</code></a> (30497843). On tomita 001ee44d.
+<strong>State:</strong> COMPLETE (<a href="annex-packs-ui-7-evidence.html">evidence</a>).
+<strong>The pull request text:</strong> the part's file in <a href="series-readme.html">series/</a>.</p>
+<h2 id="the-problem">The problem</h2>
+<ul>
+<li>Any engine: a snapshot whose sound chain has no mixer strip (written by hand or by a tool) loads silent. Audio
+  autoconnect routes a chain only through its strip, skips it without a word, and the user hears nothing.</li>
+<li>PH: a processor that could not be built at restore (the daemon not answering yet) was dropped from its chain, and
+  the next snapshot saved the chain without it.</li>
+</ul>
+<h2 id="the-change">The change</h2>
+<ul>
+<li>A restored chain with a sound source and no strip gets its strip back, with a warning naming the chain; autoconnect
+  logs a chain it cannot route instead of skipping it silently (<code>docs/mixer-strip-on-restore.md</code>).</li>
+<li>A PH processor that could not be built is remembered and written back into every snapshot until it is built, the
+  chain is removed or another snapshot is loaded; the engine waits for the daemon to answer before its start returns.</li>
+</ul>
+<p>Files: <code>zyngine/zynthian_chain_manager.py</code>, <code>zyngine/zynthian_state_manager.py</code>, <code>zynautoconnect/unrouted_chains.py</code>
+(new, 29 lines), <code>zynautoconnect/zynthian_autoconnect.py</code>, <code>zyngui/zynthian_gui.py</code>, the engine (8 lines).</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>The strip is restored rather than routing around it, because every other part of Zynthian (the mixer screen, MIDI
+learn of the fader) expects it. Remembering a processor that failed to build keeps the user's snapshot whole across
+one bad boot instead of silently shortening it.</p>
+<h2 id="alternatives-refused">Alternatives refused</h2>
+<p>None considered beyond the reasoning above.</p>
+<h2 id="risk-and-how-to-back-it-out">Risk, and how to back it out</h2>
+<p>Chains that have their strip, MIDI chains and the main chain are untouched. The remembered processors are PH only.
+Back out: revert the commit.</p>
+<h2 id="test-data">Test data</h2>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Upstream CI image (tests.yml), none of our packages</th>
+<th>With our packages (tests/, not native)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08-chain-survives-restart 30497843</td>
+<td>ruff 0; 787 passed, 61 skipped, 17 xfailed, 0 failed</td>
+<td>with our packages, part 24 (the top of the stack, which carries this code): 1148 passed, 53 skipped, 2 failed, the Catalan sentences the packages' catalogues do not carry yet</td>
+</tr>
+</tbody>
+</table>
+<p>Cut t20261204 in upstream's CI steps (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff 0, 787 passed, 61 skipped, 17 xfailed, 0 failed. Upstream's full <code>tests.yml</code>, native tier included: no red that tomita does not show itself.</p>
+<p>On the Raspberry Pi 5 with the series tip and staging packages, the whole <code>tests/</code> (not native): 1204 passed, 26 skipped,
+17 xfailed, 0 failed (<a href="files/annex-packs-ui-5-data-pi-pytest-tip.log">log</a>).</p>
+<p>On the Pi: the PH chain (omx-eq8, omx-comp) was restored whole at each of the three UI restarts after it was
+loaded.</p>
+<h2 id="screenshots">Screenshots</h2>
+<p>No screen of its own.</p>
+<h2 id="docs-touched">Docs touched</h2>
+<p><code>docs/mixer-strip-on-restore.md</code>.</p>
+<h2 id="not-proven-yet">Not proven yet</h2>
+<ul>
+<li>The held-back daemon start (step 2) on the device: tests only this run.</li>
+</ul>
+<h2 id="what-upstream-must-decide">What upstream must decide</h2>
+<p>The mixer-strip fix applies to every engine: whether to take it on its own first.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

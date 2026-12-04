@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 4 of 28: zynautoconnect: find the audio card when the JACK server is PipeWire · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-4-of-28-zynautoconnect-find-the-audio-card-when-the-jack-server-is-pipewire">Part 4 of 28: zynautoconnect: find the audio card when the JACK server is PipeWire</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-ui, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/15-autoconnect-pipewire-device"><code>upstream-series-t20261204/15-autoconnect-pipewire-device</code></a> on Open-Mixer/zynthian-ui, head <code>cb52bb48</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...upstream-series-t20261204/15-autoconnect-pipewire-device">001ee44dccb89b56ae6c8112b7874f474aea06c5...15-autoconnect-pipewire-device</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...Open-Mixer:zynthian-ui:upstream-series-t20261204/15-autoconnect-pipewire-device">tomita 001ee44d...15-autoconnect-pipewire-device</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td>the upstream base, <code>tomita</code> 001ee44d</td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td><a href="series-05-ui-16.html">part 5 (ui-16)</a></td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 669 passed, 4 skipped, 17 xfailed, 0 failed (tomita 001ee44d itself: 662 passed, 4 skipped, 17 xfailed). Upstream's full <code>tests.yml</code>, native tier included, on the fork: no red that the base does not show itself.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/15-autoconnect-pipewire-device</code> on Open-Mixer/zynthian-ui, head cb52bb48, on <code>tomita</code> 001ee44d. Its commit, all its own:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/cb52bb48">cb52bb48</a> zynautoconnect: find the audio device on PipeWire too</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>Users who try Zynthian on PipeWire (the forum threads "Adventures in PipeWire" and "PipeWire built from source") run
+the JACK clients on pipewire-jack's libjack. zynautoconnect finds the main audio card by looking for a process named
+<code>jackd</code> and reading its <code>hw:</code> argument. On PipeWire there is no jackd, so the card stays "" and nothing says so:</p>
+<ul>
+<li>with the Dummy card, <code>system:playback_1/2</code> and <code>system:capture_1/2</code> are not skipped as they are under jackd;</li>
+<li>audio hot-plug no longer knows which card is the main one, so it can offer that card again as an extra device.</li>
+</ul>
+<h2 id="what-changes">What changes</h2>
+<p><code>get_jack_audio_device()</code> replaces the loop that ran at import:</p>
+<ul>
+<li><strong>When a jackd runs, nothing changes</strong>: its <code>hw:</code> argument is the answer, and PipeWire is never asked.</li>
+<li>Only when no jackd runs, it reads <code>pw-dump</code>: the card of the default ALSA sink, else of the first ALSA sink, as the
+  card id from <code>/proc/asound/cardN/id</code> (<code>M2</code>, <code>Dummy</code>), the same form jackd's argument gives.</li>
+<li>No <code>pw-dump</code>, or no ALSA sink: "", as today.</li>
+</ul>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<p>A quick check, from <code>/zynthian/zynthian-ui</code> with the JACK server running:</p>
+<pre><code>/zynthian/venv/bin/python3 -c 'from zynautoconnect import zynthian_autoconnect as ac; print(repr(ac.jack_audio_device))'
+</code></pre>
+<p>On jack2 (the default) it prints the card of <code>JACKD_OPTIONS</code>, with or without this PR, and the autoconnect log and
+connections are as before. On PipeWire (pipewire, pipewire-jack and wireplumber, the JACK clients on pipewire-jack's
+libjack) it prints <code>''</code> on tomita and the card with this PR. Then:</p>
+<ol>
+<li>With the Dummy card as the device: the first two system ports are skipped, as under jackd.</li>
+<li>With hot-plug audio on and a second USB card plugged in: only the second card is offered, not the main one.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p><code>tests/test_autoconnect_audio_device.py</code>, 7 tests, hermetic (no JACK, no PipeWire: <code>psutil</code> and <code>pw-dump</code> are
+faked).</p>
+<table>
+<thead>
+<tr>
+<th>Tree</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tomita</td>
+<td>the tests cannot import <code>get_jack_audio_device</code> (the walk is module code)</td>
+</tr>
+<tr>
+<td>this branch</td>
+<td>7 passed; ruff clean</td>
+</tr>
+<tr>
+<td>the function with the jackd-only walk</td>
+<td>the two PipeWire cases read '' (expected <code>M2</code> and <code>Dummy</code>); the jackd cases pass</td>
+</tr>
+</tbody>
+</table>
+<p>Dropping the "no jackd" gate, or the default-sink order, turns 3 tests red.</p>
+<p>On a Raspberry Pi 5 (Avid Mbox 2 as <code>hw:M2</code>), the module imported from tomita and from this branch against the
+running server:</p>
+<table>
+<thead>
+<tr>
+<th>Server</th>
+<th>tomita</th>
+<th>this branch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>jack2, <code>-d hw:M2 -r 48000 -p 256 -n 3</code></td>
+<td><code>M2</code></td>
+<td><code>M2</code></td>
+</tr>
+<tr>
+<td>PipeWire 1.4.2, the Mbox 2 only, pro-audio</td>
+<td><code>''</code></td>
+<td><code>M2</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
+<p>Under jackd the same value as today, by the same walk. On PipeWire one <code>pw-dump</code> call at import, with a 5 s timeout
+and every error read as "". Back out: revert.</p>
+<p>Runs on cb52bb48, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 669 passed, 4 skipped, 17 xfailed.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

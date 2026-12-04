@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 1 of 28: docs: PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Pi 5 · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-1-of-28-docs-pipewire-as-an-opt-in-audio-server-with-jack2-and-pipewire-measured-on-a-pi-5">Part 1 of 28: docs: PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Pi 5</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-sys, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/pipewire-proposal"><code>upstream-series-t20261204/pipewire-proposal</code></a> on Open-Mixer/zynthian-sys, head <code>9ecddf14</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...upstream-series-t20261204/pipewire-proposal">7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...pipewire-proposal</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...Open-Mixer:zynthian-sys:upstream-series-t20261204/pipewire-proposal">tomita 7ae846bc...pipewire-proposal</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td>the upstream base, <code>tomita</code> 7ae846bc</td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td>nothing in the series</td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td>zynthian-sys has no CI test suite; <code>bash -n</code> clean on the scripts it touches.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/pipewire-proposal</code> on Open-Mixer/zynthian-sys, head 9ecddf14, on <code>tomita</code> 7ae846bc. Its 2 commits, all its own:
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/17f556e">17f556e</a> docs: jack2 and PipeWire on a Zynthian, measured
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/9ecddf1">9ecddf1</a> docs: PipeWire as an opt-in audio server</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>On a Zynthian, a USB audio interface that is unplugged and plugged back while jackd runs leaves the device silent
+until jack2.service is restarted: jackd stays alive but answers no client, so <code>Restart=always</code> never fires. Users who
+want hot-plug, a second card, Bluetooth or ordinary ALSA programs beside Zynthian already try PipeWire by hand (the
+forum threads "Adventures in PipeWire" and "PipeWire built from source"), and run into port names, MIDI device slots
+and a pipewire-jack crash on close.</p>
+<p>This PR proposes <strong>keeping jack2 the default</strong> and offering PipeWire as an <strong>opt-in</strong>, with the measurements to judge
+it by: the same Raspberry Pi 5 on jack2 and on PipeWire, through a plugin benchmark and through Zynthian itself.</p>
+<h2 id="what-was-measured-pi-5-avid-mbox-2-at-48-khz-96192-khz-on-the-dummy-driver">What was measured (Pi 5, Avid Mbox 2 at 48 kHz; 96/192 kHz on the dummy driver)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>jack2</th>
+<th>PipeWire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xruns at Zynthian's setting, 48 kHz / 256 x3 on the card (22 rows, 3 repeats, with and without CPU stress)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Lowest buffer on the card</td>
+<td>128 frames (64: xruns in 3 of 3 rows; 32: does not start)</td>
+<td>64 frames (1 xrun in 3 rows)</td>
+</tr>
+<tr>
+<td>96 / 192 kHz at 128 frames, dummy driver (39 rows each)</td>
+<td>xruns in 9 / 24 rows</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Zynthian start to sound (3 runs)</td>
+<td>2.73 to 2.78 s</td>
+<td>2.09 to 2.10 s</td>
+</tr>
+<tr>
+<td>USB interface pulled 3 s and put back</td>
+<td>wedged until jackd is restarted</td>
+<td>back in 849 / 881 ms, no client lost</td>
+</tr>
+<tr>
+<td>Idle server memory (PSS)</td>
+<td>76 MB</td>
+<td>18 MB</td>
+</tr>
+<tr>
+<td>DSP load at Zynthian's setting</td>
+<td></td>
+<td>higher in 18 of 22 rows: mostly +0.2 to +1.5 points, +4.0 worst (mod-host, 16 effects)</td>
+</tr>
+</tbody>
+</table>
+<p>Zynthian itself ran the same on both: the UI and its clients start with no journal errors, zynautoconnect wires the
+main bus, setBfree, FluidSynth, ZynAddSubFX, SooperLooper, mod-host, jalv and a2jmidid start and stop cleanly,
+mod-host adds and removes linked plugins, freewheel and zynseq's transport and timebase work.</p>
+<h2 id="pros-and-cons">Pros and cons</h2>
+<p>For: hot-plug of the USB interface; headroom at small buffers and high rates; faster start; less memory; a second
+card, ALSA programs, live rate changes and network audio in the same graph; a path to Bluetooth and MIDI 2.0.</p>
+<p>Against: a slightly higher DSP load on most chains; nothing to win on xruns at Zynthian's own setting; pipewire-jack
+on Debian trixie (1.4.2) needs a rebuild with upstream's <code>jack_client_close</code> fix (3aa4cf18f, released in 1.6.10)
+until the distribution ships it; JACK internal clients and named servers are missing in pipewire-jack (Zynthian uses
+neither); python JACK-Client's transport query aborts; a filter-chain EQ and a second card at its own rate were not
+shown working.</p>
+<h2 id="what-was-not-proven">What was not proven</h2>
+<p>96 and 192 kHz were measured on the dummy driver only, one card (an Mbox 2) at 48 kHz; no loopback latency
+(reported latency only, identical on both); Pianoteq and Bluetooth not tested; one Pi, the wide pass one repeat. The
+close crash (PipeWire issue 5455) was not reproduced on 1.4.2; the opt-in requires the fix on upstream's word. The
+full list is in <code>docs/pipewire-ab.md</code>.</p>
+<h2 id="the-code-it-documents-separate-prs-each-small-and-standalone">The code it documents (separate PRs, each small and standalone)</h2>
+<ol>
+<li>zynthian-sys: PipeWire as an opt-in audio server, configured from JACKD_OPTIONS (jack2 stays the default)</li>
+<li>zynthian-sys: PipeWire option: require pipewire-jack with the jack_client_close fix, and a recipe that builds it</li>
+<li>zynthian-ui: zynautoconnect: find the audio card when the JACK server is PipeWire</li>
+<li>zynthian-ui: zynautoconnect: the same MIDI devices on PipeWire as on jack2</li>
+</ol>
+<p>Nothing changes on a device until a user runs <code>zynthian_pipewire.sh enable</code>; <code>disable</code> gives <code>/etc</code> back as it was.
+The two zynautoconnect changes do nothing under jackd: on the Pi above, the card, the MIDI device list and every uid
+read the same with and without them.</p>
+<h2 id="files">Files</h2>
+<ul>
+<li><code>docs/pipewire.md</code>: what the option gives a user, how to enable, check and disable it, what it refuses, the
+  rebuild recipe, its costs.</li>
+<li><code>docs/pipewire-ab.md</code>: method, hardware, every table, pros and cons, what was not proven, the proposal.</li>
+<li><code>docs/pipewire-ab.csv</code>: the 294 benchmark rows (wide, deep and floor passes), both stacks side by side.</li>
+</ul>
+<h2 id="proposal">Proposal</h2>
+<p>Keep jack2 the default. Offer PipeWire as an opt-in with the four PRs above. Revisit the default only after the
+opt-in has run on users' devices with no regression report, the deep pass is repeated on a card that runs 96 and
+192 kHz itself, and the DSP-load gap is within the spread on a PipeWire release carrying the close fix.</p>
+<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
+<p>Documentation only. Back out: revert.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

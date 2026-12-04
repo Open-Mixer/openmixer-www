@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 17 of 28: An optional vintage look for the controllers, drawn with Tk and PIL · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-17-of-28-an-optional-vintage-look-for-the-controllers-drawn-with-tk-and-pil">Part 17 of 28: An optional vintage look for the controllers, drawn with Tk and PIL</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-ui, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06b-vintage-look"><code>upstream-series-t20261204/06b-vintage-look</code></a> on Open-Mixer/zynthian-ui, head <code>1754de9d</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/06a-panel-gestures...upstream-series-t20261204/06b-vintage-look">06a-panel-gestures...06b-vintage-look</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...Open-Mixer:zynthian-ui:upstream-series-t20261204/06b-vintage-look">tomita 001ee44d...06b-vintage-look</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td><a href="series-16-ui-5a.html">part 16 (ui-5a)</a></td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td><a href="series-18-ui-5c.html">part 18 (ui-5c)</a></td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 764 passed, 28 skipped, 17 xfailed, 0 failed (tomita 001ee44d itself: 662 passed, 4 skipped, 17 xfailed). Upstream's full <code>tests.yml</code>, native tier included, on the fork: no red that the base does not show itself.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/06b-vintage-look</code> on Open-Mixer/zynthian-ui, head 1754de9d, on <code>tomita</code> 001ee44d. It is stacked: GitHub shows 11 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/1754de9d">1754de9d</a> An optional vintage look for the controllers, drawn with Tk and PIL</p>
+<p>The commits before it are ui-5a and the parts below it.</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>Zynthian's controllers have one look, an arc and a number. A user who would rather see knobs, switches and selectors
+as on hardware has no setting for it.</p>
+<h2 id="what-changes">What changes</h2>
+<p><code>ZYNTHIAN_UI_LOOK=vintage</code> draws each controller as an aluminium knob with a tick ring and a pointer, a pill switch or
+a segmented selector (<code>zyngui/zynthian_gui_controller_tk.py</code>, drawn with Tk and PIL; the look's seven colours and 42
+geometry numbers in <code>zynthian_gui_config.py</code>, <code>zynthian_gui_controller.py</code> picks the drawing). A vintage setting short
+of any of them is refused by name and draws stock. Stock stays the default and imports nothing new. Documented in
+<code>docs/ui-look-vintage.md</code>.</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>Tk and PIL are what Zynthian already draws with: no new dependency, nothing drawn off Tk's thread, and the knob face is
+drawn once and cached. Every number is a setting, so a look is a set of settings (sys-3 ships two) and needs no code.</p>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<ol>
+<li>With sys-3: <code>/zynthian/zynthian-sys/sbin/set_ui_look.sh vintage &amp;&amp; systemctl restart zynthian</code> (or set the keys of
+   <code>docs/ui-look-vintage.md</code> by hand): the controllers are knobs, switches and selectors, on V4 and V5.</li>
+<li>Remove one of the look's keys and restart: the log names it and the stock drawing is used.</li>
+<li><code>set_ui_look.sh stock &amp;&amp; systemctl restart zynthian</code>: the stock drawing.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p><code>tests/test_tk_controller.py</code> (the drawing from the settings, the refusal by name) and
+<code>tests/test_tk_controller_sabotage.py</code>; the ones that need PIL skip, saying so, where it is not installed. Runs on
+320a308b, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 764 passed, 28 skipped, 17 xfailed.</p>
+<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
+<p>Opt-in: with <code>ZYNTHIAN_UI_LOOK</code> unset or <code>stock</code>, nothing new is imported or drawn. Back out on a device: unset it;
+in the tree: revert the commit.</p>
+<p>Runs on 1754de9d, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 764 passed, 28 skipped, 17 xfailed.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

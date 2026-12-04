@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The plugin card&#x27;s Placement option: Auto, Alone, In chain or Shared pool, with plugin-hostd&#x27;s reason · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="the-plugin-cards-placement-option-auto-alone-in-chain-or-shared-pool-with-plugin-hostds-reason">The plugin card's Placement option: Auto, Alone, In chain or Shared pool, with plugin-hostd's reason</h1>
+<p><strong>Series PR:</strong> not cut yet. It follows ui-1 to ui-12 once its parts exist:
+<a href="https://github.com/Open-Mixer/zynthian-ui/issues/187">zynthian-ui#187</a> in the fork, on
+<a href="https://github.com/Open-Mixer/plugin-hostd/issues/354">plugin-hostd#354</a> (one add command with a placement) and
+<a href="https://github.com/Open-Mixer/plugin-hostd-protocol/issues/216">plugin-hostd-protocol#216</a> (its words).
+<strong>State:</strong> built: plugin-hostd's one add with placement, and the card on the fork (zynthian-ui#194). Next: proven on the
+Pi with its screenshots, then a series PR. The rule is plugin-hostd <code>docs/groupings.md</code>, "Placement: one add command".
+<strong>The pull request text:</strong> not written yet. It joins <a href="series-readme.html">series/</a> when the part is cut.</p>
+<h2 id="the-problem">The problem</h2>
+<p>With PH, a plugin runs wherever the engine decides: in its chain's worker, alone, or in a shared pool. The user can't ask
+for anything else and is never told why the plugin landed there. Today the reason is visible only in the Grouping line
+of the processor options (ui-3), and nothing there can be changed.</p>
+<h2 id="the-change">The change</h2>
+<p>The plugin card gets <strong>Advanced → Placement</strong>, with four values:</p>
+<table>
+<thead>
+<tr>
+<th>On the card</th>
+<th>plugin-hostd</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auto (recommended)</td>
+<td><code>auto</code></td>
+<td>plugin-hostd decides from the qualification store: the plugin's cost, its pin and its isolation verdict</td>
+</tr>
+<tr>
+<td>Alone</td>
+<td><code>own</code></td>
+<td>a worker of its own</td>
+</tr>
+<tr>
+<td>In chain</td>
+<td><code>chain</code></td>
+<td>the chain's shared worker</td>
+</tr>
+<tr>
+<td>Shared pool</td>
+<td><code>pool</code></td>
+<td>a worker shared by several chains</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The reason line.</strong> After every add and every move, Auto included, the card shows plugin-hostd's reason, for example
+  <code>placed own: pinned, needs isolation (verdict &lt;date&gt;)</code>.</li>
+<li><strong>A choice that loses on performance</strong> is honoured, and the reply notes the measured cost.</li>
+<li><strong>A choice that would be unsafe is refused by name.</strong> One example is In chain for a plugin whose verdict requires
+  isolation: <code>REFUSED placement chain: plugin requires own (qualification verdict)</code>. The plugin stays where it was. It is
+  never silently placed somewhere else.</li>
+<li><strong>Moving a running plugin</strong> restarts it, which leaves a short audio gap. The card warns before sending the move.</li>
+<li><strong>Persistence.</strong> An explicit choice is saved with the snapshot. Auto is decided again at every load, so a new verdict
+  or a new cost can move the plugin.</li>
+<li><strong>No word is retyped.</strong> The four values, the reason words and the refusal code come from plugin-hostd-protocol's
+  placement words.</li>
+</ul>
+<h2 id="why-this-way">Why this way</h2>
+<ul>
+<li>One command (<code>add &lt;plugin&gt; to &lt;rack&gt; [place=...]</code>) replaces the five verbs PH uses today (<code>own</code>, <code>chain</code>, <code>plan</code>,
+  <code>policy_set</code> and the pool). The engine sends one word and reads one reply.</li>
+<li>With Auto as the default, a user who never opens Advanced keeps today's behaviour.</li>
+<li>Refusing by name, rather than overriding quietly, follows the rule for every other PH refusal (ui-1, ui-7).</li>
+</ul>
+<h2 id="alternatives-refused">Alternatives refused</h2>
+<ul>
+<li><strong>A placement page in the admin menu.</strong> Refused: placement belongs to one plugin, so it lives on that plugin's card.</li>
+<li><strong>Showing only the outcome, without the reason.</strong> Refused: the owner's ruling requires every reply to name its reason.</li>
+</ul>
+<h2 id="risk-and-how-to-back-it-out">Risk, and how to back it out</h2>
+<ul>
+<li>The option sits under Advanced, and Auto is today's behaviour.</li>
+<li>A move restarts the plugin, and the card warns before it.</li>
+<li>To back it out, revert the card change. Snapshots that hold an explicit placement are read as Auto.</li>
+</ul>
+<h2 id="test-data">Test data</h2>
+<p>Pending: the fork PR does not exist yet. It is cut once plugin-hostd#354's PR exists, since its protocol words fix the
+spelling. It is merged after #354 merges, with tests through the engine and screenshots from the Pi. The cost each
+placement shows (memory, context switches, DSP load):
+<strong>pending: re-run after n20 publishes.</strong></p>
+<h2 id="screenshots">Screenshots</h2>
+<p>Pending: screenshots for Zynthian V4 (480x320) and V5 (800x480), from the Pi.</p>
+<h2 id="what-upstream-must-decide">What upstream must decide</h2>
+<p>Whether Zynthian wants the placement on the plugin card, or only Auto with its reason line shown in the processor
+options.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

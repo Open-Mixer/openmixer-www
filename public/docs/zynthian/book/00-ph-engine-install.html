@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PH: install, turn on, turn off · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="ph-install-turn-on-turn-off">PH: install, turn on, turn off</h1>
+<h2 id="the-packages">The packages</h2>
+<p>From the OpenMixer deb channel (Debian trixie, arm64 and amd64). The channel's address, its key and the
+versions it serves are in each plugin-hostd part's "Preparing a Zynthian to test" (<a href="series-readme.html">../series/</a>);
+plugin-hostd, plugin-qualify and omx-plugins are on its testing source until production serves them.</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>What</th>
+<th>Tested 2026-11-29</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plugin-hostd, plugin-hostd-contract</td>
+<td>the daemon</td>
+<td>0.22.4 (Pi), 0.22.5 (container)</td>
+</tr>
+<tr>
+<td>python3-plugin-hostd-protocol, plugin-hostd-protocol-contract</td>
+<td>the protocol client the engine reads its words from</td>
+<td>0.21.4 / 0.22.1</td>
+</tr>
+<tr>
+<td>omx-clap-host</td>
+<td>the worker (CLAP, and LV2 through its adapter)</td>
+<td>0.36.0</td>
+</tr>
+<tr>
+<td>python3-omx-contract, omx-contract-data</td>
+<td>the units, laws and words the engine asks for</td>
+<td>0.24.1 / 0.24.3</td>
+</tr>
+<tr>
+<td>python3-plugin-db</td>
+<td>the qualification store's reader (the menus; optional)</td>
+<td>0.5.3</td>
+</tr>
+<tr>
+<td>plugin-qualify</td>
+<td>measures the installed plugins and fills the store (optional)</td>
+<td>0.22.1</td>
+</tr>
+<tr>
+<td>omx-panel, omx-panel-contract</td>
+<td>the panel descriptions and gesture table (ui-5)</td>
+<td>0.17.5</td>
+</tr>
+<tr>
+<td>omx-dsp-contract, omx-rta-read, libomxdsp-view0</td>
+<td>curve words, the spectrum reader (ui-10), the meter view library (ui-5)</td>
+<td>0.34.10 (devel n12)</td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td>the omx effects in the pictures (optional)</td>
+<td>0.22.5</td>
+</tr>
+</tbody>
+</table>
+<pre><code>apt install plugin-hostd plugin-hostd-contract python3-plugin-hostd-protocol plugin-hostd-protocol-contract \
+  python3-omx-contract omx-contract-data python3-plugin-db omx-clap-host omx-panel omx-panel-contract \
+  omx-dsp-contract omx-rta-read libomxdsp-view0 plugin-hostd-protocol-l10n-&lt;lang&gt;
+</code></pre>
+<p><code>&lt;lang&gt;</code> is the device's language, for example <code>plugin-hostd-protocol-l10n-ca</code>: the owner sentences of plugin-hostd's replies ship per language, and without that package <code>tests/test_owner_sentences.py</code> fails twice.</p>
+<h2 id="turn-it-on">Turn it on</h2>
+<p>In <code>/zynthian/config/zynthian_envars.sh</code> (sys-2 adds both lines with the stock values):</p>
+<pre><code>export ZYNTHIAN_PLUGIN_ENGINE=&quot;plugin-hostd&quot;   # stock: jalv
+export ZYNTHIAN_PLUGIN_HOSTD_PORT=&quot;5570&quot;
+</code></pre>
+<p>then <code>systemctl restart zynthian</code>. The daemon starts when a chain first holds a PH processor; <code>pgrep -a plugin-hostd</code>
+shows it on 5570. Its settings are <code>/zynthian/config/plugin-hostd.conf</code> (copied once from zynthian-sys; pins off by
+default: <code>require_pins 0</code>).</p>
+<h2 id="turn-it-off">Turn it off</h2>
+<p><code>ZYNTHIAN_PLUGIN_ENGINE="jalv"</code> (or delete the line) and restart: the PH entries leave the menus; a snapshot that holds
+PH processors loads them as not available, and <code>tools/convert_snapshots_to_ph.py</code> never runs by itself (ui-6). Removing
+the packages: Zynthian imports and runs as before (<code>tests/test_plugin_hostd_optional.py</code>).</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

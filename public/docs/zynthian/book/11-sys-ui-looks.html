@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The controller looks as config files, and the script that applies one · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="the-controller-looks-as-config-files-and-the-script-that-applies-one">The controller looks as config files, and the script that applies one</h1>
+<p><strong>Series PR:</strong> sys-3, <a href="series-20-sys-3.html">part 20</a>. Branch: Open-Mixer/zynthian-sys <a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/03-ui-looks"><code>upstream-series-t20261204/03-ui-looks</code></a> (a7187d33, one commit on sys-2). On tomita 7ae846bc. Its check on this head, against part 17's <code>zynthian_gui_config.py</code>: all pass.
+<strong>State:</strong> COMPLETE (<a href="annex-packs-sys-3-evidence.html">evidence</a>).
+<strong>The pull request text:</strong> the part's file in <a href="series-readme.html">series/</a>.</p>
+<h2 id="the-problem">The problem</h2>
+<p>ui-5's vintage look reads seven colours and 42 geometry numbers. Setting them by hand is error-prone, and a vintage
+setting short of one is refused and draws stock. A user needs one command to choose a look and one to go back.</p>
+<h2 id="the-change">The change</h2>
+<ul>
+<li><code>config/ui-looks/stock.sh</code>: zynthian-ui's own defaults (the sixteen colours, the font, <code>ZYNTHIAN_UI_LOOK=stock</code>).</li>
+<li><code>config/ui-looks/vintage.sh</code>: the dark palette, the knob and switch colours, the 42 geometry numbers,
+  <code>ZYNTHIAN_UI_LOOK=vintage</code>. It leaves the font as it is.</li>
+<li><code>sbin/set_ui_look.sh &lt;look&gt;</code>: writes a look's keys into <code>zynthian_envars.sh</code> and leaves every other setting;
+  <code>--keep-changed</code> keeps a colour changed by hand and names it. An unknown look is refused, exit 2, nothing written.</li>
+<li><code>tests/ui-looks-check.sh</code>.</li>
+</ul>
+<h2 id="why-this-way">Why this way</h2>
+<p>A look is a set of settings that only make sense together, so it is one file; the script is the same for any future
+look file. Alternatives: a webconf page (a larger change; this script is what such a page would call).</p>
+<h2 id="alternatives-refused">Alternatives refused</h2>
+<p>Refused, from the reasoning above: Alternatives: a webconf page (a larger change; this script is what such a page would call).</p>
+<h2 id="risk-and-how-to-back-it-out">Risk, and how to back it out</h2>
+<p>Files and a script the user runs; nothing runs them at boot. Back out on a device: <code>set_ui_look.sh stock</code>; in the tree:
+revert.</p>
+<h2 id="test-data">Test data</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trixie container, against ui-5's <code>zynthian_gui_config.py</code></td>
+<td><code>tests/ui-looks-check.sh</code></td>
+<td>14/14 (<a href="files/annex-packs-sys-3-data-container-ui-looks-check.log">log</a>)</td>
+</tr>
+<tr>
+<td>Raspberry Pi 5, the series tip checked out</td>
+<td><code>tests/ui-looks-check.sh</code></td>
+<td>14/14 (<a href="files/annex-packs-sys-3-data-pi-ui-looks-check.log">log</a>)</td>
+</tr>
+<tr>
+<td>Raspberry Pi 5</td>
+<td>the UI with <code>ZYNTHIAN_UI_LOOK=vintage</code></td>
+<td>starts, clean journal; knobs drawn vintage (picture)</td>
+</tr>
+</tbody>
+</table>
+<p>zynthian-sys has no CI test suite; the check is a shell script, run as above.</p>
+<h2 id="pictures-per-kit">Pictures, per kit</h2>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-comp in the vintage look, Zynthian V4" src="img/annex-panels-v4-omx-comp-vintage-02-comp.png" /></td>
+<td><img alt="omx-comp in the vintage look, Zynthian V5" src="img/annex-panels-v5-omx-comp-vintage-02-comp.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-comp in the vintage look.</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-comp: its curve and meters (gain reduction from the top), Zynthian V4" src="img/annex-panels-v4-omx-comp-stock-02-comp.png" /></td>
+<td><img alt="omx-comp: its curve and meters (gain reduction from the top), Zynthian V5" src="img/annex-panels-v5-omx-comp-stock-02-comp.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-comp: its curve and meters (gain reduction from the top).</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-eq8, its bands page, the vintage look, Zynthian V4" src="img/annex-panels-v4-omx-eq8-vintage-02-bands-band-1-band-2.png" /></td>
+<td><img alt="omx-eq8, its bands page, the vintage look, Zynthian V5" src="img/annex-panels-v5-omx-eq8-vintage-02-bands-band-1-band-2.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-eq8, its bands page, the vintage look.</em></p>
+<h2 id="docs-touched">Docs touched</h2>
+<p>None in zynthian-sys; zynthian-ui's <code>docs/ui-look-vintage.md</code> (ui-5) says how to choose a look with this script.</p>
+<h2 id="not-proven-yet">Not proven yet</h2>
+<ul>
+<li><code>set_ui_look.sh</code> from the webconf (no webconf page in this PR).</li>
+<li>Real finger: the touch checks of the series used a virtual touch screen (accepted).</li>
+</ul>
+<h2 id="what-upstream-must-decide">What upstream must decide</h2>
+<p>Whether looks belong in zynthian-sys config files or in webconf; the script is what a webconf page would call.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

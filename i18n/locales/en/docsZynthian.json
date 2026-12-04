@@ -848,6 +848,20 @@
       "pwRound2": "PipeWire against jack2, second round, first part (the guitar rack on a Raspberry Pi 5, 48 kHz, 128 frames, dummy card): the same DSP load; with PipeWire the server takes about 37 MB less memory and the engines about 24 MB less, and the latency is one period shorter; xruns over three runs: PipeWire 10, jack2 3. The full results follow once the deep and wide sets are measured.",
       "chains": "In development wave n27 (plugin-hostd 0.23.11, omx-clap-core 0.38.2, plugin-hostd-protocol 0.22.4): instrument chains and layering (Sfizz and Pianoteq in one chain peak at -24.3 dBFS), the LV2 instrument class, rack segments past 64, a held instance's state declared by the protocol, pins read only at load so an idle daemon spends no CPU, and an LV2 worker that sleeps between requests (a Zynthian set wakes 16.6 times per block at 48 kHz instead of 26.6).",
       "placement": "Plugins that share a binary are grouped when they are placed: a Zynthian set holds up to seven Sfizz or LinuxSampler instances, and setBfree three times (plugin-hostd issue 400)."
+    },
+    "book": {
+      "title": "The book: read it in order.",
+      "intro": "Everything we propose to Zynthian, as one book: the problem, how to try it, the chapters that explain each piece, every part of the series with its pull request text and evidence, the benchmarks and pictures, and what is coming. Every page of it is listed here.",
+      "installHere": "The install steps are on this page, below.",
+      "english": "The book's pages are in English.",
+      "parts": {
+        "what": "What it is, and the problem it solves",
+        "try": "Try it: install and enable",
+        "chapters": "The chapters, in reading order",
+        "series": "The series, part by part, with each pull request's text",
+        "data": "Benchmarks and pictures",
+        "coming": "What is coming"
+      }
     }
   }
 }

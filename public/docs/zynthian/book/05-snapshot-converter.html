@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tool that moves a snapshot&#x27;s jalv plugins to PH, never in place · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="a-tool-that-moves-a-snapshots-jalv-plugins-to-ph-never-in-place">A tool that moves a snapshot's jalv plugins to PH, never in place</h1>
+<p><strong>Series PR:</strong> ui-6, <a href="series-21-ui-6.html">part 21</a>. Branch: Open-Mixer/zynthian-ui <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/07-snapshot-converter"><code>upstream-series-t20261204/07-snapshot-converter</code></a> (04e910a0). On tomita 001ee44d.
+<strong>State:</strong> COMPLETE (<a href="annex-packs-ui-6-evidence.html">evidence</a>).
+<strong>The pull request text:</strong> the part's file in <a href="series-readme.html">series/</a>.</p>
+<h2 id="the-problem">The problem</h2>
+<p>A user who switches to PH has snapshots full of jalv processors and no way to move them except rebuilding each chain.</p>
+<h2 id="the-change">The change</h2>
+<p>A tool they run once by hand writes <code>foo.ph.zss</code> beside each <code>foo.zss</code>, with the same plugins, controller values and
+presets on PH; a plugin plugin-db reports as refused or absent is listed with the reason. Nothing is overwritten, and
+Zynthian never converts a snapshot when it loads one.</p>
+<p>File: <code>tools/convert_snapshots_to_ph.py</code> (222 lines) and its test.</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>A separate file per snapshot keeps the original untouched and lets the user compare both. Converting at load time
+was rejected: a snapshot would change meaning with a setting.</p>
+<h2 id="alternatives-refused">Alternatives refused</h2>
+<p>None considered beyond the reasoning above.</p>
+<h2 id="risk-and-how-to-back-it-out">Risk, and how to back it out</h2>
+<p>A standalone tool; no runtime code changes. Back out: revert the commit.</p>
+<h2 id="test-data">Test data</h2>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Upstream CI image (tests.yml), none of our packages</th>
+<th>With our packages (tests/, not native)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>07-snapshot-converter 04e910a0</td>
+<td>ruff 0; 786 passed, 59 skipped, 17 xfailed, 0 failed</td>
+<td>1087 passed, 46 skipped, 2 failed: the Catalan sentences the packages' catalogues do not carry yet</td>
+</tr>
+</tbody>
+</table>
+<p>Cut t20261204 in upstream's CI steps (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff 0, 786 passed, 59 skipped, 17 xfailed, 0 failed. Upstream's full <code>tests.yml</code>, native tier included: no red that tomita does not show itself.</p>
+<p>On the Raspberry Pi 5 with the series tip and staging packages, the whole <code>tests/</code> (not native): 1204 passed, 26 skipped,
+17 xfailed, 0 failed (<a href="files/annex-packs-ui-5-data-pi-pytest-tip.log">log</a>).</p>
+<p>On the Pi, on copies of the Factory snapshots and zynthian-data's examples: 17 snapshots read, 9 written, 81 processors converted, 93 left as they are (MIDI, mixer and processors already on PH), 0 converted processors not loaded (<a href="files/annex-packs-ui-6-data-pi-convert.log">log</a>).</p>
+<h2 id="screenshots">Screenshots</h2>
+<p>No screen of its own.</p>
+<h2 id="docs-touched">Docs touched</h2>
+<p>None.</p>
+<h2 id="not-proven-yet">Not proven yet</h2>
+<ul>
+<li>Loading every converted snapshot on the device and listening: not done (one was listed, not loaded).</li>
+</ul>
+<h2 id="what-upstream-must-decide">What upstream must decide</h2>
+<p>Whether Zynthian wants the converter in its tree, or as a webconf action later.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

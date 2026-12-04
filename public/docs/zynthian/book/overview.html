@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zynthian and OpenMixer: what we propose to Zynthian · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="zynthian-and-openmixer-what-we-propose-to-zynthian">Zynthian and OpenMixer: what we propose to Zynthian</h1>
+<p><strong>Status: offered for study</strong> (4 December 2026). The series is cut on Zynthian's tips of today and every part can be
+read on GitHub on the Open-Mixer forks; no pull request is open for it. The parts are opened upstream only when the
+maintainers want them, one at a time.</p>
+<p>This is the home of the whole series: the problem we bring, the cut, its order, what we wait for, and what is in
+progress. Every part, with its branch, its own commits, its tests and its pull request text, is in
+<a href="series-readme.html">proposals/series/</a>; the thematic chapters that explain the larger pieces are in
+[proposals/] (index below). The upstream map with every link is <a href="research.html">research.md</a>. Data,
+pictures and logs are under [evidence/].</p>
+<h2 id="the-problem-from-the-users-side">The problem, from the user's side</h2>
+<p><strong>A Zynthian user</strong> plays guitar through a chain of LV2 effects on a Raspberry Pi: a gate, an amp simulator, a cabinet
+impulse response, an EQ, a delay and a reverb. Today each of those plugins is a jalv process of its own, with its own
+JACK client, or the whole pedalboard lives in one mod-host process. A plugin that crashes takes its chain's audio with
+it (jalv) or the whole pedalboard and its JACK internal client (mod-host). A CLAP plugin cannot be used at all. The user
+cannot tell, before loading a plugin, whether it is safe to run in real time on this Pi or what it will cost. On the
+touch screen a plugin is four knobs per page and a number on each: no EQ curve to look at while turning a band, no
+gain-reduction meter, no way to move a band with a finger.</p>
+<p><strong>An OpenMixer console user</strong> runs the same plugins on a console: every channel has a compressor and an EQ, drawn by the
+console itself on its strip, measured beforehand for real-time safety, each running in a worker process that is
+respawned if it crashes. That user wants the same plugins, panels and presets on a Zynthian at a gig, with the same
+behaviour, and a Zynthian that can sit next to the console as a pedal or a synth rack.</p>
+<h2 id="what-we-bring">What we bring</h2>
+<p>A working host and plugin stack, GPL-3.0-or-later (the Zynthian files we touch stay under their own GPL), in the
+<a href="https://github.com/Open-Mixer">Open-Mixer</a> organisation, offered to Zynthian as an <strong>opt-in</strong> engine and screens that
+change nothing for a user who does not choose them:</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does for a Zynthian</th>
+<th>Repository</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plugin-hostd</td>
+<td>One daemon that speaks mod-host's protocol and runs plugins in worker processes: one per plugin, one per chain, or pooled; a crashed worker is respawned and its plugins restored</td>
+<td><a href="https://github.com/Open-Mixer/plugin-hostd">plugin-hostd</a></td>
+</tr>
+<tr>
+<td>omx-clap-host, omx-clap-core</td>
+<td>The worker: hosts CLAP plugins, and LV2 plugins through an adapter</td>
+<td><a href="https://github.com/Open-Mixer/omx-clap-core">omx-clap-core</a></td>
+</tr>
+<tr>
+<td>plugin-qualify, plugin-db</td>
+<td>Measure every installed plugin on the device for real-time safety and cost, and keep the verdicts in a store the menus read</td>
+<td><a href="https://github.com/Open-Mixer/plugin-qualify">plugin-qualify</a>, <a href="https://github.com/Open-Mixer/plugin-db">plugin-db</a></td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td>Describes any plugin's controls as a panel (sections, curves, meters, bar groups) and declares one gesture table for every surface</td>
+<td><a href="https://github.com/Open-Mixer/omx-panel">omx-panel</a></td>
+</tr>
+<tr>
+<td>omx-dsp</td>
+<td>The curve words, the RTA reader and the meter view law a panel draws with</td>
+<td><a href="https://github.com/Open-Mixer/omx-dsp">omx-dsp</a></td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td>Effects (EQ, compressor, delay, reverb, channel strip, ...) with their own panels</td>
+<td><a href="https://github.com/Open-Mixer/omx-plugins">omx-plugins</a></td>
+</tr>
+<tr>
+<td>The series</td>
+<td>The Zynthian side: an engine (PH), menus, options, pages, the panel screen drawn in Tk, snapshots, the spectrum, the vintage look, the docs</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui">zynthian-ui</a>, <a href="https://github.com/Open-Mixer/zynthian-sys">zynthian-sys</a></td>
+</tr>
+</tbody>
+</table>
+<p>With PH off (the default), a Zynthian with this series behaves as tomita does, imports nothing new, and its menus,
+engines and screens are unchanged.</p>
+<h2 id="already-open-upstream">Already open upstream</h2>
+<table>
+<thead>
+<tr>
+<th>Ours</th>
+<th>What</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/zynthian/zynthian-sys/pull/229">zynthian/zynthian-sys#229</a></td>
+<td>install_mod-ui.sh: build mod-ui's environment on Python 3.13 (trixie); part 6 stacks on it</td>
+<td>open, no review</td>
+</tr>
+<tr>
+<td><a href="https://github.com/zynthian/zynthian-sys/pull/230">zynthian/zynthian-sys#230</a></td>
+<td>Install the LV2 forms of ZynAddSubFX and setBfree</td>
+<td>open, posted 2026-12-03</td>
+</tr>
+<tr>
+<td><a href="https://github.com/brummer10/guitarix/pull/307">brummer10/guitarix#307</a></td>
+<td>Gx Tape Stereo: use the stereo noiser, as the other stereo plugins do (it crashes on its first block in every build without SSE, every Pi build); part 26 carries the same patch in Zynthian's recipe until it merges</td>
+<td>open, posted 2026-12-03</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KXStudio/Repository/issues/331">KXStudio/Repository#331</a></td>
+<td>linuxsampler 2.1.1: SFZ files with loccN/hiccN on two controllers crash; a rebuild with LinuxSampler r3593 fixes it (Zynthian takes LinuxSampler from KXStudio)</td>
+<td>open, posted 2026-12-03</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-cut-t20261204">The cut: t20261204</h2>
+<p>Every part is a branch on the Open-Mixer forks, prefix <code>upstream-series-t20261204/</code>, cut on zynthian-ui <code>tomita</code>
+001ee44d and zynthian-sys <code>tomita</code> 7ae846bc (part 28 on zynthian-ui <code>vangelis</code> 17064108): <strong>28 parts, 19 on
+zynthian-ui and 9 on zynthian-sys</strong>, and one patch for dcoredump/dexed.lv2. The index, with the links to each branch
+and its own commits: <a href="series-readme.html">proposals/series/README.md</a>. Test logs:
+<a href="annex-ci-readme.html">evidence/ci-t20261204/</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Parts</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 to 5</td>
+<td>PipeWire as an opt-in audio server (jack2 stays the default); needs none of our packages</td>
+</tr>
+<tr>
+<td>6 to 25</td>
+<td>plugin-hostd: the optional PH engine (parts 7 to 12), its menus, options, pages, panel screen and vintage look, snapshot converter, restart, spectrum and docs (13 to 24), its start helper and looks in zynthian-sys (6, 20), MPE declared by the plugin (25)</td>
+</tr>
+<tr>
+<td>26 to 28</td>
+<td>Small fixes: Guitarix's Gx Tape Stereo, the Dexed recipe, the engine selector's category column on 480x320</td>
+</tr>
+</tbody>
+</table>
+<p>With plugin-hostd neither installed nor chosen, the catalogue adds no PH row: the menus are exactly tomita's
+(<code>tests/test_plugin_hostd_optional.py</code> checks both cases). Every zynthian-ui part passes upstream's CI steps
+(<code>ruff check .</code> and <code>xvfb-run pytest</code> without the native build): ruff clean, 0 failed; tomita itself: 662 passed.
+Upstream's full <code>tests.yml</code>, native tier included, shows no red on any head that tomita and vangelis do not show
+themselves. With our packages installed from the testing source the PH tests run whole, and two of them fail on every
+PH head: the Catalan sentences of plugin-hostd's newest reply codes, which the packages' catalogues do not carry yet
+(a package fix; no branch changes).</p>
+<h2 id="order">Order</h2>
+<p>The two sets are independent and share one file (<code>zynautoconnect/zynthian_autoconnect.py</code>), merging cleanly either
+way round.</p>
+<ol>
+<li><strong>The PipeWire opt-in</strong>: part 1, then parts 2 and 3 together (part 2 must not merge without part 3), and parts 4
+   and 5.</li>
+<li><strong>The plugin-hostd series</strong>: part 6, then parts 7 to 19 in order, part 20 with part 17, then parts 21 to 24. Each
+   part after the one before it merges, re-cut on that day's tomita.</li>
+<li><strong>Part 25</strong> (MPE) any time after part 12.</li>
+<li><strong>Parts 26 to 28</strong> any time; part 26 only while brummer10/guitarix#307 is open.</li>
+</ol>
+<h2 id="what-we-wait-for">What we wait for</h2>
+<ol>
+<li><strong>Production packages</strong>: plugin-hostd, plugin-qualify, the plugin store reader (plugin-qualification-db) and our plugins (omx-plugins) are on the testing source, not on production yet: plugin-hostd 0.23.9, plugin-qualify 0.23.6, plugin-qualification-db 0.1.11, omx-plugins 0.22.11, omx-clap-host 0.38.2, mod-host 0.10.11 (the testing channel, read 4 December 2026). Each plugin-hostd part's "Preparing a Zynthian to test" says how to enable the testing source until then.</li>
+<li><strong>One Pi run from production packages</strong>: live pictures on V4 (480x320) and V5 (800x480), and new benchmarks.</li>
+</ol>
+<h2 id="the-pipewire-set-what-is-measured">The PipeWire set: what is measured</h2>
+<p>Round 2 on the Pi 5, guitar rack, 48 kHz / 128 frames, dummy card, 3 runs per stack
+([evidence/pipewire-ab/]):</p>
+<table>
+<thead>
+<tr>
+<th>Guitar rack, 48 kHz / 128 frames, dummy card, 3 runs per stack</th>
+<th>jack2</th>
+<th>PipeWire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSP load</td>
+<td>about 60 %</td>
+<td>about 60 %</td>
+</tr>
+<tr>
+<td>Server memory (PSS)</td>
+<td>58 MB</td>
+<td>21 MB</td>
+</tr>
+<tr>
+<td>Engines memory (PSS)</td>
+<td>72 MB</td>
+<td>48 MB</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>384 frames</td>
+<td>256 frames</td>
+</tr>
+<tr>
+<td>Xruns over 3 runs</td>
+<td>3</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>Still to come: the deep and wide passes of round 2, and a pass on an RME Babyface Pro (round-trip latency,
+96 and 192 kHz on a real card).</p>
+<h2 id="in-progress">In progress</h2>
+<ul>
+<li><strong>plugin-hostd#377</strong>: the memory and CPU pass, profiling first
+  (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/377">plugin-hostd#377</a>).</li>
+<li><strong>Zynthian's native engines as plugins</strong> (chapters 16 and 17): two packaging parts are prepared on the fork (Sfizz's
+  LV2 recipe, Pianoteq's LV2 for the PH daemon); next, an instrument heading a chain and a longer wait for a slow add.</li>
+<li><strong>Every engine and effect on zynthian.org/engines smoke-tested in plugin-hostd</strong> (chapter 18).</li>
+<li><strong>The benchmarks, redone</strong> on our latest versions, with our pools and workers measured (the published ones miss
+  them, our best cases).</li>
+<li><strong>The Placement card and the thread pool</strong> (<a href="13-placement-card.html">13</a>,
+  <a href="14-thread-pool-and-memory.html">14</a>): built, the proof on the Pi follows the production packages.</li>
+<li><strong>Real-finger touch</strong>: every touch claim was checked on a virtual multi-touch screen; a real finger is still to do.</li>
+</ul>
+<h2 id="file-parameters-jofemodo-discourse-t13907-5">File parameters (jofemodo, discourse t/13907 #5)</h2>
+<ul>
+<li><strong>LV2</strong>: <code>patch:Path</code> parameters work through our host today.</li>
+<li><strong>CLAP</strong>: our proposal is <a href="https://github.com/free-audio/clap/pull/525">free-audio/clap#525</a>, a draft file-paths
+  extension.</li>
+</ul>
+<h2 id="the-chapters">The chapters</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Chapter</th>
+<th>Series parts (<a href="series-readme.html">index</a>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td><a href="00-ph-engine-readme.html">The PH engine</a></td>
+<td>ui-1p, ui-1a to ui-1e</td>
+</tr>
+<tr>
+<td>01</td>
+<td><a href="01-plugin-menus.html">Plugin menus</a></td>
+<td>ui-2</td>
+</tr>
+<tr>
+<td>02</td>
+<td><a href="02-processor-options.html">Processor options</a></td>
+<td>ui-3</td>
+</tr>
+<tr>
+<td>03</td>
+<td><a href="03-controller-pages.html">Controller pages</a></td>
+<td>ui-4</td>
+</tr>
+<tr>
+<td>04</td>
+<td><a href="04-panel-screen.html">The panel screen, drawn in Tk, and the vintage look</a></td>
+<td>ui-5a to ui-5d</td>
+</tr>
+<tr>
+<td>05</td>
+<td><a href="05-snapshot-converter.html">Snapshot converter</a></td>
+<td>ui-6</td>
+</tr>
+<tr>
+<td>06</td>
+<td><a href="06-chain-survives-restart.html">A chain survives a restart</a></td>
+<td>ui-7</td>
+</tr>
+<tr>
+<td>07</td>
+<td><a href="07-restated-declarations.html">Restated declarations (optional)</a></td>
+<td>ui-8, not offered: it stays in the fork's CI</td>
+</tr>
+<tr>
+<td>08</td>
+<td><a href="08-rta-spectrum.html">The measured spectrum under a curve</a></td>
+<td>ui-10</td>
+</tr>
+<tr>
+<td>09</td>
+<td><a href="09-user-docs.html">User documentation</a></td>
+<td>ui-12</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="10-sys-plugin-hostd-backend.html">plugin-hostd as a mod-host backend, and its start helper</a></td>
+<td>sys-2</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="11-sys-ui-looks.html">The look files</a></td>
+<td>sys-3</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="12-panel-additions.html">The panel additions, feature by feature</a></td>
+<td>several</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="13-placement-card.html">The plugin card's Placement option</a></td>
+<td>not cut yet</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="14-thread-pool-and-memory.html">The thread pool and smaller instances</a></td>
+<td>none (below Zynthian)</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="15-instruments-midi-mpe.html">Instruments, MIDI and MPE on a Pi</a></td>
+<td>none (a proof run); ui-17 (part 25) for MPE</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="16-sfizz.html">Sfizz as a plugin in plugin-hostd</a></td>
+<td>none</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="17-native-engines-as-plugins.html">Zynthian's native engines as LV2 and CLAP plugins</a></td>
+<td>zynthian-sys#230 (open); two prepared branches, not in the cut</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="18-zynthian-engines-in-plugin-hostd.html">Every zynthian.org engine and effect, smoke-tested in plugin-hostd</a></td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

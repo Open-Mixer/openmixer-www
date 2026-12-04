@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PH: the tests · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="ph-the-tests">PH: the tests</h1>
+<h2 id="in-the-tree">In the tree</h2>
+<p>ui-1 adds 17 test files and a stand-in daemon (<code>tests/fake_plugin_hostd.py</code>) that speaks the protocol, so the engine's
+tests need no plugin-hostd. With the packages missing (upstream's CI) the PH tests skip, naming what is missing;
+<code>tests/test_plugin_hostd_optional.py</code> imports Zynthian in a fresh interpreter with every PH module blocked.</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Upstream CI image (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages</th>
+<th>With our packages (testing source, plugin-hostd 0.23.9), <code>tests/</code> but native</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tomita 001ee44d</td>
+<td>ruff 0; 662 passed, 4 skipped, 17 xfailed</td>
+<td>662 passed, 4 skipped, 17 xfailed</td>
+</tr>
+<tr>
+<td>01-position-law e0d9d7bb</td>
+<td>ruff 0; 663 passed, 4 skipped, 0 failed</td>
+<td>-</td>
+</tr>
+<tr>
+<td>02a-control-hooks c357cdbe</td>
+<td>ruff 0; 665 passed, 4 skipped, 0 failed</td>
+<td>-</td>
+</tr>
+<tr>
+<td>02b-plugin-hostd-readers 1dba7cd4</td>
+<td>ruff 0; 687 passed, 8 skipped, 0 failed</td>
+<td>-</td>
+</tr>
+<tr>
+<td>02c-autoconnect-hosted-nodes 54f96178</td>
+<td>ruff 0; 698 passed, 8 skipped, 0 failed</td>
+<td>-</td>
+</tr>
+<tr>
+<td>02d-plugin-hostd-engine e6a41960</td>
+<td>ruff 0; 705 passed, 10 skipped, 0 failed</td>
+<td>876 passed, 14 skipped, 2 failed</td>
+</tr>
+<tr>
+<td>02e-engine-tests-and-tools e633b25d</td>
+<td>ruff 0; 705 passed, 16 skipped, 0 failed</td>
+<td>967 passed, 14 skipped, 2 failed</td>
+</tr>
+<tr>
+<td>series tip (11-docs c6c50473)</td>
+<td>ruff 0; 821 passed, 68 skipped, 0 failed</td>
+<td>1148 passed, 53 skipped, 2 failed</td>
+</tr>
+</tbody>
+</table>
+<p>Cut t20261204. The two failures with our packages are the same on every head: <code>tests/test_owner_sentences.py</code>, the
+Catalan sentences of plugin-hostd's newest reply codes, which the packages' catalogues do not carry yet; the fix is a
+package release, no branch changes for it. Upstream's full <code>tests.yml</code>, native tier included, on every head: no red
+that tomita does not show itself. Earlier logs: [../../evidence/packs/ui-1/data/].</p>
+<h2 id="on-a-raspberry-pi-5">On a Raspberry Pi 5</h2>
+<p>Zynthian (Debian 13, 1024x768 touch screen, V5 wiring), the series tip, the staging packages, 2026-11-29:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The whole <code>tests/</code> (not native) on the device</td>
+<td>1204 passed, 26 skipped, 17 xfailed, 0 failed (<a href="files/annex-packs-ui-5-data-pi-pytest-tip.log">log</a>)</td>
+</tr>
+<tr>
+<td>The UI restores a PH chain (omx-eq8, omx-comp) at boot</td>
+<td>yes, at each of three restarts; daemon on 5570, journal clean</td>
+</tr>
+<tr>
+<td>MOD-UI's backend on plugin-hostd, end to end (sys-2's check, UI stopped)</td>
+<td>25/25 (<a href="files/annex-packs-sys-2-data-pi-modhost-backend-check.log">log</a>)</td>
+</tr>
+<tr>
+<td>The start helper (sys-2)</td>
+<td>19/19</td>
+</tr>
+<tr>
+<td>A killed worker</td>
+<td>respawned, its JACK clients back, no user action</td>
+</tr>
+<tr>
+<td>Factory and User preset banks</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>The benchmark figures (CPU, xruns, real-time cycle against the deadline, memory, recovery time) are
+<a href="00-ph-engine-benchmarks.html">benchmarks.md</a>.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 20 of 28: The two controller looks as config files, stock and vintage, and the script that applies one · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-20-of-28-the-two-controller-looks-as-config-files-stock-and-vintage-and-the-script-that-applies-one">Part 20 of 28: The two controller looks as config files, stock and vintage, and the script that applies one</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-sys, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/03-ui-looks"><code>upstream-series-t20261204/03-ui-looks</code></a> on Open-Mixer/zynthian-sys, head <code>a7187d33</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/upstream-series-t20261204/02-plugin-hostd-backend...upstream-series-t20261204/03-ui-looks">02-plugin-hostd-backend...03-ui-looks</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...Open-Mixer:zynthian-sys:upstream-series-t20261204/03-ui-looks">tomita 7ae846bc...03-ui-looks</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td><a href="series-06-sys-2.html">part 6 (sys-2)</a></td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td>nothing in the series</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>Goes with part 17 (the vintage look it configures).</td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td><code>tests/ui-looks-check.sh</code> against part 17's <code>zyngui/zynthian_gui_config.py</code>: all checks pass. <code>tests/plugin-hostd-ready-check.sh</code>: 0 failed.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/03-ui-looks</code> on Open-Mixer/zynthian-sys, head a7187d33, on <code>tomita</code> 7ae846bc. It is stacked: GitHub shows 3 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/a7187d3">a7187d3</a> The two controller looks as config files, stock and vintage, and the script that applies one</p>
+<p>The commits before it are sys-2 and the parts below it.</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>zynthian-ui's vintage look (the pull request "An optional vintage look for the controllers, drawn with Tk and PIL") reads seven colours and 42 geometry numbers. Setting them by hand is error-prone, and a vintage
+setting short of one is refused and draws stock. A user needs one command to choose a look and one to go back.</p>
+<h2 id="what-changes">What changes</h2>
+<ul>
+<li><code>config/ui-looks/stock.sh</code>: zynthian-ui's own defaults (the sixteen colours, the font, <code>ZYNTHIAN_UI_LOOK=stock</code>).</li>
+<li><code>config/ui-looks/vintage.sh</code>: the dark palette, the knob and switch colours, the 42 geometry numbers,
+  <code>ZYNTHIAN_UI_LOOK=vintage</code>. It leaves the font as it is.</li>
+<li><code>sbin/set_ui_look.sh &lt;look&gt;</code>: writes a look's keys into <code>zynthian_envars.sh</code> and leaves every other setting;
+  <code>--keep-changed</code> keeps a colour changed by hand and names it. An unknown look is refused, exit 2, nothing written.</li>
+<li><code>tests/ui-looks-check.sh</code>.</li>
+</ul>
+<h2 id="why-this-way">Why this way</h2>
+<p>A look is a set of settings that only make sense together, so it is one file; the script is the same for any future
+look file. Alternatives: a webconf page (a larger change; this script is what such a page would call).</p>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<p>With the vintage look merged in zynthian-ui. V4 and V5:</p>
+<ol>
+<li><code>/zynthian/zynthian-sys/sbin/set_ui_look.sh vintage &amp;&amp; systemctl restart zynthian</code>: the controllers are drawn as
+   knobs, switches and selectors (pictures in zynthian-ui's docs/plugin-panels.md).</li>
+<li><code>grep ZYNTHIAN_UI_ /zynthian/config/zynthian_envars.sh | wc -l</code>: the look's keys, each once.</li>
+<li>Change <code>ZYNTHIAN_UI_COLOR_INFO</code> by hand, run <code>set_ui_look.sh --keep-changed vintage</code>: your colour is kept and named.</li>
+<li><code>set_ui_look.sh stock &amp;&amp; systemctl restart zynthian</code>: the stock drawing and colours.</li>
+<li><code>set_ui_look.sh nothing</code>: refused, exit 2, the file unchanged.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p><code>ZYNTHIAN_GUI_CONFIG=&lt;zynthian-ui&gt;/zyngui/zynthian_gui_config.py tests/ui-looks-check.sh</code>: stock.sh equals
+zynthian-ui's defaults, vintage.sh sets every token the drawing reads (read from that config file:
+<code>TK_DRAWING_TOKENS</code>, 49), and the script on copies of <code>zynthian_envars.sh</code>. Against zynthian-ui's config with the vintage look: all 14 checks
+pass. Sabotage: one geometry key renamed in vintage.sh turns the token check red; against bare tomita's config (no
+vintage drawing) the stock and token checks are red, as they should be.</p>
+<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
+<p>Files and a script the user runs; nothing runs them at boot. Back out on a device: <code>set_ui_look.sh stock</code>; in the tree:
+revert.</p>
+<h2 id="what-builds-on-it">What builds on it</h2>
+<p>Nothing.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

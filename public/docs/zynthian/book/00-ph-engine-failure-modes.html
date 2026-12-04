@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PH: what goes wrong, and what the user sees · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="ph-what-goes-wrong-and-what-the-user-sees">PH: what goes wrong, and what the user sees</h1>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>What happens</th>
+<th>What the user sees</th>
+<th>Covered by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A plugin crashes in its worker</td>
+<td>the daemon respawns the worker and puts its instances back with their values, preset and state; the engine re-links its JACK ports</td>
+<td>a short gap in that chain's audio; every other chain plays on</td>
+<td>the daemon's <code>kill1</code> proof; seen on the Pi 2026-11-29; recovery time: <a href="00-ph-engine-benchmarks.html#crash-recovery">benchmarks.md</a></td>
+</tr>
+<tr>
+<td>A plugin corrupts memory in a shared worker</td>
+<td>the worker's run can go with it, then is respawned</td>
+<td>the run's gap</td>
+<td>why a plugin that fails the real-time sweep runs alone (pins)</td>
+</tr>
+<tr>
+<td>The daemon is not running or not ready</td>
+<td><code>ensure</code> starts it through <code>plugin-hostd-start.sh</code> and waits for its declared ready line, then answers</td>
+<td>the add waits up to 10 s; past it, the add is refused with the reason</td>
+<td><code>tests/test_engine_plugin_hostd.py</code>, sys-2's <code>plugin-hostd-ready-check.sh</code> 19/19</td>
+</tr>
+<tr>
+<td>The daemon restarts</td>
+<td>the engine replays every instance (<code>restore</code>, <code>replay_lines</code>)</td>
+<td>chains come back</td>
+<td><code>tests/test_ph_chain_survives_restart.py</code> (ui-7)</td>
+</tr>
+<tr>
+<td>A slow daemon at boot</td>
+<td>a processor not built at restore is remembered and written back into snapshots until it is built</td>
+<td>a message says why; the snapshot keeps it</td>
+<td>ui-7</td>
+</tr>
+<tr>
+<td>plugin-hostd refuses a plugin (no pin, unsuitable)</td>
+<td>the add is refused with the code's sentence; the plugin stays on jalv</td>
+<td>listed in its menu with the reason</td>
+<td><code>tests/test_refused_add.py</code></td>
+</tr>
+<tr>
+<td>A package is missing</td>
+<td>Zynthian imports and runs as before; PH entries say what is missing</td>
+<td>stock menus</td>
+<td><code>tests/test_plugin_hostd_optional.py</code></td>
+</tr>
+<tr>
+<td>The touch screen goes away</td>
+<td>the panel drops it, says so once, the pointer goes on</td>
+<td>nothing breaks</td>
+<td>ui-5, fork #180</td>
+</tr>
+<tr>
+<td>The qualification store's stored descriptor is stale (no meters)</td>
+<td>the panel draws no meter until the plugin is scanned again</td>
+<td>no meter column</td>
+<td>seen on the Pi 2026-11-29; a re-scan fixed it; to be raised in plugin-hostd/plugin-qualify</td>
+</tr>
+<tr>
+<td>Curves for omx-plugins 0.22.5</td>
+<td>plugin-hostd refuses the curve terms</td>
+<td>an empty curve frame</td>
+<td>waits for plugin-qualify#229 (n13), omx-clap 0.36.1 (n14)</td>
+</tr>
+</tbody>
+</table>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

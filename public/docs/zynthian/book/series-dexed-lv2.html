@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dexed.lv2: Controllers: start with no engine, so the first setEngineType picks one · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="dexedlv2-controllers-start-with-no-engine-so-the-first-setenginetype-picks-one">dexed.lv2: Controllers: start with no engine, so the first setEngineType picks one</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td><a href="https://github.com/dcoredump/dexed.lv2">dcoredump/dexed.lv2</a>, <code>master</code> (not a Zynthian repository)</td>
+</tr>
+<tr>
+<td>The change</td>
+<td><a href="files/series-dexed-lv2-0001-controllers-core-null.patch">dexed-lv2-0001-Controllers-core-null.patch</a>, one commit, <code>git am</code> on dexed.lv2 32cce1e</td>
+</tr>
+<tr>
+<td>In Zynthian</td>
+<td><a href="series-27-sys-dexed.html">part 27 (sys-dexed)</a> carries the same patch in Zynthian's Dexed recipe until dexed.lv2 has it</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Raspberry Pi 5, aarch64, Debian trixie, g++ 12 and 14, <code>-O3</code>: three notes at velocity 100, 48 kHz / 256. Unpatched: silent (the host died) wherever the heap was not clean. Patched: -9.9 dBFS peak in every host and heap state tried.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p><code>Dexed::setEngineType</code> returns early when <code>engineType == tp &amp;&amp; controllers.core != NULL</code>, and the <code>Dexed</code> constructor calls it before either member is set: <code>Controllers()</code> does not initialise <code>core</code>, and <code>Dexed</code> does not initialise <code>engineType</code>. When <code>new Dexed</code> gets reused heap memory with a 0 byte where <code>engineType</code> is and a stale pointer where <code>core</code> is, <code>setEngineType(DEXED_ENGINE_MODERN)</code> returns at once and the first note renders through the stale pointer. <code>Dx7Note::compute</code> calls <code>ctrls-&gt;core-&gt;render</code> through a garbage vtable, and the host crashes on the first note.</p>
+<p>It depends on what the heap held before, so Dexed plays in one host and crashes in another. On a Raspberry Pi 5 running Zynthian, the prebuilt <code>dexed.so</code> crashes on every first note in one LV2 host and plays in mod-host. With <code>operator new</code> filling memory with the word gdb read there (0x18), it crashes in mod-host too.</p>
+<p>The fix initialises <code>core</code> to NULL in <code>Controllers()</code>, so the first <code>setEngineType</code> always assigns the engine.</p>
+<p>Measured on the Pi 5 (aarch64, g++ 12 and 14, <code>-O3</code>): three notes at velocity 100, 48 kHz / 256.
+- Unpatched: silent (the host died) wherever the heap was not clean.
+- Patched: -9.9 dBFS peak in every host and heap state tried.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

@@ -1,0 +1,1581 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zynthian plays as an instrument on a Pi: notes, bend, sustain, MPE and MIDI out, and what it costs under load · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="zynthian-plays-as-an-instrument-on-a-pi-notes-bend-sustain-mpe-and-midi-out-and-what-it-costs-under-load">Zynthian plays as an instrument on a Pi: notes, bend, sustain, MPE and MIDI out, and what it costs under load</h1>
+<p><strong>Series PR:</strong> none. This is a proof run, not a change to zynthian-ui. It found gaps, and each has its own issue or PR
+(see "Gaps found"). The one MIDI 2.0 lane is <a href="https://github.com/Open-Mixer/omx-clap-core/issues/293">omx-clap-core#293</a>
+with <a href="https://github.com/Open-Mixer/omx-clap-core/pull/294">PR #294</a> and
+<a href="https://github.com/Open-Mixer/plugin-hostd/pull/379">plugin-hostd PR #379</a> (issue
+<a href="https://github.com/Open-Mixer/plugin-hostd/issues/363">#363</a>).
+<strong>State:</strong> leg A (stock jack2, MIDI 1.0) is DONE and its evidence is in
+<code>evidence/instruments/</code>. Leg B (PipeWire with pipewire-jack) was run the same day and its cells are filled. MIDI 2.0 UMP
+was run on the Pi the same evening: the opt-in input works in real chains and the lane's two end-to-end tests pass
+there. Two things were not measured over UMP, the delay and the memory (see "MIDI 2.0").
+<strong>The pull request text:</strong> not written yet.</p>
+<h2 id="the-problem">The problem</h2>
+<p>Zynthian is an instrument first. A user plays a keyboard into it and expects the note, the bend, the sustain pedal and
+the program change to work. With the PH engine, the synth is a CLAP or LV2 plugin that plugin-hostd runs in a worker,
+and the audio and MIDI go through JACK ports. Nobody had shown that path end to end on the Pi: a key press on a MIDI
+port, through Zynthian's MIDI router and chain, into a hosted plugin, and out as measured audio.</p>
+<p>Three questions follow, and this chapter answers each for leg A:</p>
+<ul>
+<li>Which MIDI messages reach the plugin and change the sound?</li>
+<li>What does a played note cost, in DSP load, xruns and delay, at 48, 96 and 192 kHz?</li>
+<li>What does one hosted synth cost in memory?</li>
+</ul>
+<p>Leg B answers the same questions under PipeWire, and a fourth one with it: does MIDI 2.0 UMP carry the same messages?</p>
+<h2 id="what-was-run">What was run</h2>
+<p><strong>Hardware and software.</strong> A Raspberry Pi 5 (kernel <code>6.18.50+rpt-rpi-2712</code>) with a Digidesign Mbox 2 as the audio
+card. The card runs at 48 kHz and 256 frames, three periods (<code>jackd -P 70 -s -S -d alsa -d hw:M2 -r 48000 -p 256 -n 3
+-X raw</code>). Packages: plugin-hostd 0.23.4, plugin-qualify 0.23.1 (plus a lane build for #239), plugin-qualification-records
+0.1.7, zynthian-ui fork branch <code>openmixer</code> at d5ffeb6a (then <code>lane/207</code> at 6da7eb2f), zynthian-sys 4ecd1b0.</p>
+<p><strong>Method.</strong> The scripts are in <code>evidence/instruments/tool/</code>.</p>
+<ul>
+<li>A chain is a snapshot made by <code>mksnap.py</code> and restored as Zynthian's last state by <code>zynload.sh</code>. That script stops
+  Zynthian, copies the snapshot in, starts it again, waits for the plugin's JACK client and takes a picture of the
+  screen. One synth is in each snapshot.</li>
+<li>The keyboard is <code>zynprobe.py</code>, a JACK client whose MIDI output is marked physical. Zynthian's autoconnect takes it as
+  a keyboard and gives it a ZynMidiRouter input, as it does for a USB keyboard. Nothing is wired by hand.</li>
+<li>The probe plays the same timed MIDI for every engine and every server, so runs compare line by line. It records the
+  processor's JACK outputs (<code>effect_1000:out_1</code> and <code>out_2</code> for a hosted plugin, <code>Pianoteq:out_1</code> and <code>out_2</code> for
+  Pianoteq) and reads peak, RMS, the strongest spectral peaks, the centroid and the xruns of each window.</li>
+<li>A plugin's CCs reach it only through the chain's <code>cc_route</code>. Zynthian's own route carries the pedals only (64, 66, 67,
+  69). <code>mksnap.py --cc 1,7,74</code> adds the others, and most snapshots here were made that way.</li>
+<li>Load is <code>leg-load.sh</code>: three single notes (for the onset delay), then 16 notes held for 20 s in one window. The probe
+  reports the DSP load of that window (average and maximum, in percent of the period) and its xruns. The memory of the
+  daemon, its workers and the UI is read from <code>/proc/&lt;pid&gt;/smaps_rollup</code> in the middle of the hold. Rates other than
+  48 kHz use jackd's dummy backend, since the card is 48 kHz only. <code>onset.py</code> then reads each onset again from the
+  recording: the first sample over -60 dBFS, counted from the note on.</li>
+<li>The Pi's spool of quick checks is stopped during a load run, so its checks are not in the figures.</li>
+</ul>
+<p><strong>The three instruments.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Engine</th>
+<th>In the chain as</th>
+<th>Snapshots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surge XT</td>
+<td>CLAP, hosted by plugin-hostd</td>
+<td><code>PH/clap:/usr/local/lib/clap/Surge XT.clap#org.surge-synth-team.surge-xt</code></td>
+<td>Init patch; factory <code>JX-10 Double Brass</code>; MPE chain on all channels</td>
+</tr>
+<tr>
+<td>Helm</td>
+<td>LV2, hosted by plugin-hostd</td>
+<td><code>PH/Helm</code></td>
+<td>default patch</td>
+</tr>
+<tr>
+<td>Pianoteq</td>
+<td>standalone JACK engine (<code>PT</code>), Trial version 9.2.1</td>
+<td>native Zynthian engine</td>
+<td>default</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The two legs.</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Leg A</th>
+<th>Leg B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Audio server</td>
+<td>stock jack2</td>
+<td>PipeWire with pipewire-jack: pipewire 1.4.2-1+rpt5+zynthian1, WirePlumber 0.5.8, 48000 Hz / 256, Mbox 2 card</td>
+</tr>
+<tr>
+<td>MIDI</td>
+<td>MIDI 1.0</td>
+<td>MIDI 2.0 UMP</td>
+</tr>
+<tr>
+<td>State</td>
+<td>run 2026-12-01</td>
+<td>run 2026-12-01, 20:14Z to 20:46Z; the 96 and 192 kHz rows measured again 20:49Z to 21:00Z; MIDI 2.0 21:03Z to 21:19Z</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-it-shows">What it shows</h2>
+<h3 id="leg-a-what-works">Leg A: what works</h3>
+<p>Cells say OK, not OK, n/a (the instrument has no such function) or not run. Sources: <code>logs/10-legA-functional.log</code>,
+<code>logs/11-legA-functional2.log</code> (Surge XT, Helm) and <code>logs/12-legA-pianoteq.log</code> (Pianoteq).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Surge XT</th>
+<th>Helm</th>
+<th>Pianoteq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pitch (C4, A4)</td>
+<td>OK. Init patch: 261.6 and 440.0 Hz, partials follow</td>
+<td>OK. 261.6 and 440.0 Hz</td>
+<td>OK. 261.6 Hz and 439.7 Hz</td>
+</tr>
+<tr>
+<td>Velocity (20, 64, 127)</td>
+<td>OK on the Brass patch (centroid 796, 1730, 4461 Hz). Not shown on Init: peak -13.5 dBFS at all three</td>
+<td>not shown: peak -10.3 dBFS at all three</td>
+<td>OK. Peak -39.2, -25.8, -10.0 dBFS</td>
+</tr>
+<tr>
+<td>Pitch bend (up, down, back)</td>
+<td>OK. Init: 440.0, 493.9, 392.0, 440.0 Hz</td>
+<td>OK. Same four figures</td>
+<td>OK. Strongest peak 881.1, 1110.2, 349.2, 881.1 Hz</td>
+</tr>
+<tr>
+<td>Sustain (CC 64)</td>
+<td>OK. Init stays at -13.5 dBFS after the note off, then silent on pedal up</td>
+<td>OK. -10.3 dBFS held, then silent</td>
+<td>OK. -29.0 dBFS held, -90.4 after pedal up</td>
+</tr>
+<tr>
+<td>All notes off (CC 123)</td>
+<td>OK. Init silent (below -349 dBFS)</td>
+<td>OK. Silent (below -383 dBFS)</td>
+<td>OK. -81.2 dBFS</td>
+</tr>
+<tr>
+<td>CC 1 (mod wheel)</td>
+<td>not OK. Init: no change at the outputs (cc_route 1, 7, 74 set)</td>
+<td>not OK. No change (cc_route set)</td>
+<td>not OK. No clear change (-58.9, -63.2, -64.8 dBFS on a decaying note)</td>
+</tr>
+<tr>
+<td>CC 7 (volume)</td>
+<td>not OK. Init: no change (cc_route set)</td>
+<td>not OK. No change (cc_route set)</td>
+<td>OK. Level moves (-42.6, -79.2, -56.4 dBFS)</td>
+</tr>
+<tr>
+<td>Program change</td>
+<td>OK with Zynthian set to select presets: Brass patch prog 0, 1, 2 give -24.2, -13.1, -11.1 dBFS. Not distinct in Zynthian's default mode (see below)</td>
+<td>not OK. Prog 0, 1, 2 give identical output in both modes</td>
+<td>open. Levels -19.3, -16.9, -16.6 dBFS and a different strongest peak, but a repeat of prog 0 gives -18.6 dBFS. Does it change the preset?</td>
+</tr>
+<tr>
+<td>MPE</td>
+<td>OK for per-note bend on the Init patch, lower zone, no zone message. See "MPE" below</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>MIDI out</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Chain restored from a snapshot</td>
+<td>OK</td>
+<td>OK, after zynthian-ui#207 (see "Gaps found")</td>
+<td>OK</td>
+</tr>
+</tbody>
+</table>
+<p>Notes on the table.</p>
+<ul>
+<li><strong>Velocity.</strong> On Surge's Init patch and on Helm's default patch the three velocities give the same peak and RMS, to the
+  decimal. The log does not say whether those patches map velocity to level. Surge's Brass patch does react.</li>
+<li><strong>CC 7 and CC 1.</strong> The Surge Init and Helm snapshots were made with <code>--cc 1,7,74</code>, so the route was in place and the
+  outputs still did not change. CC 7 on Zynthian is a mixer controller, so a plugin may never see it. The log does not
+  say why the others did not act. These two rows are findings to chase, not conclusions.</li>
+<li><strong>Program change.</strong> Two modes were run. The first run (<code>PROG_CHANGE_ZS3=1</code>, Zynthian's default) used Surge's Brass
+  patch: prog 0, 1, 2, 0 gave -6.8, -6.4, -7.4, -6.8 dBFS, which does not separate them. The second run
+  (<code>PROG_CHANGE_ZS3=0</code>, Zynthian selects presets) gave -24.2, -13.1, -11.1, -24.1 dBFS, which does, and the repeat of
+  prog 0 matches the first. Helm gave one spectrum for all four in both modes.</li>
+<li><strong>Load spikes in the functional runs.</strong> Single windows show a DSP maximum of 52 to 53 percent with no xruns: Surge Init
+  <code>bend_back</code> (53.0), Helm <code>sustain_pedal_up</code> (52.6). Pianoteq shows 79.2 percent and 2 xruns in its <code>cc7_32</code> window.
+  These are single-window spikes, not a steady load. The load tables below show the same pattern.</li>
+</ul>
+<h3 id="mpe">MPE</h3>
+<p>Source: <code>logs/10-legA-functional.log</code> and <code>logs/11-legA-functional2.log</code>. MPE needs one note per MIDI channel, with the
+bend, pressure and CC 74 of each channel acting on its own note. The probe lays out two zones as the specification
+does: lower (manager channel 1, members 2 to 8) and upper (manager channel 16, members 15 to 9).</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Snapshot</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two zones, with zone messages (RPN 6)</td>
+<td>Surge XT on all channels, factory patch <code>The Elephant Told You</code></td>
+<td>All 17 windows ran, 0 xruns. Per-note bend, pressure and CC 74 changed the sound in the lower zone, the upper zone and both at once, but the patch is rich and its peaks are not a clean frequency proof</td>
+</tr>
+<tr>
+<td>Lower zone, no zone message</td>
+<td>Surge XT MPE chain, Init patch</td>
+<td>Per-note bend is exact: A4 bent up 12 semitones gives 880.0 Hz while the second note stays at 220.0 Hz, and the second note bent down 6 gives 155.6 Hz. Pressure and CC 74 changed nothing (-12.3 dBFS in all three windows)</td>
+</tr>
+<tr>
+<td>Same, on channel 1 only</td>
+<td>Surge XT chain on channel 1</td>
+<td>Both notes move together: 226.4, 905.8, then 216.8 and 867.4 Hz. This is plain MIDI bend, and the contrast shows the MPE chain is doing something different</td>
+</tr>
+<tr>
+<td>Two zones on the Init patch</td>
+<td>Surge XT MPE chain, Init patch</td>
+<td><strong>not run</strong>: the probe stopped with <code>zynprobe: no MIDI input took the keyboard port in 40 s</code></td>
+</tr>
+</tbody>
+</table>
+<p>That last error happened twice: after <code>mpe2</code> in <code>logs/10-legA-functional.log</code> (the <code>mpe_lower</code> run) and after <code>mpe_noconf</code>
+in <code>logs/11-legA-functional2.log</code> (the <code>mpe2</code> run). Both were a second probe in the same Zynthian session. The cause was
+not investigated.</p>
+<h3 id="midi-out">MIDI out</h3>
+<p>Source: <code>logs/11-legA-functional2.log</code>. The three instruments have no MIDI out. Two plugins that do were tried, through
+plugin-hostd directly (the probe wired to <code>effect_1:midi_in</code>), not through a Zynthian chain.</p>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x42 <code>midichord</code> (LV2)</td>
+<td>Added (<code>resp 1</code>), listed as <code>lv2-clap:up:-:qualified:own</code>. A held C-E-G chord and three single notes in: 40 MIDI events out of <code>effect_1:midi_out</code></td>
+</tr>
+<tr>
+<td><code>omx-test-note-echo</code> (CLAP)</td>
+<td><code>add</code> answered <code>-508</code>, so it was not run. The plugin is not in the catalogue (zynthian-ui#208)</td>
+</tr>
+</tbody>
+</table>
+<p>MIDI out through a real Zynthian chain, and into a second chain, is not shown.</p>
+<h3 id="leg-a-load">Leg A: load</h3>
+<p>Source: <code>logs/20-legA-load.log</code> (Surge XT) and <code>logs/24-legA-load-helm-pianoteq.log</code> (Helm, Pianoteq). 16 notes held for
+20 s, one synth in the chain. Cells are DSP average / DSP maximum in percent, then xruns inside the held window.</p>
+<p>The Helm rows of <code>logs/20-legA-load.log</code> are void: Helm did not load in that run (<code>no JACK client carries the instance
+key of plugin-hostd instance 1000</code>), and the figures there are silence. The Helm rows below come from
+<code>logs/24-legA-load-helm-pianoteq.log</code>, after zynthian-ui#207.</p>
+<table>
+<thead>
+<tr>
+<th>Rate / period / backend</th>
+<th>Surge XT</th>
+<th>Helm</th>
+<th>Pianoteq (14 of 16 notes sound)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48 kHz / 256 / card</td>
+<td>27.1 / 31.2, 0 xruns</td>
+<td>4.0 / 5.9, 0 xruns</td>
+<td>18.4 / 58.2, 1 xrun</td>
+</tr>
+<tr>
+<td>48 kHz / 256 / dummy</td>
+<td>26.4 / 31.6, 0 xruns</td>
+<td>3.4 / 4.7, 0 xruns</td>
+<td>19.9 / 22.8, 0 xruns</td>
+</tr>
+<tr>
+<td>96 kHz / 512 / dummy</td>
+<td>47.4 / 52.9, 0 xruns</td>
+<td>6.4 / 8.7, 0 xruns</td>
+<td>24.9 / 62.0, 7 xruns</td>
+</tr>
+<tr>
+<td>96 kHz / 256 / dummy</td>
+<td>70.3 / 99.0, 65 xruns</td>
+<td>6.5 / 53.0, 1 xrun</td>
+<td>20.9 / 59.9, 2 xruns</td>
+</tr>
+<tr>
+<td>192 kHz / 1024 / dummy</td>
+<td>99.9 / 100.0, 1072 xruns</td>
+<td>7.0 / 53.1, 1 xrun</td>
+<td>26.9 / 63.5, 0 xruns</td>
+</tr>
+</tbody>
+</table>
+<p>How to read it.</p>
+<ul>
+<li><strong>Surge XT at 16 voices</strong> is a steady load that grows with the rate. 48 kHz is fine (about 27 percent). 96 kHz at 256
+  frames is not (65 xruns), and 192 kHz is over the limit (1072 xruns, DSP at 100 percent). 96 kHz at 512 frames holds,
+  with 0 xruns at a load of 47 percent.</li>
+<li><strong>Helm</strong> is light: 3 to 7 percent on average. Its maximum of 53 percent at 96 kHz / 256 and at 192 kHz is a single
+  spike with a single xrun, not a sustained load.</li>
+<li><strong>Pianoteq</strong> averages 18 to 27 percent. Its maxima of 58 to 63 percent are spikes, with 1 to 7 xruns in a 20 s window,
+  and the same configuration on the dummy backend at 48 kHz showed a maximum of 22.8 percent and no xrun. The spikes
+  are real and are not explained here: the log does not say whether they are the Pianoteq Trial, its 67 threads or the
+  Pi. They do not follow the rate.</li>
+<li><strong>Pianoteq's 16 notes.</strong> The held notes are MIDI 36 to 81 in steps of three (<code>tool/zynprobe.py</code>, <code>sc_load</code>). The Trial
+  disables eight keys, and two of them, D#5 (75) and F#5 (78), are in that set, so 14 of 16 notes sound. This is
+  derived from the Trial's documented limit and the note list: no log line records which keys sounded. The load figure
+  is for 14 sounding voices.</li>
+<li><strong>Xruns outside the held window</strong> are in the logs' <code>total</code> column (for example Pianoteq at 96 kHz / 512: 7 in the
+  window, 8 in all). The table counts the held window only.</li>
+</ul>
+<h3 id="leg-a-delay-from-key-to-sound">Leg A: delay from key to sound</h3>
+<p>Source: the table at the end of <code>logs/24-legA-load-helm-pianoteq.log</code>, read again by <code>onset.py</code> from each recording. The
+delay is from the note on to the first sample over -60 dBFS, measured at the processor's outputs. The probe's own
+figures in the first lines of each load log (about -1500 ms) are wrong and are not used. For Surge only the first of the
+three notes gives a figure: the later two followed the tail of the one before and carry none.</p>
+<table>
+<thead>
+<tr>
+<th>Rate / period / backend</th>
+<th>Surge XT</th>
+<th>Helm</th>
+<th>Pianoteq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48 kHz / 256 / card</td>
+<td>7.83 ms (1.47 periods)</td>
+<td>9.77 ms (1.83)</td>
+<td>6.23 ms (1.17)</td>
+</tr>
+<tr>
+<td>48 kHz / 256 / dummy</td>
+<td>7.73 ms (1.45)</td>
+<td>9.77 ms (1.83)</td>
+<td>6.23 ms (1.17)</td>
+</tr>
+<tr>
+<td>96 kHz / 512 / dummy</td>
+<td>7.93 ms (1.49)</td>
+<td>6.73 ms (1.26)</td>
+<td>6.22 ms (1.17)</td>
+</tr>
+<tr>
+<td>96 kHz / 256 / dummy</td>
+<td>5.56 ms (2.09)</td>
+<td>4.06 ms (1.52)</td>
+<td>3.55 ms (1.33)</td>
+</tr>
+<tr>
+<td>192 kHz / 1024 / dummy</td>
+<td>9.09 ms (1.71)</td>
+<td>6.80 ms (1.28)</td>
+<td>6.22 ms (1.17)</td>
+</tr>
+</tbody>
+</table>
+<p>At 48 kHz and 256 frames (the card), the delay is 1.2 to 1.8 periods for all three, which is 6 to 10 ms. The Surge
+figures at 96 kHz / 256 and 192 kHz are taken under a load where it has xruns in the held window (the onset notes ran
+before the hold, with no xruns, per the logs' <code>xr 0</code>).</p>
+<h3 id="leg-a-memory">Leg A: memory</h3>
+<p>Source: the <code>mem-48000-256-card.txt</code> files in <code>A/load-surge</code>, <code>A/load-helm</code> and <code>A/load-pianoteq</code>, read in the middle of
+the hold at 48 kHz / 256 frames on the card. PSS is the proportional set size of the worker.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Surge XT</th>
+<th>Helm</th>
+<th>Pianoteq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Worker</td>
+<td><code>omx-clap-host</code></td>
+<td><code>omx-clap-host</code></td>
+<td><code>Pianoteq</code> (standalone)</td>
+</tr>
+<tr>
+<td>Worker PSS</td>
+<td>73 990 kB (74 MB)</td>
+<td>51 922 kB (52 MB)</td>
+<td>256 274 kB (256 MB)</td>
+</tr>
+<tr>
+<td>Worker RSS</td>
+<td>170 144 kB</td>
+<td>148 864 kB</td>
+<td>351 760 kB</td>
+</tr>
+<tr>
+<td>Worker threads</td>
+<td>4</td>
+<td>5</td>
+<td>67</td>
+</tr>
+<tr>
+<td>Worker CPU</td>
+<td>25.2 %</td>
+<td>2.3 %</td>
+<td>21.7 %</td>
+</tr>
+<tr>
+<td>plugin-hostd PSS</td>
+<td>12 042 kB</td>
+<td>11 230 kB</td>
+<td>no hosted instance</td>
+</tr>
+<tr>
+<td>Host used, whole Pi</td>
+<td>917 088 kB</td>
+<td>956 736 kB</td>
+<td>1 053 920 kB</td>
+</tr>
+</tbody>
+</table>
+<p>The Pi has about 4 GB (used plus available is about 4.1 GB in these files). Pianoteq's worker is the largest, about 5
+times Helm's and 3.5 times Surge XT's, and it is the one that brings its own engine and 67 threads.</p>
+<h2 id="leg-b">Leg B</h2>
+<p>The same runs, on PipeWire with pipewire-jack and the same Pi. Server: pipewire 1.4.2-1+rpt5+zynthian1 with
+pipewire-jack, WirePlumber 0.5.8, 48000 Hz / 256 frames, Mbox 2 card (<code>logs/50-legB-run.log</code>, run 2026-12-01, 20:14Z to
+20:46Z). The tables keep the shape of leg A, so leg B's figures can be set beside leg A's line by line.</p>
+<h3 id="leg-b-what-works">Leg B: what works</h3>
+<p>Same method, same sends, same chains. Sources: <code>logs/51-legB-functional.log</code>, <code>logs/52-legB-functional2.log</code> (Surge XT,
+Helm) and <code>logs/53-legB-pianoteq.log</code> (Pianoteq). The keyboard is the same probe, wired to a ZynMidiRouter input, so the
+messages are MIDI 1.0: nothing here goes through UMP.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Surge XT</th>
+<th>Helm</th>
+<th>Pianoteq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pitch (C4, A4)</td>
+<td>OK. Init patch: 261.6 and 440.0 Hz, partials follow</td>
+<td>OK. 261.6 and 440.0 Hz</td>
+<td>OK. 261.6 Hz and 439.7 Hz</td>
+</tr>
+<tr>
+<td>Velocity (20, 64, 127)</td>
+<td>OK on the Brass patch (centroid 766, 1712, 4333 Hz). Not shown on Init: peak -13.5 dBFS at all three</td>
+<td>not shown: peak -10.3 dBFS at all three</td>
+<td>OK. Peak -39.2, -25.8, -10.0 dBFS</td>
+</tr>
+<tr>
+<td>Pitch bend (up, down, back)</td>
+<td>OK. Init: 440.0, 493.9, 392.0, 440.0 Hz</td>
+<td>OK. Same four figures</td>
+<td>OK. Strongest peak 881.1, 1110.2, 349.2, 881.1 Hz</td>
+</tr>
+<tr>
+<td>Sustain (CC 64)</td>
+<td>OK. Init stays at -13.5 dBFS after the note off, then silent on pedal up (below -364 dBFS)</td>
+<td>OK. -10.3 dBFS held, then silent (below -391 dBFS)</td>
+<td>OK. -29.0 dBFS held, -90.3 after pedal up</td>
+</tr>
+<tr>
+<td>All notes off (CC 123)</td>
+<td>OK. Init silent (below -347 dBFS)</td>
+<td>OK. Silent (below -383 dBFS)</td>
+<td>OK. -81.2 dBFS</td>
+</tr>
+<tr>
+<td>CC 1 (mod wheel)</td>
+<td>not OK. Init: no change at the outputs (peak -13.9 dBFS in all three windows)</td>
+<td>not OK. No change (-9.1 dBFS in all three)</td>
+<td>not OK. No clear change (-59.0, -63.2, -64.9 dBFS on a decaying note)</td>
+</tr>
+<tr>
+<td>CC 7 (volume)</td>
+<td>not OK. Init: no change (-13.9 dBFS in all three)</td>
+<td>not OK. No change (-9.1 dBFS in all three)</td>
+<td>OK. Level moves (-42.6, -79.2, -56.4 dBFS)</td>
+</tr>
+<tr>
+<td>Program change</td>
+<td>OK with Zynthian set to select presets: Brass patch prog 0, 1, 2 give -20.5, -13.1, -11.1 dBFS. The repeat of prog 0 gives -22.4 dBFS, 1.9 dB under the first (on leg A the repeat matched). Not distinct in Zynthian's default mode (-7.0, -6.5, -7.4, -6.1 dBFS)</td>
+<td>not OK. Prog 0, 1, 2 give identical output in both modes</td>
+<td>open. Levels -19.3, -16.9, -16.6 dBFS and a different strongest peak, but a repeat of prog 0 gives -18.6 dBFS. Does it change the preset?</td>
+</tr>
+<tr>
+<td>MPE</td>
+<td>OK for per-note bend on the Init patch, in the lower zone, the upper zone and both, no error on the second probe. See "Leg B: MPE" below</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>MIDI out</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Chain restored from a snapshot</td>
+<td>OK</td>
+<td>OK (after zynthian-ui#207, as in leg A)</td>
+<td>OK</td>
+</tr>
+</tbody>
+</table>
+<p>Notes on the table.</p>
+<ul>
+<li><strong>Where leg B equals leg A.</strong> Pitch, bend, sustain, CC 123, CC 1, CC 7 and velocity give the same figures as leg A, to
+  the decimal in most cells. The exceptions are Pianoteq's pedal-up level (-90.3 against -90.4), the CC 1 levels on
+  Pianoteq (-59.0 and -64.9 against -58.9 and -64.8), the silent-output floors on Surge (-347 against -349 dBFS, which
+  is silence) and the program-change levels of Surge's Brass patch.</li>
+<li><strong>CC 7 and CC 1.</strong> As in leg A, the Surge Init and Helm snapshots carry the CC route and the outputs do not change.
+  These two rows stay findings to chase.</li>
+<li><strong>Program change.</strong> Same two modes as leg A. On Surge's Brass patch the default mode does not separate the programs,
+  and the preset mode does for prog 0, 1, 2. The first and last prog 0 differ by 1.9 dB here, where leg A's matched.
+  Helm gives one spectrum for all four in both modes.</li>
+<li><strong>Spikes and xruns in the functional runs.</strong> All maxima are spikes, not load, and all are lower than leg A's 52 to 79
+  percent. Surge Brass <code>bend_up</code> has 2 xruns (dsp max 17.6), Surge Init <code>vel64</code> has a max of 24.3 and no xrun, the
+  two-zone MPE run on the Elephant patch has 2 xruns in <code>lower_released</code> (max 19.2) and 1 in <code>upper_b_bent_down6_a_back</code>
+  (max 13.1), and Pianoteq <code>cc7_100</code> has 1 xrun (max 19.7). Leg A's two-zone MPE run had none.</li>
+<li><strong>MIDI out.</strong> The two plugins of leg A were tried again through plugin-hostd. <code>omx-test-note-echo</code> answered <code>-508</code> on
+  <code>add</code> (not in the catalogue, zynthian-ui#208). x42 <code>midichord</code> was added (<code>resp 1</code>), but the probe stopped with <code>the
+  instance has no MIDI input or no MIDI output port: in [] out []</code>. No MIDI out event was measured on leg B: <strong>not
+  measured</strong>. Leg A's 40 events out of <code>midichord</code> have no leg B counterpart.
+  This is not PipeWire's doing. The same call failed the same way under jack2 again after the run (log
+  <code>71-midiout-jack2-again.log</code>): the daemon answers <code>add</code> and starts no worker. Since the qualification spool runs
+  (linger, plugin-qualify#241), every sync pass reports <code>midifilter.so changed since it was qualified; its pin waits for
+  the sync</code>, and Helm gets the same line. Filed as
+  <a href="https://github.com/Open-Mixer/plugin-qualify/issues/243">plugin-qualify#243</a>.</li>
+</ul>
+<h3 id="leg-b-mpe">Leg B: MPE</h3>
+<p>Source: <code>logs/51-legB-functional.log</code> and <code>logs/52-legB-functional2.log</code>. Same probe, same two-zone layout as leg A.</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Snapshot</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two zones, with zone messages</td>
+<td>Surge XT on all channels, factory patch <code>The Elephant Told You</code></td>
+<td>All 17 windows ran, 3 xruns in all (see the notes above). Per-note bend, pressure and CC 74 changed the sound in both zones and in both at once. The patch is rich and its peaks are not a clean frequency proof</td>
+</tr>
+<tr>
+<td>Lower zone only (<code>mpe_lower</code>) and upper zone only (<code>mpe_upper</code>)</td>
+<td>same</td>
+<td>Both ran, 7 windows each, 0 xruns. The second and third probe in the session each got a keyboard port (<code>dev5_in</code>, then <code>dev4_in</code>)</td>
+</tr>
+<tr>
+<td>Lower zone, no zone message</td>
+<td>Surge XT MPE chain, Init patch</td>
+<td>Per-note bend is exact: A4 bent up 12 semitones gives 880.0 Hz while the second note stays at 220.0 Hz, and the second note bent down 6 gives 155.6 Hz. Pressure and CC 74 changed nothing (-11.1 dBFS in all three windows)</td>
+</tr>
+<tr>
+<td>Same, on channel 1 only</td>
+<td>Surge XT chain on channel 1</td>
+<td>Both notes move together: 226.4, 905.8, then 216.8 and 867.4 Hz. Plain MIDI bend, the same figures as leg A</td>
+</tr>
+<tr>
+<td>Two zones on the Init patch</td>
+<td>Surge XT MPE chain, Init patch</td>
+<td>17 windows, 0 xruns. Lower zone: A4 up 12 gives 880.0 Hz, second note down 6 gives 155.6 Hz. Upper zone: the first note up 12 gives 1318.5 Hz, the second down 6 gives 233.1 Hz. Both zones at once: lower up 12 gives 880.0 Hz, upper down 12 gives 329.6 Hz. Pressure and CC 74 changed nothing (-8.9 dBFS in the lower zone, -9.3 in the upper)</td>
+</tr>
+</tbody>
+</table>
+<p>Leg B differs from leg A here: leg A's two-zone run on the Init patch stopped with <code>zynprobe: no MIDI input took the
+keyboard port in 40 s</code>. On leg B no probe stopped that way, and the two-zone Init run completed.</p>
+<h3 id="leg-b-load">Leg B: load</h3>
+<p>Same cells as leg A: DSP average / DSP maximum in percent, xruns in the held window. Source: <code>logs/54-legB-load.log</code>.
+Under PipeWire the rate and the period come from <code>JACKD_OPTIONS</code>, which <code>zynthian_pipewire.sh config</code> reads at each
+start. So each row is a drop-in setting: <code>JACKD_OPTIONS=... -d alsa -d hw:Dummy -r &lt;rate&gt; -p &lt;period&gt;</code>. The dummy card for
+96 and 192 kHz is snd-dummy loaded with <code>model=ca0106</code>, because its default model stops at 48 kHz.</p>
+<p>The 96 and 192 kHz rows of <code>logs/54-legB-load.log</code> are not used: the dummy card ran at 48 kHz there while the reported
+rate said 96 or 192 kHz (zynthian-sys#86). They were measured again with the <code>ca0106</code> model and come from
+<code>logs/55-legB-load-rerun.log</code>, where each row prints the card's real rate and the graph's (<code>real: card rate: 96000 ;
+graph 512/96000</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Rate / period / backend</th>
+<th>Surge XT</th>
+<th>Helm</th>
+<th>Pianoteq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48 kHz / 256 / card</td>
+<td>28.2 / 41.6, 2 xruns</td>
+<td>4.9 / 9.6, 0 xruns</td>
+<td>18.4 / 42.7, 2 xruns</td>
+</tr>
+<tr>
+<td>48 kHz / 256 / dummy</td>
+<td>27.9 / 36.0, 0 xruns</td>
+<td>4.5 / 9.4, 0 xruns</td>
+<td>17.1 / 21.9, 2 xruns</td>
+</tr>
+<tr>
+<td>96 kHz / 512 / dummy</td>
+<td>48.1 / 65.0, 2 xruns</td>
+<td>6.1 / 17.2, 0 xruns</td>
+<td>19.8 / 25.3, 1 xrun</td>
+</tr>
+<tr>
+<td>96 kHz / 256 / dummy</td>
+<td>65.7 / 88.1, 51 xruns</td>
+<td>8.1 / 102.5, 6 xruns</td>
+<td>26.6 / 58.9, 3 xruns</td>
+</tr>
+<tr>
+<td>192 kHz / 1024 / dummy</td>
+<td>58.3 / 94.8, 3090 xruns</td>
+<td>7.3 / 12.8, 0 xruns</td>
+<td>28.2 / 33.4, 3 xruns</td>
+</tr>
+</tbody>
+</table>
+<p>At 48 kHz and 256 frames, leg B against leg A:</p>
+<ul>
+<li><strong>Surge XT</strong> averages 28.2 and 27.9 percent (leg A 27.1 and 26.4). On the card its maximum is 41.6 percent with 2
+  xruns (leg A 31.2, 0 xruns). That is a spike, not load: the same notes on the dummy backend give a maximum of 36.0 and
+  no xrun.</li>
+<li><strong>Helm</strong> is light: 4.9 and 4.5 percent on average (leg A 4.0 and 3.4). Its maxima of 9.6 and 9.4 are single windows,
+  with no xrun.</li>
+<li><strong>Pianoteq</strong> averages 18.4 and 17.1 percent (leg A 18.4 and 19.9). The card run has a maximum of 42.7 percent with 2
+  xruns (leg A 58.2, 1 xrun). That is a spike. The dummy run has 2 xruns at a maximum of only 21.9 percent, where leg
+  A's dummy run had none. The cause is not in the log. The load is for the same 14 sounding voices as leg A.</li>
+</ul>
+<p>At 96 and 192 kHz, leg B against leg A:</p>
+<ul>
+<li><strong>Surge XT</strong> is over what the Pi can do in both legs at 96 kHz / 256 (65.7 percent, 51 xruns; leg A 70.3, 65 xruns)
+  and at 192 kHz / 1024 (58.3 percent, 3090 xruns; leg A 99.9, 1072 xruns). At 192 kHz PipeWire reports a lower average
+  and three times the xruns: the two servers count an overrun cycle differently, so only "it does not hold" compares. At
+  96 kHz / 512 it holds in both: 48.1 percent with 2 xruns (leg A 47.4, 0 xruns).</li>
+<li><strong>Helm</strong> stays light: 6.1, 8.1 and 7.3 percent (leg A 6.4, 6.5 and 7.0). The 96 kHz / 256 row has one window at 102.5
+  percent with 6 xruns: a spike, not load (leg A's same row: 53.0, 1 xrun).</li>
+<li><strong>Pianoteq</strong> averages 19.8, 26.6 and 28.2 percent (leg A 24.9, 20.9 and 26.9), with 1, 3 and 3 xruns (leg A 7, 2 and
+  0).</li>
+</ul>
+<h3 id="leg-b-delay-from-key-to-sound">Leg B: delay from key to sound</h3>
+<p>Source: the tables at the end of <code>logs/54-legB-load.log</code> (48 kHz rows) and <code>logs/55-legB-load-rerun.log</code> (96 and 192
+kHz rows), read by <code>onset.py</code> as in leg A. For Surge
+only the first of the three notes gives a figure, as in leg A.</p>
+<table>
+<thead>
+<tr>
+<th>Rate / period / backend</th>
+<th>Surge XT</th>
+<th>Helm</th>
+<th>Pianoteq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48 kHz / 256 / card</td>
+<td>7.69 ms (1.44 periods)</td>
+<td>9.77 ms (1.83)</td>
+<td>6.23 ms (1.17)</td>
+</tr>
+<tr>
+<td>48 kHz / 256 / dummy</td>
+<td>7.48 ms (1.40)</td>
+<td>9.77 ms (1.83)</td>
+<td>6.23 ms (1.17)</td>
+</tr>
+<tr>
+<td>96 kHz / 512 / dummy</td>
+<td>9.14 ms (1.71)</td>
+<td>6.73 ms (1.26)</td>
+<td>6.22 ms (1.17)</td>
+</tr>
+<tr>
+<td>96 kHz / 256 / dummy</td>
+<td>5.69 ms (2.13)</td>
+<td>4.06 ms (1.52)</td>
+<td>3.55 ms (1.33)</td>
+</tr>
+<tr>
+<td>192 kHz / 1024 / dummy</td>
+<td>8.79 ms (1.65)</td>
+<td>6.80 ms (1.28)</td>
+<td>6.22 ms (1.17)</td>
+</tr>
+</tbody>
+</table>
+<p>At 96 and 192 kHz the delays are leg A's to within 0.3 ms, except Surge at 96 kHz / 512: 9.14 ms against 7.93 ms.</p>
+<h3 id="leg-b-memory">Leg B: memory</h3>
+<p>Source: the <code>mem-48000-256-card.txt</code> files in <code>B/load-surge</code>, <code>B/load-helm</code> and <code>B/load-pianoteq</code> (the same lines are in
+<code>logs/54-legB-load.log</code>), read in the middle of the hold at 48 kHz / 256 frames on the card.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Surge XT</th>
+<th>Helm</th>
+<th>Pianoteq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Worker</td>
+<td><code>omx-clap-host</code></td>
+<td><code>omx-clap-host</code></td>
+<td><code>Pianoteq</code> (standalone)</td>
+</tr>
+<tr>
+<td>Worker PSS</td>
+<td>58 675 kB (59 MB)</td>
+<td>36 455 kB (36 MB)</td>
+<td>240 148 kB (240 MB)</td>
+</tr>
+<tr>
+<td>Worker RSS</td>
+<td>67 888 kB</td>
+<td>46 496 kB</td>
+<td>247 584 kB</td>
+</tr>
+<tr>
+<td>Worker threads</td>
+<td>4</td>
+<td>5</td>
+<td>67</td>
+</tr>
+<tr>
+<td>Worker CPU</td>
+<td>25.0 %</td>
+<td>2.3 %</td>
+<td>22.3 %</td>
+</tr>
+<tr>
+<td>plugin-hostd PSS</td>
+<td>12 591 kB</td>
+<td>11 519 kB</td>
+<td>no hosted instance</td>
+</tr>
+<tr>
+<td>Host used, whole Pi</td>
+<td>974 112 kB</td>
+<td>958 496 kB</td>
+<td>1 086 688 kB</td>
+</tr>
+</tbody>
+</table>
+<p>Leg B workers are smaller than leg A's: Surge XT 59 MB against 74 MB, Helm 36 MB against 52 MB, Pianoteq 240 MB against
+256 MB. Thread counts match leg A (4, 5, 67). The same files list the <code>pipewire</code> server at 47 483, 48 042 and 50 419 kB
+PSS (2 threads); leg A's table has no figure for jackd, so there is no line to set it against. The Pianoteq file has no
+plugin-hostd line because the <code>pgrep</code> call failed there (no hosted instance, as in leg A).</p>
+<h2 id="midi-20">MIDI 2.0</h2>
+<p>What is built:</p>
+<ul>
+<li>An opt-in input for MIDI 2.0 UMP in the CLAP host: set <code>OMX_CLAP_UMP_INPUT=alsa</code> to turn it on.
+  <a href="https://github.com/Open-Mixer/omx-clap-core/issues/293">omx-clap-core#293</a>, with
+  <a href="https://github.com/Open-Mixer/omx-clap-core/pull/294">PR #294</a>.</li>
+<li>Its plugin-hostd side: <a href="https://github.com/Open-Mixer/plugin-hostd/pull/379">plugin-hostd PR #379</a> (issue
+  <a href="https://github.com/Open-Mixer/plugin-hostd/issues/363">#363</a>).</li>
+<li>State: draft PRs, <strong>verified on the Pi</strong> under PipeWire (lane build b1e6c096). It is off by default, so legs A and B
+  are unaffected.</li>
+</ul>
+<p>How it was run: the daemon's <code>clap_host</code> pointed at the lane's <code>omx-clap-host</code>, and a systemd drop-in set
+<code>OMX_CLAP_UMP_INPUT=alsa</code> for <code>zynthian.service</code>. The keyboard was <code>tool/ump_play</code>, a UMP MIDI 2.0 client of the ALSA
+sequencer that plays MIDI 2.0 channel voice packets into the instance's sequencer port; <code>tool/umpprobe.py</code> measured at
+the processor's JACK outputs, as in legs A and B. Both settings were put back after the run. Sources: logs
+<code>60-midi2-run.log</code> to <code>65-midi2-bridge-byhand.log</code>, outputs in <code>M2/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The lane's own end-to-end tests on the Pi (<code>jack_ump_alsa_e2e.sh</code>, <code>jack_ump_pw_e2e.sh</code>)</td>
+<td>both pass, 100 <code>ok</code> lines, rc 0 (log <code>62b</code>). They check what each plugin was handed, value for value and frame for frame, in the three dialects: CLAP events, MIDI 1.0 (velocity 16 to 7 bits, bend 32 to 14) and MIDI 2.0 unchanged. The first try (log <code>62</code>) failed only because <code>python3-plugin-hostd-client</code> was not installed</td>
+</tr>
+<tr>
+<td>The Pi enables <code>OMX_CLAP_UMP_INPUT=alsa</code> and the plugin gets notes through UMP</td>
+<td>yes. Each hosted instance shows as a sequencer client <code>omx-clap-host</code>, type UMP-MIDI2, port <code>effect_1000</code>, and has no JACK <code>midi_in</code> port. Surge XT (CLAP) and Helm (LV2) both sound</td>
+</tr>
+<tr>
+<td>Note, bend, sustain, chord and CC 123 over UMP</td>
+<td>all work on Surge Init, Surge Brass and Helm. A4 gives 440.0 Hz, full bend up 493.9 Hz, full down 392.0 Hz, the same as MIDI 1.0. Sustain holds the note after its note off; CC 123 silences</td>
+</tr>
+<tr>
+<td>Velocity over UMP (16 bits: 0x2800, 0x8000, 0xffff)</td>
+<td>Surge Brass reacts (spectral centre 758, 1686, 4306 Hz). Surge Init and Helm give one sound at all three, as they do with MIDI 1.0</td>
+</tr>
+<tr>
+<td>Program change over UMP (Surge Brass, programs 0, 1, 2)</td>
+<td>three near-identical spectra, peak at 260 to 263 Hz each time. Not shown to change the patch; leg A separated them only with <code>PROG_CHANGE_ZS3=0</code>, which this run did not set</td>
+</tr>
+<tr>
+<td>Per-note bend over UMP, one channel, two notes (the MPE case with no channel limit)</td>
+<td>works on Surge Init: note A bent up 12 semitones goes from 440 to 880 Hz while B stays at 220 Hz; B bent down 6 goes to 155.6 Hz while A is back at 440 Hz. Per-note pressure and CC 74 change nothing, as in leg A's MPE run. On Helm nothing moves: an LV2 gets the MIDI 1.0 form, and a per-note bend has none</td>
+</tr>
+<tr>
+<td>The chain's own keyboard path with the option on</td>
+<td>still plays: the MIDI 1.0 probe through <code>ZynMidiRouter</code> gave the same rows on all three chains. How the notes get to an instance that has no JACK <code>midi_in</code> was not looked at</td>
+</tr>
+<tr>
+<td>Load over UMP, 16 held notes, 48 kHz / 256, Surge Brass</td>
+<td>DSP 27.9 % average, 37.2 % maximum, 0 xruns. Leg B's Surge XT card row reads 28.2 / 41.6 with 2 xruns</td>
+</tr>
+<tr>
+<td>Delay over UMP</td>
+<td><strong>not measured</strong>. The probe printed 0.0 ms (0 frames) five times, which is the tool, not the synth</td>
+</tr>
+<tr>
+<td>Memory over UMP</td>
+<td><strong>not measured</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-midi-20-device-with-the-option-off">A MIDI 2.0 device with the option off</h3>
+<p>The second question is what a MIDI 2.0 device gives a Zynthian that has PipeWire but not the lane. PipeWire's sequencer
+bridge shows the UMP client as a JACK MIDI port, <code>Midi-Bridge:omx-ump-keyboardout (capture)</code>, and hands on MIDI 1.0.</p>
+<ul>
+<li>Zynthian does not wire it. The port has no <code>physical</code> flag (the card's MIDI port has it), and Zynthian's autoconnect
+  takes physical ports only. Every row of that run is silent (log <code>64</code>). Filed as
+  <a href="https://github.com/Open-Mixer/zynthian-ui/issues/212">zynthian-ui#212</a>. Only a software client was tried: whether a
+  real USB MIDI 2.0 device gets the flag is not known.</li>
+<li>Wired by hand to <code>ZynMidiRouter:dev4_in</code>, it plays (log <code>65</code>). Surge Brass: velocity (centre 769, 1696, 4245 Hz),
+  bend, sustain and CC 123. Pianoteq: velocity (peak -43.9, -29.0, -13.0 dB), bend (A4 to 552 Hz up and 349 Hz down,
+  the range leg B's MIDI 1.0 run shows), chord, CC 123, and 16 held notes at DSP 17.7 / 21.3 % with 0 xruns.</li>
+<li>Pianoteq is a JACK client of its own, not a hosted plugin, so the lane's option does not apply to it. The bridge is
+  its only MIDI 2.0 path.</li>
+</ul>
+<h2 id="jack2-or-pipewire-the-two-set-side-by-side">jack2 or PipeWire: the two set side by side</h2>
+<p>One Pi, one card, the same chains, the same probe, the same day. Left: stock jack2 with MIDI 1.0 (leg A). Right:
+PipeWire with pipewire-jack (leg B), and MIDI 2.0 UMP on top of it. Every figure is copied from the tables above. Each
+is one run, so a difference of one or two xruns, or of a few percent in a maximum, is inside what one run can show.</p>
+<h3 id="load-xruns-and-delay">Load, xruns and delay</h3>
+<p>Cells are DSP average / maximum in percent and the xruns of the 20 s hold with 16 notes, then the delay from key to
+sound. The 48 kHz row is the Mbox 2; the others are a dummy card.</p>
+<table>
+<thead>
+<tr>
+<th>Rate / period</th>
+<th>Synth</th>
+<th>jack2</th>
+<th>PipeWire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48 kHz / 256</td>
+<td>Surge XT</td>
+<td>27.1 / 31.2, 0 xruns, 7.83 ms</td>
+<td>28.2 / 41.6, 2 xruns, 7.69 ms</td>
+</tr>
+<tr>
+<td></td>
+<td>Helm</td>
+<td>4.0 / 5.9, 0 xruns, 9.77 ms</td>
+<td>4.9 / 9.6, 0 xruns, 9.77 ms</td>
+</tr>
+<tr>
+<td></td>
+<td>Pianoteq</td>
+<td>18.4 / 58.2, 1 xrun, 6.23 ms</td>
+<td>18.4 / 42.7, 2 xruns, 6.23 ms</td>
+</tr>
+<tr>
+<td>96 kHz / 512</td>
+<td>Surge XT</td>
+<td>47.4 / 52.9, 0 xruns, 7.93 ms</td>
+<td>48.1 / 65.0, 2 xruns, 9.14 ms</td>
+</tr>
+<tr>
+<td></td>
+<td>Helm</td>
+<td>6.4 / 8.7, 0 xruns, 6.73 ms</td>
+<td>6.1 / 17.2, 0 xruns, 6.73 ms</td>
+</tr>
+<tr>
+<td></td>
+<td>Pianoteq</td>
+<td>24.9 / 62.0, 7 xruns, 6.22 ms</td>
+<td>19.8 / 25.3, 1 xrun, 6.22 ms</td>
+</tr>
+<tr>
+<td>96 kHz / 256</td>
+<td>Surge XT</td>
+<td>70.3 / 99.0, 65 xruns, 5.56 ms</td>
+<td>65.7 / 88.1, 51 xruns, 5.69 ms</td>
+</tr>
+<tr>
+<td></td>
+<td>Helm</td>
+<td>6.5 / 53.0, 1 xrun, 4.06 ms</td>
+<td>8.1 / 102.5, 6 xruns, 4.06 ms</td>
+</tr>
+<tr>
+<td></td>
+<td>Pianoteq</td>
+<td>20.9 / 59.9, 2 xruns, 3.55 ms</td>
+<td>26.6 / 58.9, 3 xruns, 3.55 ms</td>
+</tr>
+<tr>
+<td>192 kHz / 1024</td>
+<td>Surge XT</td>
+<td>99.9 / 100.0, 1072 xruns, 9.09 ms</td>
+<td>58.3 / 94.8, 3090 xruns, 8.79 ms</td>
+</tr>
+<tr>
+<td></td>
+<td>Helm</td>
+<td>7.0 / 53.1, 1 xrun, 6.80 ms</td>
+<td>7.3 / 12.8, 0 xruns, 6.80 ms</td>
+</tr>
+<tr>
+<td></td>
+<td>Pianoteq</td>
+<td>26.9 / 63.5, 0 xruns, 6.22 ms</td>
+<td>28.2 / 33.4, 3 xruns, 6.22 ms</td>
+</tr>
+</tbody>
+</table>
+<p>What the table says:</p>
+<ul>
+<li><strong>Average load is the same</strong> on both servers, within 1 percent at 48 kHz for all three synths. pipewire-jack costs
+  the plugins nothing that this run can see.</li>
+<li><strong>Delay is the same</strong>: to the hundredth of a millisecond for Helm and Pianoteq at every rate, within 0.3 ms for Surge
+  XT except one row (96 kHz / 512: 9.14 against 7.93 ms).</li>
+<li><strong>Xruns do not pick a winner.</strong> PipeWire has 2 where jack2 has 0 on Surge XT at 48 kHz and at 96 kHz / 512; jack2 has
+  7 where PipeWire has 1 on Pianoteq at 96 kHz / 512. All of them come with a single high maximum, not with load.</li>
+<li><strong>What does not hold, does not hold on either</strong>: Surge XT with 16 voices at 96 kHz / 256 and at 192 kHz. The two
+  servers count an overrun cycle differently, so the xrun counts there do not compare.</li>
+<li><strong>Memory</strong>: the workers are smaller under PipeWire (Surge XT 59 against 74 MB, Helm 36 against 52, Pianoteq 240
+  against 256 MB PSS). The <code>pipewire</code> server itself is 47 to 50 MB; jackd was not measured, so the whole is not known.</li>
+</ul>
+<h3 id="midi-mpe-and-midi-20">MIDI, MPE and MIDI 2.0</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>jack2</th>
+<th>PipeWire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Notes, bend, sustain, CC 123, velocity</td>
+<td>work</td>
+<td>work, the same figures</td>
+</tr>
+<tr>
+<td>CC 1 and CC 7 on Surge Init and Helm</td>
+<td>no change at the outputs</td>
+<td>no change at the outputs</td>
+</tr>
+<tr>
+<td>Program change</td>
+<td>Surge Brass only, in preset mode</td>
+<td>the same; the repeat of program 0 is 1.9 dB off</td>
+</tr>
+<tr>
+<td>MPE, per-note bend</td>
+<td>works in the lower zone; the two-zone run on the Init patch stopped (the probe got no keyboard port)</td>
+<td>works in the lower zone, the upper zone and both; no probe stopped</td>
+</tr>
+<tr>
+<td>MPE, pressure and CC 74 on the Init patch</td>
+<td>no change</td>
+<td>no change</td>
+</tr>
+<tr>
+<td>A plugin's MIDI out</td>
+<td>40 events from <code>midichord</code>, before the qualification changes</td>
+<td>not measured; the cause is not the server (plugin-qualify#243)</td>
+</tr>
+<tr>
+<td>MIDI 2.0 UMP into a hosted CLAP plugin (the lane, opt-in)</td>
+<td>the lane's end-to-end test with jack2's own library passes on the Pi; no real chain was played</td>
+<td>real chains played: notes, bend, sustain, 16-bit velocity, per-note bend on one channel</td>
+</tr>
+<tr>
+<td>A MIDI 2.0 device without the lane</td>
+<td>not tried</td>
+<td>PipeWire's bridge shows it as a MIDI 1.0 port; Zynthian does not wire it by itself (zynthian-ui#212); wired by hand, it plays</td>
+</tr>
+</tbody>
+</table>
+<p>The UMP input reads the ALSA sequencer, not the audio server, so it does not need PipeWire. What PipeWire adds is the
+bridge: a MIDI 2.0 device reaches engines that are not hosted plugins, Pianoteq for one, as MIDI 1.0.</p>
+<h3 id="setting-each-one-up">Setting each one up</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>jack2</th>
+<th>PipeWire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steps</td>
+<td>none: it is what a Zynthian image runs</td>
+<td>install <code>pipewire</code>, <code>pipewire-jack</code> and <code>wireplumber</code>; run the recipe <code>install_pipewire-jack.sh</code>, which rebuilds pipewire-jack on the Pi; <code>zynthian_pipewire.sh enable</code>; restart <code>jack2</code> and <code>zynthian</code></td>
+</tr>
+<tr>
+<td>Going back</td>
+<td>nothing to do</td>
+<td><code>zynthian_pipewire.sh disable</code> and the same restart. Done at the end of this run: jack2 came back at 48000 / 256</td>
+</tr>
+<tr>
+<td>What it met on this Pi</td>
+<td>nothing</td>
+<td>three faults, each fixed in zynthian-sys PR #83 and proven here: the rebuild stopped (#81), the card never appeared (#82), a rate the card cannot do was reported as running (#86)</td>
+</tr>
+<tr>
+<td>Rate and period</td>
+<td><code>JACKD_OPTIONS</code>; jackd refuses to start at a rate the card cannot do</td>
+<td>the same <code>JACKD_OPTIONS</code>, read at each start; with #86 fixed, a rate outside the card's range is refused too</td>
+</tr>
+<tr>
+<td>MIDI 2.0 UMP for hosted plugins</td>
+<td>the two draft PRs' builds, <code>clap_host</code> in the daemon's configuration, and <code>OMX_CLAP_UMP_INPUT=alsa</code> in a drop-in of <code>zynthian.service</code></td>
+<td>the same</td>
+</tr>
+</tbody>
+</table>
+<h3 id="for-and-against">For and against</h3>
+<p><strong>jack2</strong></p>
+<table>
+<thead>
+<tr>
+<th>For</th>
+<th>Against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>It is the stock server: no step, no rebuild, nothing to maintain</td>
+<td>A MIDI 2.0 device has no path to an engine that is not a hosted plugin (not tried here; no bridge exists)</td>
+</tr>
+<tr>
+<td>Every figure of this proof holds on it, and it is what every Zynthian has run for years</td>
+<td>One audio client world only: nothing outside JACK shares the card</td>
+</tr>
+<tr>
+<td>It refuses a rate the card cannot do instead of running at another</td>
+<td>The two-zone MPE probe lost its keyboard port twice (cause not looked at; may be the probe)</td>
+</tr>
+<tr>
+<td>No fault met in this run</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>PipeWire with pipewire-jack</strong></p>
+<table>
+<thead>
+<tr>
+<th>For</th>
+<th>Against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same load and same delay as jack2 at every rate measured</td>
+<td>Three faults on the way in, all in PR #83, none merged yet</td>
+</tr>
+<tr>
+<td>Its bridge gives a MIDI 2.0 device to every engine as MIDI 1.0, Pianoteq included</td>
+<td>The bridge's port is not wired by Zynthian (zynthian-ui#212)</td>
+</tr>
+<tr>
+<td>Smaller plugin workers (15 to 16 MB less each)</td>
+<td>One more server (47 to 50 MB) and WirePlumber to keep in step with Zynthian's own autoconnect</td>
+</tr>
+<tr>
+<td>The real MIDI 2.0 chains of this proof ran on it</td>
+<td>pipewire-jack has to be rebuilt on the Pi, about ten minutes, and again at each PipeWire update</td>
+</tr>
+<tr>
+<td>No probe lost its port; MPE ran in both zones</td>
+<td>Xruns in rows where jack2 had none (2 on Surge XT at 48 kHz and at 96 kHz / 512; 2 on Pianoteq on the dummy card)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recommendation">Recommendation</h3>
+<p>Keep <strong>jack2 as the default</strong> and offer <strong>PipeWire as an option</strong>, which is how zynthian-sys has it today.</p>
+<ul>
+<li>For playing, the two are equal in this run: same load, same delay, no clear difference in xruns. There is no
+  performance reason to move, and none to refuse.</li>
+<li>jack2 needs nothing and met no fault. PipeWire needed three fixes before the card made a sound. Until PR #83 is merged
+  and the runs are repeated, a default change would trade a server with no known fault for one with three fresh ones.</li>
+<li>PipeWire earns its place when a MIDI 2.0 device must reach Pianoteq or another engine of its own, once zynthian-ui#212
+  is closed. For hosted CLAP plugins the UMP input is the better path on either server: it keeps the 16-bit velocity
+  and the per-note bend, where the bridge hands on MIDI 1.0.</li>
+<li>What would change this: repeated runs (each cell here is one), a real USB MIDI 2.0 device, a card that does 96 and
+  192 kHz, and the delay and memory over UMP, which were not measured.</li>
+</ul>
+<h2 id="the-instruments-under-the-benchmark-harness">The instruments under the benchmark harness</h2>
+<p>A separate benchmark ran on the same Pi on 2 December, with Zynthian stopped and no keyboard: the harness of
+<a href="https://github.com/Open-Mixer/plugin-hostd/pull/381">plugin-hostd#381</a> plays its own scenario, so these are not the
+16-note figures of the load tables above. Packages: plugin-hostd 0.23.4, omx-clap-host 0.37.0. Each cell is DSP load
+(JACK's figure, average), memory of the whole process set (PSS) and xruns. 48 kHz is 256 frames on the card, three
+repeats of 45 s. 96 kHz with 512 frames and 192 kHz with 1024 frames ran on the dummy driver, one window of 30 s: the
+same 5.3 ms buffer at the three rates. Source: <code>evidence/benchmarks/README.md</code> and the run documents of
+<a href="https://github.com/Open-Mixer/openmixer-www/pull/124">openmixer-www#124</a> (<code>rpi5-20261202-2</code>, <code>rpi5-20261202-1</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>48 kHz</th>
+<th>96 kHz</th>
+<th>192 kHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surge XT, omx-clap-host alone</td>
+<td>2.6 %, 67 MB, 0 xruns</td>
+<td>4.8 %, 67 MB, 1 xrun</td>
+<td>9.6 %, 67 MB, 0 xruns</td>
+</tr>
+<tr>
+<td>Surge XT, plugin-hostd</td>
+<td>failed</td>
+<td>failed</td>
+<td>failed</td>
+</tr>
+<tr>
+<td>Pianoteq demo (LV2), plugin-hostd</td>
+<td>14.0 %, 252 MB, 2 xruns</td>
+<td>19.2 %, 251 MB, 2 xruns</td>
+<td>32.2 %, 251 MB, 2 xruns</td>
+</tr>
+<tr>
+<td>Pianoteq demo, mod-host</td>
+<td>13.7 %, 259 MB, 1 xrun</td>
+<td>19.6 %, 258 MB, 2 xruns</td>
+<td>31.2 %, 260 MB, 3 xruns</td>
+</tr>
+<tr>
+<td>Pianoteq demo, jalv</td>
+<td>13.2 %, 250 MB, 2 xruns</td>
+<td>19.0 %, 249 MB, 1 xrun</td>
+<td>31.4 %, 250 MB, 2 xruns</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Surge XT under plugin-hostd failed at the three rates</strong>: a host process exited during the window at every attempt
+  (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/383">plugin-hostd#383</a>, not diagnosed). In omx-clap-host alone it
+  runs. Leg A and leg B above did load and play it through plugin-hostd as the Zynthian service starts it, so the
+  failure is so far seen only under the harness.</li>
+<li>The Pianoteq demo costs the same on the three hosts, within a point of load and 10 MB, and counts xruns on all three.
+  Here it is the LV2 plugin; in legs A and B it is Zynthian's standalone engine.</li>
+<li>Helm was not in this benchmark. jack2 against PipeWire was not measured again: the series of 1 December stands.</li>
+<li>96 and 192 kHz are one window each on the dummy driver, not figures of the card.</li>
+</ul>
+<h2 id="how-many-plugins-the-pi-offers">How many plugins the Pi offers</h2>
+<p>The instrument runs above used the installed plugin-qualify 0.23.1, with which the Pi offered 497 plugins. Most of the
+image's plugins had a qualification record that the installed version could not match to the installed file, so they
+were not offered. A later run on the same Pi, with builds of
+<a href="https://github.com/Open-Mixer/plugin-qualify/pull/242">plugin-qualify#242</a> and
+<a href="https://github.com/Open-Mixer/plugin-db-qualification/pull/127">plugin-db-qualification#127</a> bound over the installed
+files (nothing installed, neither PR merged), carried the existing records over without measuring any plugin again.
+Source: the table on plugin-qualify#242. One Pi, one image.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>installed 0.23.1</th>
+<th>with the two builds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>records the plugin database could not find in the qualification store</td>
+<td>1082</td>
+<td>115</td>
+</tr>
+<tr>
+<td>plugins stored in the plugin database</td>
+<td>496</td>
+<td>1439</td>
+</tr>
+<tr>
+<td>plugins offered</td>
+<td>497</td>
+<td>1440</td>
+</tr>
+<tr>
+<td>plugins measured in the run</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>1499 records were carried over. A second run carries over none and changes nothing.</li>
+<li>118 entries cannot be carried over: 78 because the installed binary is not the recorded one, 26 not measured at
+  the source and measured on this Pi, 12 with no record of these bytes for a Raspberry Pi 5, and 2 others. They are
+  asked again at each run.</li>
+<li>Plugins that cannot be qualified, by reason: 38 time out in the probe, 12 crash in it, 2 stay silent under a note, and
+  3 CLAP ids are shared by several files (MVerb).</li>
+<li>The run peaked at 874 MB to 1000 MB against the unit's 1000 MB limit, and one run was killed for memory in its last
+  stage, after the records were carried over. The installed 0.23.1 run peaked at 496 MB. This is open.</li>
+<li>The Pi's store stays in the new form while the installed plugin-qualify is still 0.23.1. Its sync timer and path
+  units run again: the installed version finds 0 of 1425 plugins to measure on the carried-over store.</li>
+<li>The image ships 1425 LV2 and CLAP plugins; 227 CLAP and 1213 LV2 are offered. ZynAddSubFX, setBfree and FluidSynth
+  are Zynthian's own engines and are outside this count.</li>
+</ul>
+<h2 id="pictures">Pictures</h2>
+<p>The screen of the Pi at 1024x768, taken by <code>zynload.sh</code> after each chain loaded. They show the chain's strip in
+Zynthian's mixer view next to the Main strip. They show that the chain is there and named, and nothing about the sound.</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>Surge XT in a chain, hosted by plugin-hostd.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="Surge XT in a chain, hosted by plugin-hostd, HDMI display" src="img/annex-instruments-shots-a-surge-chain.png" /></p>
+<p>A chain named Surge XT on channel 1, as restored from the snapshot.</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>Surge XT, the Init patch, its controls.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="Surge XT, the Init patch, its controls, HDMI display" src="img/annex-instruments-shots-a-surge-init.png" /></p>
+<p>The Init-patch chain, used for the pitch, bend, sustain and CC runs. The screen is the same as the one above.</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>Surge XT, a brass patch.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="Surge XT, a brass patch, HDMI display" src="img/annex-instruments-shots-a-surge-brass.png" /></p>
+<p>The strip names the preset, <code>Factory/JX-10 Double Brass</code>, which is the patch of the velocity and first program-change
+runs.</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>Surge XT with MPE on, Init.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="Surge XT with MPE on, Init, HDMI display" src="img/annex-instruments-shots-a-surge-mpe-init.png" /></p>
+<p>The MPE chain: <code>Surge XT MPE</code>, with the channel shown as <code>All</code> instead of <code>1</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>Surge XT with MPE on.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="Surge XT with MPE on, HDMI display" src="img/annex-instruments-shots-a-surge-mpe.png" /></p>
+<p>The same MPE chain with the factory patch <code>The Elephant Told You</code>, the patch of the first two-zone run.</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>Helm (LV2) in a chain.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="Helm (LV2) in a chain, HDMI display" src="img/annex-instruments-shots-a-helm-after-210.png" /></p>
+<p>The Helm chain on channel 1.</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>Helm (LV2) in a chain.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="Helm (LV2) in a chain, HDMI display" src="img/annex-instruments-shots-a-helm-after-210.png" /></p>
+<p>The Helm chain after the fix for zynthian-ui#207 (PR #210). It looks the same as the one above, because the fix is in how
+the chain restores, not in how it looks.</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>Pianoteq (demo) in a chain.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="Pianoteq (demo) in a chain, HDMI display" src="img/annex-instruments-shots-a-pianoteq.png" /></p>
+<p>The Pianoteq chain on channel 1.</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>Surge XT played from a MIDI 2.0 client.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="Surge XT played from a MIDI 2.0 client, HDMI display" src="img/annex-instruments-shots-m2-surge-init.png" /></p>
+<p>The Surge XT Init chain with <code>OMX_CLAP_UMP_INPUT=alsa</code>: the screen is the same as without it.</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>Pianoteq through PipeWire's MIDI bridge.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="Pianoteq through PipeWire's MIDI bridge, HDMI display" src="img/annex-instruments-shots-m2-bridge-pianoteq.png" /></p>
+<p>The Pianoteq chain of the run that played it from the MIDI 2.0 device through PipeWire's bridge.</p>
+<h2 id="gaps-found">Gaps found</h2>
+<p>Each row is a gap the proof hit, with its issue, its PR and where it stands. Descriptions come from the run's logs and
+notes. Where a row has no description, the number is all this chapter knows.</p>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>PR</th>
+<th>What</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Open-Mixer/plugin-qualify/issues/239">plugin-qualify#239</a></td>
+<td><a href="https://github.com/Open-Mixer/plugin-qualify/pull/240">#240</a></td>
+<td><code>audio_cpus 1-3</code> in <code>/etc/omx/qualify.conf</code>, so the quick checks stay off the audio cores</td>
+<td>proven on the Pi (lane build 80a2916)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/plugin-qualify/issues/241">plugin-qualify#241</a></td>
+<td><a href="https://github.com/Open-Mixer/plugin-qualify/pull/244">#244</a>, <a href="https://github.com/Open-Mixer/zynthian-sys/pull/87">zynthian-sys#87</a></td>
+<td>the spool is a user service and needs <code>loginctl enable-linger root</code> to run</td>
+<td>draft PRs open, tested off the device only: the package ships a system unit that nothing enables, and the Zynthian installer enables it. Not yet run on the Pi, where linger is still the workaround</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/plugin-hostd/issues/378">plugin-hostd#378</a></td>
+<td><a href="https://github.com/Open-Mixer/plugin-hostd/pull/382">#382</a>, <a href="https://github.com/Open-Mixer/zynthian-sys/pull/88">zynthian-sys#88</a></td>
+<td>the first start after an upgrade migrates the qualification store before the readiness line (20 to 40 s on a Pi, silent), and Zynthian's 10 s wait gives up</td>
+<td>draft PRs open, tested off the device only: the daemon prints a line before it opens the store, and Zynthian's start helper waits up to 120 s while that is the last line. Not yet run on the Pi</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/issues/206">zynthian-ui#206</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/pull/209">#209</a></td>
+<td>a chain left without its processor at snapshot load stops the UI (IndexError in the mixer's fader text)</td>
+<td>PR open, its checks pass</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/issues/207">zynthian-ui#207</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/pull/210">#210</a></td>
+<td>Helm did not load: <code>no JACK client carries the instance key of plugin-hostd instance 1000</code></td>
+<td>parts 1 and 2 proven on the Pi: Helm loads. Part 3, a check that lands while the chain is up, is not followed (the chain plays after it is loaded again): a known limit of the series, named in the ui-1 message</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/issues/208">zynthian-ui#208</a></td>
+<td>none</td>
+<td>plugins that send MIDI (Zynthian's "MIDI Tool" type, CLAP note effects) are not in the PH catalogue; the proof's own <code>omx-test-note-echo</code> is not either (<code>add</code> answers -508)</td>
+<td>open; a known limit of the series, named in the ui-1 message</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/plugin-hostd-protocol/issues/221">plugin-hostd-protocol#221</a></td>
+<td>none</td>
+<td>a controller cannot tell an instance held bypassed from one whose worker is dead: the protocol needs a word for it</td>
+<td>open; a known limit of the series, named in the ui-1 message: the engine reads the state from the worker list</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/issues/75">zynthian-sys#75</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/pull/78">#78</a> (carries <a href="https://github.com/Open-Mixer/zynthian-sys/pull/77">#77</a>)</td>
+<td>the apt hook <code>omx-modgui-look.sh --apply</code> regenerates every MOD GUI in the foreground: apt holds its lock for hours on a Pi</td>
+<td>draft PR; its device proof on the Pi was running on 2026-12-01</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/issues/76">zynthian-sys#76</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/pull/78">#78</a></td>
+<td>omx-modgui-sync writes its bundles in a folder plugin-qualify-sync.path watches, so the qualification sync never gets its minute of quiet</td>
+<td>draft PR, the same one</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/issues/79">zynthian-sys#79</a></td>
+<td>none</td>
+<td>upstream's Pianoteq recipe leaves the LV2 out on purpose</td>
+<td>open</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/issues/81">zynthian-sys#81</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/pull/83">#83</a></td>
+<td>the pipewire-jack rebuild recipe stops at <code>dh_shlibdeps</code> on a Zynthian: its own lilv in <code>/usr/local</code> belongs to no package</td>
+<td>PR open; the fix proven on the Pi (leg B)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/issues/82">zynthian-sys#82</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/pull/83">#83</a></td>
+<td>with the PipeWire option on, WirePlumber never creates the sound card (device reservation on the system bus): no <code>system:</code> ports</td>
+<td>PR open; proven on the Pi (leg B)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/issues/86">zynthian-sys#86</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/pull/83">#83</a></td>
+<td>with the PipeWire option on, a rate the card cannot do is forced anyway: the server reports 96 kHz while the card and the graph run at 48 kHz, where jackd would refuse to start</td>
+<td>PR open; the fix proven on the Pi (log <code>56</code>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/omx-clap-core/issues/293">omx-clap-core#293</a></td>
+<td><a href="https://github.com/Open-Mixer/omx-clap-core/pull/294">#294</a></td>
+<td>MIDI 2.0 UMP input, opt-in (<code>OMX_CLAP_UMP_INPUT=alsa</code>)</td>
+<td>draft PR; verified on the Pi (see "MIDI 2.0")</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/plugin-hostd/issues/363">plugin-hostd#363</a></td>
+<td><a href="https://github.com/Open-Mixer/plugin-hostd/pull/379">#379</a></td>
+<td>the plugin-hostd side of the UMP lane</td>
+<td>draft PR; verified on the Pi with #294</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/plugin-qualify/issues/243">plugin-qualify#243</a></td>
+<td>none</td>
+<td>a plugin the sync calls <code>changed since it was qualified</code> gets no worker, and plugin-hostd says nothing: <code>midichord</code> loaded in leg A and no longer does, under either audio server</td>
+<td>open</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/plugin-hostd/issues/383">plugin-hostd#383</a></td>
+<td>none</td>
+<td>under the benchmark harness Surge XT in a plugin-hostd worker exits during the window, at 48, 96 and 192 kHz, every attempt; alone in omx-clap-host it runs</td>
+<td>open, not diagnosed. Found on 2 December, after leg A</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/issues/212">zynthian-ui#212</a></td>
+<td>none</td>
+<td>under PipeWire a sequencer client bridged by <code>Midi-Bridge</code> is not taken as a MIDI input: its port is not physical</td>
+<td>open</td>
+</tr>
+</tbody>
+</table>
+<p>Findings from leg A that have no issue yet: CC 1 and CC 7 change nothing on Surge Init and Helm; Helm's program change
+gives one sound in both modes; Pianoteq's program change is unresolved; the probe's <code>no MIDI input took the keyboard port
+in 40 s</code> after an MPE scenario; the Pianoteq and Pi load spikes.</p>
+<h2 id="risk">Risk</h2>
+<ul>
+<li>The proof changes nothing in Zynthian. It ran with the changes on the Pi listed in <code>logs/22-pi-changes.txt</code>: the
+  <code>audio_cpus</code> lane build (#239), <code>lane/207</code> of the fork (PR #210), and linger enabled for root (#241). Linger is a
+  workaround, to be turned off with <code>loginctl disable-linger root</code> unless the fix says otherwise.</li>
+<li>The load figures are one run each on one Pi and one card. They show orders of magnitude, not margins. The spikes on
+  Helm and Pianoteq can only be told from a real fault by repeating the runs.</li>
+<li>The 96 kHz and 192 kHz rows use jackd's dummy backend, so they do not include the card's own behaviour.</li>
+<li>Pianoteq is the Trial version. Its silenced keys and any limits it has are the Trial's, not Zynthian's.</li>
+<li>The MIDI 2.0 lane is opt-in and off by default. To back it out, unset <code>OMX_CLAP_UMP_INPUT</code>.</li>
+</ul>
+<h2 id="what-upstream-must-decide">What upstream must decide</h2>
+<ul>
+<li>Whether Zynthian keeps its own CC route (the pedals only) for PH plugins, or sends every CC to the plugin, since a
+  plugin takes a CC only when the chain's route carries it, and CC 7 is the mixer's.</li>
+<li>Whether a plugin's MIDI out is shown in Zynthian's routing, since the MIDI out check ran only through plugin-hostd and
+  not through a chain.</li>
+<li>Whether Zynthian wants PipeWire as an audio server with MIDI 2.0 UMP, now that leg B has numbers to set against leg A.</li>
+<li>Whether the spool of quick checks runs on a Zynthian as the system unit of plugin-qualify#244, enabled by
+  zynthian-sys#87, in place of linger (plugin-qualify#241). The two PRs propose it; neither has run on the Pi.</li>
+</ul>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

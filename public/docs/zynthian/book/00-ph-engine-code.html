@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PH: the code · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="ph-the-code">PH: the code</h1>
+<p>Line numbers are on the work branch <code>work/t29-tip</code> at 626198fc (zynthian-ui, the series' code before the docs and
+the four late fixes; the engine module is the same in the posted layers). The layer branches are those of
+<a href="overview.html#what-comes-next-in-order">../../README.md</a>.</p>
+<h2 id="the-engine-zynginezynthian_engine_plugin_hostdpy-2264-lines">The engine: <code>zyngine/zynthian_engine_plugin_hostd.py</code> (2264 lines)</h2>
+<table>
+<thead>
+<tr>
+<th>Lines</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50</td>
+<td><code>DEFAULT_PORT</code>: <code>ZYNTHIAN_PLUGIN_HOSTD_PORT</code>, 5570 (mod-host keeps 5555 for MOD-UI)</td>
+</tr>
+<tr>
+<td>62-79</td>
+<td>the start: zynthian-sys's <code>sbin/plugin-hostd-start.sh</code>, the one place a plugin-hostd is started, waited for its declared ready line (<code>START_TIMEOUT</code> 10 s)</td>
+</tr>
+<tr>
+<td>147-170</td>
+<td><code>plugin_hostd_error</code> (a refusal, with the code's name and sentence from the protocol's catalog), <code>plugin_hostd_down</code>, <code>plugin_hostd_timeout</code></td>
+</tr>
+<tr>
+<td>181</td>
+<td><code>plugin_hostd_feedback</code>: the feedback port's reader thread (<code>output_set</code>, the meters and output values)</td>
+</tr>
+<tr>
+<td>230, 301</td>
+<td><code>plugin_hostd_client</code>: one command connection; <code>call</code> sends a line, reads the reply, decodes the code</td>
+</tr>
+<tr>
+<td>330-541</td>
+<td><code>plugin_hostd_daemon</code>: <code>ensure</code> (367) starts or finds the daemon; <code>restore</code> (411) puts every instance back after the daemon itself restarted; <code>replay_each</code> (445); <code>add</code> (482), <code>remove</code> (496), <code>stop</code> (508)</td>
+</tr>
+<tr>
+<td>568</td>
+<td><code>rta_sharing</code>: which instances one JACK client carries (ui-10 reads it)</td>
+</tr>
+<tr>
+<td>707-800</td>
+<td>a chain's steps and the estimate of its latency, CPU and memory (ui-2's menus show it)</td>
+</tr>
+<tr>
+<td>812-1135</td>
+<td><code>sync_chain</code> and the planner: the chain's serial runs declared to the daemon (<code>chain</code>, <code>plan</code>, <code>plan_get</code>, <code>plan_clear</code>), its JACK clients read back (<code>segment_clients</code>, 1054); <code>watch_workers</code> (878) and <code>follow_daemon</code> (887) re-link a respawned worker</td>
+</tr>
+<tr>
+<td>1158-1236</td>
+<td>the plugin's own panel and meters given to omx-panel (ui-5)</td>
+</tr>
+<tr>
+<td>1400</td>
+<td><code>class zynthian_engine_plugin_hostd(zynthian_engine)</code></td>
+</tr>
+<tr>
+<td>1449, 1526</td>
+<td><code>add_processor</code>, <code>remove_processor</code></td>
+</tr>
+<tr>
+<td>1541-1610</td>
+<td>the drawn view, curves and meters (ui-5)</td>
+</tr>
+<tr>
+<td>1611</td>
+<td><code>replay_lines</code>: what puts an instance back in a daemon that lost it (the add, the preset, every value)</td>
+</tr>
+<tr>
+<td>1695, 1713</td>
+<td><code>descriptor_path</code>, <code>own_panel</code>: the descriptor and panel plugin-hostd filed at scan time</td>
+</tr>
+<tr>
+<td>2132, 2155</td>
+<td>presets: <code>get_preset_list</code> (Factory and User banks), <code>save_preset</code> (through the worker)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-helper-modules-new-files">The helper modules (new files)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Lines</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zyngine/zynthian_plugin_hostd_protocol.py</code></td>
+<td>269</td>
+<td>the protocol client's words, read from the installed python3-plugin-hostd-protocol</td>
+</tr>
+<tr>
+<td><code>zyngine/zynthian_plugin_hostd_catalogue.py</code></td>
+<td>219</td>
+<td>the plugin list: LV2 from lilv, CLAP from the scanner's JSON</td>
+</tr>
+<tr>
+<td><code>zyngine/zynthian_plugin_hostd_estimate.py</code></td>
+<td>117</td>
+<td>a chain's estimate from the qualification records</td>
+</tr>
+<tr>
+<td><code>zyngine/zynthian_plugin_hostd_grouping.py</code></td>
+<td>72</td>
+<td>why a plugin runs alone, in the words of plugin-hostd's grouping domain</td>
+</tr>
+<tr>
+<td><code>zyngine/zynthian_plugin_qualification.py</code></td>
+<td>114</td>
+<td>the store's verdicts through plugin-db; <code>MISSING</code> names what is not installed</td>
+</tr>
+<tr>
+<td><code>zyngine/zynthian_plugin_tiers.py</code></td>
+<td>226</td>
+<td>a plugin's tier for the menus</td>
+</tr>
+<tr>
+<td><code>zyngine/zynthian_position_law.py</code></td>
+<td>49</td>
+<td>the position law a plugin declares for a control (layer 01)</td>
+</tr>
+<tr>
+<td><code>zynautoconnect/hosted_nodes.py</code></td>
+<td>52</td>
+<td>a hosted node told by its instance key, not its name</td>
+</tr>
+<tr>
+<td><code>zynautoconnect/mod_ui_routes.py</code></td>
+<td>28</td>
+<td>MOD-UI's routes kept when its backend is plugin-hostd</td>
+</tr>
+</tbody>
+</table>
+<h2 id="existing-files-touched-216-lines-added-24-removed-against-tomita">Existing files touched (216 lines added, 24 removed, against tomita)</h2>
+<p><code>zyngine/zynthian_chain_manager.py</code> (+109: <code>engine2class</code> gains <code>PH</code> at line 68; why an add was refused; a processor
+not built at restore remembered, ui-7), <code>zynautoconnect/zynthian_autoconnect.py</code> (+33), <code>zyngine/zynthian_controller.py</code>
+(+28: the position law, <code>camel_title</code>), <code>zyngui/zynthian_gui.py</code> (+25), <code>zyngine/zynthian_chain.py</code> (+18: a serial run
+declared when the graph is rebuilt), <code>zyngui/zynthian_gui_controller.py</code> (+13), <code>zyngine/zynthian_state_manager.py</code>
+(+11), <code>zyngine/__init__.py</code> (+2), <code>zyngine/zynthian_lv2.py</code> (+1). These counts span ui-1 to ui-7; ui-1 alone touches
+the first five lightly (its PR lists them).</p>
+<h2 id="the-tests-new-files">The tests (new files)</h2>
+<p><code>tests/fake_plugin_hostd.py</code> (a stand-in daemon that speaks the protocol), <code>tests/plugin_hostd_harness.py</code>,
+and 17 test files in ui-1 (<code>test_engine_plugin_hostd.py</code>, <code>test_plugin_hostd_optional.py</code>: Zynthian imports and runs
+with every PH package blocked, <code>test_plugin_hostd_signal_path.py</code>, <code>test_refused_add.py</code>, <code>test_plugin_tiers.py</code>,
+<code>test_position_law.py</code> and the rest); the fixtures under <code>tests/fixtures/plugin_hostd/</code>. Counts: <a href="00-ph-engine-tests.html">tests.md</a>.</p>
+<h2 id="what-must-still-land-and-where">What must still land, and where</h2>
+<ul>
+<li><strong>On Zynthian (<code>tomita</code>, then <code>vangelis</code> by Zynthian's own release flow):</strong> all of the above. Nothing of PH is on
+  either branch today; the series is prepared on the forks.</li>
+<li><strong>On the fork's <code>openmixer</code>:</strong> nothing outstanding for PH; the four late fixes (#180 to #183) are merged there and
+  carried into the series' layers 06 and 10.</li>
+<li><strong>In the packages:</strong> curves for omx-plugins 0.22.5 (plugin-qualify#229, wave n13; omx-clap 0.36.1, wave n14); the
+  meter view library on production (wave n12 has it on devel); omx-dsp#206 (the hold/warm-up) for the first-block mute.</li>
+</ul>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

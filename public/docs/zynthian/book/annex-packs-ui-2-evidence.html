@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ui-2 evidence · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="ui-2-evidence">ui-2 evidence</h1>
+<p>State: <strong>COMPLETE</strong>. Branch <code>zynthian-ui:upstream-series-t20261130/03-plugin-menus</code> 29e3d229 on ui-1.</p>
+<h2 id="the-users-problem">The user's problem</h2>
+<p>The engine list shows a row per engine, and a user choosing a PH plugin cannot tell whether it has been measured to run here, what it costs, or why it may not load.</p>
+<h2 id="what-changes">What changes</h2>
+<p>One row per plugin with its standing and, where measured, its latency; sorting by state, name or latency; a Plugin bar in Admin (qualified only, or all); a chain's estimate line. Unchanged without plugin-db's reader. Details: PR.md.</p>
+<h2 id="test-steps-on-a-stock-zynthian">Test steps on a stock Zynthian</h2>
+<p>Preparation: SERIES.md; ui-1's setting.</p>
+<ol>
+<li>Add Audio Processor (or Replace in a processor's options): one row per plugin, <code>(PH)</code> on PH rows; the side panel says <code>LV2, run by plugin-hostd</code> and shows its stars.</li>
+<li>The menu key on the list: Sort by state, name or latency.</li>
+<li>Admin &gt; Plugin bar: qualified only; unqualified plugins leave the list.</li>
+<li>The bottom line of a chain's list: its estimate (latency, CPU, memory, workers).</li>
+<li><code>apt remove python3-plugin-db</code>, restart: the stock list, no Plugin bar.</li>
+</ol>
+<h2 id="data">Data</h2>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Upstream CI image (tests.yml), none of our packages</th>
+<th>With our packages (tests/, not native)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03-plugin-menus 29e3d229</td>
+<td>ruff clean; 4 failed, 1067 passed, 17 skipped, 35 xfailed, 97 subtests passed (the failed are tomita's <code>test_jack.py</code> timing reds only)</td>
+<td>917 passed, 37 skipped, 17 xfailed</td>
+</tr>
+</tbody>
+</table>
+<p>Upstream-image reds are only tomita's own <code>tests/native/zynaudio2midi/test_jack.py</code> timing reds (red on bare tomita
+560185fc too: 5 failed, 1024 passed; fixed by ui-0). With the packages: 0 failed. Logs: <code>data/</code>.</p>
+<p>On the Raspberry Pi 5 with the series tip and staging packages, the whole <code>tests/</code> (not native): 1204 passed, 26 skipped,
+17 xfailed, 0 failed (<a href="files/annex-packs-ui-5-data-pi-pytest-tip.log">log</a>).</p>
+<p>On the Pi: the Audio Effect lists with PH rows, the side panel and the chain's estimate line (pictures).</p>
+<h2 id="pictures">Pictures</h2>
+<p>Before: tomita lists engines, not plugins (no picture). After, on the Pi:</p>
+<p><img alt="analyzer rows and the estimate line" src="img/annex-packs-ui-2-pictures-pi-plugin-menu-analyzer-tier.png" />
+<img alt="Filter &amp; EQ rows" src="img/annex-packs-ui-2-pictures-pi-plugin-menu-filter-eq.png" /></p>
+<h2 id="docs-touched">Docs touched</h2>
+<p>None.</p>
+<h2 id="not-proven-missing">Not proven / missing</h2>
+<ul>
+<li>Sorting and the Plugin bar on the device: covered by the tests, not walked on the Pi this run.</li>
+<li>Real finger: virtual touch only.</li>
+</ul>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

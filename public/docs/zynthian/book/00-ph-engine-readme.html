@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The PH engine: plugin-hostd as a Zynthian engine · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="the-ph-engine-plugin-hostd-as-a-zynthian-engine">The PH engine: plugin-hostd as a Zynthian engine</h1>
+<p><strong>Series PR:</strong> ui-1 as six pull requests, <a href="series-readme.html">parts 7 to 12</a>, on Open-Mixer/zynthian-ui, prefix <code>upstream-series-t20261204/</code>, on tomita 001ee44d, one commit each: <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/01-position-law"><code>01-position-law</code></a> e0d9d7bb, <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/02a-control-hooks"><code>02a-control-hooks</code></a> c357cdbe, <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/02b-plugin-hostd-readers"><code>02b-plugin-hostd-readers</code></a> 1dba7cd4, <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/02c-autoconnect-hosted-nodes"><code>02c-autoconnect-hosted-nodes</code></a> 54f96178, <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/02d-plugin-hostd-engine"><code>02d-plugin-hostd-engine</code></a> e6a41960, <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/02e-engine-tests-and-tools"><code>02e-engine-tests-and-tools</code></a> e633b25d. Its start helper is sys-2 (<a href="series-06-sys-2.html">part 6</a>, zynthian-sys <code>upstream-series-t20261204/02-plugin-hostd-backend</code> 578fb235). <strong>Status:</strong> offered for study, no pull request open. <strong>Gate:</strong> the packages
+it reads on the production channel.</p>
+<p>This set of documents is the whole case for the engine:</p>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>What it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#the-users-problem">This page</a></td>
+<td>the user's problem, what changes, what upstream must decide</td>
+</tr>
+<tr>
+<td><a href="00-ph-engine-architecture.html">architecture.md</a></td>
+<td>the UI's engine, the daemon, the workers and pools; how a crash is contained; latency; pins and qualification from the store; how PH differs from jalv and mod-host</td>
+</tr>
+<tr>
+<td><a href="00-ph-engine-code.html">code.md</a></td>
+<td>the code, file by file with lines, on the work branch; what goes in which pull request</td>
+</tr>
+<tr>
+<td><a href="00-ph-engine-install.html">install.md</a></td>
+<td>the packages, the settings, how to turn it on and off</td>
+</tr>
+<tr>
+<td><a href="00-ph-engine-tests.html">tests.md</a></td>
+<td>the tests, the counts on every branch and on a Raspberry Pi 5</td>
+</tr>
+<tr>
+<td><a href="00-ph-engine-failure-modes.html">failure-modes.md</a></td>
+<td>what happens when something goes wrong, and what the user sees</td>
+</tr>
+<tr>
+<td><a href="00-ph-engine-benchmarks.html">benchmarks.md</a></td>
+<td>every measurement: the guitar rack through workers and pools against jalv and mod-host, real-time figures, each plugin's qualification, earlier runs beside today's</td>
+</tr>
+</tbody>
+</table>
+<p>The user and admin chapter (what PH is, install, a first rack, the guitar rack, workers and pools, choosing plugins,
+presets and snapshots, panels on the touch screen, latency, troubleshooting, benchmarks, FAQ) is in the fork's
+<a href="https://github.com/Open-Mixer/zynthian-ui/tree/openmixer/docs/ph"><code>docs/ph/</code></a> (<a href="https://github.com/Open-Mixer/zynthian-ui/pull/186">zynthian-ui#186</a>)
+and mapped in the OpenMixer site's technical notes (<a href="https://github.com/Open-Mixer/openmixer-www/pull/99">openmixer-www#99</a>).</p>
+<h2 id="the-users-problem">The user's problem</h2>
+<p>A Zynthian player builds a chain of LV2 effects: a gate, an amp simulator, a cabinet IR, an EQ, a delay, a reverb.</p>
+<ul>
+<li>Under jalv each plugin is a process with its own JACK client. Six plugins are six processes and six clients; each
+  process loads its own copy of the libraries (PSS grows with each), and JACK switches between six clients every cycle.</li>
+<li>Under mod-host (MOD-UI) every plugin of every pedalboard shares one process inside jackd; one plugin that crashes
+  takes the whole pedalboard and jackd's internal client with it.</li>
+<li>Neither can host a CLAP plugin.</li>
+<li>Nothing tells the player, before loading a plugin, whether it runs safely in real time on this Pi, or what it costs.</li>
+</ul>
+<h2 id="what-changes">What changes</h2>
+<p>An optional engine, <strong>PH</strong>, chosen with <code>ZYNTHIAN_PLUGIN_ENGINE=plugin-hostd</code> (jalv stays the default). Its processors
+are instances in one plugin-hostd daemon, which the UI starts on its own port (5570) when a chain first needs it, and
+talks to over mod-host's own protocol. The daemon runs plugins in worker processes:</p>
+<ul>
+<li>one worker per plugin, or <strong>a whole serial run of a chain in one worker</strong> (one JACK client for the run), or plugins
+  pooled into shared workers by the daemon's planner;</li>
+<li>LV2 and <strong>CLAP</strong> plugins alike (omx-clap-host hosts CLAP, and LV2 through an adapter);</li>
+<li>a worker that crashes is respawned and its plugins put back with their values; the rest of the rack plays on;</li>
+<li>the menus come from the <strong>qualification store</strong>: each plugin measured on this device for real-time safety and cost
+  (plugin-qualify), its verdict shown, a refused plugin said why;</li>
+<li>presets (Factory and User banks), snapshots, MIDI learn, the controller pages and the panel screen work as with any
+  engine.</li>
+</ul>
+<p>With the setting unset nothing new is imported, no daemon starts, and every menu is tomita's.</p>
+<h2 id="what-upstream-must-decide">What upstream must decide</h2>
+<ol>
+<li><strong>Whether to take an engine whose host is a separate daemon from our package channel</strong> (plugin-hostd and
+   omx-clap-host are Debian packages; Zynthian would add the channel in an install recipe, as it adds KXStudio's).</li>
+<li><strong>The default.</strong> We propose PH opt-in, jalv the default, for at least a release; the setting is one line.</li>
+<li><strong>Qualification.</strong> The menus read the store when <code>python3-plugin-db</code> is installed; without it they are the stock
+   menus. Whether the store's first sync runs on the device (it is long on a device with many plugins) or the image ships
+   records.</li>
+<li><strong>MOD-UI.</strong> With <a href="https://discourse.zynthian.org/t/deprecating-mod-ui/13912">Deprecating mod-ui</a> on the table, sys-2's
+   MOD-UI backend may not be wanted; the start helper PH needs is independent of it.</li>
+<li><strong>Where the code lives</strong>: the engine is about 2300 lines plus helper modules, all opt-in; whether Zynthian wants it in
+   zynthian-ui or as a plugin of its own.</li>
+</ol>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

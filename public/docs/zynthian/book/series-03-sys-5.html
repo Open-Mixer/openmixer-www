@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 3 of 28: PipeWire option: require pipewire-jack with the jack_client_close fix, and a recipe that builds it · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-3-of-28-pipewire-option-require-pipewire-jack-with-the-jack_client_close-fix-and-a-recipe-that-builds-it">Part 3 of 28: PipeWire option: require pipewire-jack with the jack_client_close fix, and a recipe that builds it</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-sys, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/05-pipewire-jack-close-fix"><code>upstream-series-t20261204/05-pipewire-jack-close-fix</code></a> on Open-Mixer/zynthian-sys, head <code>14fd6300</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/upstream-series-t20261204/04-pipewire-option...upstream-series-t20261204/05-pipewire-jack-close-fix">04-pipewire-option...05-pipewire-jack-close-fix</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...Open-Mixer:zynthian-sys:upstream-series-t20261204/05-pipewire-jack-close-fix">tomita 7ae846bc...05-pipewire-jack-close-fix</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td><a href="series-02-sys-4.html">part 2 (sys-4)</a></td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td>nothing in the series</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>Goes with part 2 or right after it: part 2 must not merge without it.</td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td><code>tests/pipewire-option-check.sh</code>: all ok.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/05-pipewire-jack-close-fix</code> on Open-Mixer/zynthian-sys, head 14fd6300, on <code>tomita</code> 7ae846bc. It is stacked: GitHub shows 3 commits, and this pull request's own commits are the last 2:
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/f99360c">f99360c</a> zynthian_pipewire.sh: enable needs pipewire-jack with the close fix
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/14fd630">14fd630</a> recipes: install_pipewire-jack.sh carries the jack_client_close fix</p>
+<p>The commits before them are sys-4 and the parts below it.</p>
+<p>This builds on part 2 (sys-4); until that merges the diff here also shows its commit. Only the last two commits are
+this PR.</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>Since PipeWire 1.3.81, <code>jack_client_close()</code> frees its ports' memory maps twice (PipeWire issue 5455). A JACK client
+that closes with its ports linked can crash, and mod-host does that every time a plugin is removed. Upstream fixed it
+in commit 3aa4cf18f, first released in 1.6.10; Debian trixie and Raspberry Pi OS ship 1.4.2. A user who switches to
+PipeWire on today's packages could get a crash at the worst moment: removing an effect while playing.</p>
+<h2 id="what-changes">What changes</h2>
+<ul>
+<li><code>zynthian_pipewire.sh jack-fix</code> answers whether the installed pipewire-jack has the fix: upstream 1.6.10 or later,
+  or a build whose Debian changelog names it (<code>PipeWire #5455</code> or <code>3aa4cf18f</code>).</li>
+<li><code>enable</code> refuses a pipewire-jack without it, writes nothing, and names the recipe.</li>
+<li><code>scripts/recipes/install_pipewire-jack.sh</code> rebuilds the installed PipeWire source package with that one upstream
+  commit (it applies to 1.4.2 unchanged) as <code>&lt;version&gt;+zynthian1</code>, with a changelog entry naming the fix, and installs
+  the rebuilt packages that are installed (they depend on each other at the same version). It does nothing when
+  <code>jack-fix</code> already says yes, and stops with a message when the archive's <code>deb-src</code> line is missing.</li>
+</ul>
+<p>When Debian or Raspberry Pi OS ship 1.6.10 or later, the gate passes by version and the recipe does nothing.</p>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<ol>
+<li><code>sbin/zynthian_pipewire.sh jack-fix; echo $?</code> with the stock 1.4.2: 1. <code>enable</code>: refused, names the recipe.</li>
+<li>Add the <code>deb-src</code> line, <code>apt-get update</code>, <code>scripts/recipes/install_pipewire-jack.sh</code>: pipewire-jack
+   <code>1.4.2-1+zynthian1</code>; <code>jack-fix</code> now 0; run it again: "has the jack_client_close fix", nothing rebuilt.</li>
+<li><code>enable</code> works; in MOD-UI add and remove an effect with its ports linked, many times.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p><code>tests/pipewire-option-check.sh</code> gains five <code>jack-fix</code> cases (1.4.2 rebuilt with the fix, stock 1.4.2, 1.6.9, 1.6.10,
+<code>1:1.6.12</code>) and the refused enable: 31 checks pass; shellcheck clean at warning level. Against sys-4's script alone,
+6 fail, among them an <code>enable</code> that switched a stock 1.4.2 to PipeWire.</p>
+<p>The recipe in debian:trixie amd64 with <code>deb-src</code>: before, pipewire-jack 1.4.2-1 and <code>jack-fix</code> 1; after, pipewire,
+pipewire-bin, pipewire-jack, libpipewire-0.3-0t64, libpipewire-0.3-modules and libspa-0.2-modules all
+1.4.2-1+zynthian1, <code>jack-fix</code> 0; run again, nothing rebuilt. A JACK client with 8 linked ports opened and closed 50
+times through each libjack exited cleanly 50 of 50 on both. That shows the rebuilt libjack closes cleanly; it does
+not reproduce the bug, which needs a loaded server and mod-host. On a Raspberry Pi 5, mod-host added and removed a
+linked plugin 20 times on PipeWire without a crash.</p>
+<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
+<p>The gate only acts on <code>enable</code>. The recipe runs only when a user runs it, and builds from the archive's own source
+plus one upstream commit. Back out: revert; a device goes back with <code>apt-get install --reinstall</code> of the archive's
+pipewire packages.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>
