@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 27 of 29: install_dexed_lv2.sh: Dexed loads, and plays on its first note · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-27-of-29-install_dexed_lv2sh-dexed-loads-and-plays-on-its-first-note">Part 27 of 29: install_dexed_lv2.sh: Dexed loads, and plays on its first note</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-sys, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/dexed-recipe"><code>upstream-series-t20261204/dexed-recipe</code></a> on Open-Mixer/zynthian-sys, head <code>811371a4</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...upstream-series-t20261204/dexed-recipe">7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...dexed-recipe</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...Open-Mixer:zynthian-sys:upstream-series-t20261204/dexed-recipe">tomita 7ae846bc...dexed-recipe</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td>the upstream base, <code>tomita</code> 7ae846bc</td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td>nothing in the series</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>The same source patch is offered to dcoredump/dexed.lv2: <a href="series-dexed-lv2.html">dexed-lv2.md</a>.</td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td><code>bash -n scripts/recipes/install_dexed_lv2.sh</code> clean.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/dexed-recipe</code> on Open-Mixer/zynthian-sys, head 811371a4, on <code>tomita</code> 7ae846bc. Its commit, all its own:
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/811371a">811371a</a> install_dexed_lv2.sh: Dexed loads, and plays on its first note</p>
+<p>Two fixes to the Dexed source recipe:</p>
+<ul>
+<li>The recipe replaced <code>lvtk-plugin-2</code> with <code>lvtk-1</code>, which carries only the headers. The resulting <code>dexed.so</code> had no <code>lv2_descriptor</code>, and no host could add it (mod-host answers -102). The recipe now uses <code>lvtk-plugin-1</code>, as the prebuilt <code>dexed.so</code> does.</li>
+<li><code>patches/dexed-controllers-core-null.patch</code>: Dexed's engine pointer starts uninitialised, and reused heap memory makes the first note crash the host. The same patch is offered to dcoredump/dexed.lv2.</li>
+</ul>
+<p>The prebuilt <code>dexed.so</code> on os.zynthian.org (February 2024) has the second defect. On a Pi 5 it crashes on the first note wherever the heap is not clean. A rebuild of the prebuilt from this recipe would fix devices that install it.</p>
+<p>Measured on a Pi 5: three notes at velocity 100, 48 kHz / 256.
+- Prebuilt, and this recipe without the patch: silent (the host died) in a host whose heap was not clean.
+- This recipe: -9.9 dBFS peak in mod-host, in every heap state tried.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

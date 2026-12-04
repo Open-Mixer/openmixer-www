@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PH: the architecture · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="ph-the-architecture">PH: the architecture</h1>
+<h2 id="the-parts">The parts</h2>
+<pre><code>zynthian-ui (Tk, one process)
+  └─ PH engine  zyngine/zynthian_engine_plugin_hostd.py
+       │  mod-host protocol on TCP 5570 (commands) and 5571 (feedback: output_set, param_set)
+       ▼
+plugin-hostd  (one daemon, started by zynthian-sys's sbin/plugin-hostd-start.sh when a chain first needs it)
+  ├─ planner: which instances share a worker (chain, plan, plan_get, plan_clear)
+  ├─ pins: per plugin binary, file=sha256 and the verdict from the qualification store
+  └─ workers (each a JACK client, SCHED_FIFO through JACK as jalv's)
+       ├─ omx-clap-host  CLAP plugins, and LV2 plugins through omx-clap-core's adapter
+       └─ mod-host       LV2 plugins, where the configuration names it (lv2_worker)
+</code></pre>
+<ul>
+<li><strong>The UI's engine</strong> turns Zynthian's processors into daemon instances: <code>add</code>, <code>param_set</code>, <code>preset_load</code>, <code>remove</code>,
+  and, for a chain, the run of serial slots it declares to the planner. It reads the command table and the reply codes
+  from plugin-hostd's installed protocol package (python3-plugin-hostd-protocol), never a copy of its own.</li>
+<li><strong>The daemon</strong> answers mod-host's protocol, so it also serves MOD-UI unchanged (sys-2). It owns the workers: starts
+  them, places instances in them, restores them.</li>
+<li><strong>A worker</strong> is one process and one JACK client. It runs one plugin, or a serial run of plugins as one JACK client
+  (the run's audio passes from plugin to plugin inside the process, with no JACK hop between members).</li>
+</ul>
+<h2 id="workers-and-pools">Workers and pools</h2>
+<p>Three placements, per instance, decided by the daemon's planner from the chain the UI declares and the plugin's pin:</p>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>What runs</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>alone (<code>own</code>)</td>
+<td>one worker for the plugin</td>
+<td>an isolated plugin (failed the real-time sweep), or grouping off</td>
+</tr>
+<tr>
+<td>chain</td>
+<td>one worker for a serial run of a chain</td>
+<td>the default for a run of suitable plugins in a chain</td>
+</tr>
+<tr>
+<td>pool</td>
+<td>suitable plugins added into a shared worker (the bench's pool-add mode)</td>
+<td>when the daemon's configuration pools workers</td>
+</tr>
+</tbody>
+</table>
+<p>An isolated plugin never shares a worker with real-time-safe ones. The processor options of a PH processor have a
+<strong>Grouping</strong> entry that says where the plugin runs and why (<code>zyngine/zynthian_plugin_hostd_grouping.py</code>).</p>
+<h2 id="how-a-crash-is-contained">How a crash is contained</h2>
+<ul>
+<li>A worker that dies takes only its own instances. The daemon sees the worker exit, starts a new one, re-adds its
+  instances with their values, preset and state (the checkpoint each worker keeps under
+  <code>/run/plugin-hostd/.../ckpt/</code>), and the engine re-makes the JACK links (Zynthian's routing is made from outside the
+  daemon; the engine watches the daemon's worker list and asks autoconnect again).</li>
+<li>The other workers, and every jalv or other engine's processor, play on.</li>
+<li>On the Pi on 2026-11-29 a script killed the UI's two workers by mistake: both were respawned with new PIDs and their
+  JACK clients came back with no action from the user. A measured recovery time through Zynthian's engine, mid-play,
+  is in <a href="00-ph-engine-benchmarks.html#crash-recovery">benchmarks.md</a> (the benchmark index).</li>
+<li>What a crash cannot be contained from: a plugin that corrupts memory in a shared worker can take that worker's run
+  with it; that is why a plugin that fails the sweep runs alone.</li>
+</ul>
+<h2 id="latency">Latency</h2>
+<ul>
+<li>A chain in one worker adds no JACK hop between its members: the run's latency is the sum of what its plugins declare
+  (CLAP <code>latency</code>, LV2 <code>reportsLatency</code>), reported to JACK by the worker.</li>
+<li>Each worker is a JACK client in the graph like a jalv client; the engine's estimate (ui-2's menus) adds the declared
+  latencies of a chain and shows them before the user adds a plugin.</li>
+<li>The first audio after an add waits for the worker to activate the plugin; omx-dsp's hold/warm-up (omx-dsp#206, not
+  merged yet) will let a worker mute a plugin's first blocks while its state settles: the chapter will say so when it
+  lands.</li>
+</ul>
+<h2 id="pins-and-qualification-from-the-store">Pins and qualification from the store</h2>
+<ul>
+<li>plugin-qualify measures each installed plugin once on the device (it loads, it runs, it is real-time safe under a
+  sweep, what it costs) and writes the verdicts into the qualification store, a SQLite database
+  (<code>/var/lib/omx/qualification/qualification.sqlite</code>) the daemon and the menus read through plugin-db.</li>
+<li>A pin is a plugin binary's files and their sha256 with its verdict; a plugin whose files change is measured again.</li>
+<li>The menus (ui-2) show each plugin's standing (qualified, alone, not measured) and its cost; a refused plugin is
+  listed with the reason and stays on jalv.</li>
+<li>Without python3-plugin-db installed the menus are the stock ones and the daemon runs without pins (<code>require_pins 0</code>).</li>
+</ul>
+<h2 id="how-ph-differs-from-jalv-and-mod-host">How PH differs from jalv and mod-host</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>jalv (Zynthian's LV2 engine)</th>
+<th>mod-host (MOD-UI)</th>
+<th>PH (plugin-hostd)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>process per</td>
+<td>plugin</td>
+<td>every plugin of every pedalboard</td>
+<td>worker: plugin, chain run, or pool</td>
+</tr>
+<tr>
+<td>JACK clients</td>
+<td>one per plugin</td>
+<td>one internal client</td>
+<td>one per worker</td>
+</tr>
+<tr>
+<td>a plugin crashes</td>
+<td>that plugin's process is gone, nothing restarts it</td>
+<td>the pedalboard and jackd's internal client</td>
+<td>its worker is respawned and restored; others play on</td>
+</tr>
+<tr>
+<td>CLAP</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>knows a plugin's safety and cost before loading</td>
+<td>no</td>
+<td>no</td>
+<td>yes, from the store</td>
+</tr>
+<tr>
+<td>speaks</td>
+<td>jalv's own pipe</td>
+<td>mod-host protocol</td>
+<td>mod-host protocol and its chain verbs</td>
+</tr>
+<tr>
+<td>the UI's integration</td>
+<td>native</td>
+<td>through MOD-UI's web view</td>
+<td>native (an engine like jalv)</td>
+</tr>
+</tbody>
+</table>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

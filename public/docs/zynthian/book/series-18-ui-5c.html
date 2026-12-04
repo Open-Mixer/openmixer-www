@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 18 of 29: PH engine: give a plugin&#x27;s declared panel to omx-panel, and read its curve from plugin-hostd · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-18-of-29-ph-engine-give-a-plugins-declared-panel-to-omx-panel-and-read-its-curve-from-plugin-hostd">Part 18 of 29: PH engine: give a plugin's declared panel to omx-panel, and read its curve from plugin-hostd</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-ui, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06c-panel-data"><code>upstream-series-t20261204/06c-panel-data</code></a> on Open-Mixer/zynthian-ui, head <code>9c670cf4</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/06b-vintage-look...upstream-series-t20261204/06c-panel-data">06b-vintage-look...06c-panel-data</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...Open-Mixer:zynthian-ui:upstream-series-t20261204/06c-panel-data">tomita 001ee44d...06c-panel-data</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td><a href="series-17-ui-5b.html">part 17 (ui-5b)</a></td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td><a href="series-19-ui-5d.html">part 19 (ui-5d)</a></td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 775 passed, 36 skipped, 17 xfailed, 0 failed (tomita 001ee44d itself: 662 passed, 4 skipped, 17 xfailed). Upstream's full <code>tests.yml</code>, native tier included, on the fork: no red that the base does not show itself.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/06c-panel-data</code> on Open-Mixer/zynthian-ui, head 9c670cf4, on <code>tomita</code> 001ee44d. It is stacked: GitHub shows 12 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/9c670cf4">9c670cf4</a> PH engine: give a plugin's declared panel to omx-panel, and read its curve from plugin-hostd</p>
+<p>The commits before it are ui-5b and the parts below it.</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>A plugin that declares a panel (an EQ's response curve, a delay's taps) has nothing drawn for it: the engine does not
+hand the declaration on, and has no way to read the curve's points.</p>
+<h2 id="what-changes">What changes</h2>
+<p>The data side of the panel screen, with no screen yet:</p>
+<ul>
+<li>the panel a plugin declares (plugin-hostd files it at scan time) is given to omx-panel's describe; the layout comes
+  back as data (<code>omx-panel describe --layout</code>), never as pixels (<code>zyngine/zynthian_omx_panel_data.py</code>);</li>
+<li>the curve's points and a delay's taps come from plugin-hostd (<code>curve_bind</code>, <code>curve_points</code>), computed from the
+  plugin's own values (<code>zyngine/zynthian_engine_plugin_hostd.py</code>, 232 lines).</li>
+</ul>
+<p>Most of the diff is fixtures: three real panel descriptions (a compressor, an 8-band EQ, a graphic EQ).</p>
+<h2 id="how-to-test">How to test</h2>
+<p>Nothing is drawn yet; the screen is the next pull request (ui-5d).</p>
+<h2 id="tests">Tests</h2>
+<p><code>tests/test_omx_panel_data.py</code>; the fake daemon answers <code>panel_get</code> and a delay's taps. Runs on a0f712e4, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff
+clean; 775 passed, 36 skipped, 17 xfailed.</p>
+<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
+<p>PH only; nothing draws from the data yet. Back out: revert the commit.</p>
+<h2 id="what-it-needs">What it needs</h2>
+<p>omx-panel 0.17 (<code>describe --layout</code>), plugin-hostd 0.23.9 or later (curves, the filed panel). Only when PH is chosen.</p>
+<p>Runs on 9c670cf4, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 775 passed, 36 skipped, 17 xfailed.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

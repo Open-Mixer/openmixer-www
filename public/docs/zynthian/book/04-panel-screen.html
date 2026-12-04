@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The panel screen for PH plugins, drawn with Tk, and an optional vintage look · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="the-panel-screen-for-ph-plugins-drawn-with-tk-and-an-optional-vintage-look">The panel screen for PH plugins, drawn with Tk, and an optional vintage look</h1>
+<p><strong>Series PR:</strong> ui-5a to ui-5d, <a href="series-readme.html">parts 16 to 19</a>: four pull requests on Open-Mixer/zynthian-ui, prefix <code>upstream-series-t20261204/</code>: <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06a-panel-gestures"><code>06a-panel-gestures</code></a> (3afdeec9, on ui-4), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06b-vintage-look"><code>06b-vintage-look</code></a> (1754de9d), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06c-panel-data"><code>06c-panel-data</code></a> (9c670cf4), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06d-panel-screen"><code>06d-panel-screen</code></a> (85ac864a), one commit each. On tomita 001ee44d.
+<strong>State:</strong> COMPLETE for this PR's own gaps (<a href="annex-packs-ui-5-evidence.html">evidence</a>).
+<strong>The pull request text:</strong> <a href="series-readme.html">series/</a>.</p>
+<h2 id="the-problem">The problem</h2>
+<p>A user cannot see an EQ's curve or a compressor's gain reduction while adjusting it, or set a band with a finger on
+the touch screen: a plugin is four knobs per page and a number on each. And every controller looks the same, an arc
+and a number, which some users would rather see as hardware.</p>
+<h2 id="the-change">The change</h2>
+<p>A PH plugin whose panel has a curve, a meter or a bar group gets a panel screen in the place of the page list: the
+page's four controls stay on the knobs, and the panel draws the plugin's sections with their values, its curve
+(computed by plugin-hostd from the plugin's values, so it moves as a knob moves), a delay's taps, an EQ band's
+handle on the curve, and a column of meters. A plugin with none of these keeps its controller pages.</p>
+<ul>
+<li><strong>Drawn by Zynthian, in Tk and PIL</strong>, from the panel omx-panel describes (<code>omx-panel describe --layout</code>, read as
+  data). A value, a curve's points or a meter's reading moves canvas items; no image is made per value.
+  <code>zyngui/zynthian_omx_panel_tk.py</code> (the drawing), <code>zyngui/zynthian_widget_omx_panel.py</code> (the screen),
+  <code>zyngine/zynthian_omx_panel_data.py</code> (which part a screen shows, the curve request and its reply).</li>
+<li><strong>Meters by omx-dsp's meter view law</strong>, called through its view library <code>libomxdsp-view.so.0</code>
+  (<code>zyngine/zynthian_meter_view.py</code>): the peak marker's fall is the one every surface of the libraries draws. Without
+  the library the meters are not drawn and the log says so once; a raw reading is never shown as a meter. A gain
+  reduction hangs from the top; a stereo meter is read from its two outputs, the louder leg.</li>
+<li><strong>Gestures and touch</strong>: tap, drag, wheel, encoders and arrow keys, and a two-finger pinch on a band's Q, in each
+  control's own unit and taper, by the gesture table omx-panel installs (<code>zyngine/zynthian_panel_gestures.py</code>: no
+  timing, threshold or refusal code is kept here). <code>zyngine/zynthian_touch_layer.py</code> reads a multi-touch screen's
+  fingers: each finger goes to the control it landed on, a second finger never steals or strands the first one's
+  drag, and a finger that lands where its slot's last one lifted (the kernel sends no position then) is still a
+  finger.</li>
+<li><strong>The plugin's own panel</strong>: the panel a plugin declares (plugin-hostd files it at scan time) is given to omx-panel's
+  describe, so omx-eq8's response curve and omx-delay's taps are laid out (before: an empty box, no display).</li>
+<li><strong>The vintage look</strong>, opt-in by <code>ZYNTHIAN_UI_LOOK=vintage</code> (sys-3 ships the look files): controllers and the
+  panel's knobs drawn as an aluminium knob with a tick ring and a pointer, a pill switch, a segmented selector
+  (<code>zyngui/zynthian_gui_controller_tk.py</code>; seven colours and 42 geometry numbers in <code>zynthian_gui_config.py</code>). A
+  vintage setting short of any of them is refused by name and draws stock. Stock imports nothing new.</li>
+</ul>
+<h2 id="why-this-way">Why this way</h2>
+<p>Tk and PIL are what Zynthian already draws with: no new dependency, nothing drawn off Tk's thread, and the panel and
+the vintage controllers share one knob face and one cache. The layout, the gesture table and the meter law are the
+libraries' own, read at run time, so the device draws and behaves as the libraries' other surfaces do and nothing
+here goes stale when they change. Alternatives considered: a C renderer loaded by ctypes (a second toolkit in the UI
+process, pixels blitted per frame), a web view (no browser on the device's screen).</p>
+<h2 id="alternatives-refused">Alternatives refused</h2>
+<p>Refused, from the reasoning above: Alternatives considered: a C renderer loaded by ctypes (a second toolkit in the UI process, pixels blitted per frame), a web view (no browser on the device's screen).</p>
+<h2 id="risk-and-how-to-back-it-out">Risk, and how to back it out</h2>
+<p>Only PH processors whose panel has a curve, meter or bar group use the screen; without omx-panel the plugin keeps
+its controller pages and the reason is logged once. The look is opt-in. Back out: revert the commit.</p>
+<h2 id="test-data">Test data</h2>
+<h3 id="test-suites-counts-reds-named">Test suites (counts; reds named)</h3>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Upstream CI image (tests.yml: Python 3.13, ruff, native libs, <code>xvfb-run pytest -ra</code>), none of our packages</th>
+<th>With our packages (plugin-hostd 0.22.4, protocol 0.21.4, omx-contract 0.24.1, omx-dsp-contract 0.34.4, omx-panel-contract 0.17.3, plugin-db 0.5.3), <code>tests/</code> but native</th>
+<th>Panel suites in the shots image (omx-panel 0.17.4 with its gesture table, PIL, the meter view door built from omx-dsp 0.34.6's header)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ui-5a 06a-panel-gestures 3afdeec9</td>
+<td>ruff 0; 719 passed, 27 skipped, 17 xfailed, 0 failed</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>ui-5b 06b-vintage-look 1754de9d</td>
+<td>ruff 0; 764 passed, 28 skipped, 17 xfailed, 0 failed</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>ui-5c 06c-panel-data 9c670cf4</td>
+<td>ruff 0; 775 passed, 36 skipped, 17 xfailed, 0 failed</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>ui-5d 06d-panel-screen 85ac864a</td>
+<td>ruff 0; 786 passed, 58 skipped, 17 xfailed, 0 failed</td>
+<td>with our packages, part 24 (the top of the stack, which carries this code): 1148 passed, 53 skipped, 2 failed, the Catalan sentences the packages' catalogues do not carry yet</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>Cut t20261204 in upstream's CI steps (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff 0, 0 failed; ui-5a to ui-5d 719, 764, 775 and 786 passed. In upstream's CI image the PH tests skip, naming the missing package. Upstream's full <code>tests.yml</code>, native tier included: no red that tomita does not show itself.</p>
+<p>Red before green, on this cut: the Tk panel tests went red (3 failed: <code>BarGroup</code> missing from the gesture module) on
+the first port and green once it was taken; <code>tests/test_panel_gestures_codes.py</code> was red (3) where the PH libraries are
+installed without omx-panel, now skipped saying so.</p>
+<h3 id="raspberry-pi-5-zynthian-trixie-1024x768-touch-screen-v5-wiring-vintage-look-this-branchs-code-series-tip">Raspberry Pi 5 (Zynthian, trixie, 1024x768 touch screen, V5 wiring, vintage look), this branch's code (series tip)</h3>
+<p>Packages from the staging channel: plugin-hostd 0.22.4, omx-clap-host 0.36.0, omx-panel 0.17.5, omx-plugins 0.22.5,
+omx-dsp-contract 0.34.6; the meter view library built from the installed omx-dsp header (it is not packaged yet). Touch
+by a virtual multi-touch screen (uinput) in the Pi's own X session; no real finger.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UI starts, PH chain (omx-eq8, omx-comp) restored</td>
+<td>yes; journal clean but upstream's own SyntaxWarnings</td>
+</tr>
+<tr>
+<td>omx-eq8 panel drawn in Tk, vintage</td>
+<td>yes (picture 01)</td>
+</tr>
+<tr>
+<td>Finger drag on Band 2 gain</td>
+<td>0.0 -&gt; 15.0, panel and side knob agree, no stray menu (picture 02)</td>
+</tr>
+<tr>
+<td>Switch tap, twice on the same spot</td>
+<td>off -&gt; on -&gt; off (picture 03)</td>
+</tr>
+<tr>
+<td>Long press</td>
+<td>the processor's options (picture 04)</td>
+</tr>
+<tr>
+<td>Swipe over the options menu</td>
+<td><strong>moves the panel hidden under it: Band 5 Q 1.0 -&gt; 116</strong> (picture 05; fork fix #179 not merged yet)</td>
+</tr>
+<tr>
+<td>omx-eq8 curve, band handles, pinch</td>
+<td>not testable: plugin-hostd answers <code>curve_points</code> with curve-term-missing (-537) for omx-plugins 0.22.5</td>
+</tr>
+<tr>
+<td>omx-comp curve</td>
+<td>not drawn: <code>curve_bind</code> answered invalid-operation (-902) (picture 06)</td>
+</tr>
+<tr>
+<td>omx-comp meters</td>
+<td>drawn through omx-dsp 0.34.10's packaged door (<code>libomxdsp-view0</code>, devel wave n12) once plugin-hostd's stored descriptor of omx-comp was scanned again: the one filed earlier on the Pi (<code>/var/lib/omx/descriptors/org.openmixer.comp@0.22.5-*.json</code>) carried no <code>meters</code>, the re-scan carries four (picture 07)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pictures">Pictures</h3>
+<p>Taken with the fork's capture tool (<code>tools/shots/capture.sh</code>) on the series tip, in an image of the packages published
+on 2026-11-29 (staging and devel wave n12: plugin-hostd 0.22.5, omx-panel 0.17.5, omx-plugins 0.22.5, omx-dsp 0.34.10
+with its packaged meter view library). With those packages plugin-hostd computes no curve for omx-plugins 0.22.5: the
+curve frames are empty and omx-delay gets no panel (its page list shows); the curves come with wave n13
+(plugin-qualify#229) and n14 (omx-clap 0.36.1).</p>
+<p>Before (tomita: a plugin is a page list and four knobs):</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="tomita without the series: omx-strip as a page list and four knobs, Zynthian V4" src="img/annex-packs-ui-5-pictures-before-a-plugin-is-a-page-list-omx-strip.png" /></td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>tomita without the series: omx-strip as a page list and four knobs.</em></p>
+<p>After:</p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-eq8, its bands page: the curve and two bands, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-02-bands-band-1-band-2.png" /></td>
+<td><img alt="omx-eq8, its bands page: the curve and two bands, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-02-bands-band-1-band-2.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-eq8, its bands page: the curve and two bands.</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-comp: its curve and meters (gain reduction from the top), Zynthian V4" src="img/annex-panels-v4-omx-comp-stock-02-comp.png" /></td>
+<td><img alt="omx-comp: its curve and meters (gain reduction from the top), Zynthian V5" src="img/annex-panels-v5-omx-comp-stock-02-comp.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-comp: its curve and meters (gain reduction from the top).</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-geq: its bands as bars, Zynthian V4" src="img/annex-panels-v4-omx-geq-stock-02-geq.png" /></td>
+<td><img alt="omx-geq: its bands as bars, Zynthian V5" src="img/annex-panels-v5-omx-geq-stock-02-geq.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-geq: its bands as bars.</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-delay: its taps, Zynthian V4" src="img/annex-panels-v4-omx-delay-stock-03-taps.png" /></td>
+<td><img alt="omx-delay: its taps, Zynthian V5" src="img/annex-panels-v5-omx-delay-stock-03-taps.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-delay: its taps.</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-eq8, its bands page: the curve and two bands, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-02-bands-band-1-band-2.png" /></td>
+<td><img alt="omx-eq8, its bands page: the curve and two bands, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-02-bands-band-1-band-2.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-eq8, its bands page: the curve and two bands.</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-comp in the vintage look, Zynthian V4" src="img/annex-panels-v4-omx-comp-vintage-02-comp.png" /></td>
+<td><img alt="omx-comp in the vintage look, Zynthian V5" src="img/annex-panels-v5-omx-comp-vintage-02-comp.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-comp in the vintage look.</em></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="omx-eq8, its bands page, the vintage look, Zynthian V4" src="img/annex-panels-v4-omx-eq8-vintage-02-bands-band-1-band-2.png" /></td>
+<td><img alt="omx-eq8, its bands page, the vintage look, Zynthian V5" src="img/annex-panels-v5-omx-eq8-vintage-02-bands-band-1-band-2.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>omx-eq8, its bands page, the vintage look.</em></p>
+<h2 id="pictures-per-kit">Pictures, per kit</h2>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>a finger drags band 2 of omx-eq8 from 0 to +15 dB.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="a finger drags band 2 of omx-eq8 from 0 to +15 dB, HDMI display" src="img/annex-panels-pi-02-finger-drag-band2-gain-0-to-15.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>a tap on a switch: off, on, off.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="a tap on a switch: off, on, off, HDMI display" src="img/annex-panels-pi-03-switch-tap-off-on-off.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>a long press on a panel opens its options.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="a long press on a panel opens its options, HDMI display" src="img/annex-packs-ui-5-pictures-pi-04-long-press-options.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>a swipe on the options moves band 5 Q.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="a swipe on the options moves band 5 Q, HDMI display" src="img/annex-packs-ui-5-pictures-pi-05-swipe-on-options-moved-band5-q-to-116.png" /></p>
+<h2 id="docs-touched">Docs touched</h2>
+<p><code>docs/ui-look-vintage.md</code> (new; says the panel draws its knobs with the same faces). The user guide with pictures is
+ui-12's <code>docs/plugin-panels.md</code>.</p>
+<h2 id="not-proven-yet">Not proven yet</h2>
+<ul>
+<li>Curves, band handles and a real pinch on the device: wait for plugin-qualify#229 (wave n13) and omx-clap 0.36.1
+  (wave n14); the reference pictures show them with omx-plugins 0.22.4.</li>
+<li>A stale stored descriptor without meters hides the meters (seen on the Pi; a re-scan fixed it): a plugin-hostd /
+  qualification-store matter, to be raised there.</li>
+<li>A swipe over the options menu still reaches the hidden panel: fork #179 (the touch lane), not in this cut.</li>
+<li>Real finger touch: pending (the touch lane; the virtual touch runs are accepted).</li>
+<li>At 480x320 the matrix's value texts and row labels still crowd (the heads are fixed): cosmetic.</li>
+</ul>
+<h2 id="what-upstream-must-decide">What upstream must decide</h2>
+<p>Whether to take the panel screen and the vintage look together (one drawing serves both), and whether the meter view library is an acceptable dependency for meters (without it the meters are not drawn).</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

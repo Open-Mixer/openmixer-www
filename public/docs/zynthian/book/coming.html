@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is coming · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1>What is coming</h1>
+<h2>What we wait for</h2>
+<ol>
+<li><strong>Production packages</strong>: <!-- book:v status.packages -->plugin-hostd, plugin-qualify, the plugin store reader (plugin-qualification-db) and our plugins (omx-plugins) are on the testing source, not on production yet: plugin-hostd 0.23.9, plugin-qualify 0.23.6, plugin-qualification-db 0.1.11, omx-plugins 0.22.11, omx-clap-host 0.38.2, mod-host 0.10.11 (the testing channel, read 4 December 2026). Each plugin-hostd part's "Preparing a Zynthian to test" says how to enable the testing source until then.<!-- /book --></li>
+<li><strong>One Pi run from production packages</strong>: live pictures on V4 (480x320) and V5 (800x480), and new benchmarks.</li>
+</ol>
+<h2>In progress</h2>
+<ul>
+<li><strong>plugin-hostd#377</strong>: the memory and CPU pass, profiling first
+  (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/377">plugin-hostd#377</a>).</li>
+<li><strong>Zynthian's native engines as plugins</strong> (chapters 16 and 17): two packaging parts are prepared on the fork (Sfizz's
+  LV2 recipe, Pianoteq's LV2 for the PH daemon); next, an instrument heading a chain and a longer wait for a slow add.</li>
+<li><strong>Every engine and effect on zynthian.org/engines smoke-tested in plugin-hostd</strong> (chapter 18).</li>
+<li><strong>The benchmarks, redone</strong> on our latest versions, with our pools and workers measured (the published ones miss
+  them, our best cases).</li>
+<li><strong>The Placement card on the Pi</strong> ([13], part 29) <strong>and the thread pool</strong>
+  ([14]): built; the run on the Pi and its V4 and V5 pictures follow the
+  production packages.</li>
+<li><strong>Real-finger touch</strong>: every touch claim was checked on a virtual multi-touch screen; a real finger is still to do.</li>
+</ul>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 12 of 29: PH engine: tests of the signal path, refusals, samples and MPE, and two proof tools · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-12-of-29-ph-engine-tests-of-the-signal-path-refusals-samples-and-mpe-and-two-proof-tools">Part 12 of 29: PH engine: tests of the signal path, refusals, samples and MPE, and two proof tools</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-ui, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/02e-engine-tests-and-tools"><code>upstream-series-t20261204/02e-engine-tests-and-tools</code></a> on Open-Mixer/zynthian-ui, head <code>e633b25d</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/02d-plugin-hostd-engine...upstream-series-t20261204/02e-engine-tests-and-tools">02d-plugin-hostd-engine...02e-engine-tests-and-tools</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...Open-Mixer:zynthian-ui:upstream-series-t20261204/02e-engine-tests-and-tools">tomita 001ee44d...02e-engine-tests-and-tools</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td><a href="series-11-ui-1d.html">part 11 (ui-1d)</a></td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td><a href="series-13-ui-2.html">part 13 (ui-2)</a>, <a href="series-25-ui-17.html">part 25 (ui-17)</a></td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 705 passed, 16 skipped, 17 xfailed, 0 failed (tomita 001ee44d itself: 662 passed, 4 skipped, 17 xfailed). With our packages installed (testing source, plugin-hostd 0.23.9): 967 passed, 14 skipped, 2 failed, both in <code>tests/test_owner_sentences.py</code>, the Catalan sentences of plugin-hostd's newest reply codes, which the packages' catalogues do not carry yet; the fix is in the packages, not in this branch. Upstream's full <code>tests.yml</code>, native tier included, on the fork: no red that the base does not show itself.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/02e-engine-tests-and-tools</code> on Open-Mixer/zynthian-ui, head e633b25d, on <code>tomita</code> 001ee44d. It is stacked: GitHub shows 6 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/e633b25d">e633b25d</a> PH engine: tests of the signal path, refusals, samples and MPE, and two proof tools</p>
+<p>The commits before it are ui-1d and the parts below it.</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>The engine's pull request (ui-1d) carries the tests a reviewer needs to trust it, and no more, to stay readable. These
+are the rest.</p>
+<h2 id="what-changes">What changes</h2>
+<p>Tests only, against the fake daemon, and two tools. No Zynthian code changes.</p>
+<ul>
+<li>the path a chain's audio and MIDI take through grouped workers (<code>tests/test_plugin_hostd_signal_path.py</code>);</li>
+<li>a plugin the daemon refuses: what the user is told, and that the chain stays usable (<code>tests/test_refused_add.py</code>);</li>
+<li>samples and kits sent with <code>patch:Set</code>, the names a chain shows for its members, the MPE zone for the synths
+  Zynthian names, and the estimate of a chain's latency, CPU and memory (<code>test_plugin_hostd_samples.py</code>,
+  <code>test_plugin_hostd_member_names.py</code>, <code>test_chain_mpe.py</code>, <code>test_plugin_estimate.py</code>);</li>
+<li><code>tools/ph_signal_path_proof.py</code> and <code>tools/plugin_hostd_samples_proof.py</code> run the same checks against a real
+  plugin-hostd on a device.</li>
+</ul>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<p>With the PH engine set up (ui-1d) and a private JACK server running (<code>JACK_DEFAULT_SERVER</code>):</p>
+<ol>
+<li><code>tools/ph_signal_path_proof.py --uri 'clap:/usr/lib/clap/omx-eq8.clap#org.openmixer.eq8'</code> starts a daemon of its
+   own, sends a tone through each chain layout and reads the level back: two plugins in series +0.00 dB, two in
+   parallel +6.02 dB, a bypassed member +0.00 dB. Exit 1 when a level is not the right one.</li>
+<li><code>tools/plugin_hostd_samples_proof.py play samplv1 48000</code> (or <code>drumkv1</code>): a note played into the instance through the
+   engine sounds with its sample. This one is written for a Pi set up for it: its paths (<code>/root/ph-samples/...</code>) are
+   at the top of the file.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p>Runs on e633b25d, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 705 passed, 16 skipped, 17 xfailed (the new tests skip without the PH packages,
+naming what is missing; with them installed they run).</p>
+<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
+<p>Tests and hand-run tools only. Back out: revert the commit.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

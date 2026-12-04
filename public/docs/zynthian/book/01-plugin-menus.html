@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugin menus: one row per plugin, its standing and cost, a plugin bar · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="plugin-menus-one-row-per-plugin-its-standing-and-cost-a-plugin-bar">Plugin menus: one row per plugin, its standing and cost, a plugin bar</h1>
+<p><strong>Series PR:</strong> ui-2, <a href="series-13-ui-2.html">part 13</a>. Branch: Open-Mixer/zynthian-ui <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/03-plugin-menus"><code>upstream-series-t20261204/03-plugin-menus</code></a> (105e0554). On tomita 001ee44d.
+<strong>State:</strong> COMPLETE (<a href="annex-packs-ui-2-evidence.html">evidence</a>).
+<strong>The pull request text:</strong> the part's file in <a href="series-readme.html">series/</a>.</p>
+<h2 id="the-problem">The problem</h2>
+<p>The engine list shows a plugin by title only. Nothing says whether it ran well on this machine, crashed before, or
+how much latency it adds, so the user finds out by loading it on a live chain. With PH chosen, a plugin installed
+both as LV2 and as CLAP would appear twice.</p>
+<h2 id="the-change">The change</h2>
+<p>Only with plugin-db's reader installed (it ships with plugin-hostd): each plugin is one row, whatever format it ships
+in, tagged with its standing on this machine at the current sample rate and block size (qualified, runs alone,
+refused...) and its measured latency when there is one. The list can be sorted by state, name or latency (the menu
+key on the list). Admin &gt; Plugin bar chooses what the lists offer: qualified only, warn on plugins that crashed, or
+everything. The chain options show the chain's estimate.</p>
+<p>Without plugin-db's reader the lists are as before: rows in their own order, no Plugin bar entry in Admin, and the
+menu key on the engine list opens the main menu.</p>
+<p>Files: <code>zyngui/zynthian_gui_engine.py</code> (the list is built by <code>zynthian_plugin_tiers.menu_entries</code>, from ui-1),
+<code>zynthian_gui_admin.py</code> (the Plugin bar entry), <code>zynthian_gui_chain_options.py</code> (the estimate line).</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>The facts come from plugin-db, the store plugin-hostd's qualification writes; the UI only reads it, so the list
+shows measurements, not a hand-kept rating. Alternatives considered: tags on PH rows only (inconsistent between
+engines), or a separate "browse by quality" screen (one more place to look; the engine list is where the choice is
+made).</p>
+<h2 id="alternatives-refused">Alternatives refused</h2>
+<p>Refused, from the reasoning above: Alternatives considered: tags on PH rows only (inconsistent between engines), or a separate "browse by quality" screen (one more place to look; the engine list is where the choice is made).</p>
+<h2 id="risk-and-how-to-back-it-out">Risk, and how to back it out</h2>
+<p>No new dependency; nothing changes where plugin-db's reader is absent. A plugin-db answer that cannot be read leaves
+the plain list, logged. Back out: revert the commit.</p>
+<h2 id="test-data">Test data</h2>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Upstream CI image (tests.yml), none of our packages</th>
+<th>With our packages (tests/, not native)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03-plugin-menus 105e0554</td>
+<td>ruff 0; 707 passed, 18 skipped, 17 xfailed, 0 failed</td>
+<td>with our packages, part 24 (the top of the stack, which carries this code): 1148 passed, 53 skipped, 2 failed, the Catalan sentences the packages' catalogues do not carry yet</td>
+</tr>
+</tbody>
+</table>
+<p>Cut t20261204 in upstream's CI steps (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff 0, 707 passed, 18 skipped, 17 xfailed, 0 failed. Upstream's full <code>tests.yml</code>, native tier included: no red that tomita does not show itself.</p>
+<p>On the Raspberry Pi 5 with the series tip and staging packages, the whole <code>tests/</code> (not native): 1204 passed, 26 skipped,
+17 xfailed, 0 failed ([log]).</p>
+<p>On the Pi: the Audio Effect lists with PH rows, the side panel and the chain's estimate line (pictures).</p>
+<h2 id="pictures-per-kit">Pictures, per kit</h2>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>the plugin menu by tier: the analyser's group.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="the plugin menu by tier: the analyser's group, HDMI display" src="img/annex-packs-ui-2-pictures-pi-plugin-menu-analyzer-tier.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Zynthian V4 (480x320)</th>
+<th>Zynthian V5 (800x480)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pending capture</td>
+<td>pending capture</td>
+</tr>
+</tbody>
+</table>
+<p><em>the plugin menu: the filter and EQ group.</em></p>
+<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
+<p><img alt="the plugin menu: the filter and EQ group, HDMI display" src="img/annex-packs-ui-2-pictures-pi-plugin-menu-filter-eq.png" /></p>
+<h2 id="docs-touched">Docs touched</h2>
+<p>None.</p>
+<h2 id="not-proven-yet">Not proven yet</h2>
+<ul>
+<li>Sorting and the Plugin bar on the device: covered by the tests, not walked on the Pi this run.</li>
+<li>Real finger: virtual touch only.</li>
+</ul>
+<h2 id="what-upstream-must-decide">What upstream must decide</h2>
+<p>Whether the menus should show a measured standing at all (they show it only with python3-plugin-db installed), and the wording of the tags.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

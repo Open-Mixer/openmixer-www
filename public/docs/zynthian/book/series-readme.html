@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The series, cut t20261204: 29 parts and one patch for dexed.lv2 · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="the-series-cut-t20261204-29-parts-and-one-patch-for-dexedlv2">The series, cut t20261204: 29 parts and one patch for dexed.lv2</h1>
+<p>Every part is a branch on the Open-Mixer forks of zynthian-ui and zynthian-sys, prefix <code>upstream-series-t20261204/</code>,
+cut on Zynthian's tips of 4 December 2026: zynthian-ui <code>tomita</code> 001ee44d, zynthian-sys <code>tomita</code> 7ae846bc, and
+zynthian-ui <code>vangelis</code> 17064108 for part 28. No pull request is open for any of them: each can be read on GitHub
+through the links below (the branch, its own commits, and the whole branch against upstream). Each file here holds
+the part's title, what it does, its own commits, its test results against the upstream base and where it sits in the
+order, followed by the text of the pull request it would become.</p>
+<p>The commits are signed. Pictures the texts show are on the branch
+<a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/pictures"><code>upstream-series-t20261204/pictures</code></a>
+of Open-Mixer/zynthian-ui.</p>
+<h2 id="the-parts">The parts</h2>
+<p>Two independent sets, and three small fixes:</p>
+<ul>
+<li><strong>PipeWire as an opt-in audio server</strong> (parts 1 to 5). jack2 stays the default; nothing changes unless PipeWire is
+  chosen. It needs none of our packages.</li>
+<li><strong>plugin-hostd</strong> (parts 6 to 25, and 29): an optional plugin engine, PH, that runs LV2 chains in shared worker processes and
+  adds CLAP plugins, with the screens around it. jalv stays the default; PH is chosen with
+  <code>ZYNTHIAN_PLUGIN_ENGINE=plugin-hostd</code>. Without plugin-hostd installed, Zynthian imports and runs as before and its
+  menus are exactly tomita's.</li>
+<li><strong>Small fixes</strong> (parts 26 to 28): a Guitarix recipe patch, the Dexed recipe, the engine selector's category column
+  on a 480x320 screen. Beside them, the Dexed fix offered to dexed.lv2 itself: <a href="series-dexed-lv2.html">dexed-lv2.md</a>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Title</th>
+<th>Goes to</th>
+<th>Branch, head</th>
+<th>Its own commits</th>
+<th>Stacks on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="series-01-sys-pw-docs.html">docs: PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Pi 5</a></td>
+<td>zynthian-sys <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/pipewire-proposal"><code>pipewire-proposal</code></a> <code>9ecddf14</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...upstream-series-t20261204/pipewire-proposal">own commits</a></td>
+<td>base</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="series-02-sys-4.html">PipeWire as an opt-in audio server, configured from JACKD_OPTIONS (jack2 stays the default)</a></td>
+<td>zynthian-sys <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/04-pipewire-option"><code>04-pipewire-option</code></a> <code>5d498928</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...upstream-series-t20261204/04-pipewire-option">own commits</a></td>
+<td>base</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="series-03-sys-5.html">PipeWire option: require pipewire-jack with the jack_client_close fix, and a recipe that builds it</a></td>
+<td>zynthian-sys <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/05-pipewire-jack-close-fix"><code>05-pipewire-jack-close-fix</code></a> <code>14fd6300</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/upstream-series-t20261204/04-pipewire-option...upstream-series-t20261204/05-pipewire-jack-close-fix">own commits</a></td>
+<td><a href="series-02-sys-4.html">part 2 (sys-4)</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="series-04-ui-15.html">zynautoconnect: find the audio card when the JACK server is PipeWire</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/15-autoconnect-pipewire-device"><code>15-autoconnect-pipewire-device</code></a> <code>cb52bb48</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...upstream-series-t20261204/15-autoconnect-pipewire-device">own commits</a></td>
+<td>base</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="series-05-ui-16.html">zynautoconnect: the same MIDI devices on PipeWire as on jack2</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/16-autoconnect-midi-bridge"><code>16-autoconnect-midi-bridge</code></a> <code>0c30f206</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/15-autoconnect-pipewire-device...upstream-series-t20261204/16-autoconnect-midi-bridge">own commits</a></td>
+<td><a href="series-04-ui-15.html">part 4 (ui-15)</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="series-06-sys-2.html">plugin-hostd as an opt-in mod-host backend for MOD-UI, and the start helper the UI's PH engine uses</a></td>
+<td>zynthian-sys <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/02-plugin-hostd-backend"><code>02-plugin-hostd-backend</code></a> <code>578fb235</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/upstream-series-t20261204/01-mod-ui-python313...upstream-series-t20261204/02-plugin-hostd-backend">own commits</a></td>
+<td>zynthian-sys#229</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="series-07-ui-1p.html">Controllers: follow the position law a plugin declares for a control</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/01-position-law"><code>01-position-law</code></a> <code>e0d9d7bb</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...upstream-series-t20261204/01-position-law">own commits</a></td>
+<td>base</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="series-08-ui-1a.html">Controllers: three hooks an engine can use for a plugin's own control names and pages</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/02a-control-hooks"><code>02a-control-hooks</code></a> <code>c357cdbe</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/01-position-law...upstream-series-t20261204/02a-control-hooks">own commits</a></td>
+<td><a href="series-07-ui-1p.html">part 7 (ui-1p)</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="series-09-ui-1b.html">plugin-hostd: the modules that read its protocol, catalogue and plugin records</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/02b-plugin-hostd-readers"><code>02b-plugin-hostd-readers</code></a> <code>1dba7cd4</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/02a-control-hooks...upstream-series-t20261204/02b-plugin-hostd-readers">own commits</a></td>
+<td><a href="series-08-ui-1a.html">part 8 (ui-1a)</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="series-10-ui-1c.html">zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/02c-autoconnect-hosted-nodes"><code>02c-autoconnect-hosted-nodes</code></a> <code>54f96178</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/02b-plugin-hostd-readers...upstream-series-t20261204/02c-autoconnect-hosted-nodes">own commits</a></td>
+<td><a href="series-09-ui-1b.html">part 9 (ui-1b)</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="series-11-ui-1d.html">Add an optional plugin engine (PH): LV2 chains in shared worker processes, and CLAP plugins, run by plugin-hostd</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/02d-plugin-hostd-engine"><code>02d-plugin-hostd-engine</code></a> <code>e6a41960</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/02c-autoconnect-hosted-nodes...upstream-series-t20261204/02d-plugin-hostd-engine">own commits</a></td>
+<td><a href="series-10-ui-1c.html">part 10 (ui-1c)</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="series-12-ui-1e.html">PH engine: tests of the signal path, refusals, samples and MPE, and two proof tools</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/02e-engine-tests-and-tools"><code>02e-engine-tests-and-tools</code></a> <code>e633b25d</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/02d-plugin-hostd-engine...upstream-series-t20261204/02e-engine-tests-and-tools">own commits</a></td>
+<td><a href="series-11-ui-1d.html">part 11 (ui-1d)</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="series-13-ui-2.html">Engine list: one row per plugin, with what is known about it, and a plugin bar</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/03-plugin-menus"><code>03-plugin-menus</code></a> <code>105e0554</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/02e-engine-tests-and-tools...upstream-series-t20261204/03-plugin-menus">own commits</a></td>
+<td><a href="series-12-ui-1e.html">part 12 (ui-1e)</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="series-14-ui-3.html">Processor options: show a plugin's own window, and compare four settings while tuning</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/04-processor-options"><code>04-processor-options</code></a> <code>39b2d8c2</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/03-plugin-menus...upstream-series-t20261204/04-processor-options">own commits</a></td>
+<td><a href="series-13-ui-2.html">part 13 (ui-2)</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="series-15-ui-4.html">A plugin's controls in pages of four that follow its own grouping, on screen and on Mackie Control</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/05-controller-pages"><code>05-controller-pages</code></a> <code>a4c7985f</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/04-processor-options...upstream-series-t20261204/05-controller-pages">own commits</a></td>
+<td><a href="series-14-ui-3.html">part 14 (ui-3)</a></td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="series-16-ui-5a.html">Gestures and multi-touch for a plugin's controls, from the table omx-panel installs</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06a-panel-gestures"><code>06a-panel-gestures</code></a> <code>3afdeec9</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/05-controller-pages...upstream-series-t20261204/06a-panel-gestures">own commits</a></td>
+<td><a href="series-15-ui-4.html">part 15 (ui-4)</a></td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="series-17-ui-5b.html">An optional vintage look for the controllers, drawn with Tk and PIL</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06b-vintage-look"><code>06b-vintage-look</code></a> <code>1754de9d</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/06a-panel-gestures...upstream-series-t20261204/06b-vintage-look">own commits</a></td>
+<td><a href="series-16-ui-5a.html">part 16 (ui-5a)</a></td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="series-18-ui-5c.html">PH engine: give a plugin's declared panel to omx-panel, and read its curve from plugin-hostd</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06c-panel-data"><code>06c-panel-data</code></a> <code>9c670cf4</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/06b-vintage-look...upstream-series-t20261204/06c-panel-data">own commits</a></td>
+<td><a href="series-17-ui-5b.html">part 17 (ui-5b)</a></td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="series-19-ui-5d.html">A panel screen for PH plugins, drawn with Tk: curves, meters, bars and touch</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06d-panel-screen"><code>06d-panel-screen</code></a> <code>85ac864a</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/06c-panel-data...upstream-series-t20261204/06d-panel-screen">own commits</a></td>
+<td><a href="series-18-ui-5c.html">part 18 (ui-5c)</a></td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="series-20-sys-3.html">The two controller looks as config files, stock and vintage, and the script that applies one</a></td>
+<td>zynthian-sys <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/03-ui-looks"><code>03-ui-looks</code></a> <code>a7187d33</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/upstream-series-t20261204/02-plugin-hostd-backend...upstream-series-t20261204/03-ui-looks">own commits</a></td>
+<td><a href="series-06-sys-2.html">part 6 (sys-2)</a></td>
+</tr>
+<tr>
+<td>21</td>
+<td><a href="series-21-ui-6.html">tools/convert_snapshots_to_ph.py: move saved snapshots from jalv to PH, never in place</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/07-snapshot-converter"><code>07-snapshot-converter</code></a> <code>04e910a0</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/06d-panel-screen...upstream-series-t20261204/07-snapshot-converter">own commits</a></td>
+<td><a href="series-19-ui-5d.html">part 19 (ui-5d)</a></td>
+</tr>
+<tr>
+<td>22</td>
+<td><a href="series-22-ui-7.html">A restored chain is never silent for want of its mixer strip, and a PH chain survives a slow daemon start</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/08-chain-survives-restart"><code>08-chain-survives-restart</code></a> <code>30497843</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/07-snapshot-converter...upstream-series-t20261204/08-chain-survives-restart">own commits</a></td>
+<td><a href="series-21-ui-6.html">part 21 (ui-6)</a></td>
+</tr>
+<tr>
+<td>23</td>
+<td><a href="series-23-ui-10.html">Panel screen: the measured spectrum under a curve, with its mode chosen in the processor's options</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/10-rta-spectrum"><code>10-rta-spectrum</code></a> <code>6e963608</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/08-chain-survives-restart...upstream-series-t20261204/10-rta-spectrum">own commits</a></td>
+<td><a href="series-22-ui-7.html">part 22 (ui-7)</a></td>
+</tr>
+<tr>
+<td>24</td>
+<td><a href="series-24-ui-12.html">docs: plugin panels on the PH engine, with pictures, and the tools that take them</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/11-docs"><code>11-docs</code></a> <code>c6c50473</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/10-rta-spectrum...upstream-series-t20261204/11-docs">own commits</a></td>
+<td><a href="series-23-ui-10.html">part 23 (ui-10)</a></td>
+</tr>
+<tr>
+<td>25</td>
+<td><a href="series-25-ui-17.html">MPE for any PH plugin whose note input says it reads MPE, not only the plugins named in the code</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/17-mpe-declared-by-plugin"><code>17-mpe-declared-by-plugin</code></a> <code>ff3e3340</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/02e-engine-tests-and-tools...upstream-series-t20261204/17-mpe-declared-by-plugin">own commits</a></td>
+<td><a href="series-12-ui-1e.html">part 12 (ui-1e)</a></td>
+</tr>
+<tr>
+<td>26</td>
+<td><a href="series-26-sys-gxtape.html">install_guitarix.sh: Gx Tape Stereo no longer crashes on its first block</a></td>
+<td>zynthian-sys <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/guitarix-gxtape-st"><code>guitarix-gxtape-st</code></a> <code>171cf9aa</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...upstream-series-t20261204/guitarix-gxtape-st">own commits</a></td>
+<td>base</td>
+</tr>
+<tr>
+<td>27</td>
+<td><a href="series-27-sys-dexed.html">install_dexed_lv2.sh: Dexed loads, and plays on its first note</a></td>
+<td>zynthian-sys <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/dexed-recipe"><code>dexed-recipe</code></a> <code>811371a4</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...upstream-series-t20261204/dexed-recipe">own commits</a></td>
+<td>base</td>
+</tr>
+<tr>
+<td>28</td>
+<td><a href="series-28-ui-categories-fit.html">Engine selector: fit the category list's font to its column</a></td>
+<td>zynthian-ui <code>vangelis</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/engine-categories-fit"><code>engine-categories-fit</code></a> <code>5b7892d8</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/17064108b36cd23f0a9e1142be2b57b1b9c6b228...upstream-series-t20261204/engine-categories-fit">own commits</a></td>
+<td>base</td>
+</tr>
+<tr>
+<td>29</td>
+<td><a href="series-29-ui-18.html">PH engine: the plugin card's Placement, Auto, Alone, In chain or Shared pool, with plugin-hostd's reason</a></td>
+<td>zynthian-ui <code>tomita</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/18-placement-card"><code>18-placement-card</code></a> <code>e04a0a36</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/11-docs...upstream-series-t20261204/18-placement-card">own commits</a></td>
+<td><a href="series-24-ui-12.html">part 24 (ui-12)</a></td>
+</tr>
+<tr>
+<td>-</td>
+<td><a href="series-dexed-lv2.html">dexed.lv2: Controllers: start with no engine, so the first setEngineType picks one</a></td>
+<td>dcoredump/dexed.lv2 <code>master</code></td>
+<td><a href="files/series-dexed-lv2-0001-controllers-core-null.txt">the patch</a></td>
+<td>one commit</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prepared-beside-the-cut">Prepared beside the cut</h2>
+<p>Two packaging changes of <a href="17-native-engines-as-plugins.html">chapter 17</a>, on Open-Mixer/zynthian-sys with the cut's
+prefix, signed, not counted in the 29 parts and not opened upstream:</p>
+<ul>
+<li><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/sfizz-lv2"><code>sfizz-lv2</code></a>, on <code>tomita</code>
+  7ae846bc: a recipe that builds Sfizz's LV2 from sfizz-ui.</li>
+<li><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/pianoteq-lv2-ph"><code>pianoteq-lv2-ph</code></a>, on
+  part 6: the PH daemon is given Pianoteq's LV2; jalv's menus are unchanged.</li>
+</ul>
+<h2 id="dependency-order">Dependency order</h2>
+<p>Each part of a stack is a branch on the one before it, so the whole-branch view shows the lower commits too; each
+file says which commits are its own (usually the last one), and the "own commits" link shows only those.</p>
+<ul>
+<li>PipeWire: part 1 (docs only), part 2, then part 3, which must go with part 2 or right after it. Parts 4 and 5
+  (zynthian-ui) are independent of the zynthian-sys ones and stack on each other.</li>
+<li>plugin-hostd: part 6 (zynthian-sys) stacks on zynthian/zynthian-sys#229 (open). The zynthian-ui parts 7 to 24 and 29 stack
+  in order (7, 8, ... 19, then 21, 22, 23, 24, 29). Part 20 (zynthian-sys) stacks on part 6 and goes with part 17. Part 25
+  stacks on part 12 and is independent of parts 13 to 24.</li>
+<li>The two sets share one file, <code>zynautoconnect/zynthian_autoconnect.py</code>; part 5 merges cleanly with parts 10, 22, 24
+  and 25, so either set can land first.</li>
+<li>Parts 26 to 28 are independent of everything here. Part 26 is not needed once brummer10/guitarix#307 merges.</li>
+</ul>
+<pre><code>1 sys-pw-docs (documents 2 to 5)
+2 sys-4 -&gt; 3 sys-5
+4 ui-15 -&gt; 5 ui-16
+
+zynthian-sys#229 -&gt; 6 sys-2 -&gt; 20 sys-3 (with 17)
+7 ui-1p -&gt; 8 ui-1a -&gt; 9 ui-1b -&gt; 10 ui-1c -&gt; 11 ui-1d -&gt; 12 ui-1e -&gt; 13 ui-2 -&gt; 14 ui-3 -&gt; 15 ui-4
+  -&gt; 16 ui-5a -&gt; 17 ui-5b -&gt; 18 ui-5c -&gt; 19 ui-5d -&gt; 21 ui-6 -&gt; 22 ui-7 -&gt; 23 ui-10 -&gt; 24 ui-12 -&gt; 29 ui-18
+12 ui-1e -&gt; 25 ui-17
+
+26 sys-gxtape, 27 sys-dexed, 28 ui-categories-fit: each on its own
+</code></pre>
+<h2 id="test-results-against-the-upstream-base">Test results against the upstream base</h2>
+<p>Logs and one line per run: <a href="annex-ci-readme.html">../../evidence/ci-t20261204/</a>.</p>
+<p>zynthian-ui, upstream's CI steps without the native build (<code>ruff check .</code>,
+<code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>) in upstream's CI image, none of our packages:</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tomita 001ee44d (the base)</td>
+<td>ruff clean; 662 passed, 4 skipped, 17 xfailed</td>
+</tr>
+<tr>
+<td>vangelis 17064108 (the base of part 28)</td>
+<td>ruff clean; 662 passed, 4 skipped, 17 xfailed</td>
+</tr>
+<tr>
+<td>every zynthian-ui part (4, 5, 7 to 19, 21 to 25, 28)</td>
+<td>ruff clean; 0 failed (each file gives its counts; part 24: 821 passed, 68 skipped, 17 xfailed)</td>
+</tr>
+<tr>
+<td>part 29, the top of the stack</td>
+<td>ruff clean; 824 passed, 68 skipped, 17 xfailed, 0 failed of its own (timing reds of a loaded host in files it does not touch, each green alone: see its file)</td>
+</tr>
+</tbody>
+</table>
+<p>Upstream's full <code>tests.yml</code>, native tier included, was run on every head on the fork: nothing fails there that does
+not fail on tomita and vangelis themselves
+(<code>tests/native/test_zynmidirouter.py::test_sysex_is_ignored_unless_input_has_system_flag_and_output_allows_it</code>, and in
+some runs the native tier's setup errors that tomita's own run of 001ee44d shows).</p>
+<p>With our packages installed from the testing source (plugin-hostd 0.23.9), the PH tests run instead of skipping:
+tomita itself 662 passed; parts 11, 12, 21, 24 and 25 run 876, 967, 1087, 1148 and 971 passed, each with the same two
+failures in <code>tests/test_owner_sentences.py</code>: the Catalan sentences of plugin-hostd's newest reply codes, which the
+packages' catalogues do not carry yet. The fix is a package release; no branch changes for it.</p>
+<p>zynthian-sys has no CI test suite; its parts carry shell checks, run on each head: <code>pipewire-option-check.sh</code> all ok
+(parts 2 and 3), <code>plugin-hostd-ready-check.sh</code> 0 failed (parts 6 and 20), <code>ui-looks-check.sh</code> all pass against part
+17's config (part 20), <code>bash -n</code> clean on the recipes (parts 1, 26 and 27).</p>
+<h2 id="trying-them">Trying them</h2>
+<p>The PipeWire set and the small fixes need nothing beyond the branches. The plugin-hostd parts need our packages; each
+of their texts ends with how to prepare a Zynthian (a signed apt source for Debian trixie, arm64 and amd64) and how to
+go back to stock.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

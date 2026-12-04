@@ -1,10 +1,10 @@
 {
-  "doc": "The Zynthian page's pictures, each placed with <ZynthianShot id> where its text is, its words in i18n docsZynthian.shots under key. file is the picture under public/, or null for a shot still to come, with after naming what it waits for. s1, s2 and s4..s9 were taken on a Raspberry Pi 5 running the Open-Mixer fork; s3 and s32 are omx-strip on Zynthian V4 and V5, taken by zynthian-ui's tools/shots/capture.sh with each kit's wiring and size (files named v4-/v5-). s10..s22 are the forks' own pictures, copied from the fork file and commit `from` names, byte for byte (sha256), taken there by zynthian-ui's tools/shots/capture.sh. follows names each fork the page is written from, the branch, the commit it was last brought up to date with and the documents read at it: scripts/zynthian-follow.mjs --verify is red when one of them, or a copied picture, has changed on the branch since; --sync records the tips and copies the pictures again once the page says what they say.",
+  "doc": "The Zynthian page's pictures, each placed with <ZynthianShot id> where its text is, its words in i18n docsZynthian.shots under key. file is the picture under public/, or null for a shot still to come, with after naming what it waits for. s1, s2 and s4..s9 were taken on a Raspberry Pi 5 running the Open-Mixer fork; s3 and s32 are omx-strip on Zynthian V4 and V5, taken by zynthian-ui's tools/shots/capture.sh with each kit's wiring and size (files named v4-/v5-). s33..s40 are the Instruments chapter's on Zynthian V4 and V5, taken on the Raspberry Pi 5 by zynthian-ui's tools/pi/kit_shots.sh with each kit's envars (files named v4-/v5-), the same files as zynthian-ui's docs/ph/img/v4-*/v5-*. s10..s22 are the forks' own pictures, copied from the fork file and commit `from` names, byte for byte (sha256), taken there by zynthian-ui's tools/shots/capture.sh. follows names each fork the page is written from, the branch, the commit it was last brought up to date with and the documents read at it: scripts/zynthian-follow.mjs --verify is red when one of them, or a copied picture, has changed on the branch since; --sync records the tips and copies the pictures again once the page says what they say.",
   "follows": [
     {
       "repo": "zynthian-ui",
       "branch": "openmixer",
-      "commit": "2d37ea1e05a413f197692995ab8692db88520725",
+      "commit": "323b8deb2c7d3c068de358e80f7883bfe0bed643",
       "docs": [
         "docs/openmixer-panels-on-zynthian.md",
         "docs/mixer-strip-on-restore.md",
@@ -15,6 +15,7 @@
         "docs/ph/first-rack.md",
         "docs/ph/guitar-rack.md",
         "docs/ph/install.md",
+        "docs/ph/instruments.md",
         "docs/ph/latency.md",
         "docs/ph/panels.md",
         "docs/ph/presets-and-snapshots.md",
@@ -26,7 +27,7 @@
     {
       "repo": "zynthian-sys",
       "branch": "openmixer",
-      "commit": "c67fdae9a785bcf1f148a133b04cf84d098f4d2e",
+      "commit": "98176a9f67fd52837e58cd308b0cfc6192157fb0",
       "docs": [
         "docs/pipewire.md",
         "docs/ui-looks.md",
@@ -280,6 +281,46 @@
       "id": "s32",
       "file": "/docs/zynthian/shots/v5-omx-strip-comp.png",
       "key": "stripCompV5"
+    },
+    {
+      "id": "s33",
+      "file": "/docs/zynthian/shots/v4-instr-engines-ph-card.png",
+      "key": "instrEnginesV4"
+    },
+    {
+      "id": "s34",
+      "file": "/docs/zynthian/shots/v5-instr-engines-ph-card.png",
+      "key": "instrEnginesV5"
+    },
+    {
+      "id": "s35",
+      "file": "/docs/zynthian/shots/v4-instr-sfizz-sfz-file.png",
+      "key": "instrSfizzFileV4"
+    },
+    {
+      "id": "s36",
+      "file": "/docs/zynthian/shots/v5-instr-sfizz-sfz-file.png",
+      "key": "instrSfizzFileV5"
+    },
+    {
+      "id": "s37",
+      "file": "/docs/zynthian/shots/v4-instr-dexed.png",
+      "key": "instrDexedV4"
+    },
+    {
+      "id": "s38",
+      "file": "/docs/zynthian/shots/v5-instr-dexed.png",
+      "key": "instrDexedV5"
+    },
+    {
+      "id": "s39",
+      "file": "/docs/zynthian/shots/v4-instr-layer-sfizz-pianoteq.png",
+      "key": "instrLayerV4"
+    },
+    {
+      "id": "s40",
+      "file": "/docs/zynthian/shots/v5-instr-layer-sfizz-pianoteq.png",
+      "key": "instrLayerV5"
     }
   ]
 }

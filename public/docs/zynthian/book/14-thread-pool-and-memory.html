@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A rack&#x27;s heavy synth on all four cores while staying one cheap chain, and smaller instances · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="a-racks-heavy-synth-on-all-four-cores-while-staying-one-cheap-chain-and-smaller-instances">A rack's heavy synth on all four cores while staying one cheap chain, and smaller instances</h1>
+<p><strong>Series PR:</strong> none in zynthian-ui. These are changes below Zynthian that the PH engine inherits:
+<a href="https://github.com/Open-Mixer/plugin-hostd/issues/355">plugin-hostd#355</a> (the CLAP thread pool for chain workers) and
+<a href="https://github.com/Open-Mixer/omx-clap-core/issues/277">omx-clap-core#277</a> (each instance sized to the ports it
+declares). Zynthian sees them as a new package version and nothing else.
+<strong>State:</strong> both are open issues; #355 is RULED (plugin-hostd <code>docs/groupings.md</code>,
+<a href="https://github.com/Open-Mixer/plugin-hostd/pull/356">#356</a>).</p>
+<h2 id="the-problem">The problem</h2>
+<ul>
+<li><strong>Cores.</strong> A worker gets the CLAP thread pool, which spreads a synth's voices over the Pi's cores, only when it holds
+  one pinned plugin (<code>own</code>). A rack built as a chain, the cheap arrangement, therefore runs every voice on one core.
+  To use all four cores today, the user must place the synth alone and pay for that worker.</li>
+<li><strong>Memory.</strong> Every CLAP instance is allocated for 64 aux ports and full note capacity, even when its plugin declares
+  none. In a linked gate, eq8 and comp, about 96 % of each roughly 286 KB instance is unused.</li>
+</ul>
+<h2 id="the-change">The change</h2>
+<ul>
+<li><strong>plugin-hostd#355:</strong> a chain worker gets the thread pool when at least one of its plugins is pinned for it. The grant
+  stays the qualification's decision, per plugin, and the worker list and placement reply say whether the worker has the
+  pool.</li>
+<li><strong>omx-clap-core#277:</strong> each instance is allocated for the ports and note ports its plugin declares, and constant tables
+  are shared.</li>
+</ul>
+<h2 id="what-it-should-give-a-zynthian-user-from-the-figures-already-measured">What it should give a Zynthian user, from the figures already measured</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Today</th>
+<th>What the change aims at</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48 voices, 256 frames, per block</td>
+<td>2086 µs on one core; 537 µs with the pool, but only <code>own</code> gets it</td>
+<td>about 537 µs in a chain</td>
+<td>benchmark index row 7 (<a href="00-ph-engine-benchmarks.html#the-thread-pool-on-the-pi">benchmarks</a>)</td>
+</tr>
+<tr>
+<td>16 plugins, memory and context switches</td>
+<td>chain 62.2 MB, 167 053; own 169.2 MB, 2 323 347 (600 s)</td>
+<td>the chain's cost, with the pool's speed</td>
+<td>index rows 1 and 4</td>
+</tr>
+<tr>
+<td>A linked gate + eq8 + comp, heap</td>
+<td>859 912 B (~286 KB an instance)</td>
+<td>about 10 KB (the plugins' real state)</td>
+<td>an x86_64 build host, omx-clap 0.36.0, omx-plugins 0.22.5</td>
+</tr>
+</tbody>
+</table>
+<p>These are the reasons to build the changes, not their results. The measured results:
+<strong>pending: re-run after n20 publishes</strong> (the pedal7 rack and a heavy CLAP synth as a chain, with and without the pool;
+PSS per worker before and after #277).</p>
+<h2 id="risk-and-how-to-back-it-out">Risk, and how to back it out</h2>
+<ul>
+<li>The pool is granted by the plugin's pin, as it is for <code>own</code> today. A chain with no pinned plugin is unchanged.</li>
+<li>To back it out, downgrade the package. Neither change has a Zynthian-side setting.</li>
+</ul>
+<h2 id="what-upstream-must-decide">What upstream must decide</h2>
+<p>Nothing in Zynthian's tree. The PH engine carries both changes through its package floor.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

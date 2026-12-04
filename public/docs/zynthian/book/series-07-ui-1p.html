@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 7 of 29: Controllers: follow the position law a plugin declares for a control · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-7-of-29-controllers-follow-the-position-law-a-plugin-declares-for-a-control">Part 7 of 29: Controllers: follow the position law a plugin declares for a control</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-ui, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/01-position-law"><code>upstream-series-t20261204/01-position-law</code></a> on Open-Mixer/zynthian-ui, head <code>e0d9d7bb</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...upstream-series-t20261204/01-position-law">001ee44dccb89b56ae6c8112b7874f474aea06c5...01-position-law</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...Open-Mixer:zynthian-ui:upstream-series-t20261204/01-position-law">tomita 001ee44d...01-position-law</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td>the upstream base, <code>tomita</code> 001ee44d</td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td><a href="series-08-ui-1a.html">part 8 (ui-1a)</a></td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 663 passed, 4 skipped, 17 xfailed, 0 failed (tomita 001ee44d itself: 662 passed, 4 skipped, 17 xfailed). Upstream's full <code>tests.yml</code>, native tier included, on the fork: no red that the base does not show itself.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/01-position-law</code> on Open-Mixer/zynthian-ui, head e0d9d7bb, on <code>tomita</code> 001ee44d. Its commit, all its own:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/e0d9d7bb">e0d9d7bb</a> Controllers: follow the position law a plugin declares for a control</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>A plugin can declare how a control's travel maps to its value: linear, logarithmic, or a law with a centre. Zynthian's
+controllers know only their own logarithmic travel, so a knob, a touch drag and a MIDI CC move a cutoff or a gain
+differently from the plugin's own GUI.</p>
+<h2 id="what-changes">What changes</h2>
+<p>A controller that carries a declared law nudges, draws and maps MIDI CC through it
+(<code>zyngine/zynthian_position_law.py</code>, read in <code>zynthian_controller.py</code> and <code>zynthian_gui_controller.py</code>). Controllers
+without one take exactly the existing code path. No existing engine declares a law, so nothing changes on a Zynthian
+today; the PH engine (ui-1d) is the first to use it.</p>
+<p><code>docs/position-law-divergence.md</code> notes where a declared law differs from the existing logarithmic travel.</p>
+<p>Without omx-contract installed the module still imports and no controller carries a law; asking for one then raises
+<code>LawAbsent</code>, naming what is missing.</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>The law is the plugin's own declaration, read from omx-contract's scales, so the device moves a control the way the
+plugin's GUI does without a table kept in Zynthian. It is split out first because it touches the shared controller
+code and is small enough to review on its own.</p>
+<h2 id="how-to-test">How to test</h2>
+<p>Nothing to see on a stock Zynthian: no engine declares a law yet. Check that controllers behave as before (a filter
+cutoff on a jalv plugin, a mixer fader, a MIDI-learned CC).</p>
+<h2 id="tests">Tests</h2>
+<p>This pull request carries no test of its own: <code>tests/test_position_law.py</code> checks the law against omx-contract's scale
+vectors and comes with the engine (ui-1d), which first gives a controller a law. Runs on e0d9d7bb, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 663 passed, 4 skipped, 17 xfailed.</p>
+<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
+<p>A controller without a law takes the existing code path. Back out: revert the commit.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

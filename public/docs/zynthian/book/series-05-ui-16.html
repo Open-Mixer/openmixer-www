@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 5 of 29: zynautoconnect: the same MIDI devices on PipeWire as on jack2 · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-5-of-29-zynautoconnect-the-same-midi-devices-on-pipewire-as-on-jack2">Part 5 of 29: zynautoconnect: the same MIDI devices on PipeWire as on jack2</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-ui, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/16-autoconnect-midi-bridge"><code>upstream-series-t20261204/16-autoconnect-midi-bridge</code></a> on Open-Mixer/zynthian-ui, head <code>0c30f206</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/15-autoconnect-pipewire-device...upstream-series-t20261204/16-autoconnect-midi-bridge">15-autoconnect-pipewire-device...16-autoconnect-midi-bridge</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...Open-Mixer:zynthian-ui:upstream-series-t20261204/16-autoconnect-midi-bridge">tomita 001ee44d...16-autoconnect-midi-bridge</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td><a href="series-04-ui-15.html">part 4 (ui-15)</a></td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td>nothing in the series</td>
+</tr>
+<tr>
+<td>Tests on the upstream base</td>
+<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 673 passed, 4 skipped, 17 xfailed, 0 failed (tomita 001ee44d itself: 662 passed, 4 skipped, 17 xfailed). Upstream's full <code>tests.yml</code>, native tier included, on the fork: no red that the base does not show itself.</td>
+</tr>
+</tbody>
+</table>
+<p>The text below is the pull request as it would be opened.</p>
+<hr />
+<p>Branch <code>upstream-series-t20261204/16-autoconnect-midi-bridge</code> on Open-Mixer/zynthian-ui, head 0c30f206, on <code>tomita</code> 001ee44d. It is stacked: GitHub shows 2 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/0c30f206">0c30f206</a> zynautoconnect: PipeWire's Midi-Bridge MIDI ports</p>
+<p>The commits before it are ui-15 and the parts below it.</p>
+<p>This builds on part 4 (ui-15) (same file); until that merges the diff here also shows its commit. Only the last
+commit is this PR.</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>On PipeWire the ALSA MIDI ports reach JACK as <code>Midi-Bridge:&lt;ALSA port name&gt; (capture|playback)</code>, with no aliases.
+zynautoconnect only knows jack2's names, so on a Raspberry Pi 5 with an Mbox 2:</p>
+<ul>
+<li>Midi Through is taken as a MIDI device (under jack2 it is a2j's and skipped);</li>
+<li>the USB gadget <code>f_midi</code> is taken as a device even with no USB host connected (under jack2 it is skipped);</li>
+<li>so Midi Through takes dev0, f_midi dev1 and the Mbox 2's MIDI dev2, where under jack2 the Mbox 2 is dev0. A
+  snapshot or a MIDI setting saved on jack2 points at the wrong device, and each port's id is its bare name, so an
+  input device does not find its output.</li>
+</ul>
+<h2 id="what-changes">What changes</h2>
+<ul>
+<li><code>Midi-Bridge:Midi Through</code> is skipped, as <code>a2j:Midi Through</code> is.</li>
+<li><code>Midi-Bridge:f_midi</code> is the USB gadget, found by its name (it has no alias), skipped with no USB host as under
+  jack2, with jack2's ids <code>USB:f_midi IN 1</code> / <code>OUT 1</code>. Those ids and the <code>USB HOST</code> label come from one helper,
+  <code>usb_gadget_midi_name()</code>, which the existing f_midi branch for jack2's system ports now uses too.</li>
+<li>Every other <code>Midi-Bridge</code> port gets the id <code>ALSA:&lt;name&gt; IN 1</code> / <code>OUT 1</code> and its ALSA name as the label.</li>
+</ul>
+<p>jack2's ports and names are unchanged.</p>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<p>On jack2: the MIDI device list and slots are as before.</p>
+<p>On PipeWire (with the previous PR, the JACK clients on pipewire-jack's libjack), a USB MIDI device plugged in, no
+USB host on the gadget port:</p>
+<ol>
+<li>The MIDI devices page lists the USB device first, with no Midi Through and no USB HOST entry.</li>
+<li>Connect a computer to the gadget port: USB HOST appears, as on jack2.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p><code>tests/test_autoconnect_midi_bridge.py</code>, 4 tests over the port lists read on the Pi under both servers (hermetic).</p>
+<table>
+<thead>
+<tr>
+<th>Tree</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tomita, or the previous PR</td>
+<td>3 of 4 fail: the sources were [Midi Through, f_midi, Mbox 2] where [Mbox 2] is expected, and the id was the bare port name; the jack2 case passes</td>
+</tr>
+<tr>
+<td>this branch</td>
+<td>4 passed; ruff clean</td>
+</tr>
+</tbody>
+</table>
+<p>On the Pi itself (Mbox 2, the gadget with no USB host, a DIN-5 port on ttymidi), <code>update_hw_midi_ports()</code> run from
+each tree against the running server:</p>
+<table>
+<thead>
+<tr>
+<th>Server</th>
+<th>tomita</th>
+<th>this branch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>jack2</td>
+<td>sources: Mbox 2, DIN-5, Audio-&gt;MIDI x2; Mbox 2's id <code>USB:2.1/Mbox 2 IN 1</code></td>
+<td>identical</td>
+</tr>
+<tr>
+<td>PipeWire 1.4.2</td>
+<td>sources: Midi Through, f_midi, Mbox 2; id <code>Midi-Bridge:Mbox 2 MIDI 1 (capture)</code></td>
+<td>sources: Mbox 2 only; ids <code>ALSA:Mbox 2 MIDI 1 IN 1</code> / <code>OUT 1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Not tried on the device: a computer on the gadget port (the test covers it with the port list).</p>
+<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
+<p>Only ports whose name starts with <code>Midi-Bridge:</code> take the new branches; jack2 never names a port so. Back out: revert.</p>
+<p>Runs on 0c30f206, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 673 passed, 4 skipped, 17 xfailed.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>
