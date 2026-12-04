@@ -36,6 +36,6 @@ the looks with zynthian-ui's defaults and needs <code>ZYNTHIAN_GUI_CONFIG</code>
 (load average about 50), and <code>18-placement-card-r2</code> once more. Their reds are timing reds in files the part does not
 touch: the spectrum reader's deadline and one Tk sabotage subtest pass run on their own (the <code>rerun-*</code> logs), and
 <code>zyngine.deconvolve</code>'s import (scipy) passes its 60 s timeout in <code>-r2</code> but not under the heaviest load, where ui-12
-itself times out the same way.</p>
+itself times out the same way. <code>pkg-18-placement-card-r2</code> (16 minutes under that load) adds pytest-timeout reds in <code>test_protocol_03</code>, <code>tests/test_pages_conformance.py</code> and the Tk sabotage arms; <code>rerun-pkg-18-r2</code> runs those three on their own: 21 passed.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>
