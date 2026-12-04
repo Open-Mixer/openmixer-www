@@ -26,13 +26,39 @@ progress. Every part, with its branch, its own commits, its tests and its pull r
 [proposals/] (index below). The upstream map with every link is <a href="research.html">research.md</a>. Data,
 pictures and logs are under [evidence/].</p>
 <h2 id="the-problem-from-the-users-side">The problem, from the user's side</h2>
-<p><strong>A Zynthian user</strong> plays guitar through a chain of LV2 effects on a Raspberry Pi: a gate, an amp simulator, a cabinet
-impulse response, an EQ, a delay and a reverb. Today each of those plugins is a jalv process of its own, with its own
-JACK client, or the whole pedalboard lives in one mod-host process. A plugin that crashes takes its chain's audio with
-it (jalv) or the whole pedalboard and its JACK internal client (mod-host). A CLAP plugin cannot be used at all. The user
-cannot tell, before loading a plugin, whether it is safe to run in real time on this Pi or what it will cost. On the
-touch screen a plugin is four knobs per page and a number on each: no EQ curve to look at while turning a band, no
-gain-reduction meter, no way to move a band with a finger.</p>
+<p><strong>A Zynthian user plays an instrument.</strong> A keyboard or an MPE controller goes into a Raspberry Pi: Pianoteq for the
+piano, ZynAddSubFX or Surge for a pad, Sfizz for a sampled instrument, a reverb after it. Today each of those synths is
+a program of its own (Zynthian's native engines: <code>zynaddsubfx</code>, <code>sfizz_jack</code>, Pianoteq) or one jalv process per LV2
+plugin, each with its own JACK client. A synth that crashes takes its chain's sound with it, in the middle of a song. A
+CLAP synth cannot be used at all. The user cannot tell, before loading a synth, whether it is safe to run in real time
+on this Pi or what it will cost, and cannot put a synth and its effects in one process.</p>
+<p><strong>What plugin-hostd gives that player</strong>, measured on a Zynthian Pi 5 on 4 December 2026, on Zynthian's own JACK server
+and sound card at 48 kHz and 256 frames (<a href="18-zynthian-engines-in-plugin-hostd.html">chapter 18</a>):</p>
+<ul>
+<li><strong>Every synth behind the 42 engines of zynthian.org/engines plays in plugin-hostd, both in a worker of its own and in
+  a chain</strong> (<code>place=own</code> and <code>place=chain</code>): Pianoteq, ZynAddSubFX, Dexed, setBfree, Sfizz and the 25 FluidSynth sound
+  sets among them. The one exception is Surge XT as CLAP: the space in its file name reaches the scan undecoded
+  (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/414">plugin-hostd#414</a>); Surge XT's LV2 build plays.</li>
+<li><strong>The same sound as Zynthian's own engine.</strong> Each LV2 synth peaks at the same level in plugin-hostd as in jalv,
+  within 0.7 dB; the one exception is Calf Wavetable at 2.9 dB, a wavetable whose phase differs from one start to the
+  next. Five of Zynthian's native engines (ZynAddSubFX, FluidSynth, Sfizz, setBfree, Pianoteq) play through
+  plugin-hostd as LV2 with the native engine's sound, and stay beside it
+  (<a href="17-native-engines-as-plugins.html">chapter 17</a>, <a href="16-sfizz.html">chapter 16</a>).</li>
+<li><strong>The whole set behind those 42 engines</strong>, synths, effects and MIDI tools: 463 plugins, 448 PASS, 13 FAIL and
+  2 NO-BUILD, with no xrun in the run. Each failure has its issue.</li>
+<li><strong>Playing it</strong>: notes, bend, sustain and MPE reach a hosted synth through Zynthian's own MIDI router and chain. MPE
+  per-note bend is exact on Surge XT (A4 bent up 12 semitones reads 880.0 Hz while the other note holds 220.0 Hz), on
+  stock jack2 and on PipeWire; MIDI 2.0 (UMP) is an opt-in input on PipeWire
+  (<a href="15-instruments-midi-mpe.html">chapter 15</a>; that run used plugin-hostd 0.23.4).</li>
+<li><strong>A crash takes only its worker</strong>, which is respawned with its settings; the other workers keep running.</li>
+<li><strong>The plugins this Pi has a qualification record for</strong>, with the production packages installed (the menus are
+  built from these records): pending capture.</li>
+</ul>
+<p><strong>A guitarist</strong> has the same problem with a chain of LV2 effects: a gate, an amp simulator, a cabinet impulse
+response, an EQ, a delay and a reverb, each a jalv process of its own, or the whole pedalboard in one mod-host process,
+where a crash takes the pedalboard and its JACK internal client. On the touch screen a plugin is four knobs per page
+and a number on each: no EQ curve to look at while turning a band, no gain-reduction meter, no way to move a band with
+a finger.</p>
 <p><strong>An OpenMixer console user</strong> runs the same plugins on a console: every channel has a compressor and an EQ, drawn by the
 console itself on its strip, measured beforehand for real-time safety, each running in a worker process that is
 respawned if it crashes. That user wants the same plugins, panels and presets on a Zynthian at a gig, with the same
@@ -41,6 +67,20 @@ behaviour, and a Zynthian that can sit next to the console as a pedal or a synth
 <p>A working host and plugin stack, GPL-3.0-or-later (the Zynthian files we touch stay under their own GPL), in the
 <a href="https://github.com/Open-Mixer">Open-Mixer</a> organisation, offered to Zynthian as an <strong>opt-in</strong> engine and screens that
 change nothing for a user who does not choose them:</p>
+<ol>
+<li><strong>Instruments first</strong>: Zynthian's synths and its native engines as LV2 and CLAP plugins in plugin-hostd, in a
+   worker of their own or in a chain with their effects, with the native engine's sound; notes, bend, sustain, MPE
+   (declared by the plugin, part 25) and MIDI 2.0 on PipeWire. Chapters <a href="15-instruments-midi-mpe.html">15</a>,
+   <a href="16-sfizz.html">16</a>, <a href="17-native-engines-as-plugins.html">17</a> and
+   <a href="18-zynthian-engines-in-plugin-hostd.html">18</a>.</li>
+<li><strong>Effects and the guitar chain</strong>: a chain in one worker instead of one process per plugin, plugin-hostd as a
+   switchable backend for MOD-UI, and menus ordered and tagged from each plugin's measured qualification on the device
+   (chapters <a href="00-ph-engine-readme.html">00</a>, <a href="01-plugin-menus.html">01</a>,
+   <a href="10-sys-plugin-hostd-backend.html">10</a>, <a href="13-placement-card.html">13</a>).</li>
+<li><strong>Panels</strong>: a plugin's controls drawn as a panel in Tk, with curves, meters and the measured spectrum under an EQ
+   curve, and a vintage look (chapters <a href="04-panel-screen.html">04</a>, <a href="08-rta-spectrum.html">08</a>,
+   <a href="12-panel-additions.html">12</a>).</li>
+</ol>
 <table>
 <thead>
 <tr>
@@ -66,6 +106,16 @@ change nothing for a user who does not choose them:</p>
 <td><a href="https://github.com/Open-Mixer/plugin-qualify">plugin-qualify</a>, <a href="https://github.com/Open-Mixer/plugin-db">plugin-db</a></td>
 </tr>
 <tr>
+<td>The series</td>
+<td>The Zynthian side: an engine (PH), menus, options, pages, the panel screen drawn in Tk, snapshots, the spectrum, the vintage look, the docs</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui">zynthian-ui</a>, <a href="https://github.com/Open-Mixer/zynthian-sys">zynthian-sys</a></td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td>Effects (EQ, compressor, delay, reverb, channel strip, ...) with their own panels</td>
+<td><a href="https://github.com/Open-Mixer/omx-plugins">omx-plugins</a></td>
+</tr>
+<tr>
 <td>omx-panel</td>
 <td>Describes any plugin's controls as a panel (sections, curves, meters, bar groups) and declares one gesture table for every surface</td>
 <td><a href="https://github.com/Open-Mixer/omx-panel">omx-panel</a></td>
@@ -74,16 +124,6 @@ change nothing for a user who does not choose them:</p>
 <td>omx-dsp</td>
 <td>The curve words, the RTA reader and the meter view law a panel draws with</td>
 <td><a href="https://github.com/Open-Mixer/omx-dsp">omx-dsp</a></td>
-</tr>
-<tr>
-<td>omx-plugins</td>
-<td>Effects (EQ, compressor, delay, reverb, channel strip, ...) with their own panels</td>
-<td><a href="https://github.com/Open-Mixer/omx-plugins">omx-plugins</a></td>
-</tr>
-<tr>
-<td>The series</td>
-<td>The Zynthian side: an engine (PH), menus, options, pages, the panel screen drawn in Tk, snapshots, the spectrum, the vintage look, the docs</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui">zynthian-ui</a>, <a href="https://github.com/Open-Mixer/zynthian-sys">zynthian-sys</a></td>
 </tr>
 </tbody>
 </table>
@@ -242,6 +282,7 @@ way round.</p>
   extension.</li>
 </ul>
 <h2 id="the-chapters">The chapters</h2>
+<p>The instrument chapters (15 to 18) are read first; the others follow in their number order.</p>
 <table>
 <thead>
 <tr>
@@ -251,6 +292,26 @@ way round.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>15</td>
+<td><a href="15-instruments-midi-mpe.html">Instruments, MIDI and MPE on a Pi</a></td>
+<td>none (a proof run); ui-17 (part 25) for MPE</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="16-sfizz.html">Sfizz as a plugin in plugin-hostd</a></td>
+<td>none</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="17-native-engines-as-plugins.html">Zynthian's native engines as LV2 and CLAP plugins</a></td>
+<td>zynthian-sys#230 (open); two prepared branches, not in the cut</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="18-zynthian-engines-in-plugin-hostd.html">Every zynthian.org engine and effect, smoke-tested in plugin-hostd</a></td>
+<td>none</td>
+</tr>
 <tr>
 <td>00</td>
 <td><a href="00-ph-engine-readme.html">The PH engine</a></td>
@@ -325,26 +386,6 @@ way round.</p>
 <td>14</td>
 <td><a href="14-thread-pool-and-memory.html">The thread pool and smaller instances</a></td>
 <td>none (below Zynthian)</td>
-</tr>
-<tr>
-<td>15</td>
-<td><a href="15-instruments-midi-mpe.html">Instruments, MIDI and MPE on a Pi</a></td>
-<td>none (a proof run); ui-17 (part 25) for MPE</td>
-</tr>
-<tr>
-<td>16</td>
-<td><a href="16-sfizz.html">Sfizz as a plugin in plugin-hostd</a></td>
-<td>none</td>
-</tr>
-<tr>
-<td>17</td>
-<td><a href="17-native-engines-as-plugins.html">Zynthian's native engines as LV2 and CLAP plugins</a></td>
-<td>zynthian-sys#230 (open); two prepared branches, not in the cut</td>
-</tr>
-<tr>
-<td>18</td>
-<td><a href="18-zynthian-engines-in-plugin-hostd.html">Every zynthian.org engine and effect, smoke-tested in plugin-hostd</a></td>
-<td>none</td>
 </tr>
 </tbody>
 </table>
