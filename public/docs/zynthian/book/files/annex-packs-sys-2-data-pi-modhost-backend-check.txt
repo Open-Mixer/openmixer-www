@@ -1,0 +1,33 @@
+plugin-hostd 0.22.4, omx-clap-host 0.36.0
+ok   no plugin-hostd before start
+ok   no effect_1 or effect_2 JACK client before start
+-- start
+Installing /tmp/tmp.LIG5nsNRED/plugin-hostd.conf from /zynthian/zynthian-sys/config/plugin-hostd.conf
+Starting plugin-hostd on port 5555 and 5556 with /tmp/tmp.LIG5nsNRED/plugin-hostd.conf
+ok   backend start exits 0
+ok   config installed from config/plugin-hostd.conf
+ok   plugin-hostd listens on 5555 and 5556
+-- protocol
+ok   protocol client ran
+ok   add clap:/usr/lib/clap/omx-drive.clap#org.openmixer.drive 1 -> resp 1
+ok   param_set 1 0 9 -> resp 0
+ok   param_get 1 0 -> resp 0 9.0000
+ok   add urn:openmixer:drive 2 -> resp 2
+ok   param_set 2 amount 9 -> resp 0
+ok   param_get 2 amount -> resp 0 9.0000
+ok   JACK client effect_1 present
+ok   JACK client effect_2 present
+ok   worker_list -> resp 2 w1:437812:clap:up:-:qualified:own:1 w2:437816:lv2-clap:up:-:qualified:own:2
+ok   remove 1 -> resp 0
+ok   remove 2 -> resp 0
+ok   worker_list -> resp 0
+ok   JACK client effect_1 absent
+ok   JACK client effect_2 absent
+-- stop
+Stopping plugin-hostd (437800)
+ok   backend stop exits 0
+ok   no plugin-hostd left
+ok   no omx-clap-host or mod-host worker left
+ok   no effect_ JACK client left
+ok   ports 5555 and 5556 closed
+-- 25/25 checks passed

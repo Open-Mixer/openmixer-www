@@ -1,0 +1,58 @@
+...s..s.......ssss...................................................... [  5%]
+.............................................xx......................... [ 11%]
+............x..xx........xxxx.x..x..xx.................................. [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 28%]
+.........................................................xx............. [ 34%]
+..............xxs....................................................... [ 40%]
+........................................................................ [ 46%]
+...............................s.........ssssssss....................... [ 52%]
+........................................................................ [ 57%]
+.....................s.................................................. [ 63%]
+........................................................................ [ 69%]
+....................................................................s.s. [ 75%]
+.s...................................................................... [ 81%]
+..................s..................................................... [ 86%]
+............................s........................................... [ 92%]
+........................................................................ [ 98%]
+...................                                                      [100%]
+=============================== warnings summary ===============================
+../../../zynthian/venv/lib/python3.13/site-packages/moderngl_window/scene/camera.py:4
+  /zynthian/venv/lib/python3.13/site-packages/moderngl_window/scene/camera.py:4: PendingDeprecationWarning: Importing PyGLM via "import glm" is going to be deprecated in the future.
+  Use "from pyglm import glm" instead
+    import glm
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [12] tests/plugin_db_stub.py:26: not given: plugin-db's golden answers (ZYNTHIAN_TEST_PLUGIN_DB_GOLDEN names plugin-db's tests/golden)
+SKIPPED [1] tests/architecture/test_cli_scripts.py:70: not a git checkout
+SKIPPED [1] tests/architecture/test_cuia_docstrings.py:32: zynagent_tools dependencies not available
+SKIPPED [2] tests/gui/test_mainloop_lock_tk.py: no DISPLAY (run under xvfb-run)
+SKIPPED [2] tests/gui/test_tk_infrastructure.py: no DISPLAY (run under xvfb-run)
+SKIPPED [1] tests/integration/test_legacy_snapshot_corpus.py:39: no snapshot corpus found (../zynthian-data, ZYNTHIAN_TEST_DATA_REPO or ZYNTHIAN_TEST_SNAPSHOT_DIRS)
+SKIPPED [1] tests/test_engine_plugin_hostd.py:1480: OMX_PANEL_REAL is 'node path/to/omx-panel.mjs', the real command
+SKIPPED [1] tests/test_pages_conformance.py:36: OMX_PANEL_REAL is 'node path/to/omx-panel.mjs', the real command
+SKIPPED [1] tests/test_restated_declarations.py:59: no assigned name is left
+SKIPPED [1] tests/test_restated_declarations.py:82: no assigned name is left
+SKIPPED [1] tests/test_restated_declarations.py:94: nothing is left
+SKIPPED [1] tests/test_tk_controller.py:586: a desk may lack PIL: the Tk tests skip and say so
+SKIPPED [1] tests/unit/test_fake_zyncore.py:94: zyncoder sources not found (set ZYNCODER_DIR)
+XFAIL tests/integration/test_chain_manager.py::test_converging_paths_are_not_a_loop[midi] - will_midi_howl()/will_audio_howl() keep one visited list across all branches, so two paths that meet again (a diamond, not a loop) are reported as a howl-round and the connection is refused
+XFAIL tests/integration/test_chain_manager.py::test_converging_paths_are_not_a_loop[audio] - will_midi_howl()/will_audio_howl() keep one visited list across all branches, so two paths that meet again (a diamond, not a loop) are reported as a howl-round and the connection is refused
+XFAIL tests/integration/test_ctrldev_drivers.py::test_driver_lifecycle[zynthian_ctrldev_akai_apc_40_mk2] - pressing a launcher pad over a column without a chain dereferences None (`chain.midi_chan`)
+XFAIL tests/integration/test_ctrldev_drivers.py::test_driver_lifecycle[zynthian_ctrldev_akai_apc_key25_mk2_sooperlooper] - end() leaves the SooperLooper reconnection loop running: _try_connect_to_sooperlooper() keeps re-scheduling itself with non-daemon threading.Timer objects (every 1-2 s, forever), which also stops the process exiting
+XFAIL tests/integration/test_ctrldev_drivers.py::test_driver_lifecycle[zynthian_ctrldev_akai_apc_key25_sooperlooper] - inherits the mk2 SooperLooper driver: end() leaves its non-daemon reconnection Timers running
+XFAIL tests/integration/test_ctrldev_drivers.py::test_driver_lifecycle[zynthian_ctrldev_fostex_mixtab] - CC#49 (parameter dump request) calls self.get_param(val) without its midi_chan argument (TypeError)
+XFAIL tests/integration/test_ctrldev_drivers.py::test_driver_lifecycle[zynthian_ctrldev_korg_nanokontrol2] - a SysEx message that is not a nanoKONTROL2 dump makes the 7-bit decoder read past the end (IndexError)
+XFAIL tests/integration/test_ctrldev_drivers.py::test_driver_lifecycle[zynthian_ctrldev_launchkey_mini_mk3] - a Program Change calls self.zynseq.select_bank(), which zynseq no longer has (AttributeError)
+XFAIL tests/integration/test_ctrldev_drivers.py::test_driver_lifecycle[zynthian_ctrldev_launchkey_mini_mk4_37] - init() registers zynsigman.SS_ZCTRL_SET_VALUE, which does not exist (any more): the driver cannot load
+XFAIL tests/integration/test_ctrldev_drivers.py::test_driver_lifecycle[zynthian_ctrldev_launchkey_mk4_37] - update_seq_state(bank, seq, state, mode, group) overrides the zynpad base method, which refresh() and the SS_SEQ_PLAY_STATE signal call with (phrase, chan): every refresh raises TypeError
+XFAIL tests/integration/test_ctrldev_drivers.py::test_driver_lifecycle[zynthian_ctrldev_launchpad_pro_mk2] - update_pad(): for a disabled sequence (repeat 0 / mode 0) no colour is chosen, so `vel` is unbound when the LED is sent (UnboundLocalError)
+XFAIL tests/integration/test_ctrldev_drivers.py::test_driver_lifecycle[zynthian_ctrldev_mackiecontrol] - pitch bend on a MIDI channel above 8 indexes fader_touch_active out of range (IndexError)
+XFAIL tests/integration/test_ctrldev_drivers.py::test_driver_lifecycle[zynthian_ctrldev_riband] - update_seq_state(phrase, chan, state, mode) overrides the zynpad base method, which refresh() and the SS_SEQ_PLAY_STATE signal call with (phrase, chan): every refresh raises TypeError
+XFAIL tests/integration/test_imports.py::test_module_imports_first_in_fresh_interpreter[zyngine.zynthian_chain_manager] - circular import (state manager <-> chain manager / legacy snapshot); fix in refactoring phase 2
+XFAIL tests/integration/test_imports.py::test_module_imports_first_in_fresh_interpreter[zyngine.zynthian_legacy_snapshot] - circular import (state manager <-> chain manager / legacy snapshot); fix in refactoring phase 2
+XFAIL tests/integration/test_legacy_snapshot.py::test_v0_snapshot_without_note_range_converts - version_0 indexes note_range[midi_chan] unconditionally; the oldest snapshots have no 'note_range' (they have 'transpose') -> IndexError, zynthian_legacy_snapshot.py:452
+XFAIL tests/integration/test_legacy_snapshot.py::test_v0_mod_ui_layer_without_midi_channel_converts - version_0 computes `midi_chan + 1` for every layer; MOD-UI layers in old snapshots have midi_chan None -> TypeError, zynthian_legacy_snapshot.py:432
+1204 passed, 26 skipped, 17 xfailed, 1 warning in 934.49s (0:15:34)
+PYTEST_RC=0

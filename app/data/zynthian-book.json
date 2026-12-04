@@ -128,119 +128,123 @@
    "pages": [
     {
      "slug": "series-01-sys-pw-docs",
-     "title": "Part 1 of 28: docs: PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Pi 5"
+     "title": "Part 1 of 29: docs: PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Pi 5"
     },
     {
      "slug": "series-02-sys-4",
-     "title": "Part 2 of 28: PipeWire as an opt-in audio server, configured from JACKD_OPTIONS (jack2 stays the default)"
+     "title": "Part 2 of 29: PipeWire as an opt-in audio server, configured from JACKD_OPTIONS (jack2 stays the default)"
     },
     {
      "slug": "series-03-sys-5",
-     "title": "Part 3 of 28: PipeWire option: require pipewire-jack with the jack_client_close fix, and a recipe that builds it"
+     "title": "Part 3 of 29: PipeWire option: require pipewire-jack with the jack_client_close fix, and a recipe that builds it"
     },
     {
      "slug": "series-04-ui-15",
-     "title": "Part 4 of 28: zynautoconnect: find the audio card when the JACK server is PipeWire"
+     "title": "Part 4 of 29: zynautoconnect: find the audio card when the JACK server is PipeWire"
     },
     {
      "slug": "series-05-ui-16",
-     "title": "Part 5 of 28: zynautoconnect: the same MIDI devices on PipeWire as on jack2"
+     "title": "Part 5 of 29: zynautoconnect: the same MIDI devices on PipeWire as on jack2"
     },
     {
      "slug": "series-06-sys-2",
-     "title": "Part 6 of 28: plugin-hostd as an opt-in mod-host backend for MOD-UI, and the start helper the UI's PH engine uses"
+     "title": "Part 6 of 29: plugin-hostd as an opt-in mod-host backend for MOD-UI, and the start helper the UI's PH engine uses"
     },
     {
      "slug": "series-07-ui-1p",
-     "title": "Part 7 of 28: Controllers: follow the position law a plugin declares for a control"
+     "title": "Part 7 of 29: Controllers: follow the position law a plugin declares for a control"
     },
     {
      "slug": "series-08-ui-1a",
-     "title": "Part 8 of 28: Controllers: three hooks an engine can use for a plugin's own control names and pages"
+     "title": "Part 8 of 29: Controllers: three hooks an engine can use for a plugin's own control names and pages"
     },
     {
      "slug": "series-09-ui-1b",
-     "title": "Part 9 of 28: plugin-hostd: the modules that read its protocol, catalogue and plugin records"
+     "title": "Part 9 of 29: plugin-hostd: the modules that read its protocol, catalogue and plugin records"
     },
     {
      "slug": "series-10-ui-1c",
-     "title": "Part 10 of 28: zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes"
+     "title": "Part 10 of 29: zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes"
     },
     {
      "slug": "series-11-ui-1d",
-     "title": "Part 11 of 28: Add an optional plugin engine (PH): LV2 chains in shared worker processes, and CLAP plugins, run by plugin-hostd"
+     "title": "Part 11 of 29: Add an optional plugin engine (PH): LV2 chains in shared worker processes, and CLAP plugins, run by plugin-hostd"
     },
     {
      "slug": "series-12-ui-1e",
-     "title": "Part 12 of 28: PH engine: tests of the signal path, refusals, samples and MPE, and two proof tools"
+     "title": "Part 12 of 29: PH engine: tests of the signal path, refusals, samples and MPE, and two proof tools"
     },
     {
      "slug": "series-13-ui-2",
-     "title": "Part 13 of 28: Engine list: one row per plugin, with what is known about it, and a plugin bar"
+     "title": "Part 13 of 29: Engine list: one row per plugin, with what is known about it, and a plugin bar"
     },
     {
      "slug": "series-14-ui-3",
-     "title": "Part 14 of 28: Processor options: show a plugin's own window, and compare four settings while tuning"
+     "title": "Part 14 of 29: Processor options: show a plugin's own window, and compare four settings while tuning"
     },
     {
      "slug": "series-15-ui-4",
-     "title": "Part 15 of 28: A plugin's controls in pages of four that follow its own grouping, on screen and on Mackie Control"
+     "title": "Part 15 of 29: A plugin's controls in pages of four that follow its own grouping, on screen and on Mackie Control"
     },
     {
      "slug": "series-16-ui-5a",
-     "title": "Part 16 of 28: Gestures and multi-touch for a plugin's controls, from the table omx-panel installs"
+     "title": "Part 16 of 29: Gestures and multi-touch for a plugin's controls, from the table omx-panel installs"
     },
     {
      "slug": "series-17-ui-5b",
-     "title": "Part 17 of 28: An optional vintage look for the controllers, drawn with Tk and PIL"
+     "title": "Part 17 of 29: An optional vintage look for the controllers, drawn with Tk and PIL"
     },
     {
      "slug": "series-18-ui-5c",
-     "title": "Part 18 of 28: PH engine: give a plugin's declared panel to omx-panel, and read its curve from plugin-hostd"
+     "title": "Part 18 of 29: PH engine: give a plugin's declared panel to omx-panel, and read its curve from plugin-hostd"
     },
     {
      "slug": "series-19-ui-5d",
-     "title": "Part 19 of 28: A panel screen for PH plugins, drawn with Tk: curves, meters, bars and touch"
+     "title": "Part 19 of 29: A panel screen for PH plugins, drawn with Tk: curves, meters, bars and touch"
     },
     {
      "slug": "series-20-sys-3",
-     "title": "Part 20 of 28: The two controller looks as config files, stock and vintage, and the script that applies one"
+     "title": "Part 20 of 29: The two controller looks as config files, stock and vintage, and the script that applies one"
     },
     {
      "slug": "series-21-ui-6",
-     "title": "Part 21 of 28: tools/convert_snapshots_to_ph.py: move saved snapshots from jalv to PH, never in place"
+     "title": "Part 21 of 29: tools/convert_snapshots_to_ph.py: move saved snapshots from jalv to PH, never in place"
     },
     {
      "slug": "series-22-ui-7",
-     "title": "Part 22 of 28: A restored chain is never silent for want of its mixer strip, and a PH chain survives a slow daemon start"
+     "title": "Part 22 of 29: A restored chain is never silent for want of its mixer strip, and a PH chain survives a slow daemon start"
     },
     {
      "slug": "series-23-ui-10",
-     "title": "Part 23 of 28: Panel screen: the measured spectrum under a curve, with its mode chosen in the processor's options"
+     "title": "Part 23 of 29: Panel screen: the measured spectrum under a curve, with its mode chosen in the processor's options"
     },
     {
      "slug": "series-24-ui-12",
-     "title": "Part 24 of 28: docs: plugin panels on the PH engine, with pictures, and the tools that take them"
+     "title": "Part 24 of 29: docs: plugin panels on the PH engine, with pictures, and the tools that take them"
     },
     {
      "slug": "series-25-ui-17",
-     "title": "Part 25 of 28: MPE for any PH plugin whose note input says it reads MPE, not only the plugins named in the code"
+     "title": "Part 25 of 29: MPE for any PH plugin whose note input says it reads MPE, not only the plugins named in the code"
     },
     {
      "slug": "series-26-sys-gxtape",
-     "title": "Part 26 of 28: install_guitarix.sh: Gx Tape Stereo no longer crashes on its first block"
+     "title": "Part 26 of 29: install_guitarix.sh: Gx Tape Stereo no longer crashes on its first block"
     },
     {
      "slug": "series-27-sys-dexed",
-     "title": "Part 27 of 28: install_dexed_lv2.sh: Dexed loads, and plays on its first note"
+     "title": "Part 27 of 29: install_dexed_lv2.sh: Dexed loads, and plays on its first note"
     },
     {
      "slug": "series-28-ui-categories-fit",
-     "title": "Part 28 of 28: Engine selector: fit the category list's font to its column"
+     "title": "Part 28 of 29: Engine selector: fit the category list's font to its column"
+    },
+    {
+     "slug": "series-29-ui-18",
+     "title": "Part 29 of 29: PH engine: the plugin card's Placement, Auto, Alone, In chain or Shared pool, with plugin-hostd's reason"
     },
     {
      "slug": "series-readme",
-     "title": "The series, cut t20261204: 28 parts and one patch for dexed.lv2"
+     "title": "The series, cut t20261204: 29 parts and one patch for dexed.lv2"
     },
     {
      "slug": "series-dexed-lv2",

@@ -64,22 +64,22 @@ its previous ExecStart).</p>
 <tr>
 <td>trixie container</td>
 <td><code>tests/plugin-hostd-ready-check.sh</code> (stand-in daemon)</td>
-<td>19/19 (<a href="files/annex-packs-sys-2-data-container-plugin-hostd-ready-check.log">log</a>)</td>
+<td>19/19 (<a href="files/annex-packs-sys-2-data-container-plugin-hostd-ready-check.txt">log</a>)</td>
 </tr>
 <tr>
 <td>Raspberry Pi 5</td>
 <td><code>tests/plugin-hostd-ready-check.sh</code></td>
-<td>19/19 (<a href="files/annex-packs-sys-2-data-pi-plugin-hostd-ready-check.log">log</a>)</td>
+<td>19/19 (<a href="files/annex-packs-sys-2-data-pi-plugin-hostd-ready-check.txt">log</a>)</td>
 </tr>
 <tr>
 <td>Raspberry Pi 5, UI stopped</td>
 <td><code>tests/modhost-backend-check.sh</code>: add, param_set, param_get, remove for omx-drive CLAP and its LV2 over the mod-host protocol on 5555, the JACK clients, nothing left after stop (plugin-hostd 0.22.4, omx-clap-host 0.36.0, omx-plugins 0.22.5, JACK on the Mbox 2)</td>
-<td>25/25 (<a href="files/annex-packs-sys-2-data-pi-modhost-backend-check.log">log</a>)</td>
+<td>25/25 (<a href="files/annex-packs-sys-2-data-pi-modhost-backend-check.txt">log</a>)</td>
 </tr>
 <tr>
 <td>Raspberry Pi 5, UI running</td>
 <td>the same</td>
-<td>23/25: the two "nothing left" checks count the UI's own PH workers on 5570, and the script then kills them (<a href="files/annex-packs-sys-2-data-pi-modhost-backend-check-ui-running.log">log</a>); the check needs the UI stopped, as its header says for mod-ui</td>
+<td>23/25: the two "nothing left" checks count the UI's own PH workers on 5570, and the script then kills them (<a href="files/annex-packs-sys-2-data-pi-modhost-backend-check-ui-running.txt">log</a>); the check needs the UI stopped, as its header says for mod-ui</td>
 </tr>
 </tbody>
 </table>

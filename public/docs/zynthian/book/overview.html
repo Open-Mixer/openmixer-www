@@ -123,8 +123,8 @@ engines and screens are unchanged.</p>
 </table>
 <h2 id="the-cut-t20261204">The cut: t20261204</h2>
 <p>Every part is a branch on the Open-Mixer forks, prefix <code>upstream-series-t20261204/</code>, cut on zynthian-ui <code>tomita</code>
-001ee44d and zynthian-sys <code>tomita</code> 7ae846bc (part 28 on zynthian-ui <code>vangelis</code> 17064108): <strong>28 parts, 19 on
-zynthian-ui and 9 on zynthian-sys</strong>, and one patch for dcoredump/dexed.lv2. The index, with the links to each branch
+001ee44d and zynthian-sys <code>tomita</code> 7ae846bc (part 28 on zynthian-ui <code>vangelis</code> 17064108): <strong>29 parts, 22 on
+zynthian-ui and 7 on zynthian-sys</strong>, and one patch for dcoredump/dexed.lv2. The index, with the links to each branch
 and its own commits: <a href="series-readme.html">proposals/series/README.md</a>. Test logs:
 <a href="annex-ci-readme.html">evidence/ci-t20261204/</a>.</p>
 <table>
@@ -146,6 +146,10 @@ and its own commits: <a href="series-readme.html">proposals/series/README.md</a>
 <tr>
 <td>26 to 28</td>
 <td>Small fixes: Guitarix's Gx Tape Stereo, the Dexed recipe, the engine selector's category column on 480x320</td>
+</tr>
+<tr>
+<td>29</td>
+<td>plugin-hostd: the plugin card's Placement option (Auto, Alone, In chain, Shared pool) with plugin-hostd's reason, on top of part 24</td>
 </tr>
 </tbody>
 </table>
@@ -222,8 +226,9 @@ way round.</p>
 <li><strong>Every engine and effect on zynthian.org/engines smoke-tested in plugin-hostd</strong> (chapter 18).</li>
 <li><strong>The benchmarks, redone</strong> on our latest versions, with our pools and workers measured (the published ones miss
   them, our best cases).</li>
-<li><strong>The Placement card and the thread pool</strong> (<a href="13-placement-card.html">13</a>,
-  <a href="14-thread-pool-and-memory.html">14</a>): built, the proof on the Pi follows the production packages.</li>
+<li><strong>The Placement card on the Pi</strong> (<a href="13-placement-card.html">13</a>, part 29) <strong>and the thread pool</strong>
+  (<a href="14-thread-pool-and-memory.html">14</a>): built; the run on the Pi and its V4 and V5 pictures follow the
+  production packages.</li>
 <li><strong>Real-finger touch</strong>: every touch claim was checked on a virtual multi-touch screen; a real finger is still to do.</li>
 </ul>
 <h2 id="file-parameters-jofemodo-discourse-t13907-5">File parameters (jofemodo, discourse t/13907 #5)</h2>
@@ -310,7 +315,7 @@ way round.</p>
 <tr>
 <td>13</td>
 <td><a href="13-placement-card.html">The plugin card's Placement option</a></td>
-<td>not cut yet</td>
+<td>ui-18 (part 29)</td>
 </tr>
 <tr>
 <td>14</td>
