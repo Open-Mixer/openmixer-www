@@ -23,7 +23,7 @@ found"); the fixes are separate lanes.
 <strong>Answer:</strong> Sfizz fits. Its LV2 plays through plugin-hostd at <code>place=own</code>, <code>pool</code> and <code>auto</code> with the same sound as
 Zynthian's native Sfizz engine, takes its SFZ file through its file property, keeps it across a state save and a
 Zynthian snapshot, and costs 5 to 10 percent DSP for 16 held piano notes at 48 to 192 kHz with no xrun; since
-4 December it also plays in a chain (chapter 18). Two things stand in the way today: the image has no Sfizz LV2 at all,
+4 December it also plays in a chain (chapter 3). Two things stand in the way today: the image has no Sfizz LV2 at all,
 and the PH engine never shows the file controller.</p>
 <h2 id="the-problem">The problem</h2>
 <p>Sfizz is the SFZ sample player Zynthian lists on zynthian.org/engines. Zynthian runs it as its own engine (<code>SF</code>, the
@@ -35,7 +35,7 @@ it had no qualification record, and it had never been through plugin-hostd.</p>
 <p><strong>Hardware and software.</strong> Raspberry Pi 5, kernel <code>6.18.50+rpt-rpi-2712</code>, Digidesign Mbox 2 at 48 kHz / 256 frames,
 three periods (stock jack2). plugin-hostd 0.23.4, omx-clap-host 0.37.0, plugin-qualify 0.23.1,
 plugin-qualification-records 0.1.7, zynthian-ui fork at 6da7eb2f. Rates other than 48 kHz use jackd's dummy backend,
-as in chapter 15: the card is 48 kHz only.</p>
+as in chapter 1: the card is 48 kHz only.</p>
 <p><strong>How Zynthian installs Sfizz.</strong> <code>zynthian-sys/scripts/recipes/install_sfizz.sh</code> clones <code>sfztools/sfizz</code> and runs
 <code>cmake .. &amp;&amp; make install</code>. Since sfizz 1.2.x the plugins live in another repository, <code>sfztools/sfizz-ui</code>, so the
 recipe installs <code>sfizz_jack</code>, <code>sfizz_render</code> and <code>libsfizz.so.1.2.3</code>, and no LV2. The setup scripts keep the OBS
@@ -198,7 +198,7 @@ plugin-hostd now places Sfizz with the reason <code>measured-cost:0.186</code>.<
   refused the <code>chain</code> line (-902) for a member with no audio input, so "Sfizz and Pianoteq in one chain" ran as one
   <strong>pool</strong> worker instead (below). That is fixed: the walk from an instrument's output
   (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/300">omx-clap-core#300</a>) lets an instrument head a chain, and the
-  chapter 18 rerun on 4 December plays Sfizz in a chain as well as on its own
+  chapter 3 rerun on 4 December plays Sfizz in a chain as well as on its own
   (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/299">omx-clap-core#299</a>, closed).</li>
 <li><strong>auto</strong> placed Sfizz own, because this private daemon had no rack and no pins.</li>
 <li><strong>The file is not portable yet.</strong> <code>mapPath</code> gave an absolute path: the SFZ sits outside the state folder, so the
@@ -361,7 +361,7 @@ of the three. Sources: <code>p48/combined-zyn</code>, <code>p&lt;rate&gt;-&lt;pe
 <ul>
 <li>With ZynAddSubFX idle beside them (<code>p48/combined</code>, run2b), the pool worker alone holding 32 notes was 18.3 / 22.1
   percent with no xrun at 48 kHz.</li>
-<li>The maxima of 61 to 67 percent with one or two xruns are the same single-window spikes chapter 15 measured on
+<li>The maxima of 61 to 67 percent with one or two xruns are the same single-window spikes chapter 1 measured on
   Pianoteq (58 to 63 percent, 1 to 7 xruns). Sfizz alone never went above 18 percent.</li>
 <li>Pianoteq's LV2 took 2.7 to 5.7 s to add. Its first add, cold, passed plugin-hostd's 5 s <code>rpc_timeout_ms</code>: the worker
   was killed and the add answered -102. The runs above set <code>rpc_timeout_ms 60000</code>. This is
@@ -542,7 +542,7 @@ load. Sources: <code>native/&lt;tag&gt;/rows.tsv</code>, <code>run4.log</code>, 
 <tr>
 <td><a href="https://github.com/Open-Mixer/omx-clap-core/issues/299">omx-clap-core#299</a>, <a href="https://github.com/Open-Mixer/omx-clap-core/issues/300">#300</a>, <a href="https://github.com/Open-Mixer/plugin-hostd/issues/390">plugin-hostd#390</a></td>
 <td>an instrument could not be a chain member (<code>place=chain</code> answered -501), so Sfizz and Pianoteq could not share one chain</td>
-<td>closed 2026-12-04: the chapter 18 rerun plays Sfizz in a chain</td>
+<td>closed 2026-12-04: the chapter 3 rerun plays Sfizz in a chain</td>
 </tr>
 <tr>
 <td><a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a></td>

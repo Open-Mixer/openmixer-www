@@ -18,7 +18,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <div class="banner" style="display:none"></div>
 <h1 id="ph-the-benchmarks">PH: the benchmarks</h1>
 <p>Every table and graph on this page is generated from the run files of one capture on a Raspberry Pi 5 (4 GB, Zynthian,
-Debian 13, governor performance): nothing is typed by hand, and a cell still to be measured says <em>pending capture</em>. The
+Debian 13, governor performance): nothing is typed by hand, and a table is published only when every one of its rows is measured; one still waiting for a run is left out until it has its figures. The
 packages measured are named under each table, from the run file itself. The packages of the book:
 plugin-hostd 0.23.9, plugin-qualify 0.23.6, plugin-qualification-db 0.1.11, omx-plugins 0.22.11, omx-clap-host 0.38.2, mod-host 0.10.11 (the testing channel, read 4 December 2026).</p>
 <p>How a run is made: plugin-hostd's <code>bench/run.sh</code> (the <code>omx-bench/1</code> format), Zynthian stopped, a private <code>jackd -P 70</code>.
@@ -100,18 +100,6 @@ process set (PSS) and the xruns of the window.</p>
 <td>27.3 %, 196 MB, 26 xr</td>
 </tr>
 <tr>
-<td>Strip of 16 with isolated members, plugin-hostd, planned (grouping on)</td>
-<td>pending capture</td>
-<td>pending capture</td>
-<td>pending capture</td>
-</tr>
-<tr>
-<td>Strip of 16 with isolated members, plugin-hostd, a pool</td>
-<td>pending capture</td>
-<td>pending capture</td>
-<td>pending capture</td>
-</tr>
-<tr>
 <td>Ten third-party LV2 effects, plugin-hostd, one worker</td>
 <td>4.5 %, 49 MB, 0 xr</td>
 <td>8.3 %, 50 MB, 0 xr</td>
@@ -176,44 +164,13 @@ process set (PSS) and the xruns of the window.</p>
 <td>19.0 %, 249 MB, 1 xr</td>
 <td>31.4 %, 250 MB, 2 xr</td>
 </tr>
-<tr>
-<td>ZynAddSubFX (LV2), plugin-hostd</td>
-<td>pending capture</td>
-<td>pending capture</td>
-<td>pending capture</td>
-</tr>
-<tr>
-<td>ZynAddSubFX, Zynthian's own engine</td>
-<td>pending capture</td>
-<td>pending capture</td>
-<td>pending capture</td>
-</tr>
 </tbody>
 </table>
 <p>Software: calf-plugins 5:0.90.3-1kxstudio3, jack 1.9.22~dfsg-4+omx1, jalv 1.6.9 (not packaged), mod-host 0.10.6-595-g6c1cdd8 (not packaged), omx-clap-host 0.37.0, omx-plugins-clap 0.22.5, omx-plugins-lv2 0.22.5, plugin-hostd 0.23.4.</p>
 <p><img alt="Instruments: DSP load per rate" src="img/annex-book-graphs-pi-instruments-dsp.svg" /></p>
 <h2 id="every-zynthianorg-engine-and-effect-in-plugin-hostd">Every zynthian.org engine and effect in plugin-hostd</h2>
 <p>Measured under the bench harness, each native engine as Zynthian starts it and its build hosted in plugin-hostd:</p>
-<table>
-<thead>
-<tr>
-<th>Row</th>
-<th>48000 Hz, 256 frames, the card</th>
-<th>96000 Hz, 512 frames, dummy driver</th>
-<th>192000 Hz, 1024 frames, dummy driver</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>zy-*</td>
-<td>pending capture</td>
-<td>pending capture</td>
-<td>pending capture</td>
-</tr>
-</tbody>
-</table>
-<p>Native engines run as Zynthian starts them (Zynthian's own engine); hosted builds run in plugin-hostd. Software: calf-plugins 5:0.90.3-1kxstudio3, jack 1.9.22~dfsg-4+omx1, jalv 1.6.9 (not packaged), mod-host 0.10.6-595-g6c1cdd8 (not packaged), omx-clap-host 0.37.0, omx-plugins-clap 0.22.5, omx-plugins-lv2 0.22.5, plugin-hostd 0.23.4.</p>
-<p>The smoke test of chapter 18, one row per item and format (summary of every plugin it holds):</p>
+<p>The smoke test of chapter 3, one row per item and format (summary of every plugin it holds):</p>
 <table>
 <thead>
 <tr>
@@ -797,7 +754,6 @@ process set (PSS) and the xruns of the window.</p>
 </tbody>
 </table>
 <h2 id="the-memory-and-cpu-pass-plugin-hostd377">The memory and CPU pass (plugin-hostd#377)</h2>
-<p><em>hostd-377: pending capture.</em></p>
 <h2 id="jack2-against-pipewire">jack2 against PipeWire</h2>
 <table>
 <thead>

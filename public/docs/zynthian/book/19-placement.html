@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where a plugin runs: every placement plugin-hostd offers, with the setups a Zynthian user knows · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="where-a-plugin-runs-every-placement-plugin-hostd-offers-with-the-setups-a-zynthian-user-knows">Where a plugin runs: every placement plugin-hostd offers, with the setups a Zynthian user knows</h1>
+<p><strong>Series PR:</strong> none. This chapter explains plugin-hostd, below Zynthian; the Zynthian side is the plugin card's
+Placement option (<a href="13-placement-card.html">chapter 7</a>, part 29) and the thread pool of
+a chain (<a href="14-thread-pool-and-memory.html">chapter 8</a>).
+<strong>Sources:</strong> plugin-hostd's <a href="https://github.com/Open-Mixer/plugin-hostd/blob/main/docs/groupings.md">docs/groupings.md</a>
+(the arrangements, and the owner's ruling of 2026-11-30, "Placement: one add command", implemented in
+<a href="https://github.com/Open-Mixer/plugin-hostd/issues/354">plugin-hostd#354</a>),
+<a href="https://github.com/Open-Mixer/plugin-hostd/blob/main/docs/guide.md">docs/guide.md</a> (the <code>add</code>, <code>place</code>, <code>rack_set</code>
+and <code>quarantine_clear</code> lines) and
+<a href="https://github.com/Open-Mixer/plugin-hostd/blob/main/docs/placement.md">docs/placement.md</a> (the cores and the thread
+pool). Nothing here is new behaviour: every rule below is plugin-hostd's as built, or is named as open.</p>
+<h2 id="the-words">The words</h2>
+<p>A <strong>plugin</strong> is a library (CLAP or LV2), so it runs only inside a host. A <strong>worker</strong> is a process plugin-hostd starts to
+run plugins: omx-clap-host, which hosts CLAP and, through its adapter, LV2. The daemon only takes commands and starts
+and restarts workers; audio never passes through it. A plugin that crashes kills its process and every plugin in it,
+so the question "where does this plugin run" is the question "what else stops if it crashes, and what does it cost".</p>
+<p>Zynthian's PH engine adds each plugin of a chain to a <strong>rack</strong> (one per Zynthian chain) with one line:</p>
+<pre><code>add &lt;plugin&gt; &lt;instance&gt; to &lt;rack&gt; [place=auto|own|chain|pool[:&lt;name&gt;]]
+</code></pre>
+<p>and every reply names the placement chosen and its reason, for example <code>placed own: pinned, needs isolation</code>.</p>
+<h2 id="the-four-placements">The four placements</h2>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>What runs where</th>
+<th>What a crash stops</th>
+<th>What it costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>own</code> (Alone)</td>
+<td>the plugin in a worker of its own</td>
+<td>that plugin only</td>
+<td>the most: one process and one JACK client per plugin</td>
+</tr>
+<tr>
+<td><code>chain</code> (In chain)</td>
+<td>the rack's plugins in series in one worker, one JACK client; the sound passes from one plugin to the next in memory</td>
+<td>the chain; its worker is respawned, the plugin that crashed it is quarantined to a worker of its own, and the chain plays on without it</td>
+<td>as cheap as one shared process</td>
+</tr>
+<tr>
+<td><code>pool[:&lt;name&gt;]</code> (Shared pool)</td>
+<td>plugins from anywhere in the graph in one shared worker; a full pool (<code>pool_max</code>, 8 instances by default) opens a sibling</td>
+<td>every plugin in that pool</td>
+<td>one process for many plugins that are not in series</td>
+</tr>
+<tr>
+<td><code>auto</code> (the default, Recommended)</td>
+<td>plugin-hostd decides from the qualification store: the plugin's pin, its isolation verdict and its cost, as its planner does</td>
+<td>as for the placement it chose</td>
+<td>as for the placement it chose</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What <code>auto</code> chooses, and why.</strong> The planner reads each plugin's pin and cost and its running history on this
+machine, and lets runs of consecutive plugins share a worker; a plugin that shares with no neighbour runs <code>own</code>. While
+pins are checked, only a plugin whose pin says <code>verdict=in-process</code> may share a worker; <code>verdict=isolated</code> keeps it
+alone, and so does a pin with no verdict yet; <code>verdict=refused</code> is not loaded at all. <code>auto</code> is decided again at every
+load, so a new verdict or a new cost moves the plugin the next time the rack is loaded.</p>
+<p><strong>When the user chooses.</strong> A placement the user names wins over a performance reason, and the reply notes the measured
+cost. A placement the qualification forbids (the verdict requires isolation, or the plugin is not qualified to share a
+worker) is refused by name (<code>resp -546 chain own needs-isolation</code>): never silently placed somewhere else. An explicit
+choice persists in the rack; moving a running plugin (<code>place &lt;instance&gt; &lt;mode&gt;</code>) restarts that plugin, a short gap in
+its audio, and the reply says so, so the card warns first.</p>
+<h2 id="the-setups-a-zynthian-user-knows">The setups a Zynthian user knows</h2>
+<ul>
+<li><strong>A guitar chain</strong> (gate, amp, cabinet, EQ, delay, reverb). With <code>auto</code> and qualified plugins it is one chain in one
+  worker. Measured on a Pi 5 (4 GB) with plugin-hostd 0.23.4, the seven-plugin guitar rack in one worker took 6.6 %
+  DSP and 44 MB at 48 kHz on the card, against 7.6 % and 117 MB one process per plugin and 7.3 % and 132 MB under jalv,
+  with no xrun in any of them (<a href="00-ph-engine-benchmarks.html#chains-workers-and-pools">benchmarks</a>).</li>
+<li><strong>A MOD pedalboard.</strong> Under mod-host every plugin of every pedalboard shares one process inside jackd: one crash takes
+  the pedalboard and jackd's internal client. With plugin-hostd as MOD-UI's backend
+  (<a href="10-sys-plugin-hostd-backend.html">chapter 9</a>) the same pedalboard runs in workers
+  that are respawned. The same rack under mod-host measured 7.1 % and 54 MB.</li>
+<li><strong>A channel strip</strong> (EQ, compressor, gate in series on a channel): the case <code>chain</code> is made for. The strip set of 16
+  in one worker measured 25.2 % DSP and 59 MB at 192 kHz with no xrun, where jalv took 27.3 %, 196 MB and 26 xruns
+  (dummy driver, 1024 frames).</li>
+<li><strong>A synth and its effects in one chain.</strong> An instrument heads a chain since omx-clap-host 0.38.2: on 4 December 2026
+  every synth of zynthian.org/engines played both <code>own</code> and <code>chain</code> on the Pi
+  (<a href="18-zynthian-engines-in-plugin-hostd.html">chapter 3</a>). The open exception: nine
+  LSP samplers, instruments with an audio input, are silent in a chain
+  (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/310">omx-clap-core#310</a>).</li>
+<li><strong>A heavy synth on all four cores.</strong> A chain's worker gets the CLAP thread pool when a member's pin grants it and no
+  member's pin refuses it (<a href="14-thread-pool-and-memory.html">chapter 8</a>). On a Pi 5,
+  omx-clap-core's 48-voice fixture took 2086 µs a block serial and 537 µs with the pool.</li>
+<li><strong>The same plugin on many channels</strong> (one Sfizz on several channels, Pianoteq with one instrument per channel). Today
+  each instance is placed by the rules above, so instances on different chains run in different workers, and each
+  worker loads the plugin's file once. Grouping instances of the same binary into one worker under <code>auto</code> is proposed,
+  not built (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/400">plugin-hostd#400</a>): it is done when a measured
+  before and after on the Pi 5 (memory per worker, wake-ups per block, xruns) shows what it saves.</li>
+</ul>
+<h2 id="a-crash">A crash</h2>
+<p>A plugin that crashes takes only its worker. The daemon respawns the worker and puts its plugins back with their
+values, preset and state, and re-links their JACK ports; every other worker plays on
+(<a href="00-ph-engine-failure-modes.html">failure-modes</a>). On the Pi on 2026-11-29 both of the UI's workers were killed by a
+script by mistake: both came back with new processes and their JACK clients, with no action from the user
+(<a href="00-ph-engine-architecture.html">architecture</a>). A plugin that crashed a chain or a pool is quarantined to a worker of
+its own until <code>quarantine_clear</code>; a placement that keeps dying is given up
+after <code>storm_deaths</code> (5) deaths in its window instead of restarting forever.</p>
+<h2 id="what-is-open">What is open</h2>
+<ul>
+<li>Grouping the same binary under <code>auto</code>: <a href="https://github.com/Open-Mixer/plugin-hostd/issues/400">plugin-hostd#400</a>.</li>
+<li>The LSP samplers in a chain: <a href="https://github.com/Open-Mixer/omx-clap-core/issues/310">omx-clap-core#310</a>.</li>
+<li>The Placement card's run on the Pi with its V4 and V5 pictures follows the production packages
+  (<a href="13-placement-card.html">chapter 7</a>).</li>
+</ul>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>
