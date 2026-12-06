@@ -9,17 +9,23 @@
 // layer's page wins exactly where the layer holds a page and nowhere else.
 //
 //   manualLayer: { routes: true }    (default) the site: a route, its prerender, its route rule
+//   manualLayer: { published: [...] } the docs paths the consumer publishes besides the layer's own
+//                                    (the site's other build, the docs tree); a link to any other page
+//                                    loses its href, as the console's does, instead of 404ing. Unset: every
+//                                    `.md` page of the docs tree counts as published.
 //   manualLayer: { routes: false }   the console: its docs registry merges the layer's pages and
 //                                    its own catch-all renders them with its own chrome
 // `nuxt/kit`, not `@nuxt/kit`: a consumer under pnpm (the console) resolves only its own direct
 // dependencies from this directory, and every consumer depends on nuxt.
-import { defineNuxtModule } from 'nuxt/kit';
+import { addTemplate, defineNuxtModule } from 'nuxt/kit';
 import { fileURLToPath } from 'node:url';
 import { layerPages } from '../routes.mjs';
 
 export interface ManualLayerOptions {
   /** Give every layer page its own route. */
   routes: boolean;
+  /** Docs paths (`admin/logs.md`) published beside the layer's own pages; unset means every docs page is. */
+  published?: readonly string[];
 }
 
 export default defineNuxtModule<ManualLayerOptions>({
@@ -33,6 +39,16 @@ export default defineNuxtModule<ManualLayerOptions>({
     nuxt.options.vite.server ??= {};
     nuxt.options.vite.server.fs ??= {};
     nuxt.options.vite.server.fs.allow = [...(nuxt.options.vite.server.fs.allow ?? []), layerDir];
+    // `#manual-published` is what the consumer publishes beyond the layer: null, or the docs paths.
+    const published = options.published === undefined ? null : [...new Set([...options.published, ...layerPages(layerDir).map((p) => p.docPath)])].sort();
+    const publishedFile = addTemplate({
+      filename: 'manual-layer-published.mjs',
+      write: true,
+      getContents: () => `export const MANUAL_PUBLISHED = ${JSON.stringify(published)};\n`,
+    });
+    nuxt.options.alias['#manual-published'] = publishedFile.dst;
+    // `#manual-render` is the one renderer, called by the layer's own page and by a consumer's chrome.
+    nuxt.options.alias['#manual-render'] = fileURLToPath(new URL('../app/utils/manual-render.ts', import.meta.url));
     if (!options.routes) return;
 
     const pages = layerPages(layerDir);

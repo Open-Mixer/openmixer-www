@@ -56,3 +56,25 @@ test('no page cites the private design tree', () => {
     assert.doesNotMatch(text, /docs\/design\//, `${docPath} names docs/design/`);
   }
 });
+
+test('a link of a page to another docs page names a page the site publishes, or the reader gets a dead link', () => {
+  const listed = readFileSync(join(here, '../deploy/public-docs.txt'), 'utf8')
+    .split('\n')
+    .map((l) => l.trim().split(/\s+/)[0] ?? '')
+    .filter((l) => l.endsWith('.md'));
+  const published = new Set([...listed, ...pages.map((p) => p.docPath)]);
+  for (const { docPath } of pages) {
+    for (const [, href] of read(REFERENCE_LOCALE, docPath).matchAll(/(?<!!)\[[^\]]*\]\(([^)\s#]+\.md)(?:#[^)\s]*)?\)/g)) {
+      if (/^https?:/.test(href)) continue;
+      const parts = dirname(docPath) === '.' ? [] : dirname(docPath).split('/');
+      for (const seg of href.split('/')) {
+        if (seg === '..') parts.pop();
+        else if (seg !== '.' && seg !== '') parts.push(seg);
+      }
+      const target = parts.join('/');
+      // The renderer drops the href of a page that is not published (a test of that is manual-render.test.mjs);
+      // the text then names a page nobody can open, so the page is edited rather than left to read so.
+      assert.ok(published.has(target), `${docPath} links to ${target}, which the site does not publish`);
+    }
+  }
+});
