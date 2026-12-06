@@ -4,7 +4,7 @@
 // No date in the text of the site. A page, guide, note or message says which versions a figure
 // was read with, never the day: the date belongs to the technical data footer under the figures.
 //
-// Read: the title, summary and body of every technical note (content/technical-notes/*.md), every
+// Read: the manual layer's pages (layers/manual/content/**), the title, summary and body of every technical note (content/technical-notes/*.md), every
 // message of i18n/locales/**/*.json, and the <template> of every page and component under app/.
 // Not read, because they are data and the pages render them as a footer: a note's front-matter
 // `measured:` field, and any i18n key named `footer`. content/projects/ is copied from the
@@ -76,6 +76,8 @@ export function check(root) {
   for (const f of walk(join(root, 'i18n/locales'), '.json')) {
     for (const [k, v] of messages(JSON.parse(readFileSync(f, 'utf8')))) scan(f, ` (${k})`, v);
   }
+  // The manual layer's pages, in every language: prose a reader reads, so a day in it is history (check-no-dates.test.mjs).
+  for (const f of walk(join(root, 'layers/manual/content'), '.md')) scan(f, '', readFileSync(f, 'utf8'));
   for (const f of walk(join(root, 'app'), '.vue')) scan(f, ' (template)', templateText(readFileSync(f, 'utf8')));
   return out;
 }

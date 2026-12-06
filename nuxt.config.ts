@@ -54,6 +54,15 @@ const localeFiles = (code: string): string[] =>
     .sort()
     .map((f) => `${code}/${f}`);
 
+/**
+ * The docs paths this site publishes besides the manual layer's own pages: the pages the docs tree carries, named by
+ * deploy/public-docs.txt. The layer's renderer links only to these; any other page loses its href.
+ */
+const publishedDocs: string[] = readFileSync(fileURLToPath(new URL('./deploy/public-docs.txt', import.meta.url)), 'utf8')
+  .split('\n')
+  .map((l) => l.trim().split(/\s+/)[0] ?? '')
+  .filter((l) => l.endsWith('.md'));
+
 /** The public origin, for the hreflang and canonical links. */
 const siteOrigin = process.env.SITE_ORIGIN ?? 'https://openmixer.org';
 
@@ -95,6 +104,7 @@ const notOursRules = Object.fromEntries(
 );
 
 export default defineNuxtConfig({
+  manualLayer: { published: publishedDocs },
   // A brochure site: prerender every route to plain files so it can be served from
   // GitHub Pages, an nginx root, or the cluster, with nothing running behind it.
   ssr: true,

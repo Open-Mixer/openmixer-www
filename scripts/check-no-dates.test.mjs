@@ -45,3 +45,13 @@ test('a sample tree with a date in a message, a note and a template fails; the f
 test('the site as it is has no dates in its text', () => {
   assert.deepEqual(check(new URL('..', import.meta.url).pathname), []);
 });
+
+test('a page of the manual layer is read, in every language', () => {
+  const root = mkdtempSync(join(tmpdir(), 'dates-layer-'));
+  for (const lang of ['en', 'ca']) mkdirSync(join(root, 'layers/manual/content', lang, 'hardware'), { recursive: true });
+  writeFileSync(join(root, 'layers/manual/content/en/hardware/a.md'), '# A\n\nSince 2026-08-05 the box declares itself.\n');
+  writeFileSync(join(root, 'layers/manual/content/ca/hardware/a.md'), '# A\n\nDes del 5 d\'agost de 2026.\n');
+  const found = check(root);
+  assert.ok(found.some((l) => l.startsWith('layers/manual/content/en/hardware/a.md')), found.join('\n'));
+  assert.ok(found.some((l) => l.startsWith('layers/manual/content/ca/hardware/a.md')), found.join('\n'));
+});
