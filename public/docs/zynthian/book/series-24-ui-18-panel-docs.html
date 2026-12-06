@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 24 of 29: docs: plugin panels on the PH engine, with pictures, and the tools that take them · Zynthian and OpenMixer</title>
+<title>Part 24 of 33: docs: plugin panels on the PH engine, with pictures, and the tools that take them · Zynthian and OpenMixer</title>
 <style>
 :root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
 @media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
@@ -16,7 +16,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </style></head><body><main>
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
-<h1 id="part-24-of-29-docs-plugin-panels-on-the-ph-engine-with-pictures-and-the-tools-that-take-them">Part 24 of 29: docs: plugin panels on the PH engine, with pictures, and the tools that take them</h1>
+<h1 id="part-24-of-33-docs-plugin-panels-on-the-ph-engine-with-pictures-and-the-tools-that-take-them">Part 24 of 33: docs: plugin panels on the PH engine, with pictures, and the tools that take them</h1>
 <table>
 <thead>
 <tr>
@@ -31,35 +31,36 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 <tr>
 <td>Branch</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/11-docs"><code>upstream-series-t20261204/11-docs</code></a> on Open-Mixer/zynthian-ui, head <code>c6c50473</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/18-panel-docs"><code>upstream/2026-12-06/18-panel-docs</code></a> on Open-Mixer/zynthian-ui, head <code>1f06c659</code></td>
 </tr>
 <tr>
 <td>Its own commits</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/10-rta-spectrum...upstream-series-t20261204/11-docs">10-rta-spectrum...11-docs</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream/2026-12-06/17-rta-spectrum...upstream/2026-12-06/18-panel-docs">17-rta-spectrum...18-panel-docs</a></td>
 </tr>
 <tr>
 <td>The whole branch against upstream</td>
-<td><a href="https://github.com/zynthian/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...Open-Mixer:zynthian-ui:upstream-series-t20261204/11-docs">tomita 001ee44d...11-docs</a></td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/c615f57d68af71ae7d06d9eee15153d71069bf88...Open-Mixer:zynthian-ui:upstream/2026-12-06/18-panel-docs">tomita c615f57d...18-panel-docs</a></td>
 </tr>
 <tr>
 <td>Stacks on</td>
-<td><a href="series-23-ui-10.html">part 23 (ui-10)</a></td>
+<td><a href="series-23-ui-17-rta-spectrum.html">ui-17 (rta-spectrum)</a></td>
 </tr>
 <tr>
 <td>Next on it</td>
-<td><a href="series-29-ui-18.html">part 29 (ui-18)</a></td>
+<td><a href="series-25-ui-19-placement-card.html">ui-19 (placement-card)</a></td>
 </tr>
 <tr>
-<td>Tests on the upstream base</td>
-<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 821 passed, 68 skipped, 17 xfailed, 0 failed (tomita 001ee44d itself: 662 passed, 4 skipped, 17 xfailed). With our packages installed (testing source, plugin-hostd 0.23.9): 1148 passed, 53 skipped, 2 failed, both in <code>tests/test_owner_sentences.py</code>, the Catalan sentences of plugin-hostd's newest reply codes, which the packages' catalogues do not carry yet; the fix is in the packages, not in this branch. Upstream's full <code>tests.yml</code>, native tier included, on the fork: no red that the base does not show itself.</td>
+<td>Checks on this branch</td>
+<td>Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 822 passed, 67 skipped, 17 xfailed, 20 subtests passed. With the production channel's packages installed: 6 failed, 1205 passed, 406 skipped, 17 xfailed; py_compile of its 88 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack).</td>
 </tr>
 </tbody>
 </table>
-<p>The text below is the pull request as it would be opened.</p>
+<p><strong>Title:</strong> docs: plugin panels on the PH engine, with pictures, and the tools that take them</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
 <hr />
-<p>Branch <code>upstream-series-t20261204/11-docs</code> on Open-Mixer/zynthian-ui, head c6c50473, on <code>tomita</code> 001ee44d. It is stacked: GitHub shows 19 commits, and this pull request's own commit is the last one:
-- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/c6c50473">c6c50473</a> docs: plugin panels on the PH engine, with pictures, and the tools that take them</p>
-<p>The commits before it are ui-10 and the parts below it.</p>
+<p>Branch <code>upstream/2026-12-06/18-panel-docs</code> on Open-Mixer/zynthian-ui, head 1f06c659, on <code>tomita</code> c615f57d. It is stacked: GitHub shows 20 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/1f06c659">1f06c659</a> docs: plugin panels on the PH engine, with pictures, and the tools that take them</p>
+<p>The commits before it are ui-17 (rta-spectrum) and the parts below it.</p>
 <h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
 <p>A user who switches to PH meets new screens (pages that follow the plugin, the panel screen, the spectrum and its
 modes, the vintage look) with nothing to read that says what they are or how to use them, and a maintainer has no way
@@ -91,11 +92,7 @@ command. Tools in the tree let a reviewer see and touch a PR's screens without a
 <li>On a Zynthian, the screens in the pictures are the ones the series gives (V4 at 480x320, V5 at 800x480).</li>
 </ol>
 <h2 id="tests">Tests</h2>
-<p>No test code changes. Runs on c6c50473, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 821 passed, 68 skipped, 17 xfailed, the same as ui-10:
-the two tools are not collected.</p>
-<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
-<p>Documentation and two hand-run tools; about 0.8 MB of pictures. Back out: revert the commit.</p>
-<h2 id="what-builds-on-it">What builds on it</h2>
-<p>ui-18, the plugin card's Placement, stacks on it.</p>
+<p>No test code changes.</p>
+<p>Checked on 1f06c659 (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 822 passed, 67 skipped, 17 xfailed, 20 subtests passed. With the production channel's packages installed: 6 failed, 1205 passed, 406 skipped, 17 xfailed; py_compile of its 88 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack).</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

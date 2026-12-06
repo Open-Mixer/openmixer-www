@@ -17,7 +17,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="the-panel-screen-for-ph-plugins-drawn-with-tk-and-an-optional-vintage-look">The panel screen for PH plugins, drawn with Tk, and an optional vintage look</h1>
-<p><strong>Series PR:</strong> ui-5a to ui-5d, <a href="series-readme.html">parts 16 to 19</a>: four pull requests on Open-Mixer/zynthian-ui, prefix <code>upstream-series-t20261204/</code>: <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06a-panel-gestures"><code>06a-panel-gestures</code></a> (3afdeec9, on ui-4), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06b-vintage-look"><code>06b-vintage-look</code></a> (1754de9d), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06c-panel-data"><code>06c-panel-data</code></a> (9c670cf4), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06d-panel-screen"><code>06d-panel-screen</code></a> (85ac864a), one commit each. On tomita 001ee44d.
+<p><strong>Series PR:</strong> ui-11 (panel-gestures) to ui-14 (panel-screen), <a href="series-readme.html">parts 15, 16, 19 and 20</a>: four pull requests on Open-Mixer/zynthian-ui, prefix <code>upstream/2026-12-06/</code>: <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/11-panel-gestures"><code>11-panel-gestures</code></a> (7a675949, on ui-10 (controller-pages)), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/12-vintage-look"><code>12-vintage-look</code></a> (770f6f0a), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/13-panel-data"><code>13-panel-data</code></a> (7f30576e), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/14-panel-screen"><code>14-panel-screen</code></a> (3e5dba58), one commit each. On tomita c615f57d.
 <strong>State:</strong> COMPLETE for this PR's own gaps (<a href="annex-packs-ui-5-evidence.html">evidence</a>).
 <strong>The pull request text:</strong> <a href="series-readme.html">series/</a>.</p>
 <h2 id="the-problem">The problem</h2>
@@ -75,32 +75,32 @@ its controller pages and the reason is logged once. The look is opt-in. Back out
 </thead>
 <tbody>
 <tr>
-<td>ui-5a 06a-panel-gestures 3afdeec9</td>
+<td>ui-11 (panel-gestures) 06a-panel-gestures 7a675949</td>
 <td>ruff 0; 719 passed, 27 skipped, 17 xfailed, 0 failed</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr>
-<td>ui-5b 06b-vintage-look 1754de9d</td>
+<td>ui-12 (vintage-look) 06b-vintage-look 770f6f0a</td>
 <td>ruff 0; 764 passed, 28 skipped, 17 xfailed, 0 failed</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr>
-<td>ui-5c 06c-panel-data 9c670cf4</td>
+<td>ui-13 (panel-data) 06c-panel-data 7f30576e</td>
 <td>ruff 0; 775 passed, 36 skipped, 17 xfailed, 0 failed</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr>
-<td>ui-5d 06d-panel-screen 85ac864a</td>
+<td>ui-14 (panel-screen) 06d-panel-screen 3e5dba58</td>
 <td>ruff 0; 786 passed, 58 skipped, 17 xfailed, 0 failed</td>
-<td>with our packages, part 24 (the top of the stack, which carries this code): 1148 passed, 53 skipped, 2 failed, the Catalan sentences the packages' catalogues do not carry yet</td>
+<td>with our packages, part 24, ui-18 (panel-docs) (the top of the stack, which carries this code): 1148 passed, 53 skipped, 2 failed, the Catalan sentences the packages' catalogues do not carry yet</td>
 <td>-</td>
 </tr>
 </tbody>
 </table>
-<p>Cut t20261204 in upstream's CI steps (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff 0, 0 failed; ui-5a to ui-5d 719, 764, 775 and 786 passed. In upstream's CI image the PH tests skip, naming the missing package. Upstream's full <code>tests.yml</code>, native tier included: no red that tomita does not show itself.</p>
+<p>Cut t20261204 in upstream's CI steps (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff 0, 0 failed; ui-11 (panel-gestures) to ui-14 (panel-screen) 719, 764, 775 and 786 passed. In upstream's CI image the PH tests skip, naming the missing package. Upstream's full <code>tests.yml</code>, native tier included: no red that tomita does not show itself.</p>
 <p>Red before green, on this cut: the Tk panel tests went red (3 failed: <code>BarGroup</code> missing from the gesture module) on
 the first port and green once it was taken; <code>tests/test_panel_gestures_codes.py</code> was red (3) where the PH libraries are
 installed without omx-panel, now skipped saying so.</p>
@@ -353,7 +353,7 @@ curve frames are empty and omx-delay gets no panel (its page list shows); the cu
 <p><img alt="a swipe on the options moves band 5 Q, HDMI display" src="img/annex-packs-ui-5-pictures-pi-05-swipe-on-options-moved-band5-q-to-116.png" /></p>
 <h2 id="docs-touched">Docs touched</h2>
 <p><code>docs/ui-look-vintage.md</code> (new; says the panel draws its knobs with the same faces). The user guide with pictures is
-ui-12's <code>docs/plugin-panels.md</code>.</p>
+ui-18 (panel-docs)'s <code>docs/plugin-panels.md</code>.</p>
 <h2 id="not-proven-yet">Not proven yet</h2>
 <ul>
 <li>Curves, band handles and a real pinch on the device: wait for plugin-qualify#229 (wave n13) and omx-clap 0.36.1

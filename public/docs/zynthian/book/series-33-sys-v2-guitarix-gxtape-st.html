@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 26 of 29: install_guitarix.sh: Gx Tape Stereo no longer crashes on its first block · Zynthian and OpenMixer</title>
+<title>Part 33 of 33: install_guitarix.sh: Gx Tape Stereo no longer crashes on its first block · Zynthian and OpenMixer</title>
 <style>
 :root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
 @media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
@@ -16,7 +16,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </style></head><body><main>
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
-<h1 id="part-26-of-29-install_guitarixsh-gx-tape-stereo-no-longer-crashes-on-its-first-block">Part 26 of 29: install_guitarix.sh: Gx Tape Stereo no longer crashes on its first block</h1>
+<h1 id="part-33-of-33-install_guitarixsh-gx-tape-stereo-no-longer-crashes-on-its-first-block">Part 33 of 33: install_guitarix.sh: Gx Tape Stereo no longer crashes on its first block</h1>
 <table>
 <thead>
 <tr>
@@ -27,23 +27,23 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <tbody>
 <tr>
 <td>Goes to</td>
-<td>zynthian/zynthian-sys, <code>tomita</code></td>
+<td>zynthian/zynthian-sys, <code>vangelis</code></td>
 </tr>
 <tr>
 <td>Branch</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/guitarix-gxtape-st"><code>upstream-series-t20261204/guitarix-gxtape-st</code></a> on Open-Mixer/zynthian-sys, head <code>171cf9aa</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream/2026-12-06/v2-guitarix-gxtape-st"><code>upstream/2026-12-06/v2-guitarix-gxtape-st</code></a> on Open-Mixer/zynthian-sys, head <code>9469a008</code></td>
 </tr>
 <tr>
 <td>Its own commits</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...upstream-series-t20261204/guitarix-gxtape-st">7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...guitarix-gxtape-st</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/bb24c3a8856fe8d94e1f4f7a9408e940de580ece...upstream/2026-12-06/v2-guitarix-gxtape-st">base...v2-guitarix-gxtape-st</a></td>
 </tr>
 <tr>
 <td>The whole branch against upstream</td>
-<td><a href="https://github.com/zynthian/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...Open-Mixer:zynthian-sys:upstream-series-t20261204/guitarix-gxtape-st">tomita 7ae846bc...guitarix-gxtape-st</a></td>
+<td><a href="https://github.com/zynthian/zynthian-sys/compare/bb24c3a8856fe8d94e1f4f7a9408e940de580ece...Open-Mixer:zynthian-sys:upstream/2026-12-06/v2-guitarix-gxtape-st">vangelis bb24c3a8...v2-guitarix-gxtape-st</a></td>
 </tr>
 <tr>
 <td>Stacks on</td>
-<td>the upstream base, <code>tomita</code> 7ae846bc</td>
+<td>the upstream base, <code>vangelis</code> bb24c3a8</td>
 </tr>
 <tr>
 <td>Next on it</td>
@@ -51,18 +51,19 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 <tr>
 <td>Note</td>
-<td>Carries the patch of brummer10/guitarix#307 (open) in Zynthian's recipe; not needed once guitarix merges #307.</td>
+<td>Carries the patch of brummer10/guitarix#307 (merged in guitarix) in Zynthian's recipe, until the recipe builds a guitarix that has it.</td>
 </tr>
 <tr>
-<td>Tests on the upstream base</td>
-<td><code>bash -n scripts/recipes/install_guitarix.sh</code> clean.</td>
+<td>Checks on this branch</td>
+<td><code>bash -n</code> clean on scripts/recipes/install_guitarix.sh.</td>
 </tr>
 </tbody>
 </table>
-<p>The text below is the pull request as it would be opened.</p>
+<p><strong>Title:</strong> install_guitarix.sh: Gx Tape Stereo no longer crashes on its first block</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
 <hr />
-<p>Branch <code>upstream-series-t20261204/guitarix-gxtape-st</code> on Open-Mixer/zynthian-sys, head 171cf9aa, on <code>tomita</code> 7ae846bc. Its commit, all its own:
-- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/171cf9a">171cf9a</a> install_guitarix.sh: Gx Tape Stereo no longer crashes on its first block</p>
+<p>Branch <code>upstream/2026-12-06/v2-guitarix-gxtape-st</code> on Open-Mixer/zynthian-sys, head 9469a008, on <code>vangelis</code> bb24c3a8. Its commit, all its own:
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/9469a00">9469a00</a> install_guitarix.sh: Gx Tape Stereo no longer crashes on its first block</p>
 <h2 id="the-problem">The problem</h2>
 <p>Gx Tape Stereo is in Zynthian's LV2 list. On a Pi it kills the host on its first block. Built with <code>--disable-sse</code>,
 as this recipe builds Guitarix, the plugin calls the stereo entry of a mono noise generator, and that entry is 0.</p>
@@ -74,5 +75,6 @@ there, this recipe line and the patch file go.</p>
 <p>Raspberry Pi 5, guitarix master 2a357f6, 220 Hz + 1250 Hz at -18 dBFS, 48 kHz / 256. Unpatched: SIGSEGV on the
 first block. Patched: peak -2.8 dBFS. <code>git apply --check</code> is clean on guitarix master. The image build itself was not
 run.</p>
+<p>Checked on 9469a008 (6 December 2026): <code>bash -n</code> clean on scripts/recipes/install_guitarix.sh.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

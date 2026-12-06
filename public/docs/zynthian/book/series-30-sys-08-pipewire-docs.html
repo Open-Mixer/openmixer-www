@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 1 of 29: docs: PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Pi 5 · Zynthian and OpenMixer</title>
+<title>Part 30 of 33: docs: PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Pi 5 · Zynthian and OpenMixer</title>
 <style>
 :root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
 @media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
@@ -16,7 +16,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </style></head><body><main>
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
-<h1 id="part-1-of-29-docs-pipewire-as-an-opt-in-audio-server-with-jack2-and-pipewire-measured-on-a-pi-5">Part 1 of 29: docs: PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Pi 5</h1>
+<h1 id="part-30-of-33-docs-pipewire-as-an-opt-in-audio-server-with-jack2-and-pipewire-measured-on-a-pi-5">Part 30 of 33: docs: PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Pi 5</h1>
 <table>
 <thead>
 <tr>
@@ -31,35 +31,37 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 <tr>
 <td>Branch</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/pipewire-proposal"><code>upstream-series-t20261204/pipewire-proposal</code></a> on Open-Mixer/zynthian-sys, head <code>9ecddf14</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream/2026-12-06/08-pipewire-docs"><code>upstream/2026-12-06/08-pipewire-docs</code></a> on Open-Mixer/zynthian-sys, head <code>c1d5da31</code></td>
 </tr>
 <tr>
 <td>Its own commits</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...upstream-series-t20261204/pipewire-proposal">7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...pipewire-proposal</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/upstream/2026-12-06/07-pipewire-jack-close-fix...upstream/2026-12-06/08-pipewire-docs">07-pipewire-jack-close-fix...08-pipewire-docs</a></td>
 </tr>
 <tr>
 <td>The whole branch against upstream</td>
-<td><a href="https://github.com/zynthian/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...Open-Mixer:zynthian-sys:upstream-series-t20261204/pipewire-proposal">tomita 7ae846bc...pipewire-proposal</a></td>
+<td><a href="https://github.com/zynthian/zynthian-sys/compare/88a6cbf320d1b8137a9d435706cfa50270a2c785...Open-Mixer:zynthian-sys:upstream/2026-12-06/08-pipewire-docs">tomita 88a6cbf3...08-pipewire-docs</a></td>
 </tr>
 <tr>
 <td>Stacks on</td>
-<td>the upstream base, <code>tomita</code> 7ae846bc</td>
+<td><a href="series-29-sys-07-pipewire-jack-close-fix.html">sys-07 (pipewire-jack-close-fix)</a></td>
 </tr>
 <tr>
 <td>Next on it</td>
 <td>nothing in the series</td>
 </tr>
 <tr>
-<td>Tests on the upstream base</td>
-<td>zynthian-sys has no CI test suite; <code>bash -n</code> clean on the scripts it touches.</td>
+<td>Checks on this branch</td>
+<td><code>bash -n</code> clean on its 17 changed scripts; its check scripts run in Debian trixie: <code>tests/plugin-hostd-ready-check.sh</code> (stand-in daemon) all ok, <code>tests/pipewire-option-check.sh</code> all ok where present, <code>tests/ui-looks-check.sh</code> all ok against zynthian-ui part 12's zynthian_gui_config.py; <code>tests/modhost-backend-check.sh</code> needs a device with jackd and plugin-hostd and stops at once without them.</td>
 </tr>
 </tbody>
 </table>
-<p>The text below is the pull request as it would be opened.</p>
+<p><strong>Title:</strong> docs: PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Pi 5</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
 <hr />
-<p>Branch <code>upstream-series-t20261204/pipewire-proposal</code> on Open-Mixer/zynthian-sys, head 9ecddf14, on <code>tomita</code> 7ae846bc. Its 2 commits, all its own:
-- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/17f556e">17f556e</a> docs: jack2 and PipeWire on a Zynthian, measured
-- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/9ecddf1">9ecddf1</a> docs: PipeWire as an opt-in audio server</p>
+<p>Branch <code>upstream/2026-12-06/08-pipewire-docs</code> on Open-Mixer/zynthian-sys, head c1d5da31, on <code>tomita</code> 88a6cbf3. It is stacked: GitHub shows 10 commits, and this pull request's own commits are the last 2:
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/1b55802">1b55802</a> docs: jack2 and PipeWire on a Zynthian, measured
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/c1d5da3">c1d5da3</a> docs: PipeWire as an opt-in audio server</p>
+<p>The commits before it are sys-07 (pipewire-jack-close-fix) and the parts below it.</p>
 <h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
 <p>On a Zynthian, a USB audio interface that is unplugged and plugged back while jackd runs leaves the device silent
 until jack2.service is restarted: jackd stays alive but answers no client, so <code>Restart=always</code> never fires. Users who
@@ -154,5 +156,6 @@ opt-in has run on users' devices with no regression report, the deep pass is rep
 192 kHz itself, and the DSP-load gap is within the spread on a PipeWire release carrying the close fix.</p>
 <h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
 <p>Documentation only. Back out: revert.</p>
+<p>Checked on c1d5da31 (6 December 2026): <code>bash -n</code> clean on its 17 changed scripts; its check scripts run in Debian trixie: <code>tests/plugin-hostd-ready-check.sh</code> (stand-in daemon) all ok, <code>tests/pipewire-option-check.sh</code> all ok where present, <code>tests/ui-looks-check.sh</code> all ok against zynthian-ui part 12's zynthian_gui_config.py; <code>tests/modhost-backend-check.sh</code> needs a device with jackd and plugin-hostd and stops at once without them.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

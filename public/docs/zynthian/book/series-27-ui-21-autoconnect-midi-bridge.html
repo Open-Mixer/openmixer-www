@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 5 of 29: zynautoconnect: the same MIDI devices on PipeWire as on jack2 · Zynthian and OpenMixer</title>
+<title>Part 27 of 33: zynautoconnect: the same MIDI devices on PipeWire as on jack2 · Zynthian and OpenMixer</title>
 <style>
 :root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
 @media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
@@ -16,7 +16,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </style></head><body><main>
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
-<h1 id="part-5-of-29-zynautoconnect-the-same-midi-devices-on-pipewire-as-on-jack2">Part 5 of 29: zynautoconnect: the same MIDI devices on PipeWire as on jack2</h1>
+<h1 id="part-27-of-33-zynautoconnect-the-same-midi-devices-on-pipewire-as-on-jack2">Part 27 of 33: zynautoconnect: the same MIDI devices on PipeWire as on jack2</h1>
 <table>
 <thead>
 <tr>
@@ -31,37 +31,36 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 <tr>
 <td>Branch</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/16-autoconnect-midi-bridge"><code>upstream-series-t20261204/16-autoconnect-midi-bridge</code></a> on Open-Mixer/zynthian-ui, head <code>0c30f206</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/21-autoconnect-midi-bridge"><code>upstream/2026-12-06/21-autoconnect-midi-bridge</code></a> on Open-Mixer/zynthian-ui, head <code>40ee22ac</code></td>
 </tr>
 <tr>
 <td>Its own commits</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/15-autoconnect-pipewire-device...upstream-series-t20261204/16-autoconnect-midi-bridge">15-autoconnect-pipewire-device...16-autoconnect-midi-bridge</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream/2026-12-06/20-autoconnect-pipewire-device...upstream/2026-12-06/21-autoconnect-midi-bridge">20-autoconnect-pipewire-device...21-autoconnect-midi-bridge</a></td>
 </tr>
 <tr>
 <td>The whole branch against upstream</td>
-<td><a href="https://github.com/zynthian/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...Open-Mixer:zynthian-ui:upstream-series-t20261204/16-autoconnect-midi-bridge">tomita 001ee44d...16-autoconnect-midi-bridge</a></td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/c615f57d68af71ae7d06d9eee15153d71069bf88...Open-Mixer:zynthian-ui:upstream/2026-12-06/21-autoconnect-midi-bridge">tomita c615f57d...21-autoconnect-midi-bridge</a></td>
 </tr>
 <tr>
 <td>Stacks on</td>
-<td><a href="series-04-ui-15.html">part 4 (ui-15)</a></td>
+<td><a href="series-26-ui-20-autoconnect-pipewire-device.html">ui-20 (autoconnect-pipewire-device)</a></td>
 </tr>
 <tr>
 <td>Next on it</td>
 <td>nothing in the series</td>
 </tr>
 <tr>
-<td>Tests on the upstream base</td>
-<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 673 passed, 4 skipped, 17 xfailed, 0 failed (tomita 001ee44d itself: 662 passed, 4 skipped, 17 xfailed). Upstream's full <code>tests.yml</code>, native tier included, on the fork: no red that the base does not show itself.</td>
+<td>Checks on this branch</td>
+<td>Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 836 passed, 67 skipped, 17 xfailed, 20 subtests passed. With the production channel's packages installed: 6 failed, 1230 passed, 406 skipped, 17 xfailed; py_compile of its 90 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack). With the staging channel too: 1240 passed, 402 skipped, 17 xfailed.</td>
 </tr>
 </tbody>
 </table>
-<p>The text below is the pull request as it would be opened.</p>
+<p><strong>Title:</strong> zynautoconnect: the same MIDI devices on PipeWire as on jack2</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
 <hr />
-<p>Branch <code>upstream-series-t20261204/16-autoconnect-midi-bridge</code> on Open-Mixer/zynthian-ui, head 0c30f206, on <code>tomita</code> 001ee44d. It is stacked: GitHub shows 2 commits, and this pull request's own commit is the last one:
-- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/0c30f206">0c30f206</a> zynautoconnect: PipeWire's Midi-Bridge MIDI ports</p>
-<p>The commits before it are ui-15 and the parts below it.</p>
-<p>This builds on part 4 (ui-15) (same file); until that merges the diff here also shows its commit. Only the last
-commit is this PR.</p>
+<p>Branch <code>upstream/2026-12-06/21-autoconnect-midi-bridge</code> on Open-Mixer/zynthian-ui, head 40ee22ac, on <code>tomita</code> c615f57d. It is stacked: GitHub shows 23 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/40ee22ac">40ee22ac</a> zynautoconnect: PipeWire's Midi-Bridge MIDI ports</p>
+<p>The commits before it are ui-20 (autoconnect-pipewire-device) and the parts below it.</p>
 <h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
 <p>On PipeWire the ALSA MIDI ports reach JACK as <code>Midi-Bridge:&lt;ALSA port name&gt; (capture|playback)</code>, with no aliases.
 zynautoconnect only knows jack2's names, so on a Raspberry Pi 5 with an Mbox 2:</p>
@@ -135,6 +134,6 @@ each tree against the running server:</p>
 <p>Not tried on the device: a computer on the gadget port (the test covers it with the port list).</p>
 <h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
 <p>Only ports whose name starts with <code>Midi-Bridge:</code> take the new branches; jack2 never names a port so. Back out: revert.</p>
-<p>Runs on 0c30f206, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 673 passed, 4 skipped, 17 xfailed.</p>
+<p>Checked on 40ee22ac (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 836 passed, 67 skipped, 17 xfailed, 20 subtests passed. With the production channel's packages installed: 6 failed, 1230 passed, 406 skipped, 17 xfailed; py_compile of its 90 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack). With the staging channel too: 1240 passed, 402 skipped, 17 xfailed.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

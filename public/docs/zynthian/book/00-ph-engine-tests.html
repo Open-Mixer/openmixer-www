@@ -26,47 +26,47 @@ tests need no plugin-hostd. With the packages missing (upstream's CI) the PH tes
 <tr>
 <th>Branch</th>
 <th>Upstream CI image (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages</th>
-<th>With our packages (testing source, plugin-hostd 0.23.9), <code>tests/</code> but native</th>
+<th>With the production channel's packages (6 December 2026), <code>tests/</code> but native</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>tomita 001ee44d</td>
+<td>tomita c615f57d</td>
 <td>ruff 0; 662 passed, 4 skipped, 17 xfailed</td>
 <td>662 passed, 4 skipped, 17 xfailed</td>
 </tr>
 <tr>
-<td>01-position-law e0d9d7bb</td>
-<td>ruff 0; 663 passed, 4 skipped, 0 failed</td>
-<td>-</td>
+<td>01-position-law 909c5e77</td>
+<td>ruff 0; 664 passed, 3 skipped, 17 xfailed</td>
+<td>660 passed, 389 skipped, 17 xfailed</td>
 </tr>
 <tr>
-<td>02a-control-hooks c357cdbe</td>
-<td>ruff 0; 665 passed, 4 skipped, 0 failed</td>
-<td>-</td>
+<td>02-control-hooks de3b8d78</td>
+<td>ruff 0; 666 passed, 3 skipped, 17 xfailed</td>
+<td>662 passed, 389 skipped, 17 xfailed</td>
 </tr>
 <tr>
-<td>02b-plugin-hostd-readers 1dba7cd4</td>
-<td>ruff 0; 687 passed, 8 skipped, 0 failed</td>
-<td>-</td>
+<td>03-plugin-hostd-readers 5d2d7bbe</td>
+<td>ruff 0; 688 passed, 7 skipped, 17 xfailed</td>
+<td>5 failed, 698 passed, 390 skipped, 17 xfailed</td>
 </tr>
 <tr>
-<td>02c-autoconnect-hosted-nodes 54f96178</td>
-<td>ruff 0; 698 passed, 8 skipped, 0 failed</td>
-<td>-</td>
+<td>04-autoconnect-hosted-nodes 29670776</td>
+<td>ruff 0; 699 passed, 7 skipped, 17 xfailed</td>
+<td>5 failed, 709 passed, 390 skipped, 17 xfailed</td>
 </tr>
 <tr>
-<td>02d-plugin-hostd-engine e6a41960</td>
-<td>ruff 0; 705 passed, 10 skipped, 0 failed</td>
-<td>876 passed, 14 skipped, 2 failed</td>
+<td>05-plugin-hostd-engine 80a20954</td>
+<td>ruff 0; 706 passed, 9 skipped, 17 xfailed</td>
+<td>6 failed, 869 passed, 399 skipped, 17 xfailed (the 6: the grouping domain, which production does not serve yet)</td>
 </tr>
 <tr>
-<td>02e-engine-tests-and-tools e633b25d</td>
-<td>ruff 0; 705 passed, 16 skipped, 0 failed</td>
-<td>967 passed, 14 skipped, 2 failed</td>
+<td>06-engine-tests-and-tools aefb7fb6</td>
+<td>ruff 0; 706 passed, 15 skipped, 17 xfailed</td>
+<td>6 failed, 960 passed, 399 skipped, 17 xfailed (the 6: the grouping domain, which production does not serve yet)</td>
 </tr>
 <tr>
-<td>series tip (11-docs c6c50473)</td>
+<td>series tip (11-docs 1f06c659)</td>
 <td>ruff 0; 821 passed, 68 skipped, 0 failed</td>
 <td>1148 passed, 53 skipped, 2 failed</td>
 </tr>

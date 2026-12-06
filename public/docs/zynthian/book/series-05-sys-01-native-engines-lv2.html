@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 5 of 33: Install the LV2 forms of ZynAddSubFX and setBfree · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-5-of-33-install-the-lv2-forms-of-zynaddsubfx-and-setbfree">Part 5 of 33: Install the LV2 forms of ZynAddSubFX and setBfree</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-sys, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream/2026-12-06/01-native-engines-lv2"><code>upstream/2026-12-06/01-native-engines-lv2</code></a> on Open-Mixer/zynthian-sys, head <code>f4be04b5</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/88a6cbf320d1b8137a9d435706cfa50270a2c785...upstream/2026-12-06/01-native-engines-lv2">base...01-native-engines-lv2</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-sys/compare/88a6cbf320d1b8137a9d435706cfa50270a2c785...Open-Mixer:zynthian-sys:upstream/2026-12-06/01-native-engines-lv2">tomita 88a6cbf3...01-native-engines-lv2</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td>the upstream base, <code>tomita</code> 88a6cbf3</td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td><a href="series-06-sys-02-sfizz-lv2.html">sys-02 (sfizz-lv2)</a></td>
+</tr>
+<tr>
+<td>Note</td>
+<td>zynthian/zynthian-sys#230 carried this change and was closed on 6 December 2026; it is re-cut here on today's tomita with its patch level renumbered (20261206.1), since tomita took 20261203.1 and 20261204.1.</td>
+</tr>
+<tr>
+<td>Checks on this branch</td>
+<td><code>bash -n</code> clean on its 2 changed scripts; it adds no check script.</td>
+</tr>
+<tr>
+<td>Figures</td>
+<td>Played on a Raspberry Pi 5, 48 kHz / 256, velocity 40 and 120: ZynAddSubFX LV2 3.0.6-7 -33.3 / -23.7 dBFS, the same as the native engine; setBfree's b_synth -13.7 / -12.1 dBFS against the native setBfree's -12.3 / -11.0. The same under plugin-hostd 0.23.12: FIGURE: pending bench.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Title:</strong> Install the LV2 forms of ZynAddSubFX and setBfree</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
+<hr />
+<p>Branch <code>upstream/2026-12-06/01-native-engines-lv2</code> on Open-Mixer/zynthian-sys, head f4be04b5, on <code>tomita</code> 88a6cbf3. Its commit, all its own:
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/f4be04b">f4be04b</a> Install the LV2 forms of ZynAddSubFX and setBfree</p>
+<h2 id="what-changes">What changes</h2>
+<p>ZynAddSubFX and setBfree also exist as LV2 plugins, and an image may lack
+both:</p>
+<ul>
+<li>zynaddsubfx-lv2: the setup installs it with -t trixie, but a plain
+  install picks KXStudio's 5:3.0.5-1kxstudio7 over Debian's 3.0.6-7 by its
+  epoch. Patch 20261206.1 installs it by release (zynaddsubfx-lv2/trixie)
+  and holds it, as the setup does.</li>
+<li>b_synth: install_setbfree.sh builds it, but its copy has been commented
+  out since 2020 (733a50d). Today lv2info reads the built bundle without an
+  error. The recipe installs it again beside b_whirl. The patch copies it
+  from the setBfree build tree, or runs the recipe when there is none.</li>
+</ul>
+<p>Played on a Raspberry Pi 5, 48 kHz / 256, velocity 40 / 120: ZynAddSubFX
+LV2 3.0.6-7 -33.3 / -23.7 dBFS, the same as the native engine; b_synth
+-13.7 / -12.1 dBFS, native setBfree -12.3 / -11.0.</p>
+<p>Checked on f4be04b5 (6 December 2026): <code>bash -n</code> clean on its 2 changed scripts; it adds no check script.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

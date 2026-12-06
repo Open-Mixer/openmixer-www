@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test runs of cut t20261204 · Zynthian and OpenMixer</title>
+<title>The checks of the 6 December 2026 cut · Zynthian and OpenMixer</title>
 <style>
 :root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
 @media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
@@ -16,26 +16,43 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </style></head><body><main>
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
-<h1 id="test-runs-of-cut-t20261204">Test runs of cut t20261204</h1>
-<p>zynthian-ui: upstream's CI steps without the native build, in upstream's CI image (<code>ruff check .</code>;
-<code>xvfb-run -a python -m pytest -ra -q --ignore=tests/native</code>), on each head exported clean. One line per run in
-[results.txt], the full output in [logs/]:</p>
-<ul>
-<li><code>base-tomita</code>, <code>base-vangelis</code>: the upstream bases, 001ee44d and 17064108.</li>
-<li><code>&lt;branch&gt;</code>: each zynthian-ui part, none of our packages (PH tests skip, naming what is missing).</li>
-<li><code>pkg-&lt;branch&gt;</code>: the same with our packages installed from the testing source (plugin-hostd 0.23.9). The two
-  failures in every <code>pkg-</code> run of a PH head are <code>tests/test_owner_sentences.py</code>, the Catalan sentences of
-  plugin-hostd's newest reply codes, which the packages' catalogues do not carry yet. <code>pkg-old-*</code> are the previous
-  cut's heads under the same packages, for comparison: the same two failures.</li>
-</ul>
-<p>zynthian-sys has no CI suite; [sys-results.txt] holds the shell checks each part carries.
-<code>modhost-backend-check.sh</code> needs plugin-hostd installed and stops with exit 2 without it. <code>ui-looks-check.sh</code> compares
-the looks with zynthian-ui's defaults and needs <code>ZYNTHIAN_GUI_CONFIG</code> to name zynthian-ui's
-<code>zyngui/zynthian_gui_config.py</code>; given part 17's, every check passes.</p>
-<p>Part 29 (<code>18-placement-card</code>): <code>18-placement-card</code> and <code>pkg-18-placement-card</code> ran beside other jobs on a loaded host
-(load average about 50), and <code>18-placement-card-r2</code> once more. Their reds are timing reds in files the part does not
-touch: the spectrum reader's deadline and one Tk sabotage subtest pass run on their own (the <code>rerun-*</code> logs), and
-<code>zyngine.deconvolve</code>'s import (scipy) passes its 60 s timeout in <code>-r2</code> but not under the heaviest load, where ui-12
-itself times out the same way. <code>pkg-18-placement-card-r2</code> (16 minutes under that load) adds pytest-timeout reds in <code>test_protocol_03</code>, <code>tests/test_pages_conformance.py</code> and the Tk sabotage arms; <code>rerun-pkg-18-r2</code> runs those three on their own: 21 passed.</p>
+<h1 id="the-checks-of-the-6-december-2026-cut">The checks of the 6 December 2026 cut</h1>
+<p>Every run is Debian trixie in a container, the branches given as one git bundle, one run per part in order.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What runs</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[ui-ci-c1.txt], [ui-ci-c2.txt]</td>
+<td>zynthian-ui, upstream's CI steps without the native build and without any OpenMixer package: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code></td>
+<td>ruff clean and 0 failed on tomita (663 passed) and on every part, 01 to 21 (836 passed at the top)</td>
+</tr>
+<tr>
+<td>[ui-ci-v.txt]</td>
+<td>the same on vangelis and on ui-v1</td>
+<td>663 passed on both</td>
+</tr>
+<tr>
+<td>[ui-checks-c0.txt], [ui-checks-c1.txt], [ui-checks-c2.txt]</td>
+<td>zynthian-ui with the production channel's packages: py_compile of each part's changed Python files, then <code>pytest tests/</code></td>
+<td>py_compile clean on every part; from part 03 on, 6 failed on every part, all reading plugin-hostd's grouping domain, which ships only in plugin-hostd-contract (not served by production yet)</td>
+</tr>
+<tr>
+<td>[ui-staging.txt]</td>
+<td>the top of the stack (ui-21) with the staging channel added (plugin-hostd 0.23.12)</td>
+<td>1240 passed, 0 failed</td>
+</tr>
+<tr>
+<td>[sys-checks.txt]</td>
+<td>zynthian-sys: <code>bash -n</code> on each part's changed scripts, and the check scripts it adds</td>
+<td><code>bash -n</code> clean everywhere; plugin-hostd-ready-check and pipewire-option-check all ok; ui-looks-check needs zynthian-ui part 12's <code>zynthian_gui_config.py</code> (all ok against it, run beside); modhost-backend-check needs a device with jackd and plugin-hostd</td>
+</tr>
+</tbody>
+</table>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

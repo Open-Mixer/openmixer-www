@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 20 of 29: The two controller looks as config files, stock and vintage, and the script that applies one · Zynthian and OpenMixer</title>
+<title>Part 17 of 33: The two controller looks as config files, stock and vintage, and the script that applies one · Zynthian and OpenMixer</title>
 <style>
 :root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
 @media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
@@ -16,7 +16,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </style></head><body><main>
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
-<h1 id="part-20-of-29-the-two-controller-looks-as-config-files-stock-and-vintage-and-the-script-that-applies-one">Part 20 of 29: The two controller looks as config files, stock and vintage, and the script that applies one</h1>
+<h1 id="part-17-of-33-the-two-controller-looks-as-config-files-stock-and-vintage-and-the-script-that-applies-one">Part 17 of 33: The two controller looks as config files, stock and vintage, and the script that applies one</h1>
 <table>
 <thead>
 <tr>
@@ -31,39 +31,40 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 <tr>
 <td>Branch</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/03-ui-looks"><code>upstream-series-t20261204/03-ui-looks</code></a> on Open-Mixer/zynthian-sys, head <code>a7187d33</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream/2026-12-06/05-ui-looks"><code>upstream/2026-12-06/05-ui-looks</code></a> on Open-Mixer/zynthian-sys, head <code>48ce459f</code></td>
 </tr>
 <tr>
 <td>Its own commits</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/upstream-series-t20261204/02-plugin-hostd-backend...upstream-series-t20261204/03-ui-looks">02-plugin-hostd-backend...03-ui-looks</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/upstream/2026-12-06/04-pianoteq-lv2-ph...upstream/2026-12-06/05-ui-looks">04-pianoteq-lv2-ph...05-ui-looks</a></td>
 </tr>
 <tr>
 <td>The whole branch against upstream</td>
-<td><a href="https://github.com/zynthian/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...Open-Mixer:zynthian-sys:upstream-series-t20261204/03-ui-looks">tomita 7ae846bc...03-ui-looks</a></td>
+<td><a href="https://github.com/zynthian/zynthian-sys/compare/88a6cbf320d1b8137a9d435706cfa50270a2c785...Open-Mixer:zynthian-sys:upstream/2026-12-06/05-ui-looks">tomita 88a6cbf3...05-ui-looks</a></td>
 </tr>
 <tr>
 <td>Stacks on</td>
-<td><a href="series-06-sys-2.html">part 6 (sys-2)</a></td>
+<td><a href="series-08-sys-04-pianoteq-lv2-ph.html">sys-04 (pianoteq-lv2-ph)</a></td>
 </tr>
 <tr>
 <td>Next on it</td>
-<td>nothing in the series</td>
+<td><a href="series-28-sys-06-pipewire-option.html">sys-06 (pipewire-option)</a></td>
 </tr>
 <tr>
 <td>Note</td>
-<td>Goes with part 17 (the vintage look it configures).</td>
+<td>Goes with ui-12 (vintage-look), the look it configures.</td>
 </tr>
 <tr>
-<td>Tests on the upstream base</td>
-<td><code>tests/ui-looks-check.sh</code> against part 17's <code>zyngui/zynthian_gui_config.py</code>: all checks pass. <code>tests/plugin-hostd-ready-check.sh</code>: 0 failed.</td>
+<td>Checks on this branch</td>
+<td><code>bash -n</code> clean on its 14 changed scripts; its check scripts run in Debian trixie: <code>tests/plugin-hostd-ready-check.sh</code> (stand-in daemon) all ok, <code>tests/pipewire-option-check.sh</code> all ok where present, <code>tests/ui-looks-check.sh</code> all ok against zynthian-ui part 12's zynthian_gui_config.py; <code>tests/modhost-backend-check.sh</code> needs a device with jackd and plugin-hostd and stops at once without them.</td>
 </tr>
 </tbody>
 </table>
-<p>The text below is the pull request as it would be opened.</p>
+<p><strong>Title:</strong> The two controller looks as config files, stock and vintage, and the script that applies one</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
 <hr />
-<p>Branch <code>upstream-series-t20261204/03-ui-looks</code> on Open-Mixer/zynthian-sys, head a7187d33, on <code>tomita</code> 7ae846bc. It is stacked: GitHub shows 3 commits, and this pull request's own commit is the last one:
-- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/a7187d3">a7187d3</a> The two controller looks as config files, stock and vintage, and the script that applies one</p>
-<p>The commits before it are sys-2 and the parts below it.</p>
+<p>Branch <code>upstream/2026-12-06/05-ui-looks</code> on Open-Mixer/zynthian-sys, head 48ce459f, on <code>tomita</code> 88a6cbf3. It is stacked: GitHub shows 5 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/48ce459">48ce459</a> The two controller looks as config files, stock and vintage, and the script that applies one</p>
+<p>The commits before it are sys-04 (pianoteq-lv2-ph) and the parts below it.</p>
 <h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
 <p>zynthian-ui's vintage look (the pull request "An optional vintage look for the controllers, drawn with Tk and PIL") reads seven colours and 42 geometry numbers. Setting them by hand is error-prone, and a vintage
 setting short of one is refused and draws stock. A user needs one command to choose a look and one to go back.</p>
@@ -100,5 +101,6 @@ vintage drawing) the stock and token checks are red, as they should be.</p>
 revert.</p>
 <h2 id="what-builds-on-it">What builds on it</h2>
 <p>Nothing.</p>
+<p>Checked on 48ce459f (6 December 2026): <code>bash -n</code> clean on its 14 changed scripts; its check scripts run in Debian trixie: <code>tests/plugin-hostd-ready-check.sh</code> (stand-in daemon) all ok, <code>tests/pipewire-option-check.sh</code> all ok where present, <code>tests/ui-looks-check.sh</code> all ok against zynthian-ui part 12's zynthian_gui_config.py; <code>tests/modhost-backend-check.sh</code> needs a device with jackd and plugin-hostd and stops at once without them.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>
