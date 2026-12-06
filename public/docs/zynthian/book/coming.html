@@ -19,23 +19,32 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <h1>What is coming</h1>
 <h2>What we wait for</h2>
 <ol>
-<li><strong>Production packages</strong>: <!-- book:v status.packages -->plugin-hostd, plugin-qualify, the plugin store reader (plugin-qualification-db) and our plugins (omx-plugins) are on the testing source, not on production yet: plugin-hostd 0.23.9, plugin-qualify 0.23.6, plugin-qualification-db 0.1.11, omx-plugins 0.22.11, omx-clap-host 0.38.2, mod-host 0.10.11 (the testing channel, read 4 December 2026). Each plugin-hostd part's "Preparing a Zynthian to test" says how to enable the testing source until then.<!-- /book --></li>
-<li><strong>One Pi run from production packages</strong>: live pictures on V4 (480x320) and V5 (800x480), and new benchmarks.</li>
+<li><strong>Production packages</strong>: production serves omx-clap-host 0.38.2, omx-panel 0.17.7, omx-dsp 0.34.12 (omx-rta-read),
+   plugin-db 0.5.4, plugin-qualification-db 0.1.10 and mod-host 0.10.11; plugin-hostd 0.23.12, plugin-qualify 0.23.6,
+   plugin-qualification-db 0.1.11 and omx-plugins 0.22.11 are on the staging channel (read 6 December 2026). Each
+   plugin-hostd part's "Preparing a Zynthian to test" says how to add the staging channel until then.</li>
+<li><strong>The bench on the newest packages</strong>: the Pi runs plugin-hostd 0.23.12, plugin-hostd-protocol 0.22.7, omx-dsp
+   0.34.12 and plugin-qualify 0.23.7; its qualification store holds 1,599 plugins, 1,526 offered, 0 refused. The bench
+   and the V4 and V5 pictures on that set are running; every figure that waits for them says so in its part
+   ("FIGURE: pending bench").</li>
+<li><strong>The zynthian-webconf colour preset</strong> offers only the looks that set all seventeen settings it reads; the vintage
+   look file leaves the font as it is, so the preset waits until the look files and the page agree.</li>
 </ol>
 <h2>In progress</h2>
 <ul>
 <li><strong>plugin-hostd#377</strong>: the memory and CPU pass, profiling first
   (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/377">plugin-hostd#377</a>).</li>
-<li><strong>Zynthian's native engines as plugins</strong> (chapters <!-- book:ch 16 -->4<!-- /book --> and <!-- book:ch 17 -->2<!-- /book -->): two packaging parts are prepared on the fork (Sfizz's
-  LV2 recipe, Pianoteq's LV2 for the PH daemon). An instrument heads a chain since omx-clap-host 0.38.2; a longer
-  wait for a slow add ships after plugin-hostd 0.23.9.</li>
+<li><strong>Zynthian's native engines as plugins</strong> (chapters <!-- book:ch 16 -->4<!-- /book --> and <!-- book:ch 17 -->2<!-- /book -->): their packaging is in the series now
+  (parts 5, 6 and 8: the LV2 forms of ZynAddSubFX and setBfree, Sfizz's LV2, Pianoteq's LV2 for the PH daemon). An
+  instrument heads a chain since omx-clap-host 0.38.2.</li>
 <li><strong>The engines smoke, once its three fixes ship</strong> (chapter <!-- book:ch 18 -->3<!-- /book -->): the LSP samplers in a chain
   (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/310">omx-clap-core#310</a>), Surge XT as CLAP
   (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/414">plugin-hostd#414</a>) and a slow add
   (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a>). Today 448 of the 463 plugins pass.</li>
-<li><strong>The benchmarks, redone</strong> on our latest versions, with our pools and workers measured (the published ones miss
-  them, our best cases).</li>
-<li><strong>The Placement card on the Pi</strong> ([chapter <!-- book:ch 13 -->7<!-- /book -->], part 29) <strong>and the thread pool</strong>
+<li><strong>The benchmarks, redone</strong> on the Pi's newest set (plugin-hostd 0.23.12, plugin-hostd-protocol 0.22.7, omx-dsp
+  0.34.12, plugin-qualify 0.23.7), with our pools and workers measured (the published ones miss them, our best
+  cases): running; the figures that wait for it say "FIGURE: pending bench".</li>
+<li><strong>The Placement card on the Pi</strong> ([chapter <!-- book:ch 13 -->7<!-- /book -->], part 25, ui-19 (placement-card)) <strong>and the thread pool</strong>
   ([chapter <!-- book:ch 14 -->8<!-- /book -->]): built; the run on the Pi and its V4 and V5 pictures follow the
   production packages.</li>
 <li><strong>Real-finger touch</strong>: every touch claim was checked on a virtual multi-touch screen; a real finger is still to do.</li>

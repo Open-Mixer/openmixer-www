@@ -17,9 +17,9 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="the-upstream-map-what-each-piece-answers">The upstream map: what each piece answers</h1>
-<p>Zynthian's development branch is <code>tomita</code> (zynthian-ui 001ee44d, zynthian-sys 7ae846bc at the cut of 2026-12-04);
+<p>Zynthian's development branch is <code>tomita</code> (zynthian-ui c615f57d, zynthian-sys 88a6cbf3 at the cut of 2026-12-04);
 the stable release is Vangelis (2610, 2026-10-15; zynthian-ui <code>vangelis</code> 17064108). The series targets tomita, but for
-part 28 (the engine selector's category column), which targets vangelis; the rest reaches vangelis only through
+part 31, ui-v1 (engine-categories-fit) (the engine selector's category column), which targets vangelis; the rest reaches vangelis only through
 Zynthian's own release flow.</p>
 <h2 id="our-posts">Our posts</h2>
 <table>
@@ -86,7 +86,7 @@ Zynthian's own release flow.</p>
 <tr>
 <td><a href="https://discourse.zynthian.org/t/modhost-compatible-clap-host/13788">forum: Modhost compatible CLAP host</a> and <a href="https://discourse.zynthian.org/t/ca-72-minimoog/13777">CA-72 (minimoog)</a> (jofemodo, 2026-10-22: Carla's LV2 support "probably not enough", its OSC interface ultra-slow against Zynthian's asynchronous jalv)</td>
 <td>Zynthian wants CLAP and native GUIs, and has found Carla wanting.</td>
-<td>ui-1 (PH engine: LV2 and CLAP in worker processes, the same asynchronous model as jalv); ui-3 (show the plugin's own window, where it has one).</td>
+<td>ui-1 (PH engine: LV2 and CLAP in worker processes, the same asynchronous model as jalv); ui-09 (processor-options) (show the plugin's own window, where it has one).</td>
 </tr>
 <tr>
 <td><a href="https://discourse.zynthian.org/t/hex-forge-and-hex-chain-plugins/13701">forum: Hex Forge and Hex Chain plugins</a></td>
@@ -96,7 +96,7 @@ Zynthian's own release flow.</p>
 <tr>
 <td><a href="https://discourse.zynthian.org/t/lv2-synth-how-to-limit-cpu-usage/9116">forum: LV2 synth, how to limit CPU usage</a></td>
 <td>A user cannot tell beforehand what a plugin costs</td>
-<td>ui-2 (menus with each plugin's measured standing and cost, from the qualification store).</td>
+<td>ui-08 (plugin-menus) (menus with each plugin's measured standing and cost, from the qualification store).</td>
 </tr>
 <tr>
 <td><a href="https://github.com/zynthian/zynthian-issue-tracking/issues/104">zynthian-issue-tracking#104</a> (closed)</td>
@@ -117,7 +117,7 @@ Zynthian's own release flow.</p>
 </table>
 <h2 id="open-pull-requests-on-tomita-that-touch-files-of-ours">Open pull requests on tomita that touch files of ours</h2>
 <p>None of the open zynthian-ui pull requests touches the files the series changes beyond the engine registry and the
-controller screen. On tomita 001ee44d one part met upstream's change: part 11's MPE list sits beside upstream's
+controller screen. On tomita c615f57d one part met upstream's change: part 9, ui-05 (plugin-hostd-engine)'s MPE list sits beside upstream's
 Pianoteq (PT) entry, as <code>MPE_ENGINES = ("PT",)</code> beside the plugin names.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

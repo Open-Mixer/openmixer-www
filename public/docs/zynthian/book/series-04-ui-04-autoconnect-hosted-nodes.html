@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 10 of 29: zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes · Zynthian and OpenMixer</title>
+<title>Part 4 of 33: zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes · Zynthian and OpenMixer</title>
 <style>
 :root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
 @media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
@@ -16,7 +16,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </style></head><body><main>
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
-<h1 id="part-10-of-29-zynautoconnect-tell-a-plugin-hostd-node-from-a-mod-ui-one-and-keep-its-midi-routes">Part 10 of 29: zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes</h1>
+<h1 id="part-4-of-33-zynautoconnect-tell-a-plugin-hostd-node-from-a-mod-ui-one-and-keep-its-midi-routes">Part 4 of 33: zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes</h1>
 <table>
 <thead>
 <tr>
@@ -31,35 +31,36 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 <tr>
 <td>Branch</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/02c-autoconnect-hosted-nodes"><code>upstream-series-t20261204/02c-autoconnect-hosted-nodes</code></a> on Open-Mixer/zynthian-ui, head <code>54f96178</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/04-autoconnect-hosted-nodes"><code>upstream/2026-12-06/04-autoconnect-hosted-nodes</code></a> on Open-Mixer/zynthian-ui, head <code>29670776</code></td>
 </tr>
 <tr>
 <td>Its own commits</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/02b-plugin-hostd-readers...upstream-series-t20261204/02c-autoconnect-hosted-nodes">02b-plugin-hostd-readers...02c-autoconnect-hosted-nodes</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream/2026-12-06/03-plugin-hostd-readers...upstream/2026-12-06/04-autoconnect-hosted-nodes">03-plugin-hostd-readers...04-autoconnect-hosted-nodes</a></td>
 </tr>
 <tr>
 <td>The whole branch against upstream</td>
-<td><a href="https://github.com/zynthian/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...Open-Mixer:zynthian-ui:upstream-series-t20261204/02c-autoconnect-hosted-nodes">tomita 001ee44d...02c-autoconnect-hosted-nodes</a></td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/c615f57d68af71ae7d06d9eee15153d71069bf88...Open-Mixer:zynthian-ui:upstream/2026-12-06/04-autoconnect-hosted-nodes">tomita c615f57d...04-autoconnect-hosted-nodes</a></td>
 </tr>
 <tr>
 <td>Stacks on</td>
-<td><a href="series-09-ui-1b.html">part 9 (ui-1b)</a></td>
+<td><a href="series-03-ui-03-plugin-hostd-readers.html">ui-03 (plugin-hostd-readers)</a></td>
 </tr>
 <tr>
 <td>Next on it</td>
-<td><a href="series-11-ui-1d.html">part 11 (ui-1d)</a></td>
+<td><a href="series-09-ui-05-plugin-hostd-engine.html">ui-05 (plugin-hostd-engine)</a></td>
 </tr>
 <tr>
-<td>Tests on the upstream base</td>
-<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 698 passed, 8 skipped, 17 xfailed, 0 failed (tomita 001ee44d itself: 662 passed, 4 skipped, 17 xfailed). Upstream's full <code>tests.yml</code>, native tier included, on the fork: no red that the base does not show itself.</td>
+<td>Checks on this branch</td>
+<td>Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 699 passed, 7 skipped, 17 xfailed. With the production channel's packages installed: 5 failed, 709 passed, 390 skipped, 17 xfailed; py_compile of its 26 changed Python files clean.</td>
 </tr>
 </tbody>
 </table>
-<p>The text below is the pull request as it would be opened.</p>
+<p><strong>Title:</strong> zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
 <hr />
-<p>Branch <code>upstream-series-t20261204/02c-autoconnect-hosted-nodes</code> on Open-Mixer/zynthian-ui, head 54f96178, on <code>tomita</code> 001ee44d. It is stacked: GitHub shows 4 commits, and this pull request's own commit is the last one:
-- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/54f96178">54f96178</a> zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes</p>
-<p>The commits before it are ui-1b and the parts below it.</p>
+<p>Branch <code>upstream/2026-12-06/04-autoconnect-hosted-nodes</code> on Open-Mixer/zynthian-ui, head 29670776, on <code>tomita</code> c615f57d. It is stacked: GitHub shows 4 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/29670776">29670776</a> zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes</p>
+<p>The commits before it are ui-03 (plugin-hostd-readers) and the parts below it.</p>
 <h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
 <p>MIDI autoconnect removes every route to a JACK client named <code>effect_*</code>, because those are MOD-UI's and MOD-UI wires
 them itself. plugin-hostd answers mod-host's protocol and names its clients the same way, so a plugin it hosts for a
@@ -73,8 +74,7 @@ behaviour is today's. The two helpers are modules of their own (<code>zynautocon
 <p>With MOD-UI running a pedalboard: its <code>effect_*</code> clients are wired by MOD-UI as before, and autoconnect drops any
 route it did not make, as before.</p>
 <h2 id="tests">Tests</h2>
-<p><code>tests/test_hosted_nodes.py</code>, <code>tests/test_mod_ui_routes.py</code>. Runs on 54f96178, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 698 passed, 8 skipped, 17 xfailed.</p>
-<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
-<p>Without the key, MOD-UI's routes are handled as before. Back out: revert the commit.</p>
+<p><code>tests/test_hosted_nodes.py</code>, <code>tests/test_mod_ui_routes.py</code>.</p>
+<p>Checked on 29670776 (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 699 passed, 7 skipped, 17 xfailed. With the production channel's packages installed: 5 failed, 709 passed, 390 skipped, 17 xfailed; py_compile of its 26 changed Python files clean.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

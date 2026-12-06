@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 13 of 33: Processor options: show a plugin&#x27;s own window, and compare four settings while tuning · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-13-of-33-processor-options-show-a-plugins-own-window-and-compare-four-settings-while-tuning">Part 13 of 33: Processor options: show a plugin's own window, and compare four settings while tuning</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-ui, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/09-processor-options"><code>upstream/2026-12-06/09-processor-options</code></a> on Open-Mixer/zynthian-ui, head <code>308c9603</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream/2026-12-06/08-plugin-menus...upstream/2026-12-06/09-processor-options">08-plugin-menus...09-processor-options</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/c615f57d68af71ae7d06d9eee15153d71069bf88...Open-Mixer:zynthian-ui:upstream/2026-12-06/09-processor-options">tomita c615f57d...09-processor-options</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td><a href="series-12-ui-08-plugin-menus.html">ui-08 (plugin-menus)</a></td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td><a href="series-14-ui-10-controller-pages.html">ui-10 (controller-pages)</a></td>
+</tr>
+<tr>
+<td>Checks on this branch</td>
+<td>Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 717 passed, 17 skipped, 17 xfailed. With the production channel's packages installed: 6 failed, 975 passed, 401 skipped, 17 xfailed; py_compile of its 52 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Title:</strong> Processor options: show a plugin's own window, and compare four settings while tuning</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
+<hr />
+<p>Branch <code>upstream/2026-12-06/09-processor-options</code> on Open-Mixer/zynthian-ui, head 308c9603, on <code>tomita</code> c615f57d. It is stacked: GitHub shows 9 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/308c9603">308c9603</a> Processor options: show the plugin's own window, and Compare A/B/C/D</p>
+<p>The commits before it are ui-08 (plugin-menus) and the parts below it.</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>On the device a user cannot open a plugin's own GUI window (on an HDMI screen or over VNC), and cannot try a change
+and go back to the setting before it: tuning means remembering the old values.</p>
+<h2 id="what-changes">What changes</h2>
+<p>For a PH processor the processor options offer "Show the plugin's window" / "Hide it", and a Compare section with
+four slots (A/B/C/D): the current settings are kept in the chosen slot, another slot recalls its settings, "Copy A to
+B" duplicates, Undo and Redo step back and forth (moves closer than a second are one step). Other engines' options
+are unchanged.</p>
+<p>File: <code>zyngui/zynthian_gui_processor_options.py</code> (30 lines); the engine side is in ui-1.</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>The processor options are where Zynthian already puts per-processor actions (bypass, replace, MIDI learn clean), so
+nothing new to learn. Compare is offered only when the installed omx-panel says it supports it; the slots are kept by
+the engine, so a snapshot keeps them.</p>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<p>Preparation: Preparing a Zynthian to test, at the end. ui-1's setting. V4 or V5.</p>
+<ol>
+<li>On a PH processor's control screen, open its options (the long press of the select key, or the menu): you see
+   "Show the plugin's window" and, under "Compare", A, B, C and D with A checked.</li>
+<li>With an HDMI screen or VNC: "Show the plugin's window" opens the plugin's GUI; the entry now reads "Hide it".</li>
+<li>Move a control, choose B, move it again, choose A: the first value comes back; B brings the second.</li>
+<li>Save a snapshot, load it again: the slots are kept.</li>
+<li>The options of a jalv processor: no window entry, no Compare.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p><code>tests/test_processor_options.py</code>, <code>tests/test_screen_calls.py</code>.</p>
+<p>Checked on 308c9603 (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 717 passed, 17 skipped, 17 xfailed. With the production channel's packages installed: 6 failed, 975 passed, 401 skipped, 17 xfailed; py_compile of its 52 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack).</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

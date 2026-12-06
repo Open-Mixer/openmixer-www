@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 29 of 29: PH engine: the plugin card&#x27;s Placement, Auto, Alone, In chain or Shared pool, with plugin-hostd&#x27;s reason · Zynthian and OpenMixer</title>
+<title>Part 25 of 33: PH engine: the plugin card&#x27;s Placement, Auto, Alone, In chain or Shared pool, with plugin-hostd&#x27;s reason · Zynthian and OpenMixer</title>
 <style>
 :root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
 @media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
@@ -16,7 +16,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </style></head><body><main>
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
-<h1 id="part-29-of-29-ph-engine-the-plugin-cards-placement-auto-alone-in-chain-or-shared-pool-with-plugin-hostds-reason">Part 29 of 29: PH engine: the plugin card's Placement, Auto, Alone, In chain or Shared pool, with plugin-hostd's reason</h1>
+<h1 id="part-25-of-33-ph-engine-the-plugin-cards-placement-auto-alone-in-chain-or-shared-pool-with-plugin-hostds-reason">Part 25 of 33: PH engine: the plugin card's Placement, Auto, Alone, In chain or Shared pool, with plugin-hostd's reason</h1>
 <table>
 <thead>
 <tr>
@@ -31,43 +31,48 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 <tr>
 <td>Branch</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/18-placement-card"><code>upstream-series-t20261204/18-placement-card</code></a> on Open-Mixer/zynthian-ui, head <code>e04a0a36</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/19-placement-card"><code>upstream/2026-12-06/19-placement-card</code></a> on Open-Mixer/zynthian-ui, head <code>ce159bd3</code></td>
 </tr>
 <tr>
 <td>Its own commits</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/11-docs...upstream-series-t20261204/18-placement-card">11-docs...18-placement-card</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream/2026-12-06/18-panel-docs...upstream/2026-12-06/19-placement-card">18-panel-docs...19-placement-card</a></td>
 </tr>
 <tr>
 <td>The whole branch against upstream</td>
-<td><a href="https://github.com/zynthian/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...Open-Mixer:zynthian-ui:upstream-series-t20261204/18-placement-card">tomita 001ee44d...18-placement-card</a></td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/c615f57d68af71ae7d06d9eee15153d71069bf88...Open-Mixer:zynthian-ui:upstream/2026-12-06/19-placement-card">tomita c615f57d...19-placement-card</a></td>
 </tr>
 <tr>
 <td>Stacks on</td>
-<td><a href="series-24-ui-12.html">part 24 (ui-12)</a></td>
+<td><a href="series-24-ui-18-panel-docs.html">ui-18 (panel-docs)</a></td>
 </tr>
 <tr>
 <td>Next on it</td>
-<td>nothing in the series</td>
+<td><a href="series-26-ui-20-autoconnect-pipewire-device.html">ui-20 (autoconnect-pipewire-device)</a></td>
 </tr>
 <tr>
 <td>Note</td>
 <td>It needs plugin-hostd 0.23.4 or later and plugin-hostd-protocol 0.22.2 or later, the first with one add command and a placement. With older packages nothing is offered and nothing changes. Not yet run on a device: the Pi run and the V4 and V5 pictures follow the production packages.</td>
 </tr>
 <tr>
-<td>Tests on the upstream base</td>
-<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 824 passed, 68 skipped, 17 xfailed (ui-12 itself: 821 passed, 68 skipped, 17 xfailed). On a loaded build host two runs had timing reds in files this part does not touch (<code>zyngine.deconvolve</code>'s import past the 60 s timeout, which ui-12 shows under the same load and which passes in a quieter run; one subtest of <code>tests/test_tk_controller_sabotage.py</code> and the spectrum reader's start deadline, which pass run on their own). With our packages installed (testing source, plugin-hostd 0.23.9, plugin-hostd-protocol 0.22.4): 1161 passed, 53 skipped; the 14 placement tests run, and the only reds are the two <code>tests/test_owner_sentences.py</code> Catalan sentences every PH head shows (a package fix) and the two timing reds above. Not yet run on a device.</td>
+<td>Checks on this branch</td>
+<td>Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 825 passed, 67 skipped, 17 xfailed, 20 subtests passed. With the production channel's packages installed: 6 failed, 1219 passed, 406 skipped, 17 xfailed; py_compile of its 88 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack).</td>
+</tr>
+<tr>
+<td>Figures</td>
+<td>Placement on the Pi: 48 voices at 256 frames on the Pi 5, 2086 us a block on one core and 537 us with the thread pool a chain's worker gets; a placement the qualification forbids is refused by name. The card's run and its V4 and V5 pictures on plugin-hostd 0.23.12: FIGURE: pending bench.</td>
 </tr>
 </tbody>
 </table>
-<p>The text below is the pull request as it would be opened.</p>
+<p><strong>Title:</strong> PH engine: the plugin card's Placement, Auto, Alone, In chain or Shared pool, with plugin-hostd's reason</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
 <hr />
-<p>Branch <code>upstream-series-t20261204/18-placement-card</code> on Open-Mixer/zynthian-ui, head e04a0a36, on <code>tomita</code> 001ee44d. It is stacked: GitHub shows 20 commits, and this pull request's own commit is the last one:
-- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/e04a0a36">e04a0a36</a> PH engine: the plugin card's Placement, Auto, Alone, In chain or Shared pool, with plugin-hostd's reason</p>
-<p>The commits before it are ui-12 and the parts below it.</p>
+<p>Branch <code>upstream/2026-12-06/19-placement-card</code> on Open-Mixer/zynthian-ui, head ce159bd3, on <code>tomita</code> c615f57d. It is stacked: GitHub shows 21 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/ce159bd3">ce159bd3</a> PH engine: the plugin card's Placement, Auto, Alone, In chain or Shared pool, with plugin-hostd's reason</p>
+<p>The commits before it are ui-18 (panel-docs) and the parts below it.</p>
 <h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
 <p>With PH, a plugin runs wherever plugin-hostd decides: in its chain's worker, alone, or in a worker shared by several
 chains. The user can't ask for anything else, and is never told why the plugin landed where it did. The only place the
-reason shows today is the Grouping line of the processor options (ui-3), and nothing there can be changed.</p>
+reason shows today is the Grouping line of the processor options (ui-09 (processor-options)), and nothing there can be changed.</p>
 <h2 id="what-changes">What changes</h2>
 <p>The processor options of a PH plugin get <strong>Advanced: Placement</strong>, with four rows:</p>
 <table>
@@ -130,7 +135,7 @@ reason shows today is the Grouping line of the processor options (ui-3), and not
 <li>One command, <code>add &lt;plugin&gt; &lt;instance&gt; [place=...]</code>, takes the place of the separate placement verbs: the engine
   sends one word and reads one reply.</li>
 <li>With Auto as the default, a user who never opens Advanced keeps today's behaviour.</li>
-<li>Refusing by name, rather than overriding quietly, follows every other PH refusal (ui-1d, ui-7).</li>
+<li>Refusing by name, rather than overriding quietly, follows every other PH refusal (ui-05 (plugin-hostd-engine), ui-16 (chain-survives-restart)).</li>
 <li>Placement belongs to one plugin, so it lives on that plugin's card, not on an admin page.</li>
 </ul>
 <h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
@@ -165,14 +170,14 @@ placement lists no heading). The test daemon decides as plugin-hostd 0.23.4 does
 <tbody>
 <tr>
 <td>this branch, upstream's CI steps in its image, without the native build</td>
-<td>ruff clean; 824 passed, 68 skipped, 17 xfailed (ui-12: 821 passed); the three processor-options tests run, the engine's placement tests skip without plugin-hostd as the other PH tests do</td>
+<td>ruff clean; 824 passed, 68 skipped, 17 xfailed (ui-19 (placement-card) (panel-docs): 821 passed); the three processor-options tests run, the engine's placement tests skip without plugin-hostd as the other PH tests do</td>
 </tr>
 <tr>
 <td>this branch, with the PH packages installed (plugin-hostd-protocol 0.22.4 declares the placement)</td>
 <td>the four touched test files: 185 passed, 10 skipped, 0 failed; the whole <code>tests/</code> (not native): 1161 passed, 53 skipped, and the two Catalan sentences of every PH head</td>
 </tr>
 <tr>
-<td>this branch with the three source files as they were in ui-12</td>
+<td>this branch with the three source files as they were in ui-19 (placement-card) (panel-docs)</td>
 <td>the four touched test files: 19 failed, 166 passed</td>
 </tr>
 </tbody>
@@ -203,9 +208,9 @@ options.</p>
    Signed-By: /usr/share/keyrings/openmixer-archive-keyring.asc</code></p>
 <p>The index is signed by the key <code>6AF1 C62F F70B D10D 5CA9  DDE5 8A27 6553 23BA DDA6</code>. Versions it serves (4 December 2026): omx-clap-host 0.37.0, omx-panel 0.17.6, omx-dsp (libomxdsp-view0,
    omx-rta-read, omx-dsp-contract) 0.34.11, plugin-db 0.5.4.
-   plugin-hostd, plugin-qualify and omx-plugins are not on that source yet: they are on its testing source, which openmixer-release also installs, off (<code>/usr/share/openmixer-release/testing/openmixer-testing-trixie.sources</code>; copy it to <code>/etc/apt/sources.list.d/</code> with <code>Enabled: yes</code>). There: plugin-hostd 0.23.9, plugin-qualify 0.23.6, plugin-qualification-db 0.1.11, omx-plugins 0.22.11, omx-clap-host 0.38.2, mod-host 0.10.11 (the testing channel, read 4 December 2026).
+   plugin-hostd, plugin-qualify and omx-plugins are not on that source yet. On 6 December 2026 they are on its staging channel, signed by the same key: add a second file beside it, the same four lines with <code>URIs: https://www.openmixer.org/staging/deb/debian/trixie/</code>. There: plugin-hostd 0.23.12, plugin-qualify 0.23.6, plugin-qualification-db 0.1.11, omx-plugins 0.22.11, omx-clap-host 0.38.2. The Pi these parts were last run on carried plugin-hostd 0.23.12, plugin-hostd-protocol 0.22.7, omx-dsp 0.34.12 and plugin-qualify 0.23.7.
 3. The zynthian-ui and zynthian-sys checkouts switched to the pull request's branch, then <code>systemctl restart zynthian</code>.
 4. Back to stock: check out <code>tomita</code> again in both and restart.</p>
-<p>Runs on e04a0a36, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 824 passed, 68 skipped, 17 xfailed.</p>
+<p>Checked on ce159bd3 (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 825 passed, 67 skipped, 17 xfailed, 20 subtests passed. With the production channel's packages installed: 6 failed, 1219 passed, 406 skipped, 17 xfailed; py_compile of its 88 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack).</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

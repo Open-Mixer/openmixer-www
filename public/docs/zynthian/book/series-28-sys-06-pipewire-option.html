@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 2 of 29: PipeWire as an opt-in audio server, configured from JACKD_OPTIONS (jack2 stays the default) · Zynthian and OpenMixer</title>
+<title>Part 28 of 33: PipeWire as an opt-in audio server, configured from JACKD_OPTIONS (jack2 stays the default) · Zynthian and OpenMixer</title>
 <style>
 :root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
 @media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
@@ -16,7 +16,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </style></head><body><main>
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
-<h1 id="part-2-of-29-pipewire-as-an-opt-in-audio-server-configured-from-jackd_options-jack2-stays-the-default">Part 2 of 29: PipeWire as an opt-in audio server, configured from JACKD_OPTIONS (jack2 stays the default)</h1>
+<h1 id="part-28-of-33-pipewire-as-an-opt-in-audio-server-configured-from-jackd_options-jack2-stays-the-default">Part 28 of 33: PipeWire as an opt-in audio server, configured from JACKD_OPTIONS (jack2 stays the default)</h1>
 <table>
 <thead>
 <tr>
@@ -31,34 +31,40 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 <tr>
 <td>Branch</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/04-pipewire-option"><code>upstream-series-t20261204/04-pipewire-option</code></a> on Open-Mixer/zynthian-sys, head <code>5d498928</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream/2026-12-06/06-pipewire-option"><code>upstream/2026-12-06/06-pipewire-option</code></a> on Open-Mixer/zynthian-sys, head <code>e6a123af</code></td>
 </tr>
 <tr>
 <td>Its own commits</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...upstream-series-t20261204/04-pipewire-option">7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...04-pipewire-option</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/upstream/2026-12-06/05-ui-looks...upstream/2026-12-06/06-pipewire-option">05-ui-looks...06-pipewire-option</a></td>
 </tr>
 <tr>
 <td>The whole branch against upstream</td>
-<td><a href="https://github.com/zynthian/zynthian-sys/compare/7ae846bcbf510ef3e7e3c68b70a30ca94bad75fe...Open-Mixer:zynthian-sys:upstream-series-t20261204/04-pipewire-option">tomita 7ae846bc...04-pipewire-option</a></td>
+<td><a href="https://github.com/zynthian/zynthian-sys/compare/88a6cbf320d1b8137a9d435706cfa50270a2c785...Open-Mixer:zynthian-sys:upstream/2026-12-06/06-pipewire-option">tomita 88a6cbf3...06-pipewire-option</a></td>
 </tr>
 <tr>
 <td>Stacks on</td>
-<td>the upstream base, <code>tomita</code> 7ae846bc</td>
+<td><a href="series-17-sys-05-ui-looks.html">sys-05 (ui-looks)</a></td>
 </tr>
 <tr>
 <td>Next on it</td>
-<td><a href="series-03-sys-5.html">part 3 (sys-5)</a></td>
+<td><a href="series-29-sys-07-pipewire-jack-close-fix.html">sys-07 (pipewire-jack-close-fix)</a></td>
 </tr>
 <tr>
-<td>Tests on the upstream base</td>
-<td><code>tests/pipewire-option-check.sh</code>: all ok.</td>
+<td>Checks on this branch</td>
+<td><code>bash -n</code> clean on its 16 changed scripts; its check scripts run in Debian trixie: <code>tests/plugin-hostd-ready-check.sh</code> (stand-in daemon) all ok, <code>tests/pipewire-option-check.sh</code> all ok where present, <code>tests/ui-looks-check.sh</code> all ok against zynthian-ui part 12's zynthian_gui_config.py; <code>tests/modhost-backend-check.sh</code> needs a device with jackd and plugin-hostd and stops at once without them.</td>
+</tr>
+<tr>
+<td>Figures</td>
+<td>jack2 against PipeWire, guitar rack, 48 kHz / 128 frames, dummy card, 3 runs (median): DSP load max 79.8 % against 68.3 %, server memory 57 MB against 20 MB, latency 384 against 256 frames, xruns 3 against 10. The deep and wide passes and the RME Babyface Pro pass: FIGURE: pending bench.</td>
 </tr>
 </tbody>
 </table>
-<p>The text below is the pull request as it would be opened.</p>
+<p><strong>Title:</strong> PipeWire as an opt-in audio server, configured from JACKD_OPTIONS (jack2 stays the default)</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
 <hr />
-<p>Branch <code>upstream-series-t20261204/04-pipewire-option</code> on Open-Mixer/zynthian-sys, head 5d498928, on <code>tomita</code> 7ae846bc. Its commit, all its own:
-- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/5d49892">5d49892</a> zynthian_pipewire.sh: PipeWire as an opt-in audio server</p>
+<p>Branch <code>upstream/2026-12-06/06-pipewire-option</code> on Open-Mixer/zynthian-sys, head e6a123af, on <code>tomita</code> 88a6cbf3. It is stacked: GitHub shows 6 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/e6a123a">e6a123a</a> zynthian_pipewire.sh: PipeWire as an opt-in audio server</p>
+<p>The commits before it are sys-05 (ui-looks) and the parts below it.</p>
 <h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
 <p>Users who want PipeWire (a second card, Bluetooth, ordinary ALSA apps beside Zynthian, a USB interface that can be
 unplugged and plugged back) set it up by hand, as the forum threads show. jack2.service and <code>JACKD_OPTIONS</code> have no
@@ -105,8 +111,9 @@ Zynthian's start to sound 2.09-2.10 s on PipeWire against 2.73-2.78 s on jack2, 
 plugged back while running (PipeWire back within 0.9 s; jackd stopped answering until restarted), memory lower, DSP
 load slightly higher (mostly 0.2 to 1.5 points). The full comparison is in the docs PR.</p>
 <h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
-<p>Opt-in: no file changes until <code>enable</code>. Do not merge without the next PR (sys-5): on today's Debian pipewire-jack,
+<p>Opt-in: no file changes until <code>enable</code>. Do not merge without the next PR (sys-07 (pipewire-jack-close-fix)): on today's Debian pipewire-jack,
 <code>enable</code> would switch a device to a libjack that can crash when mod-host removes a plugin. Back out on a device:
 <code>disable</code>; in the tree: revert.</p>
+<p>Checked on e6a123af (6 December 2026): <code>bash -n</code> clean on its 16 changed scripts; its check scripts run in Debian trixie: <code>tests/plugin-hostd-ready-check.sh</code> (stand-in daemon) all ok, <code>tests/pipewire-option-check.sh</code> all ok where present, <code>tests/ui-looks-check.sh</code> all ok against zynthian-ui part 12's zynthian_gui_config.py; <code>tests/modhost-backend-check.sh</code> needs a device with jackd and plugin-hostd and stops at once without them.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 9 of 29: plugin-hostd: the modules that read its protocol, catalogue and plugin records · Zynthian and OpenMixer</title>
+<title>Part 3 of 33: plugin-hostd: the modules that read its protocol, catalogue and plugin records · Zynthian and OpenMixer</title>
 <style>
 :root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
 @media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
@@ -16,7 +16,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </style></head><body><main>
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
-<h1 id="part-9-of-29-plugin-hostd-the-modules-that-read-its-protocol-catalogue-and-plugin-records">Part 9 of 29: plugin-hostd: the modules that read its protocol, catalogue and plugin records</h1>
+<h1 id="part-3-of-33-plugin-hostd-the-modules-that-read-its-protocol-catalogue-and-plugin-records">Part 3 of 33: plugin-hostd: the modules that read its protocol, catalogue and plugin records</h1>
 <table>
 <thead>
 <tr>
@@ -31,37 +31,38 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 <tr>
 <td>Branch</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/02b-plugin-hostd-readers"><code>upstream-series-t20261204/02b-plugin-hostd-readers</code></a> on Open-Mixer/zynthian-ui, head <code>1dba7cd4</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/03-plugin-hostd-readers"><code>upstream/2026-12-06/03-plugin-hostd-readers</code></a> on Open-Mixer/zynthian-ui, head <code>5d2d7bbe</code></td>
 </tr>
 <tr>
 <td>Its own commits</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/02a-control-hooks...upstream-series-t20261204/02b-plugin-hostd-readers">02a-control-hooks...02b-plugin-hostd-readers</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream/2026-12-06/02-control-hooks...upstream/2026-12-06/03-plugin-hostd-readers">02-control-hooks...03-plugin-hostd-readers</a></td>
 </tr>
 <tr>
 <td>The whole branch against upstream</td>
-<td><a href="https://github.com/zynthian/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...Open-Mixer:zynthian-ui:upstream-series-t20261204/02b-plugin-hostd-readers">tomita 001ee44d...02b-plugin-hostd-readers</a></td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/c615f57d68af71ae7d06d9eee15153d71069bf88...Open-Mixer:zynthian-ui:upstream/2026-12-06/03-plugin-hostd-readers">tomita c615f57d...03-plugin-hostd-readers</a></td>
 </tr>
 <tr>
 <td>Stacks on</td>
-<td><a href="series-08-ui-1a.html">part 8 (ui-1a)</a></td>
+<td><a href="series-02-ui-02-control-hooks.html">ui-02 (control-hooks)</a></td>
 </tr>
 <tr>
 <td>Next on it</td>
-<td><a href="series-10-ui-1c.html">part 10 (ui-1c)</a></td>
+<td><a href="series-04-ui-04-autoconnect-hosted-nodes.html">ui-04 (autoconnect-hosted-nodes)</a></td>
 </tr>
 <tr>
-<td>Tests on the upstream base</td>
-<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 687 passed, 8 skipped, 17 xfailed, 0 failed (tomita 001ee44d itself: 662 passed, 4 skipped, 17 xfailed). Upstream's full <code>tests.yml</code>, native tier included, on the fork: no red that the base does not show itself.</td>
+<td>Checks on this branch</td>
+<td>Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 688 passed, 7 skipped, 17 xfailed. With the production channel's packages installed: 5 failed, 698 passed, 390 skipped, 17 xfailed; py_compile of its 21 changed Python files clean.</td>
 </tr>
 </tbody>
 </table>
-<p>The text below is the pull request as it would be opened.</p>
+<p><strong>Title:</strong> plugin-hostd: the modules that read its protocol, catalogue and plugin records</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
 <hr />
-<p>Branch <code>upstream-series-t20261204/02b-plugin-hostd-readers</code> on Open-Mixer/zynthian-ui, head 1dba7cd4, on <code>tomita</code> 001ee44d. It is stacked: GitHub shows 3 commits, and this pull request's own commit is the last one:
-- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/1dba7cd4">1dba7cd4</a> plugin-hostd: the modules that read its protocol, catalogue and plugin records</p>
-<p>The commits before it are ui-1a and the parts below it.</p>
+<p>Branch <code>upstream/2026-12-06/03-plugin-hostd-readers</code> on Open-Mixer/zynthian-ui, head 5d2d7bbe, on <code>tomita</code> c615f57d. It is stacked: GitHub shows 3 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/5d2d7bbe">5d2d7bbe</a> plugin-hostd: the modules that read its protocol, catalogue and plugin records</p>
+<p>The commits before it are ui-02 (control-hooks) and the parts below it.</p>
 <h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
-<p>The optional PH engine (ui-1d) is large. This is the part of it that only reads what plugin-hostd and its companion
+<p>The optional PH engine (ui-05 (plugin-hostd-engine)) is large. This is the part of it that only reads what plugin-hostd and its companion
 packages install, split out so it can be reviewed on its own.</p>
 <h2 id="what-changes">What changes</h2>
 <p>Seven modules under <code>zyngine/</code>, with no engine yet and nothing calling them:</p>
@@ -85,8 +86,7 @@ liblilv-0-0 alone raises OSError on import) is stubbed like a missing one.</p>
 <p><code>tests/test_plugin_hostd_words.py</code>, <code>test_plugin_hostd_grouping_domain.py</code>, <code>test_plugin_tiers.py</code>,
 <code>test_plugin_engine_default.py</code> (no PH row without plugin-hostd, with or without the setting), <code>test_owner_sentences.py</code>
 (the sentences shown to the user), with a plugin-db stand-in and a small harness. Without the OpenMixer packages the
-tests that need them skip, naming what is missing. Runs on 1dba7cd4, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 687 passed, 8 skipped, 17 xfailed.</p>
-<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
-<p>New modules only, plus one guarded line in the test bootstrap. Back out: revert the commit.</p>
+tests that need them skip, naming what is missing.</p>
+<p>Checked on 5d2d7bbe (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 688 passed, 7 skipped, 17 xfailed. With the production channel's packages installed: 5 failed, 698 passed, 390 skipped, 17 xfailed; py_compile of its 21 changed Python files clean.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

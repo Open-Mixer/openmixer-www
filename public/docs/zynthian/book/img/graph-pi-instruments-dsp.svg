@@ -1,27 +1,167 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" font-family="sans-serif" font-size="11">
-<rect width="820" height="310" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 1920" font-family="sans-serif" font-size="11">
+<rect width="820" height="1920" fill="#ffffff"/>
 <text x="410.0" y="18" text-anchor="middle" font-size="13">Instruments: DSP load per rate</text>
 <rect x="330" y="28" width="10" height="10" fill="#2f6f9f"/><text x="344" y="37">48 kHz</text>
 <rect x="420" y="28" width="10" height="10" fill="#d08a2c"/><text x="434" y="37">96 kHz</text>
 <rect x="510" y="28" width="10" height="10" fill="#5a9a4a"/><text x="524" y="37">192 kHz</text>
-<text x="324" y="73.0" text-anchor="end">Surge XT, plugin-hostd</text>
-<rect x="330" y="50" width="0.0" height="10" fill="#2f6f9f"/><text x="333.0" y="59" font-size="9">0</text>
-<rect x="330" y="62" width="0.0" height="10" fill="#d08a2c"/><text x="333.0" y="71" font-size="9">0</text>
-<rect x="330" y="74" width="0.0" height="10" fill="#5a9a4a"/><text x="333.0" y="83" font-size="9">0</text>
-<text x="324" y="119.0" text-anchor="end">Surge XT, omx-clap-host alone</text>
-<rect x="330" y="96" width="33.7" height="10" fill="#2f6f9f"/><text x="366.7" y="105" font-size="9">2.58</text>
-<rect x="330" y="108" width="63.1" height="10" fill="#d08a2c"/><text x="396.1" y="117" font-size="9">4.83</text>
-<rect x="330" y="120" width="124.7" height="10" fill="#5a9a4a"/><text x="457.7" y="129" font-size="9">9.55</text>
-<text x="324" y="165.0" text-anchor="end">Pianoteq (demo), plugin-hostd</text>
-<rect x="330" y="142" width="183.0" height="10" fill="#2f6f9f"/><text x="516.0" y="151" font-size="9">14.01</text>
-<rect x="330" y="154" width="250.4" height="10" fill="#d08a2c"/><text x="583.4" y="163" font-size="9">19.17</text>
-<rect x="330" y="166" width="420.0" height="10" fill="#5a9a4a"/><text x="753.0" y="175" font-size="9">32.16</text>
-<text x="324" y="211.0" text-anchor="end">Pianoteq (demo), mod-host</text>
-<rect x="330" y="188" width="178.5" height="10" fill="#2f6f9f"/><text x="511.5" y="197" font-size="9">13.67</text>
-<rect x="330" y="200" width="255.3" height="10" fill="#d08a2c"/><text x="588.3" y="209" font-size="9">19.55</text>
-<rect x="330" y="212" width="407.3" height="10" fill="#5a9a4a"/><text x="740.3" y="221" font-size="9">31.19</text>
-<text x="324" y="257.0" text-anchor="end">Pianoteq (demo), jalv</text>
-<rect x="330" y="234" width="172.4" height="10" fill="#2f6f9f"/><text x="505.4" y="243" font-size="9">13.2</text>
-<rect x="330" y="246" width="248.1" height="10" fill="#d08a2c"/><text x="581.1" y="255" font-size="9">19</text>
-<rect x="330" y="258" width="409.8" height="10" fill="#5a9a4a"/><text x="742.8" y="267" font-size="9">31.38</text>
-<text x="540.0" y="302" text-anchor="middle">DSP load, % of the audio cycle; 0 = not measured</text></svg>
+<text x="324" y="73.0" text-anchor="end">Pianoteq (demo), plugin-hostd, own worker each</text>
+<rect x="330" y="50" width="83.7" height="10" fill="#2f6f9f"/><text x="416.7" y="59" font-size="9">19.89</text>
+<rect x="330" y="62" width="119.5" height="10" fill="#d08a2c"/><text x="452.5" y="71" font-size="9">28.39</text>
+<rect x="330" y="74" width="182.6" height="10" fill="#5a9a4a"/><text x="515.6" y="83" font-size="9">43.39</text>
+<text x="324" y="119.0" text-anchor="end">Pianoteq (demo), omx-clap-host alone</text>
+<rect x="330" y="96" width="83.7" height="10" fill="#2f6f9f"/><text x="416.7" y="105" font-size="9">19.9</text>
+<rect x="330" y="108" width="119.9" height="10" fill="#d08a2c"/><text x="452.9" y="117" font-size="9">28.49</text>
+<rect x="330" y="120" width="182.5" height="10" fill="#5a9a4a"/><text x="515.5" y="129" font-size="9">43.36</text>
+<text x="324" y="165.0" text-anchor="end">Pianoteq (demo), mod-host</text>
+<rect x="330" y="142" width="81.8" height="10" fill="#2f6f9f"/><text x="414.8" y="151" font-size="9">19.45</text>
+<rect x="330" y="154" width="118.8" height="10" fill="#d08a2c"/><text x="451.8" y="163" font-size="9">28.23</text>
+<rect x="330" y="166" width="183.1" height="10" fill="#5a9a4a"/><text x="516.1" y="175" font-size="9">43.51</text>
+<text x="324" y="211.0" text-anchor="end">Pianoteq (demo), jalv</text>
+<rect x="330" y="188" width="81.4" height="10" fill="#2f6f9f"/><text x="414.4" y="197" font-size="9">19.34</text>
+<rect x="330" y="200" width="121.2" height="10" fill="#d08a2c"/><text x="454.2" y="209" font-size="9">28.81</text>
+<rect x="330" y="212" width="181.4" height="10" fill="#5a9a4a"/><text x="514.4" y="221" font-size="9">43.11</text>
+<text x="324" y="257.0" text-anchor="end">Pianoteq (demo), plugin-hostd, own worker each</text>
+<rect x="330" y="234" width="68.5" height="10" fill="#2f6f9f"/><text x="401.5" y="243" font-size="9">16.27</text>
+<rect x="330" y="246" width="93.7" height="10" fill="#d08a2c"/><text x="426.7" y="255" font-size="9">22.27</text>
+<rect x="330" y="258" width="147.6" height="10" fill="#5a9a4a"/><text x="480.6" y="267" font-size="9">35.08</text>
+<text x="324" y="303.0" text-anchor="end">Pianoteq (demo), plugin-hostd, auto</text>
+<rect x="330" y="280" width="0.0" height="10" fill="#2f6f9f"/><text x="333.0" y="289" font-size="9">0</text>
+<rect x="330" y="292" width="0.0" height="10" fill="#d08a2c"/><text x="333.0" y="301" font-size="9">0</text>
+<rect x="330" y="304" width="0.0" height="10" fill="#5a9a4a"/><text x="333.0" y="313" font-size="9">0</text>
+<text x="324" y="349.0" text-anchor="end">Pianoteq (demo), omx-clap-host alone</text>
+<rect x="330" y="326" width="66.8" height="10" fill="#2f6f9f"/><text x="399.8" y="335" font-size="9">15.87</text>
+<rect x="330" y="338" width="93.4" height="10" fill="#d08a2c"/><text x="426.4" y="347" font-size="9">22.2</text>
+<rect x="330" y="350" width="146.1" height="10" fill="#5a9a4a"/><text x="479.1" y="359" font-size="9">34.73</text>
+<text x="324" y="395.0" text-anchor="end">Pianoteq (demo), jalv</text>
+<rect x="330" y="372" width="66.2" height="10" fill="#2f6f9f"/><text x="399.2" y="381" font-size="9">15.73</text>
+<rect x="330" y="384" width="93.7" height="10" fill="#d08a2c"/><text x="426.7" y="393" font-size="9">22.27</text>
+<rect x="330" y="396" width="143.1" height="10" fill="#5a9a4a"/><text x="476.1" y="405" font-size="9">34.01</text>
+<text x="324" y="441.0" text-anchor="end">Surge XT, plugin-hostd, own worker each</text>
+<rect x="330" y="418" width="17.8" height="10" fill="#2f6f9f"/><text x="350.8" y="427" font-size="9">4.23</text>
+<rect x="330" y="430" width="30.4" height="10" fill="#d08a2c"/><text x="363.4" y="439" font-size="9">7.22</text>
+<rect x="330" y="442" width="57.6" height="10" fill="#5a9a4a"/><text x="390.6" y="451" font-size="9">13.69</text>
+<text x="324" y="487.0" text-anchor="end">Surge XT, omx-clap-host alone</text>
+<rect x="330" y="464" width="18.0" height="10" fill="#2f6f9f"/><text x="351.0" y="473" font-size="9">4.28</text>
+<rect x="330" y="476" width="30.2" height="10" fill="#d08a2c"/><text x="363.2" y="485" font-size="9">7.18</text>
+<rect x="330" y="488" width="57.9" height="10" fill="#5a9a4a"/><text x="390.9" y="497" font-size="9">13.76</text>
+<text x="324" y="533.0" text-anchor="end">Surge XT, plugin-hostd, own worker each</text>
+<rect x="330" y="510" width="14.9" height="10" fill="#2f6f9f"/><text x="347.9" y="519" font-size="9">3.53</text>
+<rect x="330" y="522" width="23.8" height="10" fill="#d08a2c"/><text x="356.8" y="531" font-size="9">5.66</text>
+<rect x="330" y="534" width="44.4" height="10" fill="#5a9a4a"/><text x="377.4" y="543" font-size="9">10.55</text>
+<text x="324" y="579.0" text-anchor="end">Surge XT, plugin-hostd, auto</text>
+<rect x="330" y="556" width="15.0" height="10" fill="#2f6f9f"/><text x="348.0" y="565" font-size="9">3.56</text>
+<rect x="330" y="568" width="24.2" height="10" fill="#d08a2c"/><text x="357.2" y="577" font-size="9">5.74</text>
+<rect x="330" y="580" width="44.4" height="10" fill="#5a9a4a"/><text x="377.4" y="589" font-size="9">10.54</text>
+<text x="324" y="625.0" text-anchor="end">Surge XT, omx-clap-host alone</text>
+<rect x="330" y="602" width="14.3" height="10" fill="#2f6f9f"/><text x="347.3" y="611" font-size="9">3.4</text>
+<rect x="330" y="614" width="24.2" height="10" fill="#d08a2c"/><text x="357.2" y="623" font-size="9">5.74</text>
+<rect x="330" y="626" width="43.9" height="10" fill="#5a9a4a"/><text x="376.9" y="635" font-size="9">10.44</text>
+<text x="324" y="671.0" text-anchor="end">Surge XT, jalv</text>
+<rect x="330" y="648" width="0.0" height="10" fill="#2f6f9f"/><text x="333.0" y="657" font-size="9">0</text>
+<rect x="330" y="660" width="0.0" height="10" fill="#d08a2c"/><text x="333.0" y="669" font-size="9">0</text>
+<rect x="330" y="672" width="0.0" height="10" fill="#5a9a4a"/><text x="333.0" y="681" font-size="9">0</text>
+<text x="324" y="717.0" text-anchor="end">Sfizz, plugin-hostd, own worker each</text>
+<rect x="330" y="694" width="7.6" height="10" fill="#2f6f9f"/><text x="340.6" y="703" font-size="9">1.8</text>
+<rect x="330" y="706" width="10.6" height="10" fill="#d08a2c"/><text x="343.6" y="715" font-size="9">2.51</text>
+<rect x="330" y="718" width="17.0" height="10" fill="#5a9a4a"/><text x="350.0" y="727" font-size="9">4.03</text>
+<text x="324" y="763.0" text-anchor="end">Sfizz, plugin-hostd, auto</text>
+<rect x="330" y="740" width="7.7" height="10" fill="#2f6f9f"/><text x="340.7" y="749" font-size="9">1.83</text>
+<rect x="330" y="752" width="10.0" height="10" fill="#d08a2c"/><text x="343.0" y="761" font-size="9">2.38</text>
+<rect x="330" y="764" width="16.9" height="10" fill="#5a9a4a"/><text x="349.9" y="773" font-size="9">4.02</text>
+<text x="324" y="809.0" text-anchor="end">Sfizz, omx-clap-host alone</text>
+<rect x="330" y="786" width="7.4" height="10" fill="#2f6f9f"/><text x="340.4" y="795" font-size="9">1.77</text>
+<rect x="330" y="798" width="9.6" height="10" fill="#d08a2c"/><text x="342.6" y="807" font-size="9">2.28</text>
+<rect x="330" y="810" width="16.8" height="10" fill="#5a9a4a"/><text x="349.8" y="819" font-size="9">4</text>
+<text x="324" y="855.0" text-anchor="end">Sfizz, jalv</text>
+<rect x="330" y="832" width="7.2" height="10" fill="#2f6f9f"/><text x="340.2" y="841" font-size="9">1.72</text>
+<rect x="330" y="844" width="9.3" height="10" fill="#d08a2c"/><text x="342.3" y="853" font-size="9">2.2</text>
+<rect x="330" y="856" width="16.9" height="10" fill="#5a9a4a"/><text x="349.9" y="865" font-size="9">4.01</text>
+<text x="324" y="901.0" text-anchor="end">Dexed, plugin-hostd, own worker each</text>
+<rect x="330" y="878" width="0.0" height="10" fill="#2f6f9f"/><text x="333.0" y="887" font-size="9">0</text>
+<rect x="330" y="890" width="0.0" height="10" fill="#d08a2c"/><text x="333.0" y="899" font-size="9">0</text>
+<rect x="330" y="902" width="0.0" height="10" fill="#5a9a4a"/><text x="333.0" y="911" font-size="9">0</text>
+<text x="324" y="947.0" text-anchor="end">Dexed, plugin-hostd, auto</text>
+<rect x="330" y="924" width="0.0" height="10" fill="#2f6f9f"/><text x="333.0" y="933" font-size="9">0</text>
+<rect x="330" y="936" width="0.0" height="10" fill="#d08a2c"/><text x="333.0" y="945" font-size="9">0</text>
+<rect x="330" y="948" width="0.0" height="10" fill="#5a9a4a"/><text x="333.0" y="957" font-size="9">0</text>
+<text x="324" y="993.0" text-anchor="end">Dexed, omx-clap-host alone</text>
+<rect x="330" y="970" width="6.9" height="10" fill="#2f6f9f"/><text x="339.9" y="979" font-size="9">1.64</text>
+<rect x="330" y="982" width="11.6" height="10" fill="#d08a2c"/><text x="344.6" y="991" font-size="9">2.75</text>
+<rect x="330" y="994" width="25.8" height="10" fill="#5a9a4a"/><text x="358.8" y="1003" font-size="9">6.13</text>
+<text x="324" y="1039.0" text-anchor="end">Dexed, jalv</text>
+<rect x="330" y="1016" width="7.1" height="10" fill="#2f6f9f"/><text x="340.1" y="1025" font-size="9">1.69</text>
+<rect x="330" y="1028" width="11.1" height="10" fill="#d08a2c"/><text x="344.1" y="1037" font-size="9">2.63</text>
+<rect x="330" y="1040" width="25.5" height="10" fill="#5a9a4a"/><text x="358.5" y="1049" font-size="9">6.06</text>
+<text x="324" y="1085.0" text-anchor="end">Sfizz on 8 channels, plugin-hostd, own worker each</text>
+<rect x="330" y="1062" width="28.7" height="10" fill="#2f6f9f"/><text x="361.7" y="1071" font-size="9">6.83</text>
+<rect x="330" y="1074" width="40.4" height="10" fill="#d08a2c"/><text x="373.4" y="1083" font-size="9">9.59</text>
+<rect x="330" y="1086" width="61.3" height="10" fill="#5a9a4a"/><text x="394.3" y="1095" font-size="9">14.56</text>
+<text x="324" y="1131.0" text-anchor="end">Sfizz on 8 channels, plugin-hostd, a pool</text>
+<rect x="330" y="1108" width="26.0" height="10" fill="#2f6f9f"/><text x="359.0" y="1117" font-size="9">6.19</text>
+<rect x="330" y="1120" width="35.3" height="10" fill="#d08a2c"/><text x="368.3" y="1129" font-size="9">8.4</text>
+<rect x="330" y="1132" width="55.8" height="10" fill="#5a9a4a"/><text x="388.8" y="1141" font-size="9">13.26</text>
+<text x="324" y="1177.0" text-anchor="end">Sfizz on 8 channels, plugin-hostd, auto</text>
+<rect x="330" y="1154" width="29.6" height="10" fill="#2f6f9f"/><text x="362.6" y="1163" font-size="9">7.03</text>
+<rect x="330" y="1166" width="40.3" height="10" fill="#d08a2c"/><text x="373.3" y="1175" font-size="9">9.57</text>
+<rect x="330" y="1178" width="61.9" height="10" fill="#5a9a4a"/><text x="394.9" y="1187" font-size="9">14.71</text>
+<text x="324" y="1223.0" text-anchor="end">Sfizz on 8 channels, mod-host</text>
+<rect x="330" y="1200" width="23.0" height="10" fill="#2f6f9f"/><text x="356.0" y="1209" font-size="9">5.47</text>
+<rect x="330" y="1212" width="30.1" height="10" fill="#d08a2c"/><text x="363.1" y="1221" font-size="9">7.15</text>
+<rect x="330" y="1224" width="44.9" height="10" fill="#5a9a4a"/><text x="377.9" y="1233" font-size="9">10.66</text>
+<text x="324" y="1269.0" text-anchor="end">Sfizz on 8 channels, jalv</text>
+<rect x="330" y="1246" width="25.7" height="10" fill="#2f6f9f"/><text x="358.7" y="1255" font-size="9">6.11</text>
+<rect x="330" y="1258" width="33.5" height="10" fill="#d08a2c"/><text x="366.5" y="1267" font-size="9">7.95</text>
+<rect x="330" y="1270" width="49.8" height="10" fill="#5a9a4a"/><text x="382.8" y="1279" font-size="9">11.84</text>
+<text x="324" y="1315.0" text-anchor="end">Pianoteq on 4 channels, plugin-hostd, own worker each</text>
+<rect x="330" y="1292" width="209.6" height="10" fill="#2f6f9f"/><text x="542.6" y="1301" font-size="9">49.82</text>
+<rect x="330" y="1304" width="280.0" height="10" fill="#d08a2c"/><text x="613.0" y="1313" font-size="9">66.53</text>
+<rect x="330" y="1316" width="420.0" height="10" fill="#5a9a4a"/><text x="753.0" y="1325" font-size="9">99.81</text>
+<text x="324" y="1361.0" text-anchor="end">Pianoteq on 4 channels, plugin-hostd, a pool</text>
+<rect x="330" y="1338" width="211.7" height="10" fill="#2f6f9f"/><text x="544.7" y="1347" font-size="9">50.3</text>
+<rect x="330" y="1350" width="261.0" height="10" fill="#d08a2c"/><text x="594.0" y="1359" font-size="9">62.02</text>
+<rect x="330" y="1362" width="419.4" height="10" fill="#5a9a4a"/><text x="752.4" y="1371" font-size="9">99.66</text>
+<text x="324" y="1407.0" text-anchor="end">Pianoteq on 4 channels, plugin-hostd, auto</text>
+<rect x="330" y="1384" width="0.0" height="10" fill="#2f6f9f"/><text x="333.0" y="1393" font-size="9">0</text>
+<rect x="330" y="1396" width="0.0" height="10" fill="#d08a2c"/><text x="333.0" y="1405" font-size="9">0</text>
+<rect x="330" y="1408" width="0.0" height="10" fill="#5a9a4a"/><text x="333.0" y="1417" font-size="9">0</text>
+<text x="324" y="1453.0" text-anchor="end">Pianoteq on 4 channels, mod-host</text>
+<rect x="330" y="1430" width="185.5" height="10" fill="#2f6f9f"/><text x="518.5" y="1439" font-size="9">44.08</text>
+<rect x="330" y="1442" width="220.1" height="10" fill="#d08a2c"/><text x="553.1" y="1451" font-size="9">52.3</text>
+<rect x="330" y="1454" width="312.0" height="10" fill="#5a9a4a"/><text x="645.0" y="1463" font-size="9">74.15</text>
+<text x="324" y="1499.0" text-anchor="end">Pianoteq on 4 channels, jalv</text>
+<rect x="330" y="1476" width="166.9" height="10" fill="#2f6f9f"/><text x="499.9" y="1485" font-size="9">39.67</text>
+<rect x="330" y="1488" width="218.9" height="10" fill="#d08a2c"/><text x="551.9" y="1497" font-size="9">52.03</text>
+<rect x="330" y="1500" width="0.0" height="10" fill="#5a9a4a"/><text x="333.0" y="1509" font-size="9">0</text>
+<text x="324" y="1545.0" text-anchor="end">Pianoteq into 3 effects, plugin-hostd, one chain worker</text>
+<rect x="330" y="1522" width="76.5" height="10" fill="#2f6f9f"/><text x="409.5" y="1531" font-size="9">18.18</text>
+<rect x="330" y="1534" width="110.7" height="10" fill="#d08a2c"/><text x="443.7" y="1543" font-size="9">26.3</text>
+<rect x="330" y="1546" width="178.0" height="10" fill="#5a9a4a"/><text x="511.0" y="1555" font-size="9">42.31</text>
+<text x="324" y="1591.0" text-anchor="end">Pianoteq into 3 effects, plugin-hostd, auto</text>
+<rect x="330" y="1568" width="0.0" height="10" fill="#2f6f9f"/><text x="333.0" y="1577" font-size="9">0</text>
+<rect x="330" y="1580" width="0.0" height="10" fill="#d08a2c"/><text x="333.0" y="1589" font-size="9">0</text>
+<rect x="330" y="1592" width="0.0" height="10" fill="#5a9a4a"/><text x="333.0" y="1601" font-size="9">0</text>
+<text x="324" y="1637.0" text-anchor="end">Pianoteq into 3 effects, mod-host</text>
+<rect x="330" y="1614" width="77.9" height="10" fill="#2f6f9f"/><text x="410.9" y="1623" font-size="9">18.52</text>
+<rect x="330" y="1626" width="112.7" height="10" fill="#d08a2c"/><text x="445.7" y="1635" font-size="9">26.79</text>
+<rect x="330" y="1638" width="179.3" height="10" fill="#5a9a4a"/><text x="512.3" y="1647" font-size="9">42.6</text>
+<text x="324" y="1683.0" text-anchor="end">Pianoteq into 3 effects, jalv</text>
+<rect x="330" y="1660" width="79.4" height="10" fill="#2f6f9f"/><text x="412.4" y="1669" font-size="9">18.87</text>
+<rect x="330" y="1672" width="111.7" height="10" fill="#d08a2c"/><text x="444.7" y="1681" font-size="9">26.55</text>
+<rect x="330" y="1684" width="176.8" height="10" fill="#5a9a4a"/><text x="509.8" y="1693" font-size="9">42.01</text>
+<text x="324" y="1729.0" text-anchor="end">Surge XT into 3 effects, plugin-hostd, one chain worker</text>
+<rect x="330" y="1706" width="20.7" height="10" fill="#2f6f9f"/><text x="353.7" y="1715" font-size="9">4.92</text>
+<rect x="330" y="1718" width="35.3" height="10" fill="#d08a2c"/><text x="368.3" y="1727" font-size="9">8.4</text>
+<rect x="330" y="1730" width="68.3" height="10" fill="#5a9a4a"/><text x="401.3" y="1739" font-size="9">16.24</text>
+<text x="324" y="1775.0" text-anchor="end">Surge XT into 3 effects, plugin-hostd, auto</text>
+<rect x="330" y="1752" width="0.0" height="10" fill="#2f6f9f"/><text x="333.0" y="1761" font-size="9">0</text>
+<rect x="330" y="1764" width="0.0" height="10" fill="#d08a2c"/><text x="333.0" y="1773" font-size="9">0</text>
+<rect x="330" y="1776" width="0.0" height="10" fill="#5a9a4a"/><text x="333.0" y="1785" font-size="9">0</text>
+<text x="324" y="1821.0" text-anchor="end">Surge XT into 3 effects, mod-host</text>
+<rect x="330" y="1798" width="13.1" height="10" fill="#2f6f9f"/><text x="346.1" y="1807" font-size="9">3.12</text>
+<rect x="330" y="1810" width="19.5" height="10" fill="#d08a2c"/><text x="352.5" y="1819" font-size="9">4.64</text>
+<rect x="330" y="1822" width="32.4" height="10" fill="#5a9a4a"/><text x="365.4" y="1831" font-size="9">7.7</text>
+<text x="324" y="1867.0" text-anchor="end">Surge XT into 3 effects, jalv</text>
+<rect x="330" y="1844" width="0.0" height="10" fill="#2f6f9f"/><text x="333.0" y="1853" font-size="9">0</text>
+<rect x="330" y="1856" width="0.0" height="10" fill="#d08a2c"/><text x="333.0" y="1865" font-size="9">0</text>
+<rect x="330" y="1868" width="0.0" height="10" fill="#5a9a4a"/><text x="333.0" y="1877" font-size="9">0</text>
+<text x="540.0" y="1912" text-anchor="middle">DSP load, % of the audio cycle; 0 = not measured</text></svg>

@@ -20,7 +20,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <p><strong>Series PR:</strong> two packaging parts on the Open-Mixer fork of zynthian-sys, not opened upstream (see "Prepared"), and
 <a href="https://github.com/zynthian/zynthian-sys/pull/230">zynthian-sys#230</a>, already open, for ZynAddSubFX and setBfree. The
 rest of this chapter is a survey and a plan; it changes nothing in zynthian-ui.
-<strong>State:</strong> surveyed on 4 December 2026 against zynthian-ui <code>tomita</code> a8643374 and zynthian-sys <code>tomita</code> 7ae846bc, and
+<strong>State:</strong> surveyed on 4 December 2026 against zynthian-ui <code>tomita</code> a8643374 and zynthian-sys <code>tomita</code> 88a6cbf3, and
 on the Zynthian Pi 5 (Debian trixie, arm64) with plugin-hostd 0.23.9 and omx-clap-host 0.38.1. The sound and cost
 figures are those of chapter 4, measured on the same Pi on 3 December. Evidence in <code>evidence/native-engines/</code> and
 <code>evidence/sfizz/</code>.</p>
@@ -221,7 +221,7 @@ the lighter.</p>
 <p>plugin-hostd runs an LV2 through omx-clap-core's LV2 adapter. What the adapter gives a plugin, today: the worker
 extension, LV2 state with <code>mapPath</code> and <code>makePath</code>, <code>patch:Path</code> properties (a file chosen by the host), the bundle's
 LV2 presets (<code>pset:Preset</code>, listed and loaded), MIDI in and out, and MPE for a plugin whose note input declares it
-(chapter 1, part 25). It does not read KXStudio's programs extension or an LV2 plugin's MIDNAM.</p>
+(chapter 1, part 11, ui-07 (mpe-declared-by-plugin)). It does not read KXStudio's programs extension or an LV2 plugin's MIDNAM.</p>
 <p>On the Zynthian side, the PH engine shows a plugin's control ports as controllers, a <code>patch:Path</code> property as a file
 controller (<a href="https://github.com/Open-Mixer/zynthian-ui/issues/213">zynthian-ui#213</a>, fixed on the fork), and two
 preset banks, Factory (the plugin's LV2 presets) and User. A snapshot keeps the controllers, the file and the plugin's
@@ -358,7 +358,7 @@ plugin build CLAP, ZynAddSubFX's to do) and the JUCE Aeolus (CLAP on x86_64). Wh
 without the LV2 adapter, and its MPE comes through CLAP's note dialects.</p>
 <h2 id="the-order">The order</h2>
 <ol>
-<li><strong>Packaging, ready</strong>: #230 (ZynAddSubFX, setBfree), then the two prepared parts below (Sfizz; Pianoteq once part 6
+<li><strong>Packaging, ready</strong>: #230 (ZynAddSubFX, setBfree), then the two prepared parts below (Sfizz; Pianoteq once part 7, sys-03 (plugin-hostd-backend)
    is in).</li>
 <li><strong>Ours, in plugin-hostd and omx-clap-core</strong>: a longer wait for a slow add
    (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a>), <code>patch_get</code> after a load
@@ -382,21 +382,21 @@ the series' parts; neither is opened upstream.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/sfizz-lv2"><code>upstream-series-t20261204/sfizz-lv2</code></a></td>
-<td><code>tomita</code> 7ae846bc</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream/2026-12-06/02-sfizz-lv2"><code>upstream/2026-12-06/02-sfizz-lv2</code></a></td>
+<td><code>tomita</code> 88a6cbf3</td>
 <td><code>install_sfizz_lv2.sh</code>: sfizz-ui 1.2.3's release tarball, its sha256 checked, built LV2 only, without its UI and with libsfizz linked in (the flags chapter 4 proved), installed as <code>$ZYNTHIAN_PLUGINS_DIR/lv2/sfizz.lv2</code>; it stops, installing nothing, when the download, the unpacking or the build fails. <code>install_sfizz.sh</code> calls it; patch 20261204.1 of <code>update_zynthian_recipes.sh</code> installs it on an updated device</td>
 <td><code>bash -n</code> clean; the recipe on the Pi, below</td>
 </tr>
 <tr>
-<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream-series-t20261204/pianoteq-lv2-ph"><code>upstream-series-t20261204/pianoteq-lv2-ph</code></a></td>
-<td>on part 6 (<code>02-plugin-hostd-backend</code>)</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream/2026-12-06/04-pianoteq-lv2-ph"><code>upstream/2026-12-06/04-pianoteq-lv2-ph</code></a></td>
+<td>on part 7, sys-03 (plugin-hostd-backend) (<code>02-plugin-hostd-backend</code>)</td>
 <td><code>plugin-hostd-start.sh</code> adds the directory of the installed Pianoteq's LV2 bundle to the daemon's <code>LV2_PATH</code> only; jalv's <code>LV2_PATH</code> and the recipe are unchanged</td>
 <td><code>tests/plugin-hostd-ready-check.sh</code>: 5 new checks; removing the change turns 2 of them red. On the Pi, below</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Pianoteq, on the Pi</strong> (<code>evidence/native-engines/pianoteq-ph.txt</code>): a private plugin-hostd 0.23.9, its configuration
-with no <code>lv2_path</code> line as part 6 ships it. Started by part 6's helper, <code>add https://www.modartt.com/lv2/Pianoteq9 7
+with no <code>lv2_path</code> line as part 7, sys-03 (plugin-hostd-backend) ships it. Started by part 7, sys-03 (plugin-hostd-backend)'s helper, <code>add https://www.modartt.com/lv2/Pianoteq9 7
 place=own</code> answers -509 and the daemon logs "manifest.ttl is in no bundle of lv2_path naming the plugin". Started by
 this branch's helper, the same add answers <code>resp 7 own</code> in 1.4 s.</p>
 <p><strong>Sfizz, on the Pi</strong> (<code>evidence/native-engines/sfizz-recipe.txt</code>): the recipe, run with its source and plugin

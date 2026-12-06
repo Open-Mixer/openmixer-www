@@ -81,8 +81,8 @@ const RTA_MODES = ['post', 'pre', 'both', 'delta'] as const;
 const EXAMPLES = ['rack', 'forge', 'stomp', 'strip'] as const;
 
 /** The pull requests prepared for Zynthian, in the order they are to be proposed (one at a time). */
-const ENGINE_SERIES = ['guitarix', 'sysGxtape', 'sysNativeLv2', 'dexed', 'sysDexed', 'linuxsampler'] as const;
-const SERIES = ['pwdocs', 'sys4', 'sys5', 'ui15', 'ui16', 'sys2', 'ui1a', 'ui1b', 'ui1c', 'ui1d', 'ui1e', 'ui2', 'ui3', 'ui4', 'ui5a', 'ui5b', 'ui5c', 'ui5d', 'sys3', 'ui6', 'ui7', 'ui10', 'ui12', 'ui17', 'instruments', 'midi2'] as const;
+const ENGINE_SERIES = ['guitarix', 'sysGxtape', 'dexed', 'sysDexed', 'uiCategories', 'linuxsampler'] as const;
+const SERIES = ['ui1p', 'ui1a', 'ui1b', 'ui1c', 'sysNativeLv2', 'sysSfizz', 'sys2', 'sysPianoteq', 'ui1d', 'ui1e', 'ui17', 'ui2', 'ui3', 'ui4', 'ui5a', 'ui5b', 'sys3', 'webconfLooks', 'ui5c', 'ui5d', 'ui6', 'ui7', 'ui10', 'ui12', 'ui18', 'ui15', 'ui16', 'sys4', 'sys5', 'pwdocs'] as const;
 /** The panel additions those pull requests carry. */
 const PANEL_ADDITIONS = ['skin', 'tk', 'meters', 'touch', 'rta', 'layouts', 'bars', 'declared', 'pages'] as const;
 /** The instrument proof (zynthian-proposal chapter 15): the keys of each list, and the load table's rows at 48 kHz, 256 frames, on the card. */

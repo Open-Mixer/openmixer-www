@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 21 of 33: tools/convert_snapshots_to_ph.py: move saved snapshots from jalv to PH, never in place · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-21-of-33-toolsconvert_snapshots_to_phpy-move-saved-snapshots-from-jalv-to-ph-never-in-place">Part 21 of 33: tools/convert_snapshots_to_ph.py: move saved snapshots from jalv to PH, never in place</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-ui, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/15-snapshot-converter"><code>upstream/2026-12-06/15-snapshot-converter</code></a> on Open-Mixer/zynthian-ui, head <code>390c154a</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream/2026-12-06/14-panel-screen...upstream/2026-12-06/15-snapshot-converter">14-panel-screen...15-snapshot-converter</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/c615f57d68af71ae7d06d9eee15153d71069bf88...Open-Mixer:zynthian-ui:upstream/2026-12-06/15-snapshot-converter">tomita c615f57d...15-snapshot-converter</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td><a href="series-20-ui-14-panel-screen.html">ui-14 (panel-screen)</a></td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td><a href="series-22-ui-16-chain-survives-restart.html">ui-16 (chain-survives-restart)</a></td>
+</tr>
+<tr>
+<td>Checks on this branch</td>
+<td>Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 787 passed, 58 skipped, 17 xfailed, 20 subtests passed. With the production channel's packages installed: 6 failed, 1137 passed, 406 skipped, 17 xfailed; py_compile of its 80 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Title:</strong> tools/convert_snapshots_to_ph.py: move saved snapshots from jalv to PH, never in place</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
+<hr />
+<p>Branch <code>upstream/2026-12-06/15-snapshot-converter</code> on Open-Mixer/zynthian-ui, head 390c154a, on <code>tomita</code> c615f57d. It is stacked: GitHub shows 15 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/390c154a">390c154a</a> Add a converter that moves a snapshot's jalv plugins to plugin-hostd</p>
+<p>The commits before it are ui-14 (panel-screen) and the parts below it.</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>A user who switches to PH has snapshots full of jalv processors and no way to move them except rebuilding each chain.</p>
+<h2 id="what-changes">What changes</h2>
+<p>A tool they run once by hand writes <code>foo.ph.zss</code> beside each <code>foo.zss</code>, with the same plugins, controller values and
+presets on PH; a plugin plugin-db reports as refused or absent is listed with the reason. Nothing is overwritten, and
+Zynthian never converts a snapshot when it loads one.</p>
+<p>File: <code>tools/convert_snapshots_to_ph.py</code> (222 lines) and its test.</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>A separate file per snapshot keeps the original untouched and lets the user compare both. Converting at load time
+was rejected: a snapshot would change meaning with a setting.</p>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<ol>
+<li><code>python3 /zynthian/zynthian-ui/tools/convert_snapshots_to_ph.py /zynthian/zynthian-my-data/snapshots/000</code></li>
+<li>Each <code>NNN-name.zss</code> with jalv processors gets a <code>NNN-name.ph.zss</code> beside it; the tool prints one line per plugin
+   it moved and one per plugin it could not, with the reason.</li>
+<li>With ui-1's setting, load the <code>.ph.zss</code>: the same chains, on PH, with the same values.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p><code>tests/test_convert_snapshots_to_ph.py</code> (uses zynthian-data's example snapshots, as upstream's CI checks them out).</p>
+<p>Checked on 390c154a (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 787 passed, 58 skipped, 17 xfailed, 20 subtests passed. With the production channel's packages installed: 6 failed, 1137 passed, 406 skipped, 17 xfailed; py_compile of its 80 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack).</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

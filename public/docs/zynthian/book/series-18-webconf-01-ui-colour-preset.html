@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 18 of 33: UI page: a Colour preset select that fills the colours and the font; Inter · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-18-of-33-ui-page-a-colour-preset-select-that-fills-the-colours-and-the-font-inter">Part 18 of 33: UI page: a Colour preset select that fills the colours and the font; Inter</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-webconf, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-webconf/tree/upstream/2026-12-06/01-ui-colour-preset"><code>upstream/2026-12-06/01-ui-colour-preset</code></a> on Open-Mixer/zynthian-webconf, head <code>b1292f59</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-webconf/compare/c6ede97ae5b4e558bd039c0b8d7ad590b7bf160b...upstream/2026-12-06/01-ui-colour-preset">base...01-ui-colour-preset</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-webconf/compare/c6ede97ae5b4e558bd039c0b8d7ad590b7bf160b...Open-Mixer:zynthian-webconf:upstream/2026-12-06/01-ui-colour-preset">tomita c6ede97a...01-ui-colour-preset</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td>the upstream base, <code>tomita</code> c6ede97a</td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td>nothing in the series</td>
+</tr>
+<tr>
+<td>Checks on this branch</td>
+<td>tests/test_ui_looks.py: 9 passed (python3 -m pytest).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Title:</strong> UI page: a Colour preset select that fills the colours and the font; Inter</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
+<hr />
+<p>Branch <code>upstream/2026-12-06/01-ui-colour-preset</code> on Open-Mixer/zynthian-webconf, head b1292f59, on <code>tomita</code> c6ede97a. Its commit, all its own:
+- <a href="https://github.com/Open-Mixer/zynthian-webconf/commit/b1292f5">b1292f5</a> UI page: a Colour preset select that fills the colours and the font; Inter</p>
+<h2 id="what-changes">What changes</h2>
+<p>The select lists the looks zynthian-sys ships in config/ui-looks (one
+file per look, the sixteen ZYNTHIAN_UI_COLOR_* and the font), by
+their titles, after "Custom (the colours below)". What it shows is
+derived, never stored: the look all seventeen current settings match,
+else Custom (an unset setting counts as zynthian-ui's own default,
+the stock look). Choosing another look and saving writes all
+seventeen, the ones the page does not show included; saving with the
+preset unchanged keeps the fields as edited. The select's name starts
+with '_', so it is never written to the envars. Inter joins the font
+list.</p>
+<p>tests/test_ui_looks.py, 9 tests, red before (no module), green after;
+with the unchanged-preset guard removed, the hand-edit test fails.
+Run with: python3 -m pytest tests/test_ui_looks.py</p>
+<p>Checked on b1292f59 (6 December 2026): tests/test_ui_looks.py: 9 passed (python3 -m pytest).</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

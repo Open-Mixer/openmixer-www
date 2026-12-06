@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 6 of 33: Install Sfizz&#x27;s LV2 plugin, built from sfizz-ui · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-6-of-33-install-sfizzs-lv2-plugin-built-from-sfizz-ui">Part 6 of 33: Install Sfizz's LV2 plugin, built from sfizz-ui</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-sys, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream/2026-12-06/02-sfizz-lv2"><code>upstream/2026-12-06/02-sfizz-lv2</code></a> on Open-Mixer/zynthian-sys, head <code>4b4a3bb0</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/upstream/2026-12-06/01-native-engines-lv2...upstream/2026-12-06/02-sfizz-lv2">01-native-engines-lv2...02-sfizz-lv2</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-sys/compare/88a6cbf320d1b8137a9d435706cfa50270a2c785...Open-Mixer:zynthian-sys:upstream/2026-12-06/02-sfizz-lv2">tomita 88a6cbf3...02-sfizz-lv2</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td><a href="series-05-sys-01-native-engines-lv2.html">sys-01 (native-engines-lv2)</a></td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td><a href="series-07-sys-03-plugin-hostd-backend.html">sys-03 (plugin-hostd-backend)</a></td>
+</tr>
+<tr>
+<td>Note</td>
+<td>Its patch level is 20261206.2: tomita took 20261204.1, the level the previous cut used.</td>
+</tr>
+<tr>
+<td>Checks on this branch</td>
+<td><code>bash -n</code> clean on its 4 changed scripts; it adds no check script.</td>
+</tr>
+<tr>
+<td>Figures</td>
+<td>Sample-based instruments: after Zynthian's own save and restore, velocity 20, 64 and 127 gave -47.3, -29.0 and -15.0 dBFS before and after; Sfizz, 16 held piano notes, 5 to 10 % DSP at 48 to 192 kHz, no xrun (plugin-hostd 0.23.4). On plugin-hostd 0.23.12: FIGURE: pending bench.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Title:</strong> Install Sfizz's LV2 plugin, built from sfizz-ui</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
+<hr />
+<p>Branch <code>upstream/2026-12-06/02-sfizz-lv2</code> on Open-Mixer/zynthian-sys, head 4b4a3bb0, on <code>tomita</code> 88a6cbf3. It is stacked: GitHub shows 2 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/4b4a3bb">4b4a3bb</a> Install Sfizz's LV2 plugin, built from sfizz-ui</p>
+<p>The commits before it are sys-01 (native-engines-lv2) and the parts below it.</p>
+<h2 id="what-changes">What changes</h2>
+<p>Since sfizz 1.2 the plugins live in sfztools/sfizz-ui, so install_sfizz.sh
+installs sfizz_jack and the library but no LV2, and no host can run Sfizz as
+a plugin. Debian has no sfizz package.</p>
+<p>install_sfizz_lv2.sh builds sfizz-ui 1.2.3 from its release tarball (sha256
+checked): LV2 only, without its UI, with libsfizz linked in, so the bundle
+needs only libc, libm and libstdc++. It installs
+$ZYNTHIAN_PLUGINS_DIR/lv2/sfizz.lv2 and stops, installing nothing, when the
+download, the unpacking or the build fails. install_sfizz.sh calls it, and
+patch 20261206.2 installs it on an updated device.</p>
+<p>On a Raspberry Pi 5 (trixie, arm64): built in 405 s; lilv lists sfizz and
+sfizz-multi; a plugin-hostd that sees only this bundle adds it. The same
+build flags play Zynthian's Salamander Grand through its sfzfile property
+with the native engine's partials, velocity layers, sustain and round robin.</p>
+<p>Checked on 4b4a3bb0 (6 December 2026): <code>bash -n</code> clean on its 4 changed scripts; it adds no check script.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 16 of 29: Gestures and multi-touch for a plugin&#x27;s controls, from the table omx-panel installs · Zynthian and OpenMixer</title>
+<title>Part 15 of 33: Gestures and multi-touch for a plugin&#x27;s controls, from the table omx-panel installs · Zynthian and OpenMixer</title>
 <style>
 :root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
 @media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
@@ -16,7 +16,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </style></head><body><main>
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
-<h1 id="part-16-of-29-gestures-and-multi-touch-for-a-plugins-controls-from-the-table-omx-panel-installs">Part 16 of 29: Gestures and multi-touch for a plugin's controls, from the table omx-panel installs</h1>
+<h1 id="part-15-of-33-gestures-and-multi-touch-for-a-plugins-controls-from-the-table-omx-panel-installs">Part 15 of 33: Gestures and multi-touch for a plugin's controls, from the table omx-panel installs</h1>
 <table>
 <thead>
 <tr>
@@ -31,37 +31,38 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 <tr>
 <td>Branch</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/06a-panel-gestures"><code>upstream-series-t20261204/06a-panel-gestures</code></a> on Open-Mixer/zynthian-ui, head <code>3afdeec9</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/11-panel-gestures"><code>upstream/2026-12-06/11-panel-gestures</code></a> on Open-Mixer/zynthian-ui, head <code>7a675949</code></td>
 </tr>
 <tr>
 <td>Its own commits</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream-series-t20261204/05-controller-pages...upstream-series-t20261204/06a-panel-gestures">05-controller-pages...06a-panel-gestures</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream/2026-12-06/10-controller-pages...upstream/2026-12-06/11-panel-gestures">10-controller-pages...11-panel-gestures</a></td>
 </tr>
 <tr>
 <td>The whole branch against upstream</td>
-<td><a href="https://github.com/zynthian/zynthian-ui/compare/001ee44dccb89b56ae6c8112b7874f474aea06c5...Open-Mixer:zynthian-ui:upstream-series-t20261204/06a-panel-gestures">tomita 001ee44d...06a-panel-gestures</a></td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/c615f57d68af71ae7d06d9eee15153d71069bf88...Open-Mixer:zynthian-ui:upstream/2026-12-06/11-panel-gestures">tomita c615f57d...11-panel-gestures</a></td>
 </tr>
 <tr>
 <td>Stacks on</td>
-<td><a href="series-15-ui-4.html">part 15 (ui-4)</a></td>
+<td><a href="series-14-ui-10-controller-pages.html">ui-10 (controller-pages)</a></td>
 </tr>
 <tr>
 <td>Next on it</td>
-<td><a href="series-17-ui-5b.html">part 17 (ui-5b)</a></td>
+<td><a href="series-16-ui-12-vintage-look.html">ui-12 (vintage-look)</a></td>
 </tr>
 <tr>
-<td>Tests on the upstream base</td>
-<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 719 passed, 27 skipped, 17 xfailed, 0 failed (tomita 001ee44d itself: 662 passed, 4 skipped, 17 xfailed). Upstream's full <code>tests.yml</code>, native tier included, on the fork: no red that the base does not show itself.</td>
+<td>Checks on this branch</td>
+<td>Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 720 passed, 26 skipped, 17 xfailed. With the production channel's packages installed: 6 failed, 1022 passed, 402 skipped, 17 xfailed; py_compile of its 65 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack).</td>
 </tr>
 </tbody>
 </table>
-<p>The text below is the pull request as it would be opened.</p>
+<p><strong>Title:</strong> Gestures and multi-touch for a plugin's controls, from the table omx-panel installs</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
 <hr />
-<p>Branch <code>upstream-series-t20261204/06a-panel-gestures</code> on Open-Mixer/zynthian-ui, head 3afdeec9, on <code>tomita</code> 001ee44d. It is stacked: GitHub shows 10 commits, and this pull request's own commit is the last one:
-- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/3afdeec9">3afdeec9</a> Gestures and multi-touch for a plugin's controls, from the table omx-panel installs</p>
-<p>The commits before it are ui-4 and the parts below it.</p>
+<p>Branch <code>upstream/2026-12-06/11-panel-gestures</code> on Open-Mixer/zynthian-ui, head 7a675949, on <code>tomita</code> c615f57d. It is stacked: GitHub shows 11 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/7a675949">7a675949</a> Gestures and multi-touch for a plugin's controls, from the table omx-panel installs</p>
+<p>The commits before it are ui-10 (controller-pages) and the parts below it.</p>
 <h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
-<p>The panel screen for PH plugins (ui-5d) needs one answer to "how does a control move": under a pointer, a wheel, an
+<p>The panel screen for PH plugins (ui-14 (panel-screen)) needs one answer to "how does a control move": under a pointer, a wheel, an
 encoder, a key or two fingers, in the control's own unit and taper. This is that part alone, so it can be reviewed
 without the drawing.</p>
 <h2 id="what-changes">What changes</h2>
@@ -83,10 +84,7 @@ gestures on a device with omx-panel installed.</p>
 <h2 id="tests">Tests</h2>
 <p><code>tests/test_panel_gestures.py</code>, <code>test_panel_gestures_codes.py</code>, <code>test_panel_gestures_sabotage.py</code> (breaks a rule and
 checks a test goes red), <code>tests/test_touch_pinch.py</code>; recorded gesture scripts in <code>tests/fixtures/gestures/</code>. The tests
-that need omx-panel's gesture table skip, saying so, where it is not installed. Runs on 3afdeec9, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 719 passed, 27 skipped, 17 xfailed.</p>
-<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
-<p>New modules only. Back out: revert the commit.</p>
-<h2 id="what-it-needs">What it needs</h2>
-<p>omx-panel 0.17 (its gesture table), only where a screen uses the modules.</p>
+that need omx-panel's gesture table skip, saying so, where it is not installed.</p>
+<p>Checked on 7a675949 (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 720 passed, 26 skipped, 17 xfailed. With the production channel's packages installed: 6 failed, 1022 passed, 402 skipped, 17 xfailed; py_compile of its 65 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack).</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

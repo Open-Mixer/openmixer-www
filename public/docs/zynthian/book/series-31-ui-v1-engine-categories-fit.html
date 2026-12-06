@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 28 of 29: Engine selector: fit the category list&#x27;s font to its column · Zynthian and OpenMixer</title>
+<title>Part 31 of 33: Engine selector: fit the category list&#x27;s font to its column · Zynthian and OpenMixer</title>
 <style>
 :root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
 @media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
@@ -16,7 +16,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </style></head><body><main>
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
-<h1 id="part-28-of-29-engine-selector-fit-the-category-lists-font-to-its-column">Part 28 of 29: Engine selector: fit the category list's font to its column</h1>
+<h1 id="part-31-of-33-engine-selector-fit-the-category-lists-font-to-its-column">Part 31 of 33: Engine selector: fit the category list's font to its column</h1>
 <table>
 <thead>
 <tr>
@@ -31,15 +31,15 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 <tr>
 <td>Branch</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream-series-t20261204/engine-categories-fit"><code>upstream-series-t20261204/engine-categories-fit</code></a> on Open-Mixer/zynthian-ui, head <code>5b7892d8</code></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/v1-engine-categories-fit"><code>upstream/2026-12-06/v1-engine-categories-fit</code></a> on Open-Mixer/zynthian-ui, head <code>439b0056</code></td>
 </tr>
 <tr>
 <td>Its own commits</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/17064108b36cd23f0a9e1142be2b57b1b9c6b228...upstream-series-t20261204/engine-categories-fit">17064108b36cd23f0a9e1142be2b57b1b9c6b228...engine-categories-fit</a></td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/17064108b36cd23f0a9e1142be2b57b1b9c6b228...upstream/2026-12-06/v1-engine-categories-fit">base...v1-engine-categories-fit</a></td>
 </tr>
 <tr>
 <td>The whole branch against upstream</td>
-<td><a href="https://github.com/zynthian/zynthian-ui/compare/17064108b36cd23f0a9e1142be2b57b1b9c6b228...Open-Mixer:zynthian-ui:upstream-series-t20261204/engine-categories-fit">vangelis 17064108...engine-categories-fit</a></td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/17064108b36cd23f0a9e1142be2b57b1b9c6b228...Open-Mixer:zynthian-ui:upstream/2026-12-06/v1-engine-categories-fit">vangelis 17064108...v1-engine-categories-fit</a></td>
 </tr>
 <tr>
 <td>Stacks on</td>
@@ -54,14 +54,17 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <td>On <code>vangelis</code>, Zynthian's stable branch; one file, independent of everything here.</td>
 </tr>
 <tr>
-<td>Tests on the upstream base</td>
-<td>Upstream's CI steps without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>), none of our packages: ruff clean; 662 passed, 4 skipped, 17 xfailed, 0 failed (vangelis 17064108 itself: 662 passed, 4 skipped, 17 xfailed). Upstream's full <code>tests.yml</code>, native tier included, on the fork: no red that the base does not show itself.</td>
+<td>Checks on this branch</td>
+<td>Upstream's CI steps on vangelis without the native build and without any OpenMixer package: ruff clean; 663 passed, 3 skipped, 17 xfailed (vangelis itself: the same count).</td>
 </tr>
 </tbody>
 </table>
-<p>The text below is the pull request as it would be opened.</p>
+<p><strong>Title:</strong> Engine selector: fit the category list's font to its column</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
 <hr />
-<p>Branch <code>upstream-series-t20261204/engine-categories-fit</code> on Open-Mixer/zynthian-ui, head 5b7892d8, on <code>vangelis</code> 17064108. Its commit, all its own:
+<p>Branch <code>upstream/2026-12-06/v1-engine-categories-fit</code> on Open-Mixer/zynthian-ui, head 439b0056, on <code>vangelis</code> 17064108. Its commit, all its own:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/439b0056">439b0056</a> Engine selector: fit the category list's font to its column</p>
+<p>Branch <code>upstream/2026-12-06/v1-engine-categories-fit</code> on Open-Mixer/zynthian-ui, head 5b7892d8, on <code>vangelis</code> 17064108. Its commit, all its own:
 - <a href="https://github.com/Open-Mixer/zynthian-ui/commit/5b7892d8">5b7892d8</a> Engine selector: fit the category list's font to its column</p>
 <p>On a 480x320 display (Zynthian V4) the category column of the engine selector is 100 px wide (21 % of the
 screen), and at the list's font size "Percussion" and "Acoustic" are cut at its edge.</p>
@@ -69,6 +72,6 @@ screen), and at the list's font size "Percussion" and "Acoustic" are cut at its 
 fits the column. On 800x480 nothing changes: every category fits at the UI's size there.</p>
 <p>One file, 13 lines added: <code>zyngui/zynthian_gui_engine.py</code> (<code>fit_categories()</code>, called after the list is filled).</p>
 <p>This form of it has not run on a device yet; our own builds run the same rule through their text fitter.</p>
-<p>Runs on 5b7892d8, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 662 passed, 4 skipped, 17 xfailed.</p>
+<p>Checked on 439b0056 (6 December 2026): Upstream's CI steps on vangelis without the native build and without any OpenMixer package: ruff clean; 663 passed, 3 skipped, 17 xfailed (vangelis itself: the same count).</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

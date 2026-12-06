@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 12 of 33: Engine list: one row per plugin, with what is known about it, and a plugin bar · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-12-of-33-engine-list-one-row-per-plugin-with-what-is-known-about-it-and-a-plugin-bar">Part 12 of 33: Engine list: one row per plugin, with what is known about it, and a plugin bar</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-ui, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/08-plugin-menus"><code>upstream/2026-12-06/08-plugin-menus</code></a> on Open-Mixer/zynthian-ui, head <code>d294443a</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream/2026-12-06/07-mpe-declared-by-plugin...upstream/2026-12-06/08-plugin-menus">07-mpe-declared-by-plugin...08-plugin-menus</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-ui/compare/c615f57d68af71ae7d06d9eee15153d71069bf88...Open-Mixer:zynthian-ui:upstream/2026-12-06/08-plugin-menus">tomita c615f57d...08-plugin-menus</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td><a href="series-11-ui-07-mpe-declared-by-plugin.html">ui-07 (mpe-declared-by-plugin)</a></td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td><a href="series-13-ui-09-processor-options.html">ui-09 (processor-options)</a></td>
+</tr>
+<tr>
+<td>Checks on this branch</td>
+<td>Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 708 passed, 17 skipped, 17 xfailed. With the production channel's packages installed: 6 failed, 966 passed, 401 skipped, 17 xfailed; py_compile of its 49 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack).</td>
+</tr>
+<tr>
+<td>Figures</td>
+<td>The menu's figures come from the Pi's qualification store: 1,599 plugins found, 1,526 offered, 73 not offered, 0 refused, 0 crashed, 0 hung (plugin-qualify 0.23.7, plugin-hostd 0.23.12, Raspberry Pi 5, 6 December 2026).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Title:</strong> Engine list: one row per plugin, with what is known about it, and a plugin bar</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
+<hr />
+<p>Branch <code>upstream/2026-12-06/08-plugin-menus</code> on Open-Mixer/zynthian-ui, head d294443a, on <code>tomita</code> c615f57d. It is stacked: GitHub shows 8 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/d294443a">d294443a</a> Plugin menus: one row per plugin, with its tier, figures and a plugin bar</p>
+<p>The commits before it are ui-07 (mpe-declared-by-plugin) and the parts below it.</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>The engine list shows a plugin by title only. Nothing says whether it ran well on this machine, crashed before, or
+how much latency it adds, so the user finds out by loading it on a live chain. With PH chosen, a plugin installed
+both as LV2 and as CLAP would appear twice.</p>
+<h2 id="what-changes">What changes</h2>
+<p>Only with plugin-db's reader installed (it ships with plugin-hostd): each plugin is one row, whatever format it ships
+in, tagged with its standing on this machine at the current sample rate and block size (qualified, runs alone,
+refused...) and its measured latency when there is one. The list can be sorted by state, name or latency (the menu
+key on the list). Admin &gt; Plugin bar chooses what the lists offer: qualified only, warn on plugins that crashed, or
+everything. The chain options show the chain's estimate.</p>
+<p>Without plugin-db's reader the lists are as before: rows in their own order, no Plugin bar entry in Admin, and the
+menu key on the engine list opens the main menu.</p>
+<p>Files: <code>zyngui/zynthian_gui_engine.py</code> (the list is built by <code>zynthian_plugin_tiers.menu_entries</code>, from ui-1),
+<code>zynthian_gui_admin.py</code> (the Plugin bar entry), <code>zynthian_gui_chain_options.py</code> (the estimate line).</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>The facts come from plugin-db, the store plugin-hostd's qualification writes; the UI only reads it, so the list
+shows measurements, not a hand-kept rating. Alternatives considered: tags on PH rows only (inconsistent between
+engines), or a separate "browse by quality" screen (one more place to look; the engine list is where the choice is
+made).</p>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<p>Preparation: Preparing a Zynthian to test, at the end. ui-1's setting. V4 and V5 alike.</p>
+<ol>
+<li>Add Audio Processor: each plugin is one row; a row carries a tag (for example <code>qualified</code>, <code>alone</code>, <code>not
+   measured</code>) and, where measured, its latency.</li>
+<li>On the list, the menu key: Sort by state / name / latency; the order changes accordingly.</li>
+<li>Admin &gt; Plugin bar: choose "qualified only"; the list now hides plugins that are not qualified here.</li>
+<li>Chain options on a chain with PH processors: an estimate line (latency, CPU).</li>
+<li><code>apt remove python3-plugin-db</code>, restart: the list is the stock one, and Admin has no Plugin bar.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p><code>tests/test_engine_menu.py</code>, <code>tests/test_plugin_bar_setting.py</code>, <code>tests/test_startup_imports.py</code> (the menu key falls
+back to the main menu without plugin-db).</p>
+<p>Checked on d294443a (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 708 passed, 17 skipped, 17 xfailed. With the production channel's packages installed: 6 failed, 966 passed, 401 skipped, 17 xfailed; py_compile of its 49 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack).</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

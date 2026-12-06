@@ -43,7 +43,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <td>The daemon is not running or not ready</td>
 <td><code>ensure</code> starts it through <code>plugin-hostd-start.sh</code> and waits for its declared ready line, then answers</td>
 <td>the add waits up to 10 s; past it, the add is refused with the reason</td>
-<td><code>tests/test_engine_plugin_hostd.py</code>, sys-2's <code>plugin-hostd-ready-check.sh</code> 19/19</td>
+<td><code>tests/test_engine_plugin_hostd.py</code>, sys-03 (plugin-hostd-backend)'s <code>plugin-hostd-ready-check.sh</code> 19/19</td>
 </tr>
 <tr>
 <td>The daemon restarts</td>
@@ -55,7 +55,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <td>A slow daemon at boot</td>
 <td>a processor not built at restore is remembered and written back into snapshots until it is built</td>
 <td>a message says why; the snapshot keeps it</td>
-<td>ui-7</td>
+<td>ui-16 (chain-survives-restart)</td>
 </tr>
 <tr>
 <td>plugin-hostd refuses a plugin (no pin, unsuitable)</td>

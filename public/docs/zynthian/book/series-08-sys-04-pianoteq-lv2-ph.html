@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 8 of 33: plugin-hostd-start.sh: give the daemon Pianoteq&#x27;s LV2 · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-8-of-33-plugin-hostd-startsh-give-the-daemon-pianoteqs-lv2">Part 8 of 33: plugin-hostd-start.sh: give the daemon Pianoteq's LV2</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goes to</td>
+<td>zynthian/zynthian-sys, <code>tomita</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream/2026-12-06/04-pianoteq-lv2-ph"><code>upstream/2026-12-06/04-pianoteq-lv2-ph</code></a> on Open-Mixer/zynthian-sys, head <code>8ce82f98</code></td>
+</tr>
+<tr>
+<td>Its own commits</td>
+<td><a href="https://github.com/Open-Mixer/zynthian-sys/compare/upstream/2026-12-06/03-plugin-hostd-backend...upstream/2026-12-06/04-pianoteq-lv2-ph">03-plugin-hostd-backend...04-pianoteq-lv2-ph</a></td>
+</tr>
+<tr>
+<td>The whole branch against upstream</td>
+<td><a href="https://github.com/zynthian/zynthian-sys/compare/88a6cbf320d1b8137a9d435706cfa50270a2c785...Open-Mixer:zynthian-sys:upstream/2026-12-06/04-pianoteq-lv2-ph">tomita 88a6cbf3...04-pianoteq-lv2-ph</a></td>
+</tr>
+<tr>
+<td>Stacks on</td>
+<td><a href="series-07-sys-03-plugin-hostd-backend.html">sys-03 (plugin-hostd-backend)</a></td>
+</tr>
+<tr>
+<td>Next on it</td>
+<td><a href="series-17-sys-05-ui-looks.html">sys-05 (ui-looks)</a></td>
+</tr>
+<tr>
+<td>Checks on this branch</td>
+<td><code>bash -n</code> clean on its 10 changed scripts; its check scripts run in Debian trixie: <code>tests/plugin-hostd-ready-check.sh</code> (stand-in daemon) all ok, <code>tests/pipewire-option-check.sh</code> all ok where present, <code>tests/ui-looks-check.sh</code> all ok against zynthian-ui part 12's zynthian_gui_config.py; <code>tests/modhost-backend-check.sh</code> needs a device with jackd and plugin-hostd and stops at once without them.</td>
+</tr>
+<tr>
+<td>Figures</td>
+<td>Pianoteq 9 (LV2, trial) in the benchmark scenario: 14.0 % DSP under plugin-hostd, 13.7 % under mod-host, 13.2 % under jalv (averages), 252 MB for the whole process set; the trial counts 1 or 2 xruns on each host alike. On plugin-hostd 0.23.12: FIGURE: pending bench.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Title:</strong> plugin-hostd-start.sh: give the daemon Pianoteq's LV2</p>
+<p><strong>Body</strong> (the text to paste into the pull request):</p>
+<hr />
+<p>Branch <code>upstream/2026-12-06/04-pianoteq-lv2-ph</code> on Open-Mixer/zynthian-sys, head 8ce82f98, on <code>tomita</code> 88a6cbf3. It is stacked: GitHub shows 4 commits, and this pull request's own commit is the last one:
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/8ce82f9">8ce82f9</a> plugin-hostd-start.sh: give the daemon Pianoteq's LV2</p>
+<p>The commits before it are sys-03 (plugin-hostd-backend) and the parts below it.</p>
+<h2 id="what-changes">What changes</h2>
+<p>install_pianoteq_binary.sh keeps Pianoteq's LV2 out of LV2_PATH, so that
+jalv offers only the native Pianoteq engine. plugin-hostd can run that LV2
+in a chain, so the start helper adds the directory of the bundle the
+installed Pianoteq ships to the daemon's LV2_PATH only. jalv's menus and
+the native engine are unchanged; nothing is added when Pianoteq is not
+installed.</p>
+<p>On a Raspberry Pi 5 (Pianoteq 9.2.1 Trial, plugin-hostd 0.23.9, a private
+daemon whose configuration names no lv2_path, as config/plugin-hostd.conf
+ships it), "add https://www.modartt.com/lv2/Pianoteq9 7 place=own":
+- before: -509, "manifest.ttl is in no bundle of lv2_path naming the plugin"
+- after: "resp 7 own", in 1.4 s</p>
+<p>tests/plugin-hostd-ready-check.sh: the daemon gets the directory after
+Zynthian's LV2_PATH, never twice, and only when a bundle is there.</p>
+<p>Checked on 8ce82f98 (6 December 2026): <code>bash -n</code> clean on its 10 changed scripts; its check scripts run in Debian trixie: <code>tests/plugin-hostd-ready-check.sh</code> (stand-in daemon) all ok, <code>tests/pipewire-option-check.sh</code> all ok where present, <code>tests/ui-looks-check.sh</code> all ok against zynthian-ui part 12's zynthian_gui_config.py; <code>tests/modhost-backend-check.sh</code> needs a device with jackd and plugin-hostd and stops at once without them.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>
