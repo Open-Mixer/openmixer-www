@@ -12,9 +12,9 @@ th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{m
 code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
 .banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
 .kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
-padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0} .pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
 </style></head><body><main>
-<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer</a> &middot; <a href="index.html">Contents of the book</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="ph-install-turn-on-turn-off">PH: install, turn on, turn off</h1>
 <h2 id="the-packages">The packages</h2>
@@ -93,6 +93,6 @@ default: <code>require_pins 0</code>).</p>
 <h2 id="turn-it-off">Turn it off</h2>
 <p><code>ZYNTHIAN_PLUGIN_ENGINE="jalv"</code> (or delete the line) and restart: the PH entries leave the menus; a snapshot that holds
 PH processors loads them as not available, and <code>tools/convert_snapshots_to_ph.py</code> never runs by itself (ui-6). Removing
-the packages: Zynthian imports and runs as before (<code>tests/test_plugin_hostd_optional.py</code>).</p>
-<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+the packages: Zynthian imports and runs as before (<code>tests/test_plugin_hostd_optional.py</code>).</p><nav class="pager"><a rel="prev" href="16-sfizz.html">&larr; Sfizz as a plugin in plugin-hostd</a> &middot; <a href="index.html">Contents</a> &middot; <a rel="next" href="19-placement.html">Where a plugin runs: every placement plugin-hostd offers &rarr;</a></nav>
+<nav><a href="index.html">Back to the contents</a></nav>
 </main></body></html>

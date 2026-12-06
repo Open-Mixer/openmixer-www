@@ -12,9 +12,9 @@ th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{m
 code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
 .banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
 .kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
-padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0} .pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
 </style></head><body><main>
-<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer</a> &middot; <a href="index.html">Contents of the book</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="the-panel-screen-for-ph-plugins-drawn-with-tk-and-an-optional-vintage-look">The panel screen for PH plugins, drawn with Tk, and an optional vintage look</h1>
 <p><strong>Series PR:</strong> ui-11 (panel-gestures) to ui-14 (panel-screen), <a href="series-readme.html">parts 15, 16, 19 and 20</a>: four pull requests on Open-Mixer/zynthian-ui, prefix <code>upstream/2026-12-06/</code>: <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/11-panel-gestures"><code>11-panel-gestures</code></a> (7a675949, on ui-10 (controller-pages)), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/12-vintage-look"><code>12-vintage-look</code></a> (770f6f0a), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/13-panel-data"><code>13-panel-data</code></a> (7f30576e), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/14-panel-screen"><code>14-panel-screen</code></a> (3e5dba58), one commit each. On tomita c615f57d.
@@ -365,6 +365,6 @@ ui-18 (panel-docs)'s <code>docs/plugin-panels.md</code>.</p>
 <li>At 480x320 the matrix's value texts and row labels still crowd (the heads are fixed): cosmetic.</li>
 </ul>
 <h2 id="what-upstream-must-decide">What upstream must decide</h2>
-<p>Whether to take the panel screen and the vintage look together (one drawing serves both), and whether the meter view library is an acceptable dependency for meters (without it the meters are not drawn).</p>
-<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+<p>Whether to take the panel screen and the vintage look together (one drawing serves both), and whether the meter view library is an acceptable dependency for meters (without it the meters are not drawn).</p><nav class="pager"><a rel="prev" href="03-controller-pages.html">&larr; Controller pages</a> &middot; <a href="index.html">Contents</a> &middot; <a rel="next" href="08-rta-spectrum.html">The measured spectrum under a curve &rarr;</a></nav>
+<nav><a href="index.html">Back to the contents</a></nav>
 </main></body></html>

@@ -12,9 +12,9 @@ th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{m
 code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
 .banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
 .kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
-padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0} .pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
 </style></head><body><main>
-<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer</a> &middot; <a href="index.html">Contents of the book</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="zynthians-native-engines-as-lv2-and-clap-plugins-so-they-run-in-plugin-hostd">Zynthian's native engines as LV2 and CLAP plugins, so they run in plugin-hostd</h1>
 <p><strong>Series PR:</strong> two packaging parts on the Open-Mixer fork of zynthian-sys, not opened upstream (see "Prepared"), and
@@ -429,6 +429,6 @@ controller, and save a snapshot: the next load plays the same instrument.</p>
 <li>Upstream sources read: zynthian-ui <code>zyngine/</code> and <code>zynconf/zynthian_config.py</code> (ports), zynthian-sys
   <code>scripts/recipes/</code> and <code>setup_system_raspioslite_64bit_trixie.sh</code>, setBfree <code>b_synth/lv2.c</code>, Fluida.lv2
   <code>Fluida/Fluida.ttl</code>, <code>Archie3d/aeolus_plugin</code> (README, CMakeLists.txt), sfizz-ui's 1.2.3 release.</li>
-</ul>
-<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</ul><nav class="pager"><a rel="prev" href="15-instruments-midi-mpe.html">&larr; Instruments, MIDI and MPE on a Pi</a> &middot; <a href="index.html">Contents</a> &middot; <a rel="next" href="18-zynthian-engines-in-plugin-hostd.html">Every zynthian.org engine and effect, smoke-tested in plugin-hostd &rarr;</a></nav>
+<nav><a href="index.html">Back to the contents</a></nav>
 </main></body></html>

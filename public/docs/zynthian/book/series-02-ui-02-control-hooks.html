@@ -12,9 +12,9 @@ th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{m
 code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
 .banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
 .kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
-padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0} .pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
 </style></head><body><main>
-<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer</a> &middot; <a href="index.html">Contents of the book</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="part-2-of-33-controllers-three-hooks-an-engine-can-use-for-a-plugins-own-control-names-and-pages">Part 2 of 33: Controllers: three hooks an engine can use for a plugin's own control names and pages</h1>
 <table>
@@ -83,5 +83,5 @@ upstream's CI steps in its image, without the native build (<code>ruff check .</
 <h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
 <p>The defaults are today's behaviour. Back out: revert the commit; nothing reads the hooks yet.</p>
 <p>Checked on de3b8d78 (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 666 passed, 3 skipped, 17 xfailed. With the production channel's packages installed: 662 passed, 389 skipped, 17 xfailed; py_compile of its 6 changed Python files clean.</p>
-<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+<nav><a href="index.html">Back to the contents</a></nav>
 </main></body></html>
