@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The upstream pull requests · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="the-upstream-pull-requests">The upstream pull requests</h1>
+<p>Everything in this book is offered to Zynthian as pull requests, cut as small, separate topics. Only the fixes are
+posted so far: a fix repairs a bug, a broken recipe, a crash or a build, and stands without plugin-hostd (PH). The PH
+work and the features are held. The table is generated from the series' status file, so it is always the current
+state.</p>
+<h2 id="zynthians-repositories">Zynthian's repositories</h2>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Use</th>
+<th>Repository</th>
+<th>What it does</th>
+<th>Kind</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Instruments, MIDI and MPE</td>
+<td>zynthian-sys</td>
+<td>Install the LV2 forms of ZynAddSubFX and setBfree</td>
+<td>feature</td>
+<td>not posted: a feature (a first form was closed on 3 December)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Instruments, MIDI and MPE</td>
+<td>zynthian-sys</td>
+<td>Dexed loads, and plays on its first note (recipe and one-line patch)</td>
+<td>fix</td>
+<td>posted: <a href="https://github.com/zynthian/zynthian-sys/pull/233">#233</a> (target vangelis; tomita has the same recipe)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Instruments, MIDI and MPE</td>
+<td>zynthian-sys</td>
+<td>Pianoteq's LV2 for plugin-hostd, with Zynthian's parameter order</td>
+<td>PH</td>
+<td>not posted: plugin-hostd work</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Instruments, MIDI and MPE</td>
+<td>zynthian-ui</td>
+<td>MPE for any plugin-hostd plugin whose note input says it reads MPE</td>
+<td>PH</td>
+<td>not posted: plugin-hostd work</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Instruments, MIDI and MPE</td>
+<td>zynthian-ui</td>
+<td>The same MIDI devices on PipeWire as on jack2</td>
+<td>feature</td>
+<td>not posted: belongs to the optional PipeWire feature</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Samplers</td>
+<td>zynthian-sys</td>
+<td>Install Sfizz's LV2 plugin, built from sfizz-ui</td>
+<td>feature</td>
+<td>not posted: a feature</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Effects</td>
+<td>zynthian-sys</td>
+<td>Gx Tape Stereo no longer crashes on its first block (guitarix patch)</td>
+<td>fix</td>
+<td>not posted: guitarix master has had the fix since 4 December (brummer10/guitarix#307), so the recipe's patch no longer applies; the recipe only needs the next guitarix release</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Effects</td>
+<td>zynthian-ui</td>
+<td>The modules that read plugin-hostd's protocol, catalogue and plugin records</td>
+<td>PH</td>
+<td>not posted: plugin-hostd work</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Effects</td>
+<td>zynthian-ui</td>
+<td>Tell a plugin-hostd node from a MOD-UI one in autoconnect</td>
+<td>PH</td>
+<td>not posted: plugin-hostd work</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Effects</td>
+<td>zynthian-ui</td>
+<td>An optional plugin engine: LV2 chains and CLAP plugins run by plugin-hostd</td>
+<td>PH</td>
+<td>not posted: plugin-hostd work</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Effects</td>
+<td>zynthian-ui</td>
+<td>Tests of the plugin-hostd engine's signal path, and two proof tools</td>
+<td>PH</td>
+<td>not posted: plugin-hostd work</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Effects</td>
+<td>zynthian-ui</td>
+<td>The plugin card's Placement: Auto, Alone, In chain or Shared pool</td>
+<td>PH</td>
+<td>not posted: plugin-hostd work</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Effects</td>
+<td>zynthian-sys</td>
+<td>plugin-hostd as an opt-in mod-host backend, and its start helper</td>
+<td>PH</td>
+<td>not posted: plugin-hostd work</td>
+</tr>
+<tr>
+<td>14</td>
+<td>UI</td>
+<td>zynthian-ui</td>
+<td>Controllers follow the position law a plugin declares</td>
+<td>feature</td>
+<td>not posted: a feature</td>
+</tr>
+<tr>
+<td>15</td>
+<td>UI</td>
+<td>zynthian-ui</td>
+<td>Three hooks for a plugin's own control names and pages</td>
+<td>feature</td>
+<td>not posted: a feature</td>
+</tr>
+<tr>
+<td>16</td>
+<td>UI</td>
+<td>zynthian-ui</td>
+<td>Engine selector: the category list's font fits its column</td>
+<td>fix</td>
+<td>posted: <a href="https://github.com/zynthian/zynthian-ui/pull/630">#630</a> (target vangelis; tomita has the same file)</td>
+</tr>
+<tr>
+<td>17</td>
+<td>UI</td>
+<td>zynthian-ui</td>
+<td>Engine list: one row per plugin, and a plugin bar</td>
+<td>feature</td>
+<td>not posted: a feature</td>
+</tr>
+<tr>
+<td>18</td>
+<td>UI</td>
+<td>zynthian-ui</td>
+<td>Processor options: a plugin's own window, and compare four settings</td>
+<td>feature</td>
+<td>not posted: a feature</td>
+</tr>
+<tr>
+<td>19</td>
+<td>UI</td>
+<td>zynthian-ui</td>
+<td>A plugin's controls in pages of four that follow its grouping</td>
+<td>feature</td>
+<td>not posted: a feature</td>
+</tr>
+<tr>
+<td>20</td>
+<td>UI</td>
+<td>zynthian-ui</td>
+<td>Gestures and multi-touch for a plugin's controls</td>
+<td>feature</td>
+<td>not posted: a feature</td>
+</tr>
+<tr>
+<td>21</td>
+<td>UI</td>
+<td>zynthian-ui</td>
+<td>An optional vintage look for the controllers</td>
+<td>feature</td>
+<td>not posted: a feature</td>
+</tr>
+<tr>
+<td>22</td>
+<td>UI</td>
+<td>zynthian-sys</td>
+<td>The stock and vintage looks as config files, and the script that applies one</td>
+<td>feature</td>
+<td>not posted: a feature (goes with the vintage look)</td>
+</tr>
+<tr>
+<td>23</td>
+<td>UI</td>
+<td>zynthian-webconf</td>
+<td>A Colour preset select on the UI page</td>
+<td>feature</td>
+<td>not posted: a feature, and held until the look files agree</td>
+</tr>
+<tr>
+<td>24</td>
+<td>UI</td>
+<td>zynthian-ui</td>
+<td>Give a plugin's declared panel to the panel screen</td>
+<td>PH</td>
+<td>not posted: plugin-hostd work</td>
+</tr>
+<tr>
+<td>25</td>
+<td>UI</td>
+<td>zynthian-ui</td>
+<td>A panel screen for plugin-hostd plugins, drawn in Tk</td>
+<td>PH</td>
+<td>not posted: plugin-hostd work</td>
+</tr>
+<tr>
+<td>26</td>
+<td>UI</td>
+<td>zynthian-ui</td>
+<td>The measured spectrum under a curve</td>
+<td>feature</td>
+<td>not posted: a feature that needs the panel screen</td>
+</tr>
+<tr>
+<td>27</td>
+<td>UI</td>
+<td>zynthian-ui</td>
+<td>User documentation for plugin panels</td>
+<td>PH</td>
+<td>not posted: plugin-hostd work</td>
+</tr>
+<tr>
+<td>28</td>
+<td>UI</td>
+<td>zynthian-ui</td>
+<td>Move saved snapshots from jalv to plugin-hostd, never in place</td>
+<td>PH</td>
+<td>not posted: plugin-hostd work</td>
+</tr>
+<tr>
+<td>29</td>
+<td>UI</td>
+<td>zynthian-ui</td>
+<td>A restored chain is never silent for want of its mixer strip, and a plugin-hostd chain survives a slow daemon start</td>
+<td>PH</td>
+<td>not posted: half of it is plugin-hostd work; the any-engine half (a chain with no mixer strip loads silent) can be split out later</td>
+</tr>
+<tr>
+<td>30</td>
+<td>System</td>
+<td>zynthian-sys</td>
+<td>PipeWire as an opt-in audio server (jack2 stays the default)</td>
+<td>feature</td>
+<td>not posted: a feature</td>
+</tr>
+<tr>
+<td>31</td>
+<td>System</td>
+<td>zynthian-sys</td>
+<td>Require pipewire-jack with the jack_client_close fix, and a recipe that builds it</td>
+<td>feature</td>
+<td>not posted: it only exists with the PipeWire option</td>
+</tr>
+<tr>
+<td>32</td>
+<td>System</td>
+<td>zynthian-sys</td>
+<td>Documentation for the PipeWire option, with jack2 and PipeWire measured</td>
+<td>feature</td>
+<td>not posted: goes with the PipeWire option</td>
+</tr>
+<tr>
+<td>33</td>
+<td>System</td>
+<td>zynthian-ui</td>
+<td>Find the audio card when the JACK server is PipeWire</td>
+<td>feature</td>
+<td>not posted: belongs to the optional PipeWire feature</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-projects-zynthian-builds-on">The projects Zynthian builds on</h2>
+<p>Some fixes belong to the projects Zynthian's recipes and packages build, not to Zynthian. Each is posted to the project
+itself, and the Zynthian recipe that carries the patch drops it when the project releases it.</p>
+<table>
+<thead>
+<tr>
+<th>Patch</th>
+<th>Project</th>
+<th>Upstream</th>
+<th>State</th>
+<th>Zynthian recipe</th>
+<th>Our package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dexed starts with no engine pointer, so the first note plays</td>
+<td>dcoredump/dexed.lv2</td>
+<td><a href="https://github.com/dcoredump/dexed.lv2/pull/11">#11</a></td>
+<td>open; posted 7 December 2026 (the project has had no commit since 2022)</td>
+<td>scripts/recipes/install_dexed_lv2.sh (patches/dexed-controllers-core-null.patch)</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Gx Tape Stereo uses the stereo noise generator</td>
+<td>brummer10/guitarix</td>
+<td><a href="https://github.com/brummer10/guitarix/pull/307">#307</a></td>
+<td>merged 4 December 2026; no release yet (latest V0.47.0)</td>
+<td>scripts/recipes/install_guitarix.sh (recipe builds master, so it has the fix and needs no patch)</td>
+<td>none</td>
+</tr>
+<tr>
+<td>samplv1 frees an instance safely while the scheduler thread is busy</td>
+<td>rncbc/samplv1</td>
+<td><a href="https://github.com/rncbc/samplv1/pull/50">#50</a></td>
+<td>merged 8 November 2026; released in 1.5.2</td>
+<td>the samplv1-lv2 package that scripts/setup_plugins_rbpi.sh installs</td>
+<td>packaging/samplv1 (drop the patch, move to 1.5.2)</td>
+</tr>
+</tbody>
+</table>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

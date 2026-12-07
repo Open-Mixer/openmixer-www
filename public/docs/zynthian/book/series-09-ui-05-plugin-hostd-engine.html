@@ -12,9 +12,9 @@ th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{m
 code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
 .banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
 .kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
-padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0} .pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
 </style></head><body><main>
-<nav><a href="/docs/zynthian/">Zynthian and OpenMixer</a> &middot; <a href="index.html">Contents of the book</a></nav>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="part-9-of-33-add-an-optional-plugin-engine-ph-lv2-chains-in-shared-worker-processes-and-clap-plugins-run-by-plugin-hostd">Part 9 of 33: Add an optional plugin engine (PH): LV2 chains in shared worker processes, and CLAP plugins, run by plugin-hostd</h1>
 <table>
@@ -129,5 +129,5 @@ audio; <code>tests/test_position_law.py</code> checks ui-01 (position-law)'s law
 runs as before, and that the menus are exactly tomita's without plugin-hostd. Where the PH packages are not installed
 (upstream's CI) the tests that need them skip and say so.</p>
 <p>Checked on 80a20954 (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 706 passed, 9 skipped, 17 xfailed. With the production channel's packages installed: 6 failed, 869 passed, 399 skipped, 17 xfailed; py_compile of its 35 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack).</p>
-<nav><a href="index.html">Back to the contents</a></nav>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>
