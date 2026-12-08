@@ -12,11 +12,13 @@ th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{m
 code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
 .banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
 .kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
-padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0} .pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
 </style></head><body><main>
-<nav><a href="/docs/zynthian/">Zynthian and OpenMixer</a> &middot; <a href="index.html">Contents of the book</a></nav>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="zynthian-plays-as-an-instrument-on-a-pi-notes-bend-sustain-mpe-and-midi-out-and-what-it-costs-under-load">Zynthian plays as an instrument on a Pi: notes, bend, sustain, MPE and MIDI out, and what it costs under load</h1>
+<!-- summary: Shows Zynthian playing as an instrument on a Pi, with notes, bend, sustain, MPE and MIDI out, and what each costs under load. -->
+
 <p><strong>Series PR:</strong> none. This is a proof run, not a change to zynthian-ui. It found gaps, and each has its own issue or PR
 (see "Gaps found"). The one MIDI 2.0 lane is <a href="https://github.com/Open-Mixer/omx-clap-core/issues/293">omx-clap-core#293</a>
 with <a href="https://github.com/Open-Mixer/omx-clap-core/pull/294">PR #294</a> and
@@ -1257,14 +1259,12 @@ Zynthian's mixer view next to the Main strip. They show that the chain is there 
 </thead>
 <tbody>
 <tr>
-<td>pending capture</td>
-<td>pending capture</td>
+<td><img alt="Surge XT in a chain, hosted by plugin-hostd, Zynthian V4" src="img/annex-book-data-pictures-v4-instr-surge-chain.png" /></td>
+<td><img alt="Surge XT in a chain, hosted by plugin-hostd, Zynthian V5" src="img/annex-book-data-pictures-v5-instr-surge-chain.png" /></td>
 </tr>
 </tbody>
 </table>
 <p><em>Surge XT in a chain, hosted by plugin-hostd.</em></p>
-<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
-<p><img alt="Surge XT in a chain, hosted by plugin-hostd, HDMI display" src="img/annex-instruments-shots-a-surge-chain.png" /></p>
 <p>A chain named Surge XT on channel 1, as restored from the snapshot.</p>
 <table>
 <thead>
@@ -1275,14 +1275,12 @@ Zynthian's mixer view next to the Main strip. They show that the chain is there 
 </thead>
 <tbody>
 <tr>
-<td>pending capture</td>
-<td>pending capture</td>
+<td><img alt="Surge XT, the Init patch, its controls, Zynthian V4" src="img/annex-book-data-pictures-v4-instr-surge-init.png" /></td>
+<td><img alt="Surge XT, the Init patch, its controls, Zynthian V5" src="img/annex-book-data-pictures-v5-instr-surge-init.png" /></td>
 </tr>
 </tbody>
 </table>
 <p><em>Surge XT, the Init patch, its controls.</em></p>
-<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
-<p><img alt="Surge XT, the Init patch, its controls, HDMI display" src="img/annex-instruments-shots-a-surge-init.png" /></p>
 <p>The Init-patch chain, used for the pitch, bend, sustain and CC runs. The screen is the same as the one above.</p>
 <table>
 <thead>
@@ -1293,14 +1291,12 @@ Zynthian's mixer view next to the Main strip. They show that the chain is there 
 </thead>
 <tbody>
 <tr>
-<td>pending capture</td>
-<td>pending capture</td>
+<td><img alt="Surge XT, a brass patch, Zynthian V4" src="img/annex-book-data-pictures-v4-instr-surge-brass.png" /></td>
+<td><img alt="Surge XT, a brass patch, Zynthian V5" src="img/annex-book-data-pictures-v5-instr-surge-brass.png" /></td>
 </tr>
 </tbody>
 </table>
 <p><em>Surge XT, a brass patch.</em></p>
-<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
-<p><img alt="Surge XT, a brass patch, HDMI display" src="img/annex-instruments-shots-a-surge-brass.png" /></p>
 <p>The strip names the preset, <code>Factory/JX-10 Double Brass</code>, which is the patch of the velocity and first program-change
 runs.</p>
 <table>
@@ -1312,14 +1308,12 @@ runs.</p>
 </thead>
 <tbody>
 <tr>
-<td>pending capture</td>
-<td>pending capture</td>
+<td><img alt="Surge XT with MPE on, Init, Zynthian V4" src="img/annex-book-data-pictures-v4-instr-surge-mpe-init.png" /></td>
+<td><img alt="Surge XT with MPE on, Init, Zynthian V5" src="img/annex-book-data-pictures-v5-instr-surge-mpe-init.png" /></td>
 </tr>
 </tbody>
 </table>
 <p><em>Surge XT with MPE on, Init.</em></p>
-<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
-<p><img alt="Surge XT with MPE on, Init, HDMI display" src="img/annex-instruments-shots-a-surge-mpe-init.png" /></p>
 <p>The MPE chain: <code>Surge XT MPE</code>, with the channel shown as <code>All</code> instead of <code>1</code>.</p>
 <table>
 <thead>
@@ -1330,14 +1324,12 @@ runs.</p>
 </thead>
 <tbody>
 <tr>
-<td>pending capture</td>
-<td>pending capture</td>
+<td><img alt="Surge XT with MPE on, Zynthian V4" src="img/annex-book-data-pictures-v4-instr-surge-mpe.png" /></td>
+<td><img alt="Surge XT with MPE on, Zynthian V5" src="img/annex-book-data-pictures-v5-instr-surge-mpe.png" /></td>
 </tr>
 </tbody>
 </table>
 <p><em>Surge XT with MPE on.</em></p>
-<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
-<p><img alt="Surge XT with MPE on, HDMI display" src="img/annex-instruments-shots-a-surge-mpe.png" /></p>
 <p>The same MPE chain with the factory patch <code>The Elephant Told You</code>, the patch of the first two-zone run.</p>
 <table>
 <thead>
@@ -1348,14 +1340,12 @@ runs.</p>
 </thead>
 <tbody>
 <tr>
-<td>pending capture</td>
-<td>pending capture</td>
+<td><img alt="Helm (LV2) in a chain, Zynthian V4" src="img/annex-book-data-pictures-v4-instr-helm.png" /></td>
+<td><img alt="Helm (LV2) in a chain, Zynthian V5" src="img/annex-book-data-pictures-v5-instr-helm.png" /></td>
 </tr>
 </tbody>
 </table>
 <p><em>Helm (LV2) in a chain.</em></p>
-<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
-<p><img alt="Helm (LV2) in a chain, HDMI display" src="img/annex-instruments-shots-a-helm-after-210.png" /></p>
 <p>The Helm chain on channel 1.</p>
 <table>
 <thead>
@@ -1366,14 +1356,12 @@ runs.</p>
 </thead>
 <tbody>
 <tr>
-<td>pending capture</td>
-<td>pending capture</td>
+<td><img alt="Helm (LV2) in a chain, Zynthian V4" src="img/annex-book-data-pictures-v4-instr-helm.png" /></td>
+<td><img alt="Helm (LV2) in a chain, Zynthian V5" src="img/annex-book-data-pictures-v5-instr-helm.png" /></td>
 </tr>
 </tbody>
 </table>
 <p><em>Helm (LV2) in a chain.</em></p>
-<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
-<p><img alt="Helm (LV2) in a chain, HDMI display" src="img/annex-instruments-shots-a-helm-after-210.png" /></p>
 <p>The Helm chain after the fix for zynthian-ui#207 (PR #210). It looks the same as the one above, because the fix is in how
 the chain restores, not in how it looks.</p>
 <table>
@@ -1386,7 +1374,7 @@ the chain restores, not in how it looks.</p>
 <tbody>
 <tr>
 <td>pending capture</td>
-<td>pending capture</td>
+<td><img alt="Pianoteq (demo) in a chain, Zynthian V5" src="img/annex-book-data-pictures-v5-instr-pianoteq.png" /></td>
 </tr>
 </tbody>
 </table>
@@ -1403,14 +1391,12 @@ the chain restores, not in how it looks.</p>
 </thead>
 <tbody>
 <tr>
-<td>pending capture</td>
-<td>pending capture</td>
+<td><img alt="Surge XT played from a MIDI 2.0 client, Zynthian V4" src="img/annex-book-data-pictures-v4-instr-midi2-surge.png" /></td>
+<td><img alt="Surge XT played from a MIDI 2.0 client, Zynthian V5" src="img/annex-book-data-pictures-v5-instr-midi2-surge.png" /></td>
 </tr>
 </tbody>
 </table>
 <p><em>Surge XT played from a MIDI 2.0 client.</em></p>
-<p>Until the kit pictures are taken, the same screen on the Pi's HDMI display:</p>
-<p><img alt="Surge XT played from a MIDI 2.0 client, HDMI display" src="img/annex-instruments-shots-m2-surge-init.png" /></p>
 <p>The Surge XT Init chain with <code>OMX_CLAP_UMP_INPUT=alsa</code>: the screen is the same as without it.</p>
 <table>
 <thead>
@@ -1422,7 +1408,7 @@ the chain restores, not in how it looks.</p>
 <tbody>
 <tr>
 <td>pending capture</td>
-<td>pending capture</td>
+<td><img alt="Pianoteq through PipeWire's MIDI bridge, Zynthian V5" src="img/annex-book-data-pictures-v5-instr-midi2-bridge-pianoteq.png" /></td>
 </tr>
 </tbody>
 </table>
@@ -1576,6 +1562,6 @@ in 40 s</code> after an MPE scenario; the Pianoteq and Pi load spikes.</p>
 <li>Whether Zynthian wants PipeWire as an audio server with MIDI 2.0 UMP, now that leg B has numbers to set against leg A.</li>
 <li>Whether the spool of quick checks runs on a Zynthian as the system unit of plugin-qualify#244, enabled by
   zynthian-sys#87, in place of linger (plugin-qualify#241). The two PRs propose it; neither has run on the Pi.</li>
-</ul><nav class="pager"><a href="index.html">Contents</a> &middot; <a rel="next" href="17-native-engines-as-plugins.html">Zynthian&#x27;s native engines as LV2 and CLAP plugins &rarr;</a></nav>
-<nav><a href="index.html">Back to the contents</a></nav>
+</ul>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

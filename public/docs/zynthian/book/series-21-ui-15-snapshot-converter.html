@@ -12,9 +12,9 @@ th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{m
 code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
 .banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
 .kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
-padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0} .pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
 </style></head><body><main>
-<nav><a href="/docs/zynthian/">Zynthian and OpenMixer</a> &middot; <a href="index.html">Contents of the book</a></nav>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="part-21-of-33-toolsconvert_snapshots_to_phpy-move-saved-snapshots-from-jalv-to-ph-never-in-place">Part 21 of 33: tools/convert_snapshots_to_ph.py: move saved snapshots from jalv to PH, never in place</h1>
 <table>
@@ -81,5 +81,5 @@ was rejected: a snapshot would change meaning with a setting.</p>
 <h2 id="tests">Tests</h2>
 <p><code>tests/test_convert_snapshots_to_ph.py</code> (uses zynthian-data's example snapshots, as upstream's CI checks them out).</p>
 <p>Checked on 390c154a (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 787 passed, 58 skipped, 17 xfailed, 20 subtests passed. With the production channel's packages installed: 6 failed, 1137 passed, 406 skipped, 17 xfailed; py_compile of its 80 changed Python files clean. The 6 failures read plugin-hostd's grouping domain, which only plugin-hostd-contract installs and the production channel does not serve yet; with the staging channel added they pass (see the top of the stack).</p>
-<nav><a href="index.html">Back to the contents</a></nav>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

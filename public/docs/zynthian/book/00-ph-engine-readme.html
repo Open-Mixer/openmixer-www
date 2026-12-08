@@ -12,11 +12,13 @@ th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{m
 code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
 .banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
 .kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
-padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0} .pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
 </style></head><body><main>
-<nav><a href="/docs/zynthian/">Zynthian and OpenMixer</a> &middot; <a href="index.html">Contents of the book</a></nav>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="the-ph-engine-plugin-hostd-as-a-zynthian-engine">The PH engine: plugin-hostd as a Zynthian engine</h1>
+<!-- summary: Shows how plugin-hostd runs as an opt-in Zynthian engine, with CLAP and LV2 plugins in one chain and a crash that takes only its own worker. -->
+
 <p><strong>Series PR:</strong> ui-01 to ui-06, six pull requests, <a href="series-readme.html">parts 1 to 4, 9 and 10</a>, on Open-Mixer/zynthian-ui, prefix <code>upstream/2026-12-06/</code>, on tomita c615f57d, one commit each: <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/01-position-law"><code>01-position-law</code></a> 909c5e77, <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/02-control-hooks"><code>02-control-hooks</code></a> de3b8d78, <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/03-plugin-hostd-readers"><code>03-plugin-hostd-readers</code></a> 5d2d7bbe, <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/04-autoconnect-hosted-nodes"><code>04-autoconnect-hosted-nodes</code></a> 29670776, <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/05-plugin-hostd-engine"><code>05-plugin-hostd-engine</code></a> 80a20954, <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/06-engine-tests-and-tools"><code>06-engine-tests-and-tools</code></a> aefb7fb6. Its start helper is sys-03 (plugin-hostd-backend) (<a href="series-07-sys-03-plugin-hostd-backend.html">part 7, sys-03 (plugin-hostd-backend)</a>, zynthian-sys <code>upstream/2026-12-06/03-plugin-hostd-backend</code> 7f6e375d). <strong>Status:</strong> offered for study, no pull request open. <strong>Gate:</strong> the packages
 it reads on the production channel.</p>
 <p>This set of documents is the whole case for the engine:</p>
@@ -99,6 +101,6 @@ talks to over mod-host's own protocol. The daemon runs plugins in worker process
    MOD-UI backend may not be wanted; the start helper PH needs is independent of it.</li>
 <li><strong>Where the code lives</strong>: the engine is about 2300 lines plus helper modules, all opt-in; whether Zynthian wants it in
    zynthian-ui or as a plugin of its own.</li>
-</ol><nav class="pager"><a rel="prev" href="16-sfizz.html">&larr; Sfizz as a plugin in plugin-hostd</a> &middot; <a href="index.html">Contents</a> &middot; <a rel="next" href="19-placement.html">Where a plugin runs: every placement plugin-hostd offers &rarr;</a></nav>
-<nav><a href="index.html">Back to the contents</a></nav>
+</ol>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

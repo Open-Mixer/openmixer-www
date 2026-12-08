@@ -12,9 +12,9 @@ th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{m
 code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
 .banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
 .kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
-padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0} .pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
 </style></head><body><main>
-<nav><a href="/docs/zynthian/">Zynthian and OpenMixer</a> &middot; <a href="index.html">Contents of the book</a></nav>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="part-1-of-33-controllers-follow-the-position-law-a-plugin-declares-for-a-control">Part 1 of 33: Controllers: follow the position law a plugin declares for a control</h1>
 <table>
@@ -83,5 +83,5 @@ cutoff on a jalv plugin, a mixer fader, a MIDI-learned CC).</p>
 <p>This pull request carries no test of its own: <code>tests/test_position_law.py</code> checks the law against omx-contract's scale
 vectors and comes with the engine (ui-05 (plugin-hostd-engine)), which first gives a controller a law.</p>
 <p>Checked on 909c5e77 (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 664 passed, 3 skipped, 17 xfailed. With the production channel's packages installed: 660 passed, 389 skipped, 17 xfailed; py_compile of its 3 changed Python files clean.</p>
-<nav><a href="index.html">Back to the contents</a></nav>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>
