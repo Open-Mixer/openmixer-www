@@ -188,6 +188,11 @@
      "n": 20
     },
     {
+     "slug": "20-upstream-pull-requests",
+     "title": "The upstream pull requests",
+     "n": 21
+    },
+    {
      "slug": "00-ph-engine-install",
      "title": "PH: install, turn on, turn off"
     },
@@ -410,18 +415,18 @@
  ],
  "versions": {
   "channel": "testing",
-  "read": "4 December 2026",
+  "read": "7 December 2026",
   "packages": {
-   "plugin-hostd": "0.23.9",
+   "plugin-hostd": "0.23.12",
    "plugin-qualify": "0.23.6",
-   "plugin-qualification-db": "0.1.11",
+   "plugin-qualification-db": "0.1.14",
    "omx-plugins": "0.22.11",
    "omx-clap-host": "0.38.2",
    "mod-host": "0.10.11"
   }
  },
  "banner": null,
- "pending": 52,
+ "pending": 25,
  "pack": {
   "tar.zst": "https://github.com/Open-Mixer/openmixer-www/releases/download/zynthian-proposal-t20261204/zynthian-proposal-t20261204.tar.zst",
   "zip": "https://github.com/Open-Mixer/openmixer-www/releases/download/zynthian-proposal-t20261204/zynthian-proposal-t20261204.zip"

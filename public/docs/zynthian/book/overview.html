@@ -12,9 +12,9 @@ th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{m
 code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
 .banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
 .kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
-padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0} .pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
 </style></head><body><main>
-<nav><a href="/docs/zynthian/">Zynthian and OpenMixer</a> &middot; <a href="index.html">Contents of the book</a></nav>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="zynthian-and-openmixer-what-we-propose-to-zynthian">Zynthian and OpenMixer: what we propose to Zynthian</h1>
 <p><strong>Status: offered for study</strong> (6 December 2026). Our Zynthian work is consolidated on the <code>tomita</code> branch of the
@@ -68,7 +68,7 @@ and sound card at 48 kHz and 256 frames (<a href="18-zynthian-engines-in-plugin-
   (<a href="15-instruments-midi-mpe.html">chapter 1</a>; that run used plugin-hostd 0.23.4).</li>
 <li><strong>A crash takes only its worker</strong>, which is respawned with its settings; the other workers keep running.</li>
 <li><strong>The plugins this Pi has a qualification record for</strong>, with the production packages installed (the menus are
-  built from these records): 1,599 plugins found, 1,526 offered, 73 not offered, 0 refused, 0 crashed, 0 hung (plugin-qualify 0.23.7 with plugin-hostd 0.23.12, plugin-hostd-protocol 0.22.7 and omx-dsp 0.34.12, Raspberry Pi 5, 6 December 2026).</li>
+  built from these records): 1631 (CLAP 265, LV2 1366; read 7 December 2026).</li>
 </ul>
 <p><strong>A guitarist</strong> has the same problem with a chain of LV2 effects: a gate, an amp simulator, a cabinet impulse
 response, an EQ, a delay and a reverb, each a jalv process of its own, or the whole pedalboard in one mod-host process,
@@ -252,7 +252,7 @@ one before it. The index, with the links to each branch and its own commits:
    look file leaves the font as it is, so the preset waits until the look files and the page agree.</li>
 </ol>
 <h2 id="the-pipewire-set-what-is-measured">The PipeWire set: what is measured</h2>
-<p>Round 2 on the Pi 5, guitar rack, 48 kHz / 128 frames, dummy card, 3 runs per stack
+<p>Round 2 on the Pi 5, guitar rack, 48 kHz / 128 frames, dummy driver, 3 runs per stack
 ([evidence/pipewire-ab/]):</p>
 <table>
 <thead>
@@ -295,8 +295,8 @@ one before it. The index, with the links to each branch and its own commits:
 </tr>
 </tbody>
 </table>
-<p>Still to come: the deep and wide passes of round 2, and a pass on an RME Babyface Pro (round-trip latency,
-96 and 192 kHz on a real card).</p>
+<p>Still to come: the deep and wide passes of round 2. The figures above are on the dummy driver; a real-card
+(RME Babyface Pro) row, with round-trip latency and 96 and 192 kHz on the card, will be added when the card is available.</p>
 <h2 id="in-progress">In progress</h2>
 <ul>
 <li><strong>plugin-hostd#377</strong>: the memory and CPU pass, profiling first
@@ -464,7 +464,12 @@ reading order.</p>
 <td><a href="07-restated-declarations.html">Restated declarations (optional)</a></td>
 <td>not offered: it stays in the fork's CI</td>
 </tr>
+<tr>
+<td>21</td>
+<td><a href="20-upstream-pull-requests.html">The upstream pull requests</a></td>
+<td>all (messages/upstream-2026-12-06/POSTED.md)</td>
+</tr>
 </tbody>
 </table>
-<nav><a href="index.html">Back to the contents</a></nav>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

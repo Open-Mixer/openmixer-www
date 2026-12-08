@@ -12,11 +12,13 @@ th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{m
 code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
 .banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
 .kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
-padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0} .pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
 </style></head><body><main>
-<nav><a href="/docs/zynthian/">Zynthian and OpenMixer</a> &middot; <a href="index.html">Contents of the book</a></nav>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="the-measured-spectrum-under-an-eq-curve-with-its-mode-in-the-processors-options">The measured spectrum under an EQ curve, with its mode in the processor's options</h1>
+<!-- summary: Shows the measured spectrum drawn under an EQ's response curve, so the user sees what the EQ does to the signal. -->
+
 <p><strong>Series PR:</strong> ui-17 (rta-spectrum), <a href="series-23-ui-17-rta-spectrum.html">part 23, ui-17 (rta-spectrum)</a>. Branch: Open-Mixer/zynthian-ui <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/17-rta-spectrum"><code>upstream/2026-12-06/17-rta-spectrum</code></a> (434480da, three commits on ui-16 (chain-survives-restart): the spectrum, the Draw choice of bars or line, the line style's colours). On tomita c615f57d.
 <strong>State:</strong> COMPLETE (remaining device items are other waves', listed at the end) (<a href="annex-packs-ui-10-evidence.html">evidence</a>).
 <strong>The pull request text:</strong> the part's file in <a href="series-readme.html">series/</a>.</p>
@@ -159,8 +161,8 @@ an image of the packages published on 2026-11-29 (staging and devel n12; no curv
 </thead>
 <tbody>
 <tr>
-<td>pending capture</td>
-<td><img alt="omx-eq8 with the curve and no spectrum (ui-5 alone), Zynthian V5" src="img/annex-packs-ui-10-pictures-before-curve-without-spectrum.png" /></td>
+<td><img alt="omx-eq8 with the curve and no spectrum (ui-5 alone), Zynthian V4" src="img/annex-book-data-pictures-v4-rta-before.png" /></td>
+<td><img alt="omx-eq8 with the curve and no spectrum (ui-5 alone), Zynthian V5" src="img/annex-book-data-pictures-v5-rta-before.png" /></td>
 </tr>
 </tbody>
 </table>
@@ -174,8 +176,8 @@ an image of the packages published on 2026-11-29 (staging and devel n12; no curv
 </thead>
 <tbody>
 <tr>
-<td><img alt="the spectrum after the plugin, under the curve, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-rta-post-00-easy.png" /></td>
-<td><img alt="the spectrum after the plugin, under the curve, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-rta-post-00-easy.png" /></td>
+<td><img alt="the spectrum after the plugin, under the curve, Zynthian V4" src="img/annex-book-data-pictures-v4-rta-post.png" /></td>
+<td><img alt="the spectrum after the plugin, under the curve, Zynthian V5" src="img/annex-book-data-pictures-v5-rta-post.png" /></td>
 </tr>
 </tbody>
 </table>
@@ -189,8 +191,8 @@ an image of the packages published on 2026-11-29 (staging and devel n12; no curv
 </thead>
 <tbody>
 <tr>
-<td><img alt="the spectrum before the plugin, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-rta-pre-00-easy.png" /></td>
-<td><img alt="the spectrum before the plugin, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-rta-pre-00-easy.png" /></td>
+<td><img alt="the spectrum before the plugin, Zynthian V4" src="img/annex-book-data-pictures-v4-rta-pre.png" /></td>
+<td><img alt="the spectrum before the plugin, Zynthian V5" src="img/annex-book-data-pictures-v5-rta-pre.png" /></td>
 </tr>
 </tbody>
 </table>
@@ -204,8 +206,8 @@ an image of the packages published on 2026-11-29 (staging and devel n12; no curv
 </thead>
 <tbody>
 <tr>
-<td><img alt="both spectra, before and after, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-rta-both-00-easy.png" /></td>
-<td><img alt="both spectra, before and after, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-rta-both-00-easy.png" /></td>
+<td><img alt="both spectra, before and after, Zynthian V4" src="img/annex-book-data-pictures-v4-rta-both.png" /></td>
+<td><img alt="both spectra, before and after, Zynthian V5" src="img/annex-book-data-pictures-v5-rta-both.png" /></td>
 </tr>
 </tbody>
 </table>
@@ -219,8 +221,8 @@ an image of the packages published on 2026-11-29 (staging and devel n12; no curv
 </thead>
 <tbody>
 <tr>
-<td><img alt="both spectra with their difference, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-rta-both-delta-00-easy.png" /></td>
-<td><img alt="both spectra with their difference, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-rta-both-delta-00-easy.png" /></td>
+<td><img alt="both spectra with their difference, Zynthian V4" src="img/annex-book-data-pictures-v4-rta-delta.png" /></td>
+<td><img alt="both spectra with their difference, Zynthian V5" src="img/annex-book-data-pictures-v5-rta-delta.png" /></td>
 </tr>
 </tbody>
 </table>
@@ -234,8 +236,8 @@ an image of the packages published on 2026-11-29 (staging and devel n12; no curv
 </thead>
 <tbody>
 <tr>
-<td><img alt="the spectrum rows in the processor options, Zynthian V4" src="img/annex-panels-v4-omx-eq8-stock-rta-post-options.png" /></td>
-<td><img alt="the spectrum rows in the processor options, Zynthian V5" src="img/annex-panels-v5-omx-eq8-stock-rta-post-options.png" /></td>
+<td><img alt="the spectrum rows in the processor options, Zynthian V4" src="img/annex-book-data-pictures-v4-rta-options.png" /></td>
+<td><img alt="the spectrum rows in the processor options, Zynthian V5" src="img/annex-book-data-pictures-v5-rta-options.png" /></td>
 </tr>
 </tbody>
 </table>
@@ -249,6 +251,6 @@ an image of the packages published on 2026-11-29 (staging and devel n12; no curv
 <li>Real finger: virtual touch only (the touch lane).</li>
 </ul>
 <h2 id="what-upstream-must-decide">What upstream must decide</h2>
-<p>Whether a separate reader process (omx-rta-read) is acceptable, and whether the spectrum should later serve jalv's EQs too.</p><nav class="pager"><a rel="prev" href="04-panel-screen.html">&larr; The panel screen, drawn in Tk, and the vintage look</a> &middot; <a href="index.html">Contents</a> &middot; <a rel="next" href="12-panel-additions.html">The panel additions, feature by feature &rarr;</a></nav>
-<nav><a href="index.html">Back to the contents</a></nav>
+<p>Whether a separate reader process (omx-rta-read) is acceptable, and whether the spectrum should later serve jalv's EQs too.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

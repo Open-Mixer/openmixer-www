@@ -12,11 +12,13 @@ th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{m
 code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
 .banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
 .kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
-padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0} .pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
 </style></head><body><main>
-<nav><a href="/docs/zynthian/">Zynthian and OpenMixer</a> &middot; <a href="index.html">Contents of the book</a></nav>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="sfizz-on-the-pi-through-plugin-hostd-and-zynthians-other-native-engines-as-plugins">Sfizz on the Pi through plugin-hostd, and Zynthian's other native engines as plugins</h1>
+<!-- summary: Shows Sfizz running on the Pi through plugin-hostd, with its samples loaded and saved with the chain. -->
+
 <p><strong>Series PR:</strong> none. This is a proof run, not a change to zynthian-ui. The gaps it found each have an issue (see "Gaps
 found"); the fixes are separate lanes.
 <strong>State:</strong> run on the Zynthian Pi 5 on 2026-12-03, 00:49Z to 02:55Z. Evidence in <code>evidence/sfizz/</code>.
@@ -566,6 +568,6 @@ load. Sources: <code>native/&lt;tag&gt;/rows.tsv</code>, <code>run4.log</code>, 
 <p>Sfizz's LV2 at <code>/usr/local/lib/lv2/sfizz.lv2</code> and its qualification record in the system store. The test chains are
 gone: Zynthian's engine list and last state were put back from the backup, the PH engine file was checked out again
 (<code>git status</code> clean), jack2 runs on the card at 48 kHz and Zynthian is up. The other bundles stayed in
-<code>/root/sfz-2026-12-02/lv2</code>, outside every search path.</p><nav class="pager"><a rel="prev" href="18-zynthian-engines-in-plugin-hostd.html">&larr; Every zynthian.org engine and effect, smoke-tested in plugin-hostd</a> &middot; <a href="index.html">Contents</a> &middot; <a rel="next" href="00-ph-engine-readme.html">The PH engine &rarr;</a></nav>
-<nav><a href="index.html">Back to the contents</a></nav>
+<code>/root/sfz-2026-12-02/lv2</code>, outside every search path.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>
