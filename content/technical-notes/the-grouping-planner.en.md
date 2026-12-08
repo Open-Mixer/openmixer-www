@@ -1,7 +1,7 @@
 ---
-title: "The grouping planner: a scheduler's partition, not a run of neighbours"
-summary: The planner is a scheduler. Each audio period is a deadline and the plugins are a dataflow graph; it chains only plugins that feed one another, gives side-by-side plugins one JACK client each in one shared worker, and will refuse an add that would miss the deadline. JACK2 stays the dispatcher.
-measured: The design of plugin-hostd's grouping, October 2026, reworked on 8 December 2026 after the Raspberry Pi 5 instrument rows (fluidsynth 11.8 % chained against 2.4 % pooled, Pianoteq 75.6 against 29.2). Status - ruled by the owner on 8 December 2026, to be built in three slices (siblings, live edges, the deadline); the new words are marked, each a name for the owner to rule. Grouping is off by default until the benchmark publishes a win on a Raspberry Pi 5 and on a desktop.
+title: "The grouping planner: hostd schedules the plugin graph like an operating system"
+summary: The planner places each plugin where it runs best, watches what happens, and moves it when the show changes. A channel is a rack and a rack is a chain; chains pack into workers under hard limits and soft preferences; re-planning follows events, never a timer; a running plugin moves make-before-break with a crossfade. Both audio servers, JACK2 and PipeWire, run the same design with their own cost models.
+measured: The design of plugin-hostd's grouping, October 2026, reworked on 8 December 2026 after the Raspberry Pi 5 instrument rows (fluidsynth 11.8 % chained against 2.4 % pooled, Pianoteq 75.6 against 29.2). Status - ruled by the owner on 8 December 2026, to be built in slices (siblings, then packing and observing, then migration, then the show's vocabulary, then the deadline); the new words are marked, each a name for the owner to rule. Grouping is off by default until the benchmark publishes a win on a Raspberry Pi 5 and on a desktop.
 topic: host
 order: 50
 ---
@@ -23,7 +23,9 @@ instruments, 256 frames): fluidsynth 11.8 % chained against 2.4 % pooled, Pianot
 4.4, Surge 32.3 against 5.2, ZynAddSubFX 17.6 against 1.8. Under `auto` the 60 % cap then spilled ZynAddSubFX's 6th to 8th
 members into three processes (256 MB) without ever answering `pool`: `auto` knew two words, `own` and `chain`.
 
-**The model.** A planner is a scheduler, like an operating system's, and decides the same kind of things. Each audio period
+**The model.** A planner is a scheduler, like an operating system's, and decides the same kind of things: it places a task
+quickly when it arrives, watches how it behaves, and moves it when a better place exists. hostd analyses the graph and makes
+the changes and plans from its configuration, unless a person has set a placement by hand. Each audio period
 is a deadline. The plugin graph is a synchronous-dataflow DAG: one block per port per period, fixed rates, so a static
 schedule exists and every edge holds exactly one block. Each node has a measured cost on this host class (the qualification
 record's `coreFractionP95` at a rate and quantum, the history's `cpu_p95_solo`). The machine is P audio cores (the daemon
@@ -125,6 +127,77 @@ saves resident memory, not wake-ups: each member stays a JACK client. Two chains
 pool
 ```
 
+## The rack is a channel
+
+A rack is one channel: one serial chain, one JACK client, one thread. An instrument channel is an instrument and then its
+effects; an audio channel is an input and then its effects; an FX channel is an aux return, the sum of the sends that feed it
+followed by its effects, so it runs after its feeders; a bus is a join. The same instrument may run on several channels, each
+its own rack. Between racks the graph is parallel except at the joins, so the critical path is the slowest channel, then its FX
+return, then the master. The audio server is the dispatcher; hostd never pins a core or orders a wake-up.
+
+## Packing: hard limits, soft preferences
+
+A worker is a process holding several clients. Which clients share one is bin-packing, and it never changes what a client
+computes. The hard limits, in order:
+
+1. **A manual placement is pinned.** An explicit `own`, `chain` or `pool:<name>` from a person, a controller's policy or a
+   rack's `placement=` is never moved, and the planner packs around it. `auto` is the only word the planner may move.
+2. An isolation pin (an `isolated` verdict, a quarantine) gets a worker of its own.
+3. A named pool keeps to its own workers and cap.
+4. One format per worker, the deadline per worker, and the free RAM at the moment of the add.
+5. **The blast radius, derived per show.** A plugin with a crash or a quarantine on record for this host class and server gets
+   a worker of its own. Every other chain packs up to a ceiling declared in the contract (recommended 8 chains per worker), so
+   a crash re-racks one group of channels and never the show.
+
+The soft preferences: chains with the same set of plugin types pack together, and chains that share a binary pack together,
+weighted by what the type's measured proportional memory says it saves. The weight is large for sample-based instruments
+(Pianoteq, fluidsynth, sfizz load one sample set) and near zero for small effects, whose code pages the system shares anyway:
+an omx-strip on 128 channels is 128 clients in at least 16 workers, never one worker.
+
+## Events, not timers
+
+The planner reads what hostd already hears: adds and removes, xruns, worker deaths, the controller's link lines, and the audio
+server's port-connect and graph-order callbacks. A measurement window closes on the supervision tick that already exists. The
+planner is a pure function of those inputs and runs on events only: a link change, an add or remove, an xrun attributed to a
+worker, a measured cost drifting from its prediction, a deadline or RAM breach, a crash or a quarantine, a type's cost becoming
+known. It has no timer. Its answer is a diff against the running placement, and a pinned placement is never in it.
+
+## Moving a running plugin: make before break
+
+A move is applied only when its predicted gain passes a declared threshold, after a declared cooldown, one at a time, because
+a move briefly runs a second copy of the plugin. The sequence:
+
+1. Save the one instance's state just before the move.
+2. Create the new instance in the target worker while the old one keeps running.
+3. Restore its state and parameters and connect its inputs only: it runs warm beside the old one, its outputs unlinked.
+4. **Crossfade in the host**: a real-time-safe gain ramp fades the old output out and the new one in while both are connected to
+   the same destination, so the server's own summing is the crossfade. Then the old one is disconnected and removed.
+5. A failure at any step leaves the old instance running. A plugin whose state cannot be saved is not moved
+   (`no-move:state`, *name for the owner*) and stays.
+
+The public instance number never changes. The sequence uses only connect, disconnect and the host's ramp, so it is the same on
+both servers. A plugin that crashes while moving is quarantined to a worker of its own.
+
+## The show's vocabulary
+
+The planner learns which plugin types the show uses: the types of the live racks plus the history of this host class and server
+with at least two windows. From that it derives four things. Exact costs per type at the running rate. Homogeneous workers
+(chains with the same type set pack together). One pre-warmed spare worker per format and type set in use, with the vocabulary's
+binaries loaded and nothing instantiated, so a usual add spawns and loads nothing; the spare counts against the free RAM and is
+dropped first under pressure. And outliers: a chain holding a type outside the vocabulary, or with fewer than two windows, runs
+alone (`measure-first`, *name for the owner*) until it is measured, then migrates in. Nothing is refused for being rare.
+
+## Two servers, one design
+
+The console runs its plugin workers on PipeWire, on the console's clock; Zynthian and the benchmarks run JACK2. The planner,
+the packer, the chain, the crossfade, the migration sequence and the vocabulary name no server. The two differ in cost: the
+history record and the qualification store's figures carry the server (name and version) beside the host class and the rate and
+quantum, so a PipeWire show is never priced from JACK2 windows. What the design assumes of a server (separate clients run in
+parallel; a link change takes effect at a quantum boundary; the connect callbacks fire promptly) is measured on each server
+before the console relies on it. Where a server serialises clients, the model degrades to chains only there and says so. The
+benchmark runs every row on both servers, with the server in the row; a row that exists on one server is marked, never
+generalised.
+
 ## The deadline: will the period be met
 
 A chain of serial members still sums on one thread, and eight pooled clients still share P cores, so the planner must say
@@ -177,13 +250,14 @@ applying it, with the reason `grouping-off`. Once it wins, applying the plan is 
 
 ## The settings that go away
 
-Each is replaced by something the running system knows, and each leaves in the slice that replaces it:
+Each is replaced by something the running system knows, and each leaves in the slice that replaces it. A retired setting is
+refused at once: no release reads it and warns. A release that ships a configuration naming one does not pass its check.
 
 | setting | replaced by | slice |
 |---|---|---|
 | `group_cost_max`, `group_rate`, `group_quantum` | the deadline on the live cores, at the running rate and quantum | deadline |
 | `ram_budget_mb` | the live `MemAvailable`, or the cgroup limit | deadline |
-| `pool_max`, `group_max` | the deadline and the live RAM decide; the chain capacity comes from the host | deadline |
+| `pool_max`, `group_max` | the deadline, the live RAM and the declared chains-per-worker ceiling decide; the chain capacity comes from the host | deadline |
 | `grouping` | applying the plan becomes the behaviour once the benchmark shows it wins | siblings |
 | `host_class`, `audio_cores` knobs, `placement=none` | the derivation the daemon already makes | siblings |
 | `add_timeout_ms` | the measured instantiate time | deadline |
@@ -198,10 +272,20 @@ saying why it cannot be derived.
 1. **Siblings.** The edge from the descriptor, the `sibling` rule, `pool:rack<rack>` under `auto`, the `sibling` word
    declared, `grouping` retired. Proof: unit tests on small graphs (series, parallel, diamond, an instrument then effects),
    a property test over random members with a sabotage arm, and the grouped benchmark on the five instrument rows.
-2. **Live edges.** The daemon reads the JACK connections and the graph order, decides again when links change, and
-   migrates at a safe moment or when the gain is large; `pool:plan<chain>` for `plan`'s siblings.
-3. **The deadline.** The makespan, admission, `deadline_max` as a declaration, the live RAM figure, measure-on-add,
+2. **Observe and plan.** hostd listens to the audio server's connect and graph-order callbacks, the history window records
+   rate, quantum and server, and the planner answers a diff that is only logged; a plan applies to plugins not yet running.
+3. **Apply to new adds.** Several chains per worker, the blast radius and its ceiling, the binary preference weighted by
+   measured memory; the console and Zynthian send the rack with each add.
+4. **Migration and the event loop.** Make before break with the host crossfade. Proof: a running channel moved between workers
+   under load with zero xruns, no gap or step in the capture outside the bounded fade, and the state saved before and after
+   identical, on both servers.
+5. **The vocabulary.** Per-type costs, homogeneous workers, the pre-warmed spare, outliers.
+6. **The deadline.** The makespan, admission, `deadline_max` as a declaration, the live RAM figure, measure-on-add,
    `makespan_percent`, the `deadline-over` words and code, and the retired settings above.
+
+The benchmark models the real thing: eight channels as eight racks, the same instrument on several of them, two FX returns fed
+by sends from all eight, and a vocabulary show of 16 to 24 channels of one strip plus one reverb and one delay. Rows print the
+server, DSP percent, resident and proportional memory, workers, clients, wake-ups per block and xruns.
 
 The benchmark gate for the first slice: on every instrument row, `plan` is no worse than the better of `chain` and `pool` in
 DSP percent, within the benchmark's declared tolerance, expected equal to the pool rows (2.4, 29.2, 4.4, 5.2 and 1.8 %), and
@@ -284,7 +368,7 @@ If the numbers lose, grouping stays off and the numbers are published anyway.
   and the next plan leaves it alone (`history-crashed`). A death that names no culprit splits the members; the plan is made
   again after ten minutes of steady running.
 - **Xruns in a group**: once the share is over the margin, the next plan leaves the costliest members alone. A plan never
-  changes by itself mid-cycle; it applies at the next declaration, quarantine or `plan` call.
+  changes by itself mid-cycle; a move is a make-before-break migration, one at a time, after its cooldown.
 - **An unreadable history** is neither read nor saved, and the planner runs on pins and costs alone
   (`history-unavailable`).
 - **A worker that does not report xruns** leaves the xrun windows at zero, and nothing is marked `raises-xruns`.
