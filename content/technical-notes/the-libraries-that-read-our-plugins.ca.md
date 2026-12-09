@@ -28,7 +28,7 @@ paraules.
 
 | llenguatge | instal·lació | punt d'entrada |
 |---|---|---|
-| C | `omx-contract-devel` / `libomx-contract-dev` | `<omxcontract/omx_contract_limits.h>` i la resta de capçaleres de `/usr/include/omxcontract/` |
+| C | `omx-contract-devel` / `libomx-contract-dev` | `<omxcontract/omx_contract.h>` i la resta de capçaleres de `/usr/include/omxcontract/` |
 | dades | `omx-contract-data` | `/usr/share/omx-contract/`, el directori de contractes `contract.d/3/<owner>/` |
 | Python | `omx-contract-data` | `omx_contract_catalog.py`, `omx_contract_scale.py` a `/usr/share/omx-contract/`, carregats pel seu camí |
 | TypeScript | npm `@openmixer/omx-contract` | `/catalog`, `/scale`, `/descriptor`, `/validate` |
@@ -36,7 +36,7 @@ paraules.
 C, del README (`README.md:31,35`):
 
 ```c
-#include <omxcontract/omx_contract_limits.h>
+#include <omxcontract/omx_contract.h>
 ```
 
 ```sh

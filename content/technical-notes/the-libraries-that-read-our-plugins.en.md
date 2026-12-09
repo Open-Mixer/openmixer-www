@@ -27,7 +27,7 @@ The vocabulary, the units and scales, and the contract directory every other own
 
 | language | install | entry point |
 |---|---|---|
-| C | `omx-contract-devel` / `libomx-contract-dev` | `<omxcontract/omx_contract_limits.h>` and the other headers under `/usr/include/omxcontract/` |
+| C | `omx-contract-devel` / `libomx-contract-dev` | `<omxcontract/omx_contract.h>` and the other headers under `/usr/include/omxcontract/` |
 | data | `omx-contract-data` | `/usr/share/omx-contract/`, the contract directory `contract.d/3/<owner>/` |
 | Python | `omx-contract-data` | `omx_contract_catalog.py`, `omx_contract_scale.py` in `/usr/share/omx-contract/`, loaded by path |
 | TypeScript | npm `@openmixer/omx-contract` | `/catalog`, `/scale`, `/descriptor`, `/validate` |
@@ -35,7 +35,7 @@ The vocabulary, the units and scales, and the contract directory every other own
 C, from the README (`README.md:31,35`):
 
 ```c
-#include <omxcontract/omx_contract_limits.h>
+#include <omxcontract/omx_contract.h>
 ```
 
 ```sh
