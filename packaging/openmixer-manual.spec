@@ -16,7 +16,7 @@ Name:           openmixer-manual
 # The layer's version (layers/manual/package.json); %%build refuses the two disagreeing. 0.3.0, above every
 # openmixer-manual the console's own spec built as a subpackage (0.2.x), so dnf upgrades it in place: no Epoch.
 Version:        0.3.0
-Release:        1%{?dist}
+Release:        %{?omx_build}%{!?omx_build:1}%{?dist}
 Summary:        The OpenMixer manual, readable on the console without internet
 License:        GPL-3.0-or-later
 URL:            https://github.com/Open-Mixer/openmixer-www
