@@ -568,7 +568,8 @@
       "row": false,
       "surfaces": {
         "libraries": {
-          "state": "merged"
+          "state": "released",
+          "version": "omx-panel 0.18.0"
         },
         "zynthian": {
           "state": "coming"
