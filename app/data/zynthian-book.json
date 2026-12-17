@@ -399,6 +399,10 @@
     {
      "slug": "annex-packs-ui-8-evidence",
      "title": "ui-8 evidence"
+    },
+    {
+     "slug": "annex-pi-grouped-full-t193902z-compare-t0135z-n36",
+     "title": "evidence/pi-grouped-full-20261211T193902Z/compare-20261208T0135Z-n36.md"
     }
    ]
   },
@@ -426,7 +430,7 @@
   }
  },
  "banner": null,
- "pending": 25,
+ "pending": 24,
  "pack": {
   "tar.zst": "https://github.com/Open-Mixer/openmixer-www/releases/download/zynthian-proposal-t20261204/zynthian-proposal-t20261204.tar.zst",
   "zip": "https://github.com/Open-Mixer/openmixer-www/releases/download/zynthian-proposal-t20261204/zynthian-proposal-t20261204.zip"
