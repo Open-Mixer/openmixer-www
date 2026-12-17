@@ -2492,6 +2492,79 @@ table, never code.</p>
 - The native Pianoteq row now waits for the client the headless program registers ("Pianoteq"). The row for several
   native Pianoteq processes (pianoteq-many) gets them as JACK names them: Pianoteq, Pianoteq-01 and so on
   ([evidence/pi-grouped-ptqmany-20261212T005307Z]).</p>
+<h3 id="at-96-khz">At 96 kHz</h3>
+<p>The planner's three placements ran again at 96 kHz on 17 December, with the same packages (plugin-hostd 0.24.0, the
+planner's slice b, and omx-clap-host 0.38.2), the same rows, notes and clip rule, on the dummy driver at 96000 Hz and
+512 frames: the same 5.33 ms period as 256 frames at 48 kHz. Only <code>auto</code>, <code>chain</code> and <code>pool</code> ran, three repeats
+each, 1 to 8 instances; a placement's climb stops at the first instance count with xruns in every repeat. Each cell is
+the median DSP load, the memory of the run's processes and the xruns summed over the repeats, at the largest instance
+count that all three reached. The tables, every instance count, are in
+[evidence/pi-grouped-planner-96k-20261217T011252Z/tables].</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>N</th>
+<th>auto</th>
+<th>chain</th>
+<th>pool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surge XT</td>
+<td>8</td>
+<td>8.0% / 265 MB / 0 xr</td>
+<td>20.5% / 230 MB / 0 xr</td>
+<td>8.0% / 203 MB / 0 xr</td>
+</tr>
+<tr>
+<td>ZynAddSubFX</td>
+<td>8</td>
+<td>2.7% / 198 MB / 0 xr</td>
+<td>6.9% / 160 MB / 0 xr</td>
+<td>2.7% / 136 MB / 1 xr</td>
+</tr>
+<tr>
+<td>setBfree</td>
+<td>8</td>
+<td>7.5% / 115 MB / 0 xr</td>
+<td>24.4% / 76 MB / 1 xr</td>
+<td>7.6% / 51 MB / 0 xr</td>
+</tr>
+<tr>
+<td>FluidSynth</td>
+<td>4</td>
+<td>1.8% / 296 MB / 0 xr</td>
+<td>5.0% / 250 MB / 1 xr</td>
+<td>1.8% / 234 MB / 8 xr</td>
+</tr>
+<tr>
+<td>Pianoteq</td>
+<td>4</td>
+<td>33.3% / 520 MB / 10 xr</td>
+<td>59.3% / 474 MB / 10 xr</td>
+<td>33.3% / 458 MB / 7 xr</td>
+</tr>
+<tr>
+<td>Guitarix trio (effects in series)</td>
+<td>8</td>
+<td>7.9% / 230 MB / 0 xr</td>
+<td>7.9% / 230 MB / 0 xr</td>
+<td>8.9% / 231 MB / 0 xr</td>
+</tr>
+</tbody>
+</table>
+<p><strong>In plain words.</strong>
+- <strong><code>auto</code> is the better of <code>chain</code> and <code>pool</code> on every row at 96 kHz too.</strong> Instruments, side by side, go to a
+  pool: <code>auto</code> reads what <code>pool</code> reads, a third to a half of <code>chain</code> (Surge XT 8.0 % against 20.5 %, setBfree 7.5 %
+  against 24.4 %). Effects in series stay a chain: on the Guitarix trio <code>auto</code> reads what <code>chain</code> reads, 7.9 %, a point
+  under <code>pool</code>.
+- <strong>FluidSynth</strong> stopped its <code>pool</code> climb at four (8 xruns in one repeat); <code>auto</code> went on to eight at 3.8 % with no xrun.
+- <strong>Pianoteq at eight</strong> is more than the Pi does at 96 kHz under any placement: <code>auto</code> 96.7 % with 2105 xruns, <code>chain</code>
+  806 xruns; <code>pool</code> stopped at four. At four, <code>auto</code> and <code>pool</code> read 33.3 % against <code>chain</code>'s 59.3 %.
+- <strong>Memory</strong>: <code>auto</code> holds about 60 MB more than <code>pool</code> on the instruments at eight (Surge XT 265 MB against 203 MB);
+  both run every instance in two processes. Where the 60 MB goes is not measured here.</p>
 <h3 id="a-whole-show">A whole show</h3>
 <p>The set above plays one plugin many times. A Zynthian on stage plays a show: a piano, string and choir samplers, an
 organ on three manuals, synths and their inserts, each on its own MIDI channel, all at once. Two real shows were taken
