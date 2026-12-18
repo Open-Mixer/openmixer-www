@@ -520,7 +520,11 @@ for (const rel of REQUIRED) {
 // name: checked by path, against the destination.
 const routeOf = (md) => `docs/${md.replace(/\.md$/, '').replace(/(^|\/)index$/, '')}`.replace(/\/$/, '');
 const expected = new Set(allow.pages.filter((p) => p !== 'index.md').map(routeOf));
-const unpublished = [...expected].filter((r) => !existsSync(join(dist, r, 'index.html')));
+// A layer page is the site's own: a channel whose tree does not leave the layer to the site (staging, devel)
+// need not carry a page its checkout never had, so it is not owed there. The stray check below is unchanged.
+const layerRoutes = new Set(LAYER_PAGES.map((p) => routeOf(p.docPath)));
+const owedByTree = (r) => !(SITE_LAYER_PAGES.length === 0 && layerRoutes.has(r));
+const unpublished = [...expected].filter((r) => owedByTree(r) && !existsSync(join(dist, r, 'index.html')));
 if (unpublished.length > 0) die(`${unpublished.length} listed page(s) are not on the site: ${unpublished.join(', ')}`);
 const DOCS_SECTIONS = new Set(allow.pages.filter((p) => p.includes('/')).map((p) => p.split('/')[0]));
 const strays = filesUnder(join(dist, 'docs'))
