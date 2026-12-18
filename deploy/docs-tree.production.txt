@@ -3,9 +3,9 @@
 # by its sha256. Read by scripts/fetch-docs-tree.sh. BUILDING.md, "The documentation tree", says how
 # to make a new one; the pages in it are the ones deploy/public-docs.txt names, and no others. The
 # staging and devel trees have a pin each beside this one (scripts/docs-channels.mjs).
-release docs-08a456f4db-r2
+release docs-08a456f4db
 asset docs-tree.tar.gz
-sha256 0142e663b660b60a500cac684fd1d18c52c8c41bc465e5d3d6832627718a6a7d
+sha256 e25c1b47a23b47fbb56dd855f878b891580c555df9b11ecd2cab1630ee81a36d
 # the openmixer revision the tree was built from
 openmixer 08a456f4db
 # the openmixer branch the tree follows: scripts/docs-follow.mjs --verify is red when it has moved past the revision
