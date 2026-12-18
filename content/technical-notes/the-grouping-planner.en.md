@@ -1,7 +1,7 @@
 ---
 title: "The grouping planner: hostd schedules the plugin graph like an operating system"
 summary: The planner places each plugin where it runs best, watches what happens, and moves it when the show changes. A channel is a rack and a rack is a chain; chains pack into workers under hard limits and soft preferences; re-planning follows events, never a timer; a running plugin moves make-before-break with a crossfade. Both audio servers, JACK2 and PipeWire, run the same design with their own cost models.
-measured: The design of plugin-hostd's grouping, October 2026, reworked on 8 December 2026 after the Raspberry Pi 5 instrument rows (fluidsynth 11.8 % chained against 2.4 % pooled, Pianoteq 75.6 against 29.2). Status - ruled by the owner on 8 December 2026, to be built in slices (siblings, then packing and observing, then migration, then the show's vocabulary, then the deadline); the new words are marked, each a name for the owner to rule. Grouping is off by default until the benchmark publishes a win on a Raspberry Pi 5 and on a desktop.
+measured: The design of plugin-hostd's grouping, October 2026, reworked on 8 December 2026 after the Raspberry Pi 5 instrument rows (fluidsynth 11.8 % chained against 2.4 % pooled, Pianoteq 75.6 against 29.2). Status - ruled by the owner on 8 December 2026, to be built in slices; the safety and performance split was ruled on 30 November 2026 (siblings, then packing and observing, then migration, then the show's vocabulary, then the deadline); the new words are marked, each a name for the owner to rule. Grouping is off by default until the benchmark publishes a win on a Raspberry Pi 5 and on a desktop.
 topic: host
 order: 50
 ---
@@ -54,7 +54,7 @@ takes no rack member's output. The settings are `require_pins`, `pin_mode` and t
 reads the audio core count and the deadline (below) in place of `group_cost_max`.
 
 **Where the edge comes from, never from a literal in the daemon, and never from a setting.** An edge is read from
-execution, not configured (the owner's rule of 8 December 2026: derive from execution and measurement before adding
+execution, not configured (the owner's rule: derive from execution and measurement before adding
 configuration). In two steps, one per slice:
 
 1. At `add`, the scan descriptor is the provisional guess. A member whose features hold `instrument`, or whose ports hold no
@@ -66,8 +66,7 @@ configuration). In two steps, one per slice:
    setting a person would have to keep true, where the running graph already knows. Moving a running plugin has a cost, as migrating a task does in an OS, so the daemon migrates only
    at a safe moment (the member is idle or being restored, never mid-callback) or when the gain is large.
 
-A member whose request is a person's `chain` keeps it: a mode a person names wins a performance conflict (ruling of 30
-November 2026), and a layer (instruments after a chain head, the head's MIDI, outputs summed) is exactly a chain of siblings
+A member whose request is a person's `chain` keeps it: a mode a person names wins a performance conflict (the owner's safety and performance ruling), and a layer (instruments after a chain head, the head's MIDI, outputs summed) is exactly a chain of siblings
 a person asked for. `auto` never makes one.
 
 **Output**: a list of segments in signal order. A segment is a maximal run of consecutive members joined by edges that the
@@ -213,7 +212,7 @@ PREDICTION only; JACK2 keeps the dispatch.
   makespan, *name for the owner*: `makespan_percent`). `deadline_max` is 60 % of the period on the live audio cores. It is
   a contract declaration, not a setting a person edits, and it replaces `group_cost_max`. Over it, `auto` REFUSES the add
   with the reply code `reply.plugin-hostd.deadline-over` (*name for the owner*) and the predicted fraction; a person's named
-  mode is placed and the reasons carry `deadline-over:<fraction>`. This is the safety and performance split of 30 November
+  mode is placed and the reasons carry `deadline-over:<fraction>`. This is the owner's safety and performance split
   applied to the deadline. A serial chain whose critical path alone is over the deadline cannot be fixed by any partition
   and says so; splitting a chain is for the member count and the host's capacity, never for load.
 - RAM admission: the budget is the live `MemAvailable` (or the cgroup's limit when lower) at the add, not a stored figure.
