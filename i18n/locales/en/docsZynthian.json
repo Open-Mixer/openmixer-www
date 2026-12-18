@@ -477,6 +477,7 @@
       "switch": {
         "title": "Switch it on, and back",
         "enable": "As root: install the packages, make sure pipewire-jack has the fix it needs (below), enable, restart.",
+        "debsrc": "The recipe needs the deb-src line of the archive pipewire comes from. On Raspberry Pi OS it is in /etc/apt/sources.list.d/raspi.list, commented out: uncomment it, then apt-get update, before the recipe runs (the recipe names the line when it is missing).",
         "disable": "Back to jack2: disable removes every file enable wrote, so jack2.service is jackd again. The packages stay installed and are not used.",
         "status": "zynthian_pipewire.sh status prints pipewire or jack2."
       },
