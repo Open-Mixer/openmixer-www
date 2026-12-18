@@ -4,7 +4,7 @@
 # the ones deploy/public-docs.txt names; every page carries the banner that says it may change, and noindex.
 release docs-devel-e737b333d8
 asset docs-tree.tar.gz
-sha256 fc7b8545b05f020096521c4c4b6a462ac44f70005c612d9a5d7585e2f59bf609
+sha256 1c80acf1baad27656386fcf77f377dd952be38e06d5b1f111e728dedfc9a8806
 openmixer e737b333d8
 
 # the openmixer branch the tree follows: scripts/docs-follow.mjs --verify is red when it has moved past the revision

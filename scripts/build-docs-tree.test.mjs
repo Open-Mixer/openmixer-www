@@ -199,3 +199,16 @@ test('an unknown channel is refused', () => {
   assert.equal(r.status, 2);
   assert.match(r.stderr, /DOCS_CHANNEL=nightly is not one of production, staging, devel/);
 });
+
+test('a staging tree is not owed a layer page its checkout never had; production still refuses a layer page the list does not name', () => {
+  const only = 'manual/talkback.md';
+  const f = fixture({ channel: 'staging', treeBase: '/docs/staging/', layer: [only], listed: [...PAGES, only], built: [...PAGES, only] });
+  const r = f.run();
+  try {
+    assert.equal(r.status, 0, r.stderr);
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+  const g = fixture({ layer: [only], tweak: ({ dist }) => put(dist, 'docs/manual/talkback/index.html', '<html>layer</html>') });
+  refused(test, g, /not on the list: docs\/manual\/talkback/);
+});

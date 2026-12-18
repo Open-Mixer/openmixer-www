@@ -93,6 +93,7 @@ admin/state-and-sessions.md
 
 # troubleshooting
 troubleshooting/box-not-establishing.md
+troubleshooting/clock-master-profile.md
 troubleshooting/granulated-audio.md
 troubleshooting/index.md
 troubleshooting/plugin-catalog-empty.md
