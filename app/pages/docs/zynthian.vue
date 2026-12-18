@@ -540,6 +540,7 @@ useSeoMeta({
           <h3 id="pipewire-switch" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.switch.title') }}</h3>
           <p>{{ t('docsZynthian.pipewire.switch.enable') }}</p>
           <CodeBlock :lines="pwEnable" />
+          <p>{{ t('docsZynthian.pipewire.switch.debsrc') }}</p>
           <p>{{ t('docsZynthian.pipewire.switch.disable') }}</p>
           <CodeBlock :lines="pwDisable" />
           <p>{{ t('docsZynthian.pipewire.switch.status') }}</p>
