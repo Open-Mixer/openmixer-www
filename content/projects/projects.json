@@ -2,7 +2,7 @@
   "projects": [
     {
       "repo": "omx-dsp",
-      "commit": "954ad5009c797b04847d322a30f417a85c5271aa",
+      "commit": "a697713c756677f69a7767b992fe47e712356f95",
       "pages": [
         {
           "src": "README.md"
@@ -14,7 +14,7 @@
     },
     {
       "repo": "omx-contract",
-      "commit": "8acb8e5aa0a284b3a601d168ea827c48aecb2ca5",
+      "commit": "00ca3407951da11317a5bec6b1f110b8f1955a69",
       "pages": [
         {
           "src": "README.md"
