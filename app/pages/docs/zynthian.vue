@@ -45,7 +45,7 @@ const pwDisable = [
 ];
 /** The A/B rows, measured on the Zynthian Pi 5 with an Mbox 2 (zynthian-sys pull request 68, tools/ab/results). */
 const PW_ROWS = ['xr256', 'xr128', 'xr96', 'xr192', 'boot', 'hotplug', 'pss', 'dsp', 'latency'] as const;
-const PW_GAPS = ['babyface', 'pianoteq', 'bluetooth', 'latency', 'missing', 'filter'] as const;
+const PW_GAPS = ['bluetooth', 'latency', 'missing'] as const;
 const PW_REFUSES = ['packages', 'fix', 'libjack'] as const;
 
 const poolOptions = [
@@ -570,6 +570,11 @@ useSeoMeta({
           </div>
           <p>{{ t('docsZynthian.pipewire.measured.zynthian') }}</p>
           <p>{{ t('docsZynthian.pipewire.measured.gains') }}</p>
+          <h3 id="pipewire-since" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.measured.sinceTitle') }}</h3>
+          <p>{{ t('docsZynthian.pipewire.measured.codec') }}</p>
+          <p>{{ t('docsZynthian.pipewire.measured.eq') }}</p>
+          <p>{{ t('docsZynthian.pipewire.measured.transport') }}</p>
+          <p>{{ t('docsZynthian.pipewire.measured.fixes') }}</p>
           <h3 id="pipewire-gaps" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.pipewire.gaps.title') }}</h3>
           <ul class="list-disc space-y-2 pl-6">
             <li v-for="k in PW_GAPS" :key="k">{{ t(`docsZynthian.pipewire.gaps.${k}`) }}</li>
