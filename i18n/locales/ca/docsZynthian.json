@@ -41,6 +41,26 @@
         "title": "Un qualify.conf que encara porta qualification_dir",
         "p1": "A partir de plugin-qualify 0.21.2 els registres són al magatzem de qualificació (/var/lib/omx/qualification/qualification.sqlite) i qualification_dir ja no és cap paràmetre. L'instal·lador escriu /etc/omx/qualify.conf una sola vegada i una actualització el deixa tal com és; per tant, qualsevol instal·lació amb una línia qualification_dir al qualify.conf la conserva i la sincronització de la qualificació es nega a funcionar. Mostra plugin-qualify-sync: /etc/omx/qualify.conf:12: qualification_dir is not a setting (el número és el de la línia) i surt amb el codi 2. Com a root, esborreu la línia a mà i torneu a engegar la sincronització:",
         "p2": "Els registres que conté un qualification_dir antic no es llegeixen, no s'importen ni s'esborren: la sincronització comença el seu estat de nou i torna a passar per tots els plugins, en segon pla."
+      },
+      "testing": {
+        "title": "Proveu la versió següent: les branques plugin-hostd i tomita-pipewire",
+        "p1": "Hi ha dues branques de proves als forks d'Open-Mixer dels sis repositoris que la pàgina Software Version del webconf canvia alhora: zynthian-ui, zynthian-webconf, zyncoder, zynthian-sys, zynthian-data i zynthian-help. Totes dues són la tomita de Zynthian amb els nostres canvis fusionats a sobre; segueixen la tomita només amb fusions, de manera que una actualització sempre avança sense reescriure res. Un repositori sense res nostre porta la mateixa tomita amb aquest nom.",
+        "pipewire": "tomita-pipewire: la tomita més el servidor d'àudio PipeWire opcional, sense res més.",
+        "hostd": "plugin-hostd: la tomita més totes les nostres pull requests encara obertes als repositoris de Zynthian, més la sèrie de plugin-hostd. És la que cal per provar-ho tot junt.",
+        "point": "Com a root al Zynthian, apunteu els sis repositoris als forks i feu-ne el fetch:",
+        "webconf": "Després, al webconf, obriu Software Version, poseu Version a custom, activeu la vista avançada (zyncoder, zynthian-sys, zynthian-data i zynthian-help només hi surten), trieu plugin-hostd (o tomita-pipewire) per als sis i deseu. Llavors executeu Update Software. Després del canvi, el camp Version mostra el nom de la branca, que no és cap de les seves opcions: si torneu a desar la pàgina, deixeu-hi custom.",
+        "refresh": "No premeu Refresh available software versions per a això: a més del fetch, esborra totes les branques locals dels sis repositoris. El fetch d'abans ja basta perquè el webconf llisti les branques.",
+        "shell": "El mateix canvi sense el webconf, com a root:",
+        "offTitle": "El que afegeix la branca està desactivat fins que ho activeu:",
+        "off": {
+          "pipewire": "El servidor d'àudio continua sent jack2. PipeWire només funciona després de zynthian_pipewire.sh enable; disable torna a jack2 (vegeu PipeWire, més avall).",
+          "knobBar": "Knob Bar, a Admin, comença sense marcar (ZYNTHIAN_UI_KNOB_BAR és off si no s'ha definit).",
+          "portable": "Portable Snapshot Paths, a Admin, comença sense marcar (ZYNTHIAN_UI_SNAPSHOT_PORTABLE_PATHS).",
+          "engine": "El motor de plugins de la interfície continua sent jalv i el backend del MOD-UI continua sent jack_load fins que els canvieu (Activar-lo i desactivar-lo, més amunt)."
+        },
+        "packages": "El motor plugin-hostd necessita paquets del repositori d'OpenMixer: plugin-hostd 0.26.0 o posterior i omx-clap 0.42.0 o posterior. Encara no estan publicats, així que de moment deixeu el motor a jalv. La branca no comprova aquestes versions: amb unes de més antigues instal·lades el motor s'engega igualment; les cadenes de plugin-hostd que vam carregar en un Pi 5 amb plugin-hostd 0.25.0 i omx-clap 0.38.2 no van fer cap so. Actualitzeu-les abans d'activar el motor.",
+        "back": "Per tornar enrere, apunteu els sis repositoris altra vegada als de Zynthian, agafeu la branca que fèieu servir abans i actualitzeu:",
+        "recipes": "Update Software també executa les receptes d'actualització pròpies de Zynthian per al nivell de pedaç de la branca, que instal·len i treuen paquets. Tornar enrere no les desfà."
       }
     },
     "use": {
