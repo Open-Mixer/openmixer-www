@@ -550,7 +550,7 @@
       },
       "gaps": {
         "title": "Encara per mesurar",
-        "bluetooth": "La sortida d'àudio per Bluetooth està mesurada; l'entrada d'àudio i el MIDI Bluetooth, no. Amb el Bluetooth de Zynthian activat, l'opció PipeWire envia la sortida principal de Zynthian a un receptor A2DP aparellat (zynthian-sys#250): a un portàtil, aptX HD a 48 kHz, un to d'1 kHz enregistrat al portàtil va mantenir el nivell dins de 0,01 dB sense cap tall ni cap xrun; el receptor informa de 135,9 ms de latència (informada, no mesurada). Un dispositiu que és alhora emissor i receptor necessita que se li triï el perfil A2DP a mà.",
+        "bluetooth": "La sortida d'àudio per Bluetooth està mesurada; l'entrada d'àudio i el MIDI Bluetooth, no. Amb el Bluetooth de Zynthian activat, l'opció PipeWire envia la sortida principal de Zynthian a un receptor A2DP aparellat (zynthian-sys#250): a un portàtil, aptX HD a 48 kHz, un to d'1 kHz enregistrat al portàtil va mantenir el nivell dins de 0,01 dB sense cap tall ni cap xrun, i el receptor informa de 135,9 ms de latència (informada, no mesurada). Un dispositiu que és alhora emissor i receptor necessita que se li triï el perfil A2DP a mà.",
         "latency": "La latència és la que informa cada servidor, no una anada i tornada mesurada: cal un cable de la sortida de la targeta a la seva entrada a la Pi de proves.",
         "missing": "pipewire-jack no té clients interns de JACK ni servidors amb nom. Zynthian no fa servir cap de les dues coses."
       },
