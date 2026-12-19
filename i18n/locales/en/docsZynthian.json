@@ -550,7 +550,7 @@
       },
       "gaps": {
         "title": "Not measured yet",
-        "bluetooth": "Bluetooth is untested: it needs a paired Bluetooth speaker or Bluetooth MIDI controller beside the bench Pi.",
+        "bluetooth": "Bluetooth audio out is measured; audio in and Bluetooth MIDI are not. With Zynthian's Bluetooth on, the PipeWire option plays Zynthian's main output to a paired A2DP sink (zynthian-sys#250): to a laptop, aptX HD at 48 kHz, a 1 kHz tone recorded on the laptop held its level within 0.01 dB with no dropout and no xrun, and the sink reports 135.9 ms of latency (reported, not measured). A device that is both a source and a sink needs its A2DP profile chosen by hand.",
         "latency": "Latency is the figure each server reports, not a measured round trip: that needs a cable from the card's output to its input on the bench Pi.",
         "missing": "pipewire-jack has no JACK internal clients and no named servers. Zynthian uses neither."
       },
