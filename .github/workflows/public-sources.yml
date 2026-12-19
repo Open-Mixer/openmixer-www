@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Pau Aliagas <linuxnow@gmail.com>
 name: public-sources
 # The fast checks, on every pull request: the trigger gate (no other workflow of this repository runs on a push or a
-# pull request). The shared checks from Open-Mixer/.github join it once this repository passes them (#49). The builds,
+# pull request) and the pages' text checks pages.yml runs before it builds. The shared checks from Open-Mixer/.github join it once this repository passes them (#49). The builds,
 # the test suites, the packages and the fuzzing are in the other workflows, run by workflow_dispatch (ci.yml on a pull
 # request's head before it is merged) and on a v* tag.
 on:
@@ -42,3 +42,21 @@ jobs:
       contents: read
       pull-requests: read
     uses: Open-Mixer/.github/.github/workflows/pr-fixes-issue.yml@openmixer-v1
+
+  # The site's own text checks, the same scripts pages.yml runs before it builds: every page in English and Catalan key
+  # for key with the Catalan style rules, the README rule and no date in a page's text. Run only by the dispatched
+  # pages.yml, a refusal reached main green and stopped the next publish (#189).
+  site-text:
+    name: the pages' text checks pages.yml runs (i18n, readme, dates)
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || vars.OMX_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:i18n
+      - run: npm run check:readme
+      - run: npm run check:dates
