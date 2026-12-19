@@ -478,7 +478,7 @@
         "title": "Activar-lo i tornar enrere",
         "enable": "Com a root: instal·leu els paquets, comproveu que pipewire-jack porta la correcció que necessita (més avall), activeu-lo i reinicieu.",
         "debsrc": "La recepta necessita la línia deb-src de l'arxiu d'on ve pipewire. A Raspberry Pi OS és a /etc/apt/sources.list.d/raspi.list, comentada: descomenteu-la i executeu apt-get update abans que s'executi la recepta (la recepta nomena la línia quan falta).",
-        "disable": "Tornar a jack2: disable esborra tots els fitxers que va escriure enable, així jack2.service torna a ser jackd. Els paquets queden instal·lats però no es fan servir.",
+        "disable": "Tornar a jack2: disable esborra tots els fitxers que va escriure enable, així jack2.service torna a ser jackd. Els paquets queden instal·lats però no es fan servir. Reinicieu en l'ordre de sota: primer s'atura la interfície, després es reinicien jack2 i a2jmidid; finalment s'engega la interfície.",
         "status": "zynthian_pipewire.sh status escriu pipewire o jack2."
       },
       "refuses": {

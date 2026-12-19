@@ -41,7 +41,9 @@ const pwEnable = [
 ];
 const pwDisable = [
   '/zynthian/zynthian-sys/sbin/zynthian_pipewire.sh disable',
-  'systemctl restart jack2 zynthian',
+  'systemctl stop zynthian',
+  'systemctl restart jack2 a2jmidid',
+  'systemctl start zynthian',
 ];
 /** The A/B rows, measured on the Zynthian Pi 5 with an Mbox 2 (zynthian-sys pull request 68, tools/ab/results). */
 const PW_ROWS = ['xr256', 'xr128', 'xr96', 'xr192', 'boot', 'hotplug', 'pss', 'dsp', 'latency'] as const;
