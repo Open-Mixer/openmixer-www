@@ -140,7 +140,7 @@ export function rewrite(text, m) {
   return s;
 }
 
-const TEXT = /\.(?:html|md|json|vue|ts|mjs|txt)$/;
+const TEXT = /\.(?:html|md|json|vue|ts|mjs|txt|ya?ml)$/;
 
 /** The files of the scope: each entry a file, or a directory read whole. */
 export function scopeFiles(base, scope) {
