@@ -6,7 +6,7 @@ public: false
 surfaces:
   libraries:
     state: released
-    version: omx-clap-core 0.31.0, plugin-hostd 0.20.0
+    version: omx-clap 0.31.0, plugin-hostd 0.20.0
   zynthian:
     state: none
   console:

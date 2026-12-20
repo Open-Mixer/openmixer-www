@@ -8,7 +8,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { findingsIn, isServed, matchers, retired, rewrite, servedNames } from './check-names.mjs';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { findingsIn, isServed, matchers, retired, rewrite, scopeFiles, servedNames } from './check-names.mjs';
 
 const MODULES = {
   renames: { packages: [
@@ -72,4 +75,12 @@ test('the copy is the file deploy/naming-source.json records', () => {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), src.names.sha256);
   assert.match(src.names.commit, /^[0-9a-f]{40}$/);
   assert.ok(retired(JSON.parse(bytes)).length > 100, 'the real naming table derives its renames');
+});
+
+test('the scope reads every text file a page is built from, YAML records included', () => {
+  const d = mkdtempSync(join(tmpdir(), 'names-'));
+  mkdirSync(join(d, 'content/features'), { recursive: true });
+  for (const f of ['a.yml', 'b.yaml', 'c.md', 'd.png']) writeFileSync(join(d, 'content/features', f), 'x');
+  assert.deepEqual(scopeFiles(d, ['content/features']).map((f) => f.slice(d.length + 1)).sort(),
+    ['content/features/a.yml', 'content/features/b.yaml', 'content/features/c.md']);
 });
