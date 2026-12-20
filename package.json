@@ -22,6 +22,7 @@
     "schemas:fetch": "node scripts/fetch-schemas.mjs",
     "check:schemas": "node scripts/check-schema-ids.mjs",
     "check:dates": "node scripts/check-no-dates.mjs",
+    "check:names": "node scripts/check-names.mjs --verify",
     "predev": "npm run features:verify && npm run zynthian:check && npm run docs:follow && npm run pages:gen && npm run docs:gen && npm run catalog:check && npm run benchmarks:check && npm run schemas:fetch && npm run check:schemas",
     "prebuild": "npm run features:verify && npm run zynthian:check && npm run docs:follow && npm run pages:gen && npm run docs:gen && npm run catalog:check && npm run benchmarks:check && npm run schemas:fetch && npm run check:schemas",
     "pregenerate": "npm run features:verify && npm run zynthian:check && npm run docs:follow && npm run pages:gen && npm run docs:gen && npm run catalog:check && npm run benchmarks:check && npm run schemas:fetch && npm run check:schemas",
