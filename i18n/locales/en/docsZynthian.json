@@ -469,7 +469,7 @@
         },
         "contract": {
           "label": "2  the owner's contract (en)",
-          "value": "contract.d/3/<owner>/",
+          "value": "contract.d/<owner>/",
           "note": "one English source sentence per code"
         },
         "pack": {
@@ -696,7 +696,7 @@
         "runs": "The figures are one run each, on one Pi and one card. They show orders of magnitude, not margins. Pianoteq is the Trial version."
       },
       "links": {
-        "clap": "omx-clap-core pull request 294: the UMP input",
+        "clap": "omx-clap pull request 294: the UMP input",
         "hostd": "plugin-hostd pull request 379: its plugin-hostd side",
         "bridge": "zynthian-ui issue 212: the bridged device is not wired"
       },
@@ -868,17 +868,17 @@
         "pianoteq": "Pianoteq: its LV2, in Modartt's own archive beside the program, plays through plugin-hostd as it plays under mod-host and jalv. Zynthian keeps it out of the LV2 path, so that jalv offers only the native Pianoteq; a prepared change gives its directory to plugin-hostd alone, and the same add that was refused then answers in 1.4 s. Its LV2 has no musical controls, no presets and no MPE declaration, so the native Pianoteq stays the one to play it with.",
         "fluidsynth": "FluidSynth: FluidPlug's 25 fixed sound sets play through plugin-hostd, in a worker of its own and in a chain, with the native engine's sound. For a user's own SF2, Fluida is the one plugin form whose sound font a host can choose; it has no package and no arm64 build yet, and has not run on a Pi.",
         "aeolus": "Aeolus: no plugin form of Aeolus itself exists. A JUCE re-implementation with CLAP and LV2 builds sounds different and has no arm64 build, so Aeolus stays a native engine.",
-        "smoke": "Every engine on the page, run in plugin-hostd on the Pi on Zynthian's own JACK and card (48 kHz, 256 frames), with plugin-hostd 0.23.9 and omx-clap-host 0.38.2: of 463 plugins, 448 pass, 13 fail and 2 have no plugin build on the Pi (LinuxSampler and Aeolus). Every synth plays in a worker of its own and in a chain, except Surge XT as CLAP (plugin-hostd issue 414); each peaks at the level jalv gives within 0.7 dB, but for Calf Wavetable at 2.9 dB, a wavetable whose phase differs from one start to the next. The other failures are LSP's samplers in a chain (omx-clap-core issue 310), two slow loads whose fix ships after 0.23.9, and Gx Tape Stereo without the fork's guitarix recipe. No xrun in the whole run.",
+        "smoke": "Every engine on the page, run in plugin-hostd on the Pi on Zynthian's own JACK and card (48 kHz, 256 frames), with plugin-hostd 0.23.9 and omx-clap-host 0.38.2: of 463 plugins, 448 pass, 13 fail and 2 have no plugin build on the Pi (LinuxSampler and Aeolus). Every synth plays in a worker of its own and in a chain, except Surge XT as CLAP (plugin-hostd issue 414); each peaks at the level jalv gives within 0.7 dB, but for Calf Wavetable at 2.9 dB, a wavetable whose phase differs from one start to the next. The other failures are LSP's samplers in a chain (omx-clap issue 310), two slow loads whose fix ships after 0.23.9, and Gx Tape Stereo without the fork's guitarix recipe. No xrun in the whole run.",
         "pictures": "The pictures, on Zynthian V4 and Zynthian V5: the instrument list with a PH plugin's card, Sfizz's SFZ file controller, Dexed as a PH plugin, and Sfizz and Pianoteq layered, which today is Zynthian's own (two chains on one MIDI channel play together)."
       }
     },
     "coming": {
-      "production": "plugin-hostd 0.23.9, the plugin store reader 0.1.10 and our plugins reach production with the development wave now in progress (n22).",
+      "production": "Production serves plugin-hostd 0.25.0, the plugin store reader 0.1.14 and our plugins 0.22.11 for the Pi (arm64). The PH engine of the series waits for the next set, plugin-hostd 0.26 with its protocol 0.24.",
       "qualify": "Qualification moves to plugin-hostd's level: one engine, used by the prequalifier ahead of time and by plugin-hostd to complete a plugin's check on its first use, writing one store.",
-      "upstream": "The upstream series, 20 pull requests to zynthian-ui and 5 to zynthian-sys, is prepared. It is posted after one run on the Pi from the production packages, with live pictures on Zynthian V4 and V5 and new benchmarks.",
-      "pipewire": "The PipeWire set, five pull requests, waits for a test on a real audio interface (an RME).",
+      "upstream": "The upstream series is posted: 33 pull requests, 29 to zynthian-ui and 4 to zynthian-sys, with one cover that explains it whole (zynthian-issue-tracking issue 1913).",
+      "pipewire": "The PipeWire option is posted as three pull requests of its own (zynthian-sys 250, zynthian-ui 638 and zynthian-webconf 222), measured on an Avid Mbox 2 and on JACK's dummy driver.",
       "pwRound2": "PipeWire against jack2, second round, first part (the guitar rack on a Raspberry Pi 5, 48 kHz, 128 frames, dummy card): the same DSP load; with PipeWire the server takes about 37 MB less memory and the engines about 24 MB less, and the latency is one period shorter; xruns over three runs: PipeWire 10, jack2 3. The full results follow once the deep and wide sets are measured.",
-      "chains": "In development wave n27 (plugin-hostd 0.23.11, omx-clap-core 0.38.2, plugin-hostd-protocol 0.22.4): instrument chains and layering (Sfizz and Pianoteq in one chain peak at -24.3 dBFS), the LV2 instrument class, rack segments past 64, a held instance's state declared by the protocol, pins read only at load so an idle daemon spends no CPU, and an LV2 worker that sleeps between requests (a Zynthian set wakes 16.6 times per block at 48 kHz instead of 26.6).",
+      "chains": "With plugin-hostd 0.23.11, omx-clap 0.38.2 and plugin-hostd-protocol 0.22.4: instrument chains and layering (Sfizz and Pianoteq in one chain peak at -24.3 dBFS), the LV2 instrument class, rack segments past 64, a held instance's state declared by the protocol, pins read only at load so an idle daemon spends no CPU, and an LV2 worker that sleeps between requests (a Zynthian set wakes 16.6 times per block at 48 kHz instead of 26.6).",
       "placement": "Plugins that share a binary are grouped when they are placed: a Zynthian set holds up to seven Sfizz or LinuxSampler instances, and setBfree three times (plugin-hostd issue 400)."
     },
     "book": {

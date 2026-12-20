@@ -214,7 +214,7 @@ useSeoMeta({
             <li v-for="k in INSTR_GAPS" :key="k">{{ t(`docsZynthian.instruments.gaps.${k}`) }}</li>
           </ul>
           <p class="flex flex-wrap gap-x-6">
-            <a href="https://github.com/Open-Mixer/omx-clap-core/pull/294" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.clap') }}</a>
+            <a href="https://github.com/Open-Mixer/omx-clap/pull/294" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.clap') }}</a>
             <a href="https://github.com/Open-Mixer/plugin-hostd/pull/379" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.hostd') }}</a>
             <a href="https://github.com/Open-Mixer/zynthian-ui/issues/212" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.bridge') }}</a>
           </p>
