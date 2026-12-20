@@ -20,8 +20,8 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <!-- summary: Shows Zynthian playing as an instrument on a Pi, with notes, bend, sustain, MPE and MIDI out, and what each costs under load. -->
 
 <p><strong>Series PR:</strong> none. This is a proof run, not a change to zynthian-ui. It found gaps, and each has its own issue or PR
-(see "Gaps found"). The one MIDI 2.0 lane is <a href="https://github.com/Open-Mixer/omx-clap-core/issues/293">omx-clap-core#293</a>
-with <a href="https://github.com/Open-Mixer/omx-clap-core/pull/294">PR #294</a> and
+(see "Gaps found"). The one MIDI 2.0 lane is <a href="https://github.com/Open-Mixer/omx-clap/issues/293">omx-clap#293</a>
+with <a href="https://github.com/Open-Mixer/omx-clap/pull/294">PR #294</a> and
 <a href="https://github.com/Open-Mixer/plugin-hostd/pull/379">plugin-hostd PR #379</a> (issue
 <a href="https://github.com/Open-Mixer/plugin-hostd/issues/363">#363</a>).
 <strong>State:</strong> leg A (stock jack2, MIDI 1.0) is DONE and its evidence is in
@@ -562,9 +562,9 @@ messages are MIDI 1.0: nothing here goes through UMP.</p>
   measured</strong>. Leg A's 40 events out of <code>midichord</code> have no leg B counterpart.
   This is not PipeWire's doing. The same call failed the same way under jack2 again after the run (log
   <code>71-midiout-jack2-again.log</code>): the daemon answers <code>add</code> and starts no worker. Since the qualification spool runs
-  (linger, plugin-qualify#241), every sync pass reports <code>midifilter.so changed since it was qualified; its pin waits for
+  (linger, plugin-qualification#241), every sync pass reports <code>midifilter.so changed since it was qualified; its pin waits for
   the sync</code>, and Helm gets the same line. Filed as
-  <a href="https://github.com/Open-Mixer/plugin-qualify/issues/243">plugin-qualify#243</a>.</li>
+  <a href="https://github.com/Open-Mixer/plugin-qualification/issues/243">plugin-qualification#243</a>.</li>
 </ul>
 <h3 id="leg-b-mpe">Leg B: MPE</h3>
 <p>Source: <code>logs/51-legB-functional.log</code> and <code>logs/52-legB-functional2.log</code>. Same probe, same two-zone layout as leg A.</p>
@@ -791,8 +791,8 @@ plugin-hostd line because the <code>pgrep</code> call failed there (no hosted in
 <p>What is built:</p>
 <ul>
 <li>An opt-in input for MIDI 2.0 UMP in the CLAP host: set <code>OMX_CLAP_UMP_INPUT=alsa</code> to turn it on.
-  <a href="https://github.com/Open-Mixer/omx-clap-core/issues/293">omx-clap-core#293</a>, with
-  <a href="https://github.com/Open-Mixer/omx-clap-core/pull/294">PR #294</a>.</li>
+  <a href="https://github.com/Open-Mixer/omx-clap/issues/293">omx-clap#293</a>, with
+  <a href="https://github.com/Open-Mixer/omx-clap/pull/294">PR #294</a>.</li>
 <li>Its plugin-hostd side: <a href="https://github.com/Open-Mixer/plugin-hostd/pull/379">plugin-hostd PR #379</a> (issue
   <a href="https://github.com/Open-Mixer/plugin-hostd/issues/363">#363</a>).</li>
 <li>State: draft PRs, <strong>verified on the Pi</strong> under PipeWire (lane build b1e6c096). It is off by default, so legs A and B
@@ -1009,7 +1009,7 @@ sound. The 48 kHz row is the Mbox 2; the others are a dummy card.</p>
 <tr>
 <td>A plugin's MIDI out</td>
 <td>40 events from <code>midichord</code>, before the qualification changes</td>
-<td>not measured; the cause is not the server (plugin-qualify#243)</td>
+<td>not measured; the cause is not the server (plugin-qualification#243)</td>
 </tr>
 <tr>
 <td>MIDI 2.0 UMP into a hosted CLAP plugin (the lane, opt-in)</td>
@@ -1198,10 +1198,10 @@ same 5.3 ms buffer at the three rates. Source: <code>evidence/benchmarks/README.
 <p>The instrument runs above used the installed plugin-qualify 0.23.1, with which the Pi offered 497 plugins. Most of the
 image's plugins had a qualification record that the installed version could not match to the installed file, so they
 were not offered. A later run on the same Pi, with builds of
-<a href="https://github.com/Open-Mixer/plugin-qualify/pull/242">plugin-qualify#242</a> and
-<a href="https://github.com/Open-Mixer/plugin-db-qualification/pull/127">plugin-db-qualification#127</a> bound over the installed
+<a href="https://github.com/Open-Mixer/plugin-qualification/pull/242">plugin-qualification#242</a> and
+<a href="https://github.com/Open-Mixer/plugin-qualification-db/pull/127">plugin-qualification-db#127</a> bound over the installed
 files (nothing installed, neither PR merged), carried the existing records over without measuring any plugin again.
-Source: the table on plugin-qualify#242. One Pi, one image.</p>
+Source: the table on plugin-qualification#242. One Pi, one image.</p>
 <table>
 <thead>
 <tr>
@@ -1430,14 +1430,14 @@ notes. Where a row has no description, the number is all this chapter knows.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/Open-Mixer/plugin-qualify/issues/239">plugin-qualify#239</a></td>
-<td><a href="https://github.com/Open-Mixer/plugin-qualify/pull/240">#240</a></td>
+<td><a href="https://github.com/Open-Mixer/plugin-qualification/issues/239">plugin-qualification#239</a></td>
+<td><a href="https://github.com/Open-Mixer/plugin-qualification/pull/240">#240</a></td>
 <td><code>audio_cpus 1-3</code> in <code>/etc/omx/qualify.conf</code>, so the quick checks stay off the audio cores</td>
 <td>proven on the Pi (lane build 80a2916)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/Open-Mixer/plugin-qualify/issues/241">plugin-qualify#241</a></td>
-<td><a href="https://github.com/Open-Mixer/plugin-qualify/pull/244">#244</a>, <a href="https://github.com/Open-Mixer/zynthian-sys/pull/87">zynthian-sys#87</a></td>
+<td><a href="https://github.com/Open-Mixer/plugin-qualification/issues/241">plugin-qualification#241</a></td>
+<td><a href="https://github.com/Open-Mixer/plugin-qualification/pull/244">#244</a>, <a href="https://github.com/Open-Mixer/zynthian-sys/pull/87">zynthian-sys#87</a></td>
 <td>the spool is a user service and needs <code>loginctl enable-linger root</code> to run</td>
 <td>draft PRs open, tested off the device only: the package ships a system unit that nothing enables, and the Zynthian installer enables it. Not yet run on the Pi, where linger is still the workaround</td>
 </tr>
@@ -1508,8 +1508,8 @@ notes. Where a row has no description, the number is all this chapter knows.</p>
 <td>PR open; the fix proven on the Pi (log <code>56</code>)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/Open-Mixer/omx-clap-core/issues/293">omx-clap-core#293</a></td>
-<td><a href="https://github.com/Open-Mixer/omx-clap-core/pull/294">#294</a></td>
+<td><a href="https://github.com/Open-Mixer/omx-clap/issues/293">omx-clap#293</a></td>
+<td><a href="https://github.com/Open-Mixer/omx-clap/pull/294">#294</a></td>
 <td>MIDI 2.0 UMP input, opt-in (<code>OMX_CLAP_UMP_INPUT=alsa</code>)</td>
 <td>draft PR; verified on the Pi (see "MIDI 2.0")</td>
 </tr>
@@ -1520,7 +1520,7 @@ notes. Where a row has no description, the number is all this chapter knows.</p>
 <td>draft PR; verified on the Pi with #294</td>
 </tr>
 <tr>
-<td><a href="https://github.com/Open-Mixer/plugin-qualify/issues/243">plugin-qualify#243</a></td>
+<td><a href="https://github.com/Open-Mixer/plugin-qualification/issues/243">plugin-qualification#243</a></td>
 <td>none</td>
 <td>a plugin the sync calls <code>changed since it was qualified</code> gets no worker, and plugin-hostd says nothing: <code>midichord</code> loaded in leg A and no longer does, under either audio server</td>
 <td>open</td>
@@ -1560,8 +1560,8 @@ in 40 s</code> after an MPE scenario; the Pianoteq and Pi load spikes.</p>
 <li>Whether a plugin's MIDI out is shown in Zynthian's routing, since the MIDI out check ran only through plugin-hostd and
   not through a chain.</li>
 <li>Whether Zynthian wants PipeWire as an audio server with MIDI 2.0 UMP, now that leg B has numbers to set against leg A.</li>
-<li>Whether the spool of quick checks runs on a Zynthian as the system unit of plugin-qualify#244, enabled by
-  zynthian-sys#87, in place of linger (plugin-qualify#241). The two PRs propose it; neither has run on the Pi.</li>
+<li>Whether the spool of quick checks runs on a Zynthian as the system unit of plugin-qualification#244, enabled by
+  zynthian-sys#87, in place of linger (plugin-qualification#241). The two PRs propose it; neither has run on the Pi.</li>
 </ul>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 28 of 33: PH samplers: the workers get the data roots, and a user preset names its sample by its root · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-28-of-33-ph-samplers-the-workers-get-the-data-roots-and-a-user-preset-names-its-sample-by-its-root">Part 28 of 33: PH samplers: the workers get the data roots, and a user preset names its sample by its root</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/667">zynthian/zynthian-ui#667</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-27-ui-21-chain-placement-view.html">part 27</a>, and needs zynthian-ui#639. <strong>In one line:</strong> portable sample paths for samplers on PH.</p>
+<p>The text below is the pull request's own, as posted.</p>
+<hr />
+<p><strong>Part 28 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 27 (#666) and #639. This branch carries the parts below it; the new commits of this part are <code>6053cb41..b9c57dae</code> (6 commits):
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/6053cb4187e428d09458553a02d29eeff228d367">6053cb41</a> zynthian_portable_path: name a snapshot's files by their data root
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/7e0f3a88114ffe748fddc46cf1ac92f4eb0c3fe8">7e0f3a88</a> Snapshots name sfizz, FluidSynth and LinuxSampler files by their root
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/57b738e0363169fcb91081c881187485d8678eb4">57b738e0</a> Snapshots name an LV2 plugin's sample and a user LV2 preset by their root
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/4434627c589e03f4556b3f01cbbf2a6c878c166d">4434627c</a> Snapshots name Pure Data, ZynAddSubFX, SooperLooper and SysEx presets by their root
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/248f89eb3a7398fc687fac45bb73c268fdc334af">248f89eb</a> Portable snapshot paths are an option, off by default
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/b9c57dae398f08ce76c5d93acadbfafc531a97e0">b9c57dae</a> PH samplers: the workers get the data roots, and a user preset names its sample by its root</p>
+<p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> zynthian/zynthian-ui#639 makes snapshot file paths portable (a sample or soundfont found again after the data moves to a new card or a USB stick), as an option, off by default. This extends it to samplers on the PH engine: their workers are told where the data folders are, so a sample inside a plugin's own saved state and in a user preset is found again too. With the option off, nothing changes. This part carries #639's five commits under its own; once #639 merges it will be rebased onto it. To try it: Admin, Portable Snapshot Paths on, a sampler (samplv1, drumkv1, sfizz) on the PH engine, then move the data.</p>
+<p>On #639 (optional portable snapshot paths), whose commits are beneath this one. With the option on, the PH engine
+starts plugin-hostd with OMX_CLAP_PATH_ROOTS, one <type>:<Root>=<folder> a line from zynthian_portable_path's one
+table (path_roots_env), so the workers, which inherit the daemon's environment, name a sample in the plugin's own
+state by the token a snapshot uses; a user preset's "patch" member names its sample by its root's token, and loading
+one resolves the token under the root as it is now (an older preset's absolute path is kept or mapped as a
+snapshot's is). With the option off, nothing changes: the daemon is started without the roots (an inherited
+OMX_CLAP_PATH_ROOTS is dropped), a preset keeps the sample's own path and only a token is resolved.</p>
+<p>tests/test_plugin_hostd_portable_samples.py: an LV2 sampler under plugin-hostd keeps its sample through a moved root,
+a relabelled USB stick, an old absolute snapshot and a user preset; the daemon is started with the roots; with the
+option off, the preset and the daemon are as before. tests/test_ph_sampler_round_trip.py: the samplers' round trip
+(samplv1, drumkv1, and sfizz where its bundle is installed, each at place own and chain) on real plugins under a real
+plugin-hostd and a private JACK dummy server, where OMX_ZYNTHIAN_CONTAINER=1; anywhere else each test skips and says
+why. Its assertions on the plugin's own state are strict xfails while the installed omx-clap-host names no
+OMX_CLAP_PATH_ROOTS in its --help (omx-clap 0.40.0 does).</p>
+<p>Checked on 8f4ff5f7 (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 982 passed, 106 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error. With the OpenMixer packages (the fork's openmixer-tests install on amd64 debian:trixie) and the Python side of the release this needs laid over them (plugin-hostd-protocol 0.24.0, plugin-db 0.6.0 with its golden answers, omx-contract 0.29.2, omx-panel 0.19.0): 1436 passed, 440 skipped, 17 xfailed. As the channel serves them today (plugin-hostd-protocol 0.22.5): 1439 passed, 437 skipped, 17 xfailed.</p>
+<p>Checked 19 December 2026 on b9c57dae merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1271 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

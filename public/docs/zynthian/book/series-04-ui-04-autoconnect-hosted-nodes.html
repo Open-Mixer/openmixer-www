@@ -17,50 +17,13 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="part-4-of-33-zynautoconnect-tell-a-plugin-hostd-node-from-a-mod-ui-one-and-keep-its-midi-routes">Part 4 of 33: zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes</h1>
-<table>
-<thead>
-<tr>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Goes to</td>
-<td>zynthian/zynthian-ui, <code>tomita</code></td>
-</tr>
-<tr>
-<td>Branch</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/04-autoconnect-hosted-nodes"><code>upstream/2026-12-06/04-autoconnect-hosted-nodes</code></a> on Open-Mixer/zynthian-ui, head <code>29670776</code></td>
-</tr>
-<tr>
-<td>Its own commits</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream/2026-12-06/03-plugin-hostd-readers...upstream/2026-12-06/04-autoconnect-hosted-nodes">03-plugin-hostd-readers...04-autoconnect-hosted-nodes</a></td>
-</tr>
-<tr>
-<td>The whole branch against upstream</td>
-<td><a href="https://github.com/zynthian/zynthian-ui/compare/c615f57d68af71ae7d06d9eee15153d71069bf88...Open-Mixer:zynthian-ui:upstream/2026-12-06/04-autoconnect-hosted-nodes">tomita c615f57d...04-autoconnect-hosted-nodes</a></td>
-</tr>
-<tr>
-<td>Stacks on</td>
-<td><a href="series-03-ui-03-plugin-hostd-readers.html">ui-03 (plugin-hostd-readers)</a></td>
-</tr>
-<tr>
-<td>Next on it</td>
-<td><a href="series-09-ui-05-plugin-hostd-engine.html">ui-05 (plugin-hostd-engine)</a></td>
-</tr>
-<tr>
-<td>Checks on this branch</td>
-<td>Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 699 passed, 7 skipped, 17 xfailed. With the production channel's packages installed: 5 failed, 709 passed, 390 skipped, 17 xfailed; py_compile of its 26 changed Python files clean.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Title:</strong> zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes</p>
-<p><strong>Body</strong> (the text to paste into the pull request):</p>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/647">zynthian/zynthian-ui#647</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-03-ui-03-plugin-hostd-readers.html">part 3</a>. <strong>In one line:</strong> autoconnect keeps the MIDI routes of plugin-hostd's clients.</p>
+<p>The text below is the pull request's own, as posted.</p>
 <hr />
-<p>Branch <code>upstream/2026-12-06/04-autoconnect-hosted-nodes</code> on Open-Mixer/zynthian-ui, head 29670776, on <code>tomita</code> c615f57d. It is stacked: GitHub shows 4 commits, and this pull request's own commit is the last one:
-- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/29670776">29670776</a> zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes</p>
-<p>The commits before it are ui-03 (plugin-hostd-readers) and the parts below it.</p>
+<p><strong>Part 4 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 3 (#646). This branch carries the parts below it; the new commit of this part is <code>861c899f</code> (1 commit):
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/861c899f799a776dbee7a185923f8a01beda6a72">861c899f</a> zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes</p>
+<p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> MIDI autoconnect drops every route to a JACK client called <code>effect_*</code>, because those belong to MOD-UI, which wires them itself. plugin-hostd uses the same client names (it speaks mod-host's protocol), so a plugin it hosts for a Zynthian chain would lose its MIDI. This change tells the two apart by a tag plugin-hostd puts on its own clients, and keeps their routes. Without plugin-hostd there is no tag and autoconnect behaves exactly as today; MOD-UI is not affected. To try it: a chain on the plugin-hostd engine (part 8) keeps playing from the keyboard.</p>
 <h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
 <p>MIDI autoconnect removes every route to a JACK client named <code>effect_*</code>, because those are MOD-UI's and MOD-UI wires
 them itself. plugin-hostd answers mod-host's protocol and names its clients the same way, so a plugin it hosts for a
@@ -75,6 +38,7 @@ behaviour is today's. The two helpers are modules of their own (<code>zynautocon
 route it did not make, as before.</p>
 <h2 id="tests">Tests</h2>
 <p><code>tests/test_hosted_nodes.py</code>, <code>tests/test_mod_ui_routes.py</code>.</p>
-<p>Checked on 29670776 (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 699 passed, 7 skipped, 17 xfailed. With the production channel's packages installed: 5 failed, 709 passed, 390 skipped, 17 xfailed; py_compile of its 26 changed Python files clean.</p>
+<p>Checked on 861c899f (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 783 passed, 9 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error.</p>
+<p>Checked 19 December 2026 on 861c899f merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1072 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

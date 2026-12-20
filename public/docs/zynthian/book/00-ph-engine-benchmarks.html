@@ -17,10 +17,11 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="ph-the-benchmarks">PH: the benchmarks</h1>
+<p><strong>These tables are the capture of 4 and 5 December 2026 (plugin-hostd 0.23.9)</strong>, kept so a figure can be compared with what it was. The current runs, every placement at 48 and 96 kHz with plugin-hostd 0.24.0 and every plugin on the Pi qualified with plugin-hostd 0.25.0, each dated with its packages, rate, quantum and command, are on <a href="https://www.openmixer.org/docs/zynthian/book/benchmarks.html">every benchmark table</a>.</p>
 <p>Every table and graph on this page is generated from the run files of one capture on a Raspberry Pi 5 (4 GB, Zynthian,
 Debian 13, governor performance): nothing is typed by hand, and a table is published only when every one of its rows is measured; one still waiting for a run is left out until it has its figures. The
 packages measured are named under each table, from the run file itself. The packages of the book:
-plugin-hostd 0.23.12, plugin-qualify 0.23.6, plugin-qualification-db 0.1.14, omx-plugins 0.22.11, omx-clap-host 0.38.2, mod-host 0.10.11 (the testing channel, read 7 December 2026).</p>
+plugin-hostd 0.25.0, plugin-qualify 0.25.0, plugin-qualification-db 0.1.14, omx-plugins 0.22.11, omx-clap-host 0.39.0, mod-host 0.10.11-1 (the production channel, read 20 December 2026).</p>
 <p>How a run is made: plugin-hostd's <code>bench/run.sh</code> (the <code>omx-bench/1</code> format), Zynthian stopped, a private <code>jackd -P 70</code>.
 <strong>48000 Hz runs on the Pi's own audio interface</strong>, 256 frames, 3 periods (Zynthian's setting); <strong>96000 and 192000 Hz run
 on JACK's dummy driver</strong> (512 and 1024 frames: the same 5.3 ms buffer at the three rates), because the interface is
@@ -1251,7 +1252,7 @@ process set (PSS) and the xruns of the window.</p>
 <p>Every set, every measure, at each rate: the best host and placement, and whether plugin-hostd's best row wins or ties
 (within 0.3 points of DSP, 1 MB, 50 ms of load time) against the best of the other hosts. A "NO" is a defect of
 plugin-hostd, filed: Open-Mixer/plugin-hostd#421 (at the defaults on a Pi every LV2 plugin runs in a worker of its own),
-Open-Mixer/plugin-qualify#268 (the Pi profiles qualify no plugin, the cause of #421), Open-Mixer/plugin-hostd#422 (a rack loads in 2 to 3 times mod-host's time).</p>
+Open-Mixer/plugin-qualification#268 (the Pi profiles qualify no plugin, the cause of #421), Open-Mixer/plugin-hostd#422 (a rack loads in 2 to 3 times mod-host's time).</p>
 <table>
 <thead>
 <tr>
@@ -6557,9 +6558,9 @@ from each repeat's one-second capture.</p>
 </tbody>
 </table>
 <h2 id="the-thread-pool-on-the-pi">The thread pool on the Pi</h2>
-<p>omx-clap-core's thread-pool bench (<code>tests/thread_pool_bench.c</code>), its fixture plugin with 48 voices, SCHED_FIFO 70,
-governor performance, 600 s at 256 frames (112 500 blocks), budget 5333.3 µs a block; omx-clap-core v0.36.0 built on the
-Pi (index, row 7; omx-clap-core#276):</p>
+<p>omx-clap's thread-pool bench (<code>tests/thread_pool_bench.c</code>), its fixture plugin with 48 voices, SCHED_FIFO 70,
+governor performance, 600 s at 256 frames (112 500 blocks), budget 5333.3 µs a block; omx-clap v0.36.0 built on the
+Pi (index, row 7; omx-clap#276):</p>
 <table>
 <thead>
 <tr>

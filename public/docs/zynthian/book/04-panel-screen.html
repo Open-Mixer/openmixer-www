@@ -19,7 +19,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <h1 id="the-panel-screen-for-ph-plugins-drawn-with-tk-and-an-optional-vintage-look">The panel screen for PH plugins, drawn with Tk, and an optional vintage look</h1>
 <!-- summary: Shows the plugin panel drawn on the Zynthian screen, with curves and meters you set by touch, and an optional vintage look. -->
 
-<p><strong>Series PR:</strong> ui-11 (panel-gestures) to ui-14 (panel-screen), <a href="series-readme.html">parts 15, 16, 19 and 20</a>: four pull requests on Open-Mixer/zynthian-ui, prefix <code>upstream/2026-12-06/</code>: <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/11-panel-gestures"><code>11-panel-gestures</code></a> (7a675949, on ui-10 (controller-pages)), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/12-vintage-look"><code>12-vintage-look</code></a> (770f6f0a), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/13-panel-data"><code>13-panel-data</code></a> (7f30576e), <a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/14-panel-screen"><code>14-panel-screen</code></a> (3e5dba58), one commit each. On tomita c615f57d.
+<p><strong>Pull requests:</strong> part 16, <a href="https://github.com/zynthian/zynthian-ui/pull/655">zynthian/zynthian-ui#655</a> (<a href="series-16-ui-11-panel-gestures.html">its text</a>); part 17, <a href="https://github.com/zynthian/zynthian-ui/pull/656">zynthian/zynthian-ui#656</a> (<a href="series-17-ui-12-vintage-look.html">its text</a>); part 18, <a href="https://github.com/zynthian/zynthian-ui/pull/657">zynthian/zynthian-ui#657</a> (<a href="series-18-ui-13-panel-data.html">its text</a>); part 19, <a href="https://github.com/zynthian/zynthian-ui/pull/658">zynthian/zynthian-ui#658</a> (<a href="series-19-ui-14-panel-screen.html">its text</a>); the whole series: <a href="series-readme.html">series/README.md</a>.
 <strong>State:</strong> COMPLETE for this PR's own gaps (<a href="annex-packs-ui-5-evidence.html">evidence</a>).
 <strong>The pull request text:</strong> <a href="series-readme.html">series/</a>.</p>
 <h2 id="the-problem">The problem</h2>
@@ -97,7 +97,7 @@ its controller pages and the reason is logged once. The look is opt-in. Back out
 <tr>
 <td>ui-14 (panel-screen) 06d-panel-screen 3e5dba58</td>
 <td>ruff 0; 786 passed, 58 skipped, 17 xfailed, 0 failed</td>
-<td>with our packages, part 24, ui-18 (panel-docs) (the top of the stack, which carries this code): 1148 passed, 53 skipped, 2 failed, the Catalan sentences the packages' catalogues do not carry yet</td>
+<td>with our packages, part 23, ui-18 (panel-docs) (the top of the stack, which carries this code): 1148 passed, 53 skipped, 2 failed, the Catalan sentences the packages' catalogues do not carry yet</td>
 <td>-</td>
 </tr>
 </tbody>
@@ -152,16 +152,16 @@ by a virtual multi-touch screen (uinput) in the Pi's own X session; no real fing
 </tr>
 <tr>
 <td>omx-comp meters</td>
-<td>drawn through omx-dsp 0.34.10's packaged door (<code>libomxdsp-view0</code>, devel wave n12) once plugin-hostd's stored descriptor of omx-comp was scanned again: the one filed earlier on the Pi (<code>/var/lib/omx/descriptors/org.openmixer.comp@0.22.5-*.json</code>) carried no <code>meters</code>, the re-scan carries four (picture 07)</td>
+<td>drawn through omx-dsp 0.34.10's packaged door (<code>libomxdsp-view0</code>, devel at the time) once plugin-hostd's stored descriptor of omx-comp was scanned again: the one filed earlier on the Pi (<code>/var/lib/omx/descriptors/org.openmixer.comp@0.22.5-*.json</code>) carried no <code>meters</code>, the re-scan carries four (picture 07)</td>
 </tr>
 </tbody>
 </table>
 <h3 id="pictures">Pictures</h3>
 <p>Taken with the fork's capture tool (<code>tools/shots/capture.sh</code>) on the series tip, in an image of the packages published
-on 2026-11-29 (staging and devel wave n12: plugin-hostd 0.22.5, omx-panel 0.17.5, omx-plugins 0.22.5, omx-dsp 0.34.10
+on 2026-11-29 (staging and devel that day: plugin-hostd 0.22.5, omx-panel 0.17.5, omx-plugins 0.22.5, omx-dsp 0.34.10
 with its packaged meter view library). With those packages plugin-hostd computes no curve for omx-plugins 0.22.5: the
-curve frames are empty and omx-delay gets no panel (its page list shows); the curves come with wave n13
-(plugin-qualify#229) and n14 (omx-clap 0.36.1).</p>
+curve frames are empty and omx-delay gets no panel (its page list shows); the curves came with
+plugin-qualification#229 and omx-clap 0.36.1, both published since; not photographed again on the device.</p>
 <p>Before (tomita: a plugin is a page list and four knobs):</p>
 <table>
 <thead>
@@ -358,8 +358,8 @@ curve frames are empty and omx-delay gets no panel (its page list shows); the cu
 ui-18 (panel-docs)'s <code>docs/plugin-panels.md</code>.</p>
 <h2 id="not-proven-yet">Not proven yet</h2>
 <ul>
-<li>Curves, band handles and a real pinch on the device: wait for plugin-qualify#229 (wave n13) and omx-clap 0.36.1
-  (wave n14); the reference pictures show them with omx-plugins 0.22.4.</li>
+<li>Curves, band handles and a real pinch on the device: needed plugin-qualification#229 and omx-clap 0.36.1, both published
+  since, and are not measured again on the device; the reference pictures show them with omx-plugins 0.22.4.</li>
 <li>A stale stored descriptor without meters hides the meters (seen on the Pi; a re-scan fixed it): a plugin-hostd /
   qualification-store matter, to be raised there.</li>
 <li>A swipe over the options menu still reaches the hidden panel: fork #179 (the touch lane), not in this cut.</li>

@@ -19,7 +19,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <h1 id="the-upstream-map-what-each-piece-answers">The upstream map: what each piece answers</h1>
 <p>Zynthian's development branch is <code>tomita</code> (zynthian-ui c615f57d, zynthian-sys 88a6cbf3 at the cut of 2026-12-04);
 the stable release is Vangelis (2610, 2026-10-15; zynthian-ui <code>vangelis</code> 17064108). The series targets tomita, but for
-part 31, ui-v1 (engine-categories-fit) (the engine selector's category column), which targets vangelis; the rest reaches vangelis only through
+ui-v1 (engine-categories-fit, not in the posted series) (the engine selector's category column), which targets vangelis; the rest reaches vangelis only through
 Zynthian's own release flow.</p>
 <h2 id="our-posts">Our posts</h2>
 <table>
@@ -58,7 +58,7 @@ Zynthian's own release flow.</p>
 </tr>
 <tr>
 <td><a href="https://discourse.zynthian.org/t/modhost-compatible-clap-host/13788">forum: Modhost compatible CLAP host</a></td>
-<td>C0d3man pointed at omx-clap-core; riban said he is investigating native plugin GUIs over VNC, comparing Carla, omx-clap-host and mod-host; we answered that plugin-hostd and a native engine are being built for Zynthian</td>
+<td>C0d3man pointed at omx-clap; riban said he is investigating native plugin GUIs over VNC, comparing Carla, omx-clap-host and mod-host; we answered that plugin-hostd and a native engine are being built for Zynthian</td>
 <td>5 posts</td>
 </tr>
 </tbody>
@@ -117,7 +117,7 @@ Zynthian's own release flow.</p>
 </table>
 <h2 id="open-pull-requests-on-tomita-that-touch-files-of-ours">Open pull requests on tomita that touch files of ours</h2>
 <p>None of the open zynthian-ui pull requests touches the files the series changes beyond the engine registry and the
-controller screen. On tomita c615f57d one part met upstream's change: part 9, ui-05 (plugin-hostd-engine)'s MPE list sits beside upstream's
+controller screen. On tomita c615f57d one part met upstream's change: part 8, ui-05 (plugin-hostd-engine)'s MPE list sits beside upstream's
 Pianoteq (PT) entry, as <code>MPE_ENGINES = ("PT",)</code> beside the plugin names.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

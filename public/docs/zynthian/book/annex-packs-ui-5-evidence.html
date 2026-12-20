@@ -17,7 +17,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="ui-5-evidence-a-panel-screen-for-ph-plugins-drawn-with-tk-and-an-optional-vintage-look">ui-5 evidence: a panel screen for PH plugins, drawn with Tk, and an optional vintage look</h1>
-<p>State: <strong>COMPLETE for this PR's own gaps</strong>; remaining items are other waves' (listed at the end). Branch <code>zynthian-ui:upstream-series-t20261130/06-panel-screen</code>
+<p>State: <strong>COMPLETE for this PR's own gaps</strong>; remaining items are listed at the end. Branch <code>zynthian-ui:upstream-series-t20261130/06-panel-screen</code>
 f510561b on ui-4 (3eaee989). Holds the 11-28 cut's ui-5, ui-9 and ui-11.</p>
 <h2 id="the-users-problem">The user's problem</h2>
 <p>A plugin is four knobs per page and a number on each: no EQ curve to look at while turning a band, no gain-reduction
@@ -124,16 +124,16 @@ by a virtual multi-touch screen (uinput) in the Pi's own X session; no real fing
 </tr>
 <tr>
 <td>omx-comp meters</td>
-<td>drawn through omx-dsp 0.34.10's packaged door (<code>libomxdsp-view0</code>, devel wave n12) once plugin-hostd's stored descriptor of omx-comp was scanned again: the one filed earlier on the Pi (<code>/var/lib/omx/descriptors/org.openmixer.comp@0.22.5-*.json</code>) carried no <code>meters</code>, the re-scan carries four (picture 07)</td>
+<td>drawn through omx-dsp 0.34.10's packaged door (<code>libomxdsp-view0</code>, devel at the time) once plugin-hostd's stored descriptor of omx-comp was scanned again: the one filed earlier on the Pi (<code>/var/lib/omx/descriptors/org.openmixer.comp@0.22.5-*.json</code>) carried no <code>meters</code>, the re-scan carries four (picture 07)</td>
 </tr>
 </tbody>
 </table>
 <h3 id="pictures">Pictures</h3>
 <p>Taken with the fork's capture tool (<code>tools/shots/capture.sh</code>) on the series tip, in an image of the packages published
-on 2026-11-29 (staging and devel wave n12: plugin-hostd 0.22.5, omx-panel 0.17.5, omx-plugins 0.22.5, omx-dsp 0.34.10
+on 2026-11-29 (staging and devel that day: plugin-hostd 0.22.5, omx-panel 0.17.5, omx-plugins 0.22.5, omx-dsp 0.34.10
 with its packaged meter view library). With those packages plugin-hostd computes no curve for omx-plugins 0.22.5: the
-curve frames are empty and omx-delay gets no panel (its page list shows); the curves come with wave n13
-(plugin-qualify#229) and n14 (omx-clap 0.36.1).</p>
+curve frames are empty and omx-delay gets no panel (its page list shows); the curves came with
+plugin-qualification#229 and omx-clap 0.36.1, both published since; not photographed again on the device.</p>
 <p>Before (tomita: a plugin is a page list and four knobs):</p>
 <p><img alt="before" src="img/annex-packs-ui-5-pictures-before-a-plugin-is-a-page-list-omx-strip.png" /></p>
 <p>After:</p>
@@ -143,13 +143,13 @@ curve frames are empty and omx-delay gets no panel (its page list shows); the cu
 [omx-comp V5 vintage]
 [omx-eq8 V5 vintage]</p>
 <p>What the curves look like when plugin-hostd answers them (the same series code, omx-plugins 0.22.4, taken earlier
-today; kept as the reference for n13/n14): [omx-eq8],
+today; kept as the reference for the curves): [omx-eq8],
 [omx-comp],
 [omx-delay's taps].</p>
 <p>On the Pi: [01], [02],
 [03], <a href="img/annex-packs-ui-5-pictures-pi-04-long-press-options.png">04</a>,
-<a href="img/annex-packs-ui-5-pictures-pi-05-swipe-on-options-moved-band5-q-to-116.png">05</a>, [06 before n12],
-[07 meters through n12's door].</p>
+<a href="img/annex-packs-ui-5-pictures-pi-05-swipe-on-options-moved-band5-q-to-116.png">05</a>, [06 before the meter view library],
+[07 meters through the meter view library].</p>
 <h2 id="docs-touched">Docs touched</h2>
 <p><code>docs/ui-look-vintage.md</code> (new; says the panel draws its knobs with the same faces). The user guide with pictures is
 ui-12's <code>docs/plugin-panels.md</code>.</p>
@@ -163,10 +163,10 @@ ui-12's <code>docs/plugin-panels.md</code>.</p>
   small_screen</code>, red first, sabotage red). omx-eq8 at 480x320 now reads <code>HPF 1 2 ... 8 LPF</code>
   ([picture]).</li>
 </ul>
-<h2 id="not-proven-missing-recorded-carried-by-other-waves">Not proven / missing (recorded, carried by other waves)</h2>
+<h2 id="not-proven-missing-recorded-carried-by-later-releases">Not proven / missing (recorded, carried by later releases)</h2>
 <ul>
-<li>Curves, band handles and a real pinch on the device: wait for plugin-qualify#229 (wave n13) and omx-clap 0.36.1
-  (wave n14); the reference pictures show them with omx-plugins 0.22.4.</li>
+<li>Curves, band handles and a real pinch on the device: needed plugin-qualification#229 and omx-clap 0.36.1, both published
+  since, and are not measured again on the device; the reference pictures show them with omx-plugins 0.22.4.</li>
 <li>A stale stored descriptor without meters hides the meters (seen on the Pi; a re-scan fixed it): raised as
   <a href="https://github.com/Open-Mixer/plugin-hostd/issues/349">plugin-hostd#349</a>.</li>
 <li>A swipe over the options menu still reaches the hidden panel: fork #179 (the touch lane), not in this cut.</li>

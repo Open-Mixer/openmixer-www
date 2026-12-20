@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 26 of 33: tests: every OpenMixer import stays optional, read from the code · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-26-of-33-tests-every-openmixer-import-stays-optional-read-from-the-code">Part 26 of 33: tests: every OpenMixer import stays optional, read from the code</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/665">zynthian/zynthian-ui#665</a>, opened 2026-12-20, open. <strong>Kind:</strong> a test. <strong>Stacked on</strong> <a href="series-24-ui-19-placement-card.html">part 24</a>. <strong>In one line:</strong> a test: every import of the new packages stays optional.</p>
+<p>The text below is the pull request's own, as posted.</p>
+<hr />
+<p><strong>Part 26 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 24 (#663). This branch carries the parts below it; the new commit of this part is <code>d20e2d29</code> (1 commit):
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/d20e2d290d0ae4c4311ca12f0221d90f20ad159b">d20e2d29</a> tests: every OpenMixer import stays optional, read from the code</p>
+<p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> A test only, which guards every part above it: all the modules the series reads from plugin-hostd and its companion packages must stay optional, so a Zynthian that never installed them still starts. The test finds every such import in Zynthian's own code by reading it (so a new one cannot slip past), and imports Zynthian with all of them absent. No Zynthian code changes. To check it: run <code>tests/architecture/test_openmixer_imports_optional.py</code>.</p>
+<p>An OpenMixer module (omx<em>, plugin_hostd</em>, plugin_db<em>, plugin_qualification</em>) is optional: a Zynthian that never
+installed one still imports. The test reads every import of one in Zynthian's own code and requires it inside a
+function or a try that takes ImportError, then imports zyngine and every module that names one in a fresh interpreter
+where all of them are absent. tests/test_plugin_hostd_optional.py names five modules by hand; this one reads the names
+from the code, so a new import cannot slip past it. It is an architecture rule (tests/architecture).</p>
+<p>Checked on 3771b4df (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 912 passed, 69 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error. With the OpenMixer packages (the fork's openmixer-tests install on amd64 debian:trixie) and the Python side of the release this needs laid over them (plugin-hostd-protocol 0.24.0, plugin-db 0.6.0 with its golden answers, omx-contract 0.29.2, omx-panel 0.19.0): 1286 passed, 410 skipped, 17 xfailed. As the channel serves them today (plugin-hostd-protocol 0.22.5): 1289 passed, 407 skipped, 17 xfailed. The test is red on the fork's tomita (its PH modules import plugin_hostd_protocol, omx_contract and plugin_db unconditionally) and green here.</p>
+<p>Checked 19 December 2026 on d20e2d29 merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1201 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

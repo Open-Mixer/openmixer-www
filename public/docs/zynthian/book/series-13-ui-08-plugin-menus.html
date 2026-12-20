@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 13 of 33: Engine list: one row per plugin, with what is known about it, and a plugin bar · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-13-of-33-engine-list-one-row-per-plugin-with-what-is-known-about-it-and-a-plugin-bar">Part 13 of 33: Engine list: one row per plugin, with what is known about it, and a plugin bar</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/652">zynthian/zynthian-ui#652</a>, opened 2026-12-20, open. <strong>Kind:</strong> useful without the PH engine. <strong>Stacked on</strong> <a href="series-10-ui-07-mpe-declared-by-plugin.html">part 10</a>. <strong>In one line:</strong> the engine list: one row per plugin with what is known about it.</p>
+<p>The text below is the pull request's own, as posted.</p>
+<hr />
+<p><strong>Part 13 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 10 (#650). This branch carries the parts below it; the new commit of this part is <code>5dbc2359</code> (1 commit):
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/5dbc23598303d98fcd59d63331fca0dafea32752">5dbc2359</a> Plugin menus: one row per plugin, with its tier, figures and a plugin bar</p>
+<p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> The engine list shows a plugin by its name only: nothing says whether it ran well on this machine, crashed before, or how much delay it adds, so the user finds out on a live chain, and with PH a plugin shipped as both LV2 and CLAP would appear twice. With this, each plugin is one row tagged with what is known about it here, the list can be sorted, and Admin gets a "Plugin bar" setting for what the lists offer. It only shows when plugin-hostd's plugin database reader is installed; without it the lists are exactly as before. To try it: the <code>plugin-hostd</code> branch with plugin-hostd installed.</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>The engine list shows a plugin by title only. Nothing says whether it ran well on this machine, crashed before, or
+how much latency it adds, so the user finds out by loading it on a live chain. With PH chosen, a plugin installed
+both as LV2 and as CLAP would appear twice.</p>
+<h2 id="what-changes">What changes</h2>
+<p>Only with plugin-db's reader installed (it ships with plugin-hostd): each plugin is one row, whatever format it ships
+in, tagged with its standing on this machine at the current sample rate and block size (qualified, runs alone,
+refused...) and its measured latency when there is one. The list can be sorted by state, name or latency (the menu
+key on the list). Admin &gt; Plugin bar chooses what the lists offer: qualified only, warn on plugins that crashed, or
+everything. The chain options show the chain's estimate.</p>
+<p>Without plugin-db's reader the lists are as before: rows in their own order, no Plugin bar entry in Admin, and the
+menu key on the engine list opens the main menu.</p>
+<p>Files: <code>zyngui/zynthian_gui_engine.py</code> (the list is built by <code>zynthian_plugin_tiers.menu_entries</code>, from part 8 (#648)),
+<code>zynthian_gui_admin.py</code> (the Plugin bar entry), <code>zynthian_gui_chain_options.py</code> (the estimate line).</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>The facts come from plugin-db, the store plugin-hostd's qualification writes; the UI only reads it, so the list
+shows measurements, not a hand-kept rating. Alternatives considered: tags on PH rows only (inconsistent between
+engines), or a separate "browse by quality" screen (one more place to look; the engine list is where the choice is
+made).</p>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<p>Preparation: Preparing a Zynthian to test, at the end. part 8 (#648)'s setting. V4 and V5 alike.</p>
+<ol>
+<li>Add Audio Processor: each plugin is one row; a row carries a tag (for example <code>qualified</code>, <code>alone</code>, <code>not
+   measured</code>) and, where measured, its latency.</li>
+<li>On the list, the menu key: Sort by state / name / latency; the order changes accordingly.</li>
+<li>Admin &gt; Plugin bar: choose "qualified only"; the list now hides plugins that are not qualified here.</li>
+<li>Chain options on a chain with PH processors: an estimate line (latency, CPU).</li>
+<li><code>apt remove python3-plugin-db</code>, restart: the list is the stock one, and Admin has no Plugin bar.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p><code>tests/test_engine_menu.py</code>, <code>tests/test_plugin_bar_setting.py</code>, <code>tests/test_startup_imports.py</code> (the menu key falls
+back to the main menu without plugin-db).</p>
+<p>Checked at the top of the stack, part 24 (#663) 2bedf682 (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 909 passed, 69 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error.</p>
+<p>Checked 19 December 2026 on 5dbc2359 merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1081 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

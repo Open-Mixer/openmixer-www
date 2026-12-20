@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 10 of 33: MPE for any PH plugin whose note input says it reads MPE, not only the plugins named in the code · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-10-of-33-mpe-for-any-ph-plugin-whose-note-input-says-it-reads-mpe-not-only-the-plugins-named-in-the-code">Part 10 of 33: MPE for any PH plugin whose note input says it reads MPE, not only the plugins named in the code</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/650">zynthian/zynthian-ui#650</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-09-ui-06-engine-tests-and-tools.html">part 9</a>. <strong>In one line:</strong> MPE for any PH plugin that declares it.</p>
+<p>The text below is the pull request's own, as posted.</p>
+<hr />
+<p><strong>Part 10 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 9 (#649). This branch carries the parts below it; the new commit of this part is <code>96b43978</code> (1 commit):
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/96b439786cfaeac90ecd8250ffb40e8dfc51debd">96b43978</a> MPE: a plugin-hostd plugin takes the chain's MPE switch when its note input declares MPE</p>
+<p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> Zynthian turns MPE on for a chain only when its synth is one of three names written in the code (Surge XT, OB-Xf, TAL U-No-LX-V2); any other MPE synth gets one pitch bend for all notes, and nothing says why. With this, a plugin on the PH engine that says in its own description that it reads MPE gets the same MPE setup, whatever it is called. The three named synths keep working as today, on jalv and on PH, and nothing changes for jalv plugins. To try it: an MPE controller, a chain on all channels, and an MPE synth on the PH engine (part 8).</p>
+<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
+<p>Zynthian switches MPE on for a chain by the name of its synth: <code>init_MPE()</code> sends the lower-zone setup (RPN 6, 15
+member channels) when the chain listens on all channels and the engine is one of three names written in the code
+(Surge XT, OB-Xf, TAL U-No-LX-V2). A user who loads any other MPE synth plays it with an MPE controller and gets one
+pitch bend for all notes: the plugin was never told a zone exists, and nothing says so.</p>
+<h2 id="what-changes">What changes</h2>
+<p>A PH plugin describes its own ports. When its note input says it reads MPE (the <code>midiMpe</code> dialect in its descriptor,
+CLAP's <code>CLAP_NOTE_DIALECT_MIDI_MPE</code>), the chain sends it the same zone setup, whatever the plugin is called.</p>
+<ul>
+<li><code>zynthian_engine_plugin_hostd.declares_mpe()</code> reads that from the plugin's descriptor (16 lines).</li>
+<li><code>zynthian_chain.init_MPE()</code> also asks the engine, when the engine has that method (3 lines).</li>
+<li>Nothing else moves: the three named plugins keep working as today, on jalv and on PH; a chain on all channels gets
+  the zone with 15 members, a chain on one channel gets it switched off; a plugin that does not declare MPE, or declares
+  it only on a note output, gets nothing.</li>
+</ul>
+<p>Files: <code>zyngine/zynthian_chain.py</code>, <code>zyngine/zynthian_engine_plugin_hostd.py</code>, and their tests
+(<code>tests/test_chain_mpe.py</code>, <code>tests/test_engine_plugin_hostd.py</code>).</p>
+<h2 id="why-this-way">Why this way</h2>
+<p>The plugin knows whether it reads MPE; a list in Zynthian has to be edited for every new synth. The list stays for the
+engines Zynthian hosts itself, which have no descriptor to ask. The host side needs nothing here: the PH worker turns
+the zone's per-channel bend, pressure and CC74 into per-note expressions for a CLAP plugin, or passes MPE through to a
+plugin that prefers it raw.</p>
+<h2 id="what-was-measured">What was measured</h2>
+<p>On a Raspberry Pi 5 (stock Zynthian image, jack2, a 48 kHz card, three periods) Surge XT, a CLAP plugin on the PH
+engine, was played on an MPE chain from a test program that sends the lower zone's per-note bends: one held note bent up
+an octave sounded at 880 Hz while a second held note stayed at 220 Hz. Pressure and CC 74 were sent too and changed
+nothing on the plain patch that was played. Our page with the figures, the pictures and every command:
+https://www.openmixer.org/docs/zynthian/#midi-mpe</p>
+<p>What that does and does not show. Surge XT is one of the three plugins Zynthian already names, and the player was a
+test program, not an MPE controller: the run proves that the zone reaches the plugin and that the worker turns a member
+channel's bend into a per-note one. That a plugin outside the list gets the zone is shown by the four tests below, not
+by ears; an MPE controller on such a plugin is still to be measured.</p>
+<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
+<p>Preparation: Preparing a Zynthian to test, at the end.</p>
+<ol>
+<li>With the PH engine on, add a synth chain with a PH plugin that reads MPE and is not one of the three named ones.</li>
+<li>Set the chain's MIDI channel to ALL and play it from an MPE controller: each note bends on its own.</li>
+<li>Set the chain to one channel: the zone is switched off and the plugin plays as an ordinary one-channel synth.</li>
+<li>A PH plugin that does not read MPE behaves as before on both settings.</li>
+</ol>
+<h2 id="tests">Tests</h2>
+<p>Four new tests, in <code>tests/test_chain_mpe.py</code> and <code>tests/test_engine_plugin_hostd.py</code>: a PH plugin outside the named
+list that declares MPE gets RPN 6 with 15 members on ALL and 0 on one channel; one that does not declare it, or
+declares it only on a note output, gets nothing; <code>declares_mpe()</code> reads the dialects of the note input.</p>
+<table>
+<thead>
+<tr>
+<th>Tree</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>this branch, with the PH packages installed</td>
+<td>the two files: 138 passed, 9 skipped; the whole <code>tests/</code> (not native): 938 passed, 0 failed</td>
+</tr>
+<tr>
+<td>this branch with the two source files as before it</td>
+<td>the two files: 3 failed (the three that need the change), 135 passed</td>
+</tr>
+<tr>
+<td>this branch, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>)</td>
+<td>ruff clean; 705 passed, 16 skipped, 17 xfailed: the same as before it, the PH tests skip there</td>
+</tr>
+</tbody>
+</table>
+<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
+<p>Only PH chains whose plugin declares MPE change, and only by receiving the zone setup the named plugins already get.
+The three named synths (Surge XT, OB-Xf, TAL U-No-LX-V2) keep their list and keep working, on jalv and on PH. With PH off
+nothing is asked. Back out: revert the commit.</p>
+<h2 id="what-builds-on-it">What builds on it</h2>
+<p>Nothing depends on it. A later pull request, the opt-in MIDI 2.0 input, goes after it and touches the same engine file in
+other places.</p>
+<h2 id="preparing-a-zynthian-to-test">Preparing a Zynthian to test</h2>
+<ol>
+<li>A Zynthian on trixie (V4 or V5).</li>
+<li>The OpenMixer deb channel added and these installed: <code>plugin-hostd plugin-hostd-contract python3-plugin-hostd-protocol
+   plugin-hostd-protocol-contract python3-omx-contract omx-contract-data python3-plugin-db omx-clap-host omx-panel
+   omx-panel-contract omx-dsp-contract omx-dsp-rta-read libomx-dsp-view0 plugin-hostd-protocol-l10n-&lt;lang&gt;</code> (<code>&lt;lang&gt;</code> is the device's language, for example <code>plugin-hostd-protocol-l10n-ca</code>: the owner sentences of plugin-hostd's replies ship per language, and without that package <code>tests/test_owner_sentences.py</code> fails twice) (and <code>omx-plugins</code> for the plugins in the
+   pictures). The channel is one signed apt source for Debian trixie (arm64 and amd64). The package
+   <code>openmixer-release</code> installs the source file and the key:
+   <code>https://www.openmixer.org/deb/debian/trixie/all/openmixer-release_1-15_all.deb</code>
+   (sha256 <code>7be70d6a1e8d8f9247ce763aa72daac7a3b26acc8890d07425abb604ce278273</code>). What it writes:</li>
+</ol>
+<p><code>Types: deb
+   URIs: https://www.openmixer.org/deb/debian/trixie/
+   Suites: ./
+   Signed-By: /usr/share/keyrings/openmixer-archive-keyring.asc</code></p>
+<p>The index is signed by the key <code>6AF1 C62F F70B D10D 5CA9  DDE5 8A27 6553 23BA DDA6</code>. Versions it serves (4 December 2026): omx-clap-host 0.37.0, omx-panel 0.17.6, omx-dsp (libomx-dsp-view0,
+   omx-dsp-rta-read, omx-dsp-contract) 0.34.11, plugin-db 0.5.4.
+   plugin-hostd, plugin-qualify and omx-plugins are not on that source yet. On 6 December 2026 they are on its staging channel, signed by the same key: add a second file beside it, the same four lines with <code>URIs: https://www.openmixer.org/staging/deb/debian/trixie/</code>. There: plugin-hostd 0.23.12, plugin-qualify 0.23.6, plugin-qualification-db 0.1.11, omx-plugins 0.22.11, omx-clap-host 0.38.2. The Pi these parts were last run on carried plugin-hostd 0.23.12, plugin-hostd-protocol 0.22.7, omx-dsp 0.34.12 and plugin-qualify 0.23.7.
+3. The zynthian-ui and zynthian-sys checkouts switched to the pull request's branch, then <code>systemctl restart zynthian</code>.
+4. Back to stock: check out <code>tomita</code> again in both and restart.</p>
+<p>Checked on 2060400d (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 790 passed, 17 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error.</p>
+<p>Checked 19 December 2026 on 96b43978 merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1079 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

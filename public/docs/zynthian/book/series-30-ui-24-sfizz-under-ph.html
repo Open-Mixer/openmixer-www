@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 30 of 33: Sfizz under PH: the SF engine&#x27;s SFZ browsing, and a native SF save read as it is · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-30-of-33-sfizz-under-ph-the-sf-engines-sfz-browsing-and-a-native-sf-save-read-as-it-is">Part 30 of 33: Sfizz under PH: the SF engine's SFZ browsing, and a native SF save read as it is</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/669">zynthian/zynthian-ui#669</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-29-ui-23-run-isolated.html">part 29</a>. <strong>In one line:</strong> Sfizz on PH: SFZ browsing, and SF snapshots load on it.</p>
+<p>The text below is the pull request's own, as posted.</p>
+<hr />
+<p><strong>Part 30 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 29 (#668). This branch carries the parts below it; the new commit of this part is <code>46b0ff8c</code> (1 commit):
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/46b0ff8c970032cf8281f88a6bc10057c02e6406">46b0ff8c</a> Sfizz under PH: the SF engine's SFZ browsing, and a native SF save read as it is</p>
+<p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> With Sfizz's LV2 on the PH engine, the user could not browse SFZ files the way Zynthian's own SF engine lists them, and a snapshot saved with the SF engine did not load on PH. Now a PH plugin that declares a file type Zynthian keeps a soundfonts folder for lists those folders as banks and their files as presets (read from the plugin, no plugin named in the code), and an SF engine snapshot selects the same SFZ on Sfizz under PH. The snapshot converter (part 20) moves SF chains too. Nothing changes for the SF engine. To try it: Sfizz on the PH engine, then its banks.</p>
+<p>A PH plugin whose file property declares a type Zynthian keeps a soundfonts/<type> folder of (the TTL's
+mod:fileTypes; no plugin named) lists those folders as banks, User and System as Zynthian's engines list them, and
+their files as presets; a chosen preset is the property's patch_set. The type and the folders come from the plugin and
+from Zynthian, nothing is typed per plugin.</p>
+<p>A native SF processor's saved rows (its bank row, its preset row [file, i, title, "sfz", rel], the SFZ as an absolute
+path or, with portable snapshot paths on, by its root) select the same SFZ on the Sfizz LV2 under plugin-hostd, read
+back by patch_get, through zynthian_portable_path: no converter is needed. tools/convert_snapshots_to_ph.py changes
+only the SF slot's engine code (SF -&gt; PH/Sfizz, when the engine config has the LV2 build) and carries the state
+untouched; it stays opt-in and writes beside the original.</p>
+<p>tests/test_plugin_hostd_samples.py (fake daemon): the browsing, a native save made by zynthian_engine_sfizz's own
+listing and the real processor's get_state loaded on PH/Sfizz (portable, after the root moved, and absolute), and the
+SFZ kept through a moved soundfonts root by the path controllers.</p>
+<p>Checked on 1a23a95c (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 982 passed, 107 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error. With the OpenMixer packages (the fork's openmixer-tests install on amd64 debian:trixie) and the Python side of the release this needs laid over them (plugin-hostd-protocol 0.24.0, plugin-db 0.6.0 with its golden answers, omx-contract 0.29.2, omx-panel 0.19.0): 1459 passed, 440 skipped, 17 xfailed. As the channel serves them today (plugin-hostd-protocol 0.22.5): 1462 passed, 437 skipped, 17 xfailed.</p>
+<p>Checked 19 December 2026 on 46b0ff8c merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1271 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

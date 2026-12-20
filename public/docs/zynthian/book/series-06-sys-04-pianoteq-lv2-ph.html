@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 6 of 33: Pianoteq&#x27;s LV2 for plugin-hostd, with Zynthian&#x27;s parameter order as data · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-6-of-33-pianoteqs-lv2-for-plugin-hostd-with-zynthians-parameter-order-as-data">Part 6 of 33: Pianoteq's LV2 for plugin-hostd, with Zynthian's parameter order as data</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-sys/pull/252">zynthian/zynthian-sys#252</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-05-sys-03-plugin-hostd-backend.html">part 5</a>. <strong>In one line:</strong> Pianoteq's LV2 for plugin-hostd, with its parameter order as data.</p>
+<p>The text below is the pull request's own, as posted.</p>
+<hr />
+<p><strong>Part 6 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 5 (#251). This branch carries the parts below it; the new commits of this part are <code>ecde5e8b..53ba5a3b</code> (3 commits):
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/ecde5e8bd8b7c6f4ebee8dd4fcc2d05970b93555">ecde5e8b</a> plugin-hostd-start.sh: give the daemon Pianoteq's LV2
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/f2969910754ea907ce88688ceaa6a79c0d8d9333">f2969910</a> Pianoteq 9: its LV2 parameters in the order of the native engine, as data
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/53ba5a3b71352bde1d5535c46beac81e730f89e5">53ba5a3b</a> Pianoteq layout manifest: say what reads it whatever the bundle order</p>
+<p>It merges cleanly with tomita b48dff1c (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> Pianoteq ships an LV2 plugin beside its native engine, and Zynthian hides that LV2 from jalv on purpose. This lets plugin-hostd (and only plugin-hostd) find it, so Pianoteq can sit in a plugin-hostd chain, and writes down once, as data, the order in which Zynthian's native Pianoteq engine shows its parameters, because the LV2 gives its 215 parameters no order. jalv's menus and the native Pianoteq engine are unchanged, and nothing is added when Pianoteq is not installed. To try it: Pianoteq installed, the plugin-hostd engine chosen (zynthian-ui part 8), and add Pianoteq to a chain.</p>
+<h2 id="what-changes">What changes</h2>
+<p>install_pianoteq_binary.sh keeps Pianoteq's LV2 out of LV2_PATH, so that
+jalv offers only the native Pianoteq engine. plugin-hostd can run that LV2
+in a chain, so the start helper adds the directory of the bundle the
+installed Pianoteq ships to the daemon's LV2_PATH only. jalv's menus and
+the native engine are unchanged; nothing is added when Pianoteq is not
+installed.</p>
+<p>On a Raspberry Pi 5 (Pianoteq 9.2.1 Trial, plugin-hostd 0.23.9, a private
+daemon whose configuration names no lv2_path, as config/plugin-hostd.conf
+ships it), "add https://www.modartt.com/lv2/Pianoteq9 7 place=own":
+- before: -509, "manifest.ttl is in no bundle of lv2_path naming the plugin"
+- after: "resp 7 own", in 1.4 s</p>
+<p>tests/plugin-hostd-ready-check.sh: the daemon gets the directory after
+Zynthian's LV2_PATH, never twice, and only when a bundle is there.</p>
+<h2 id="pianoteqs-parameters-in-zynthians-order-as-data">Pianoteq's parameters in Zynthian's order, as data</h2>
+<p>Modartt's TTL gives Pianoteq 9's 215 parameters no lv2:displayPriority, so a
+host that lists LV2 parameters by it, as Zynthian's generic LV2 rule does
+(zynthian_lv2.py, zynthian_engine_jalv.py), lists them in no useful order. The
+native engine has an order: pt_ctrl_map in zynthian_engine_pianoteq.py. This
+change writes that order down once, as data, for the LV2:</p>
+<ul>
+<li><code>config/lv2/zynthian-pianoteq-layout.lv2/manifest.ttl</code> names the plugin
+  (https://www.modartt.com/lv2/Pianoteq9) and has one rdfs:seeAlso, to
+  <code>layout.ttl</code>. It declares no plugin of its own, so jalv, mod-host and the
+  menus list nothing more.</li>
+<li><code>layout.ttl</code> adds one lv2:displayPriority to each parameter pt_ctrl_map
+  names, the first row the highest: 104 rows (output_mode names no Pianoteq 9
+  parameter), opening with Volume, Condition, Dynamics, Post Effect Gain.
+  The pages are the plugin's own pg:group of each parameter; the file does not
+  change them. Modartt's files stay as shipped.</li>
+<li><code>install_pianoteq_binary.sh</code> copies the bundle beside the other LV2 bundles
+  of $ZYNTHIAN_PLUGINS_DIR/lv2, so it is on the LV2_PATH the daemon gets.</li>
+<li><code>tests/pianoteq-layout-check.sh [zynthian_engine_pianoteq.py]</code>: the manifest
+  names the plugin and holds no code, and the rows are pt_ctrl_map's, in its
+  order, once each.</li>
+</ul>
+<p>Checked with lilv 0.28 on Pianoteq 9.2.1 (trial): with the bundle on LV2_PATH
+before Modartt's, 104 of the 215 patch:writable parameters carry a
+displayPriority (Volume 104, Condition 103, Dynamics 102, Post Effect Gain 101)
+and none does without it. Through omx-clap-host's LV2 adapter, which reads such a
+bundle whatever the order, the 215 parameters list Volume, Condition, Dynamics,
+Post Effect Gain first, then the rest of pt_ctrl_map. Plain lilv takes a plugin's
+seeAlso files once, so a host that loads this bundle after Modartt's does not
+merge it.</p>
+<p>Checked on 28c612cd (18 December 2026), debian:trixie with jackd2: tests/modhost-backend-check.sh rc=2: missing: plugin-hostd;tests/pianoteq-layout-check.sh rc=0: pianoteq-layout-check ok;tests/plugin-hostd-ready-check.sh rc=0: 0 failed; shellcheck -S warning of the changed scripts: 1 findings. tests/modhost-backend-check.sh needs plugin-hostd installed and does not run without it.</p>
+<p>Checked 19 December 2026 on 274da990 (upstream tomita b48dff1, up to date), debian:trixie with jackd2: the rows' tests/*.sh as on 18 December (modhost-backend-check needs plugin-hostd installed and says so); shellcheck -S warning: no finding on the lines this series adds (the test's empty PHD_PROTOCOL is now written ''; install_pianoteq_binary.sh's three warnings are in tomita's own lines).</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

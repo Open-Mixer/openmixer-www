@@ -26,7 +26,7 @@ plugin-hostd  (one daemon, started by zynthian-sys's sbin/plugin-hostd-start.sh 
   ├─ planner: which instances share a worker (chain, plan, plan_get, plan_clear)
   ├─ pins: per plugin binary, file=sha256 and the verdict from the qualification store
   └─ workers (each a JACK client, SCHED_FIFO through JACK as jalv's)
-       ├─ omx-clap-host  CLAP plugins, and LV2 plugins through omx-clap-core's adapter
+       ├─ omx-clap-host  CLAP plugins, and LV2 plugins through omx-clap's adapter
        └─ mod-host       LV2 plugins, where the configuration names it (lv2_worker)
 </code></pre>
 <ul>

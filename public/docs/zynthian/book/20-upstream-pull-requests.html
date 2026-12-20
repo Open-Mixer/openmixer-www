@@ -17,13 +17,155 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="the-upstream-pull-requests">The upstream pull requests</h1>
-<p>Everything in this book is offered to Zynthian as pull requests, cut as small, separate topics. Only the fixes are
-posted so far: a fix repairs a bug, a broken recipe, a crash or a build, and stands without plugin-hostd (PH). The PH
-work and the features are held. The table is generated from the series' status file, so it is always the current
-state.</p>
-<h2 id="zynthians-repositories">Zynthian's repositories</h2>
-<h2 id="the-projects-zynthian-builds-on">The projects Zynthian builds on</h2>
-<p>Some fixes belong to the projects Zynthian's recipes and packages build, not to Zynthian. Each is posted to the project
-itself, and the Zynthian recipe that carries the patch drops it when the project releases it.</p>
+<p>Everything in this book is offered to Zynthian as pull requests. The plugin-hostd (PH) work and the features that go
+with it are one series of 33 pull requests, posted on 20 December 2026 with a cover that explains it whole
+(<a href="https://github.com/zynthian/zynthian-issue-tracking/issues/1913">zynthian/zynthian-issue-tracking#1913</a>); each part,
+its pull request and its own text are in <a href="series-readme.html">the series</a>.</p>
+<p>The fixes were posted first, each on its own: a fix repairs a bug, a broken recipe, a crash or a build, and stands
+without plugin-hostd. Some belong to the projects Zynthian's recipes and packages build, not to Zynthian, and are posted
+to the project itself; the Zynthian recipe that carries such a patch drops it when the project releases it. The table
+is generated from the list of fixes, with each pull request's state as GitHub gives it on the day the book is built.</p>
+<table>
+<thead>
+<tr>
+<th>Fix</th>
+<th>Pull request</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dexed loads, and plays on its first note (recipe only; the patch is upstream in dexed.lv2)</td>
+<td>https://github.com/zynthian/zynthian-sys/pull/233</td>
+<td>merged on 2026-12-15</td>
+</tr>
+<tr>
+<td>Dexed starts with no engine pointer, so the first note plays (the patch itself)</td>
+<td>https://github.com/dcoredump/dexed.lv2/pull/11</td>
+<td>merged on 2026-12-07</td>
+</tr>
+<tr>
+<td>Engine selector: the category list's font fits its column</td>
+<td>https://github.com/zynthian/zynthian-ui/pull/630</td>
+<td>merged on 2026-12-17</td>
+</tr>
+<tr>
+<td>mod-ui builds on Python 3.13 (trixie): pycryptodome, the ssl backport, the interpreter's own venv</td>
+<td>https://github.com/zynthian/zynthian-sys/pull/229</td>
+<td>merged on 2026-12-15</td>
+</tr>
+<tr>
+<td>Widget lookup in the base engine, keyed by plugin_url, for any LV2 host</td>
+<td>https://github.com/zynthian/zynthian-ui/pull/623</td>
+<td>open</td>
+</tr>
+<tr>
+<td>Install the LV2 forms of ZynAddSubFX and setBfree (a feature, kept in the series)</td>
+<td>https://github.com/zynthian/zynthian-sys/pull/230</td>
+<td>closed on 2026-12-15, not merged</td>
+</tr>
+<tr>
+<td>Ruff excludes the skill templates</td>
+<td>https://github.com/zynthian/zynthian-ui/pull/624</td>
+<td>closed on 2026-12-07, not merged</td>
+</tr>
+<tr>
+<td>Gx Tape Stereo no longer crashes on its first block (guitarix patch)</td>
+<td>https://github.com/brummer10/guitarix/pull/307</td>
+<td>merged on 2026-12-04</td>
+</tr>
+<tr>
+<td>samplv1 frees an instance safely while the scheduler thread is busy</td>
+<td>https://github.com/rncbc/samplv1/pull/50</td>
+<td>merged on 2026-11-08</td>
+</tr>
+<tr>
+<td>samplv1 frees an instance safely while the scheduler thread is busy</td>
+<td>https://github.com/zynthian/zynthian-sys/pull/234</td>
+<td>merged on 2026-12-15</td>
+</tr>
+<tr>
+<td>jack2: a client that dies without closing leaves its metadata mutexes until every client fails with BDB2034</td>
+<td>https://github.com/jackaudio/jack2/pull/1030</td>
+<td>open</td>
+</tr>
+<tr>
+<td>jack2: a client that dies without closing leaves its metadata mutexes until every client fails with BDB2034</td>
+<td>https://github.com/zynthian/zynthian-sys/pull/236</td>
+<td>open</td>
+</tr>
+<tr>
+<td>jack2: a client that dies without closing leaves its metadata mutexes until every client fails with BDB2034</td>
+<td>https://github.com/zynthian/zynthian-sys/pull/235</td>
+<td>merged on 2026-12-15</td>
+</tr>
+<tr>
+<td>mod-host: three crashes found running a large plugin catalog</td>
+<td>https://github.com/mod-audio/mod-host/pull/100</td>
+<td>open</td>
+</tr>
+<tr>
+<td>mod-host: let 'add' name its jack client, backwards compatible</td>
+<td>https://github.com/mod-audio/mod-host/pull/101</td>
+<td>open</td>
+</tr>
+<tr>
+<td>mod-host: do not read before an empty string when trimming spaces</td>
+<td>https://github.com/mod-audio/mod-host/pull/112</td>
+<td>open</td>
+</tr>
+<tr>
+<td>mod-host: split socket input into NUL-terminated commands</td>
+<td>https://github.com/mod-audio/mod-host/pull/113</td>
+<td>open</td>
+</tr>
+<tr>
+<td>mod-host: room for 128 commands, and report one that does not fit</td>
+<td>https://github.com/mod-audio/mod-host/pull/116</td>
+<td>open</td>
+</tr>
+<tr>
+<td>mod-host: listen on 127.0.0.1 by default, refuse a second daemon on a busy port, keep state paths inside the instance</td>
+<td>https://github.com/mod-audio/mod-host/pull/119</td>
+<td>open</td>
+</tr>
+<tr>
+<td>mod-host: libFuzzer harnesses for the command parser and the state paths (tests only)</td>
+<td>https://github.com/mod-audio/mod-host/pull/120</td>
+<td>open</td>
+</tr>
+<tr>
+<td>mod-host: make VERSION=<version> sets what mod-host -V prints</td>
+<td>https://github.com/mod-audio/mod-host/pull/121</td>
+<td>open</td>
+</tr>
+<tr>
+<td>Dragonfly Reverb: build without -msse -msse2 so it builds on the Pi (patch inside install_dragonfly.sh, written by Zynthian)</td>
+<td>https://github.com/zynthian/zynthian-sys/pull/237</td>
+<td>merged on 2026-12-15</td>
+</tr>
+<tr>
+<td>guitarix: rebuild it in Zynthian so Gx Tape Stereo no longer crashes (brummer10/guitarix#307 is on master)</td>
+<td>https://github.com/zynthian/zynthian-sys/pull/239</td>
+<td>closed on 2026-12-15, not merged</td>
+</tr>
+<tr>
+<td>FluidPlug builds with gcc 14 (lv2_instantiate takes a const LV2_Descriptor)</td>
+<td>https://github.com/zynthian/FluidPlug/pull/1</td>
+<td>open</td>
+</tr>
+<tr>
+<td>FluidPlug builds with gcc 14 (lv2_instantiate takes a const LV2_Descriptor)</td>
+<td>https://github.com/zynthian/zynthian-sys/pull/240</td>
+<td>merged on 2026-12-15</td>
+</tr>
+<tr>
+<td>LXC setup script: the KasmVNC path</td>
+<td>https://github.com/zynthian/zynthian-sys/pull/238</td>
+<td>merged on 2026-12-15</td>
+</tr>
+</tbody>
+</table>
+<p>Generated by series.py fixes from the one list of fixes and the state of each pull request as GitHub gives it on the day of the run.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

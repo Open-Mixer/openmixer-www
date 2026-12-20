@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 31 of 33: Plugin search paths: the CLAP folders and the LV2 signature read plugin-hostd-protocol&#x27;s declared list · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-31-of-33-plugin-search-paths-the-clap-folders-and-the-lv2-signature-read-plugin-hostd-protocols-declared-list">Part 31 of 33: Plugin search paths: the CLAP folders and the LV2 signature read plugin-hostd-protocol's declared list</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/670">zynthian/zynthian-ui#670</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-30-ui-24-sfizz-under-ph.html">part 30</a>. <strong>In one line:</strong> the plugin folders read from plugin-hostd's one declared list.</p>
+<p>The text below is the pull request's own, as posted.</p>
+<hr />
+<p><strong>Part 31 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 30 (#669). This branch carries the parts below it; the new commit of this part is <code>4f2b349f</code> (1 commit):
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/4f2b349f022bb4ddb511cd09c7750a988d286774">4f2b349f</a> Plugin search paths: the CLAP folders and the LV2 signature read plugin-hostd-protocol's declared list</p>
+<p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> plugin-hostd and its checker read one declared list of default plugin folders (CLAP and LV2). The UI kept its own idea of those folders, so it could scan or watch a different set than the daemon. Where plugin-hostd's protocol package is installed, the UI now reads the same list; where it is not, nothing changes (Zynthian's own LV2 folders, <code>CLAP_PATH</code> alone). Nothing for a user to see unless a plugin sat in a folder only one side knew. To check it: <code>tests/test_search_paths_single.py</code>.</p>
+<p>Where plugin-hostd-protocol is installed, its domain search-paths is the one list of default plugin folders that
+plugin-hostd and plugin-qualify read, and the UI reads it too (zyngine/zynthian_contract_dir.py finds the contract
+directories the way its client does): the CLAP folders the PH catalogue scans after CLAP_PATH, and, with LV2_PATH
+unset, the folders the LV2 cache signature watches, multiarch folders included. Where it is not installed, nothing
+changes: the signature watches the folders Zynthian always watched (DEFAULT_LV2_PATH), and the catalogue scans
+CLAP_PATH alone.</p>
+<p>tests/test_search_paths_single.py: the CLAP folders and the LV2 default are the declared list, re-rooted under a
+scratch directory; an absent domain is refused by name; no module of the UI holds a second copy of a declared list
+(Zynthian's own default aside), with a sabotage arm that plants one; without the declaration, the signature watches
+Zynthian's own folders and the catalogue CLAP_PATH alone. The tests that read the declaration skip without it.</p>
+<p>Checked on d665576d (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 985 passed, 113 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error. With the OpenMixer packages (the fork's openmixer-tests install on amd64 debian:trixie) and the Python side of the release this needs laid over them (plugin-hostd-protocol 0.24.0, plugin-db 0.6.0 with its golden answers, omx-contract 0.29.2, omx-panel 0.19.0): 1468 passed, 440 skipped, 17 xfailed. As the channel serves them today (plugin-hostd-protocol 0.22.5): 1465 passed, 443 skipped, 17 xfailed.</p>
+<p>Checked 19 December 2026 on 4f2b349f merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1274 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>
