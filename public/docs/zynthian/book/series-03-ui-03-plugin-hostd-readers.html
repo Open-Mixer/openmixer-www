@@ -17,76 +17,13 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="part-3-of-33-plugin-hostd-the-modules-that-read-its-protocol-catalogue-and-plugin-records">Part 3 of 33: plugin-hostd: the modules that read its protocol, catalogue and plugin records</h1>
-<table>
-<thead>
-<tr>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Goes to</td>
-<td>zynthian/zynthian-ui, <code>tomita</code></td>
-</tr>
-<tr>
-<td>Branch</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/tree/upstream/2026-12-06/03-plugin-hostd-readers"><code>upstream/2026-12-06/03-plugin-hostd-readers</code></a> on Open-Mixer/zynthian-ui, head <code>5d2d7bbe</code></td>
-</tr>
-<tr>
-<td>Its own commits</td>
-<td><a href="https://github.com/Open-Mixer/zynthian-ui/compare/upstream/2026-12-06/02-control-hooks...upstream/2026-12-06/03-plugin-hostd-readers">02-control-hooks...03-plugin-hostd-readers</a></td>
-</tr>
-<tr>
-<td>The whole branch against upstream</td>
-<td><a href="https://github.com/zynthian/zynthian-ui/compare/c615f57d68af71ae7d06d9eee15153d71069bf88...Open-Mixer:zynthian-ui:upstream/2026-12-06/03-plugin-hostd-readers">tomita c615f57d...03-plugin-hostd-readers</a></td>
-</tr>
-<tr>
-<td>Stacks on</td>
-<td><a href="series-02-ui-02-control-hooks.html">ui-02 (control-hooks)</a></td>
-</tr>
-<tr>
-<td>Next on it</td>
-<td><a href="series-04-ui-04-autoconnect-hosted-nodes.html">ui-04 (autoconnect-hosted-nodes)</a></td>
-</tr>
-<tr>
-<td>Checks on this branch</td>
-<td>Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 688 passed, 7 skipped, 17 xfailed. With the production channel's packages installed: 5 failed, 698 passed, 390 skipped, 17 xfailed; py_compile of its 21 changed Python files clean.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Title:</strong> plugin-hostd: the modules that read its protocol, catalogue and plugin records</p>
-<p><strong>Body</strong> (the text to paste into the pull request):</p>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/646">zynthian/zynthian-ui#646</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-02-ui-02-control-hooks.html">part 2</a>. <strong>In one line:</strong> the modules that read what plugin-hostd installs.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
 <hr />
-<p>Branch <code>upstream/2026-12-06/03-plugin-hostd-readers</code> on Open-Mixer/zynthian-ui, head 5d2d7bbe, on <code>tomita</code> c615f57d. It is stacked: GitHub shows 3 commits, and this pull request's own commit is the last one:
-- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/5d2d7bbe">5d2d7bbe</a> plugin-hostd: the modules that read its protocol, catalogue and plugin records</p>
-<p>The commits before it are ui-02 (control-hooks) and the parts below it.</p>
-<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
-<p>The optional PH engine (ui-05 (plugin-hostd-engine)) is large. This is the part of it that only reads what plugin-hostd and its companion
-packages install, split out so it can be reviewed on its own.</p>
-<h2 id="what-changes">What changes</h2>
-<p>Seven modules under <code>zyngine/</code>, with no engine yet and nothing calling them:</p>
-<ul>
-<li><code>zynthian_plugin_hostd_protocol</code>: the daemon's command table and reply codes, read from plugin-hostd's installed
-  protocol files and Python client instead of a copy kept in Zynthian;</li>
-<li><code>zynthian_plugin_hostd_catalogue</code>: the plugin list, from the scanner's JSON output, and which engine a plugin gets
-  by default. It adds no PH row unless plugin-hostd is installed or <code>ZYNTHIAN_PLUGIN_ENGINE</code> chooses it, so without
-  it the menus are exactly tomita's;</li>
-<li><code>zynthian_plugin_qualification</code>, <code>zynthian_plugin_tiers</code>: what is known about a plugin on this machine (measured,
-  refused, not yet measured);</li>
-<li><code>zynthian_plugin_hostd_grouping</code>, <code>zynthian_plugin_hostd_estimate</code>: the sentences for how a chain's plugins are
-  grouped into workers, and for its latency, CPU and memory;</li>
-<li><code>zynthian_omx_panel_data</code>: a plugin's page layout, read as data.</li>
-</ul>
-<p><code>tests/bootstrap.py</code>: a Python binding that is installed but cannot load its library (Debian's python3-lilv beside
-liblilv-0-0 alone raises OSError on import) is stubbed like a missing one.</p>
-<h2 id="how-to-test">How to test</h2>
-<p>Nothing changes on a Zynthian: no code imports the modules yet.</p>
-<h2 id="tests">Tests</h2>
-<p><code>tests/test_plugin_hostd_words.py</code>, <code>test_plugin_hostd_grouping_domain.py</code>, <code>test_plugin_tiers.py</code>,
-<code>test_plugin_engine_default.py</code> (no PH row without plugin-hostd, with or without the setting), <code>test_owner_sentences.py</code>
-(the sentences shown to the user), with a plugin-db stand-in and a small harness. Without the OpenMixer packages the
-tests that need them skip, naming what is missing.</p>
-<p>Checked on 5d2d7bbe (6 December 2026): Upstream's CI steps without the native build and without any OpenMixer package (Debian trixie, Python 3.13: <code>ruff check .</code>, <code>xvfb-run -a python3 -m pytest -ra --ignore=tests/native</code>): ruff clean; 688 passed, 7 skipped, 17 xfailed. With the production channel's packages installed: 5 failed, 698 passed, 390 skipped, 17 xfailed; py_compile of its 21 changed Python files clean.</p>
+<p><strong>Part 3 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 2 (#645). This branch carries the parts below it; the new commit of this part is <code>631969e4</code> (1 commit):
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/631969e4d0cf3dec7af31313b2b665e411b49df7">631969e4</a> plugin-hostd: the modules that read its protocol, catalogue and plugin records</p>
+<p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> The read-only half of the plugin-hostd engine, split out so it can be reviewed alone: modules that read what plugin-hostd installs (its command table, its list of plugins, what is known about each plugin on this machine, the sentences that describe where a chain runs and what it costs). Nothing calls them yet, so nothing a user sees changes. Without plugin-hostd installed the menus are exactly tomita's: no new rows appear unless the user chooses the engine (<code>ZYNTHIAN_PLUGIN_ENGINE=plugin-hostd</code>, default <code>jalv</code>). Nothing to try on its own; it is used from part 8.</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-ui/pull/646">the pull request</a>.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

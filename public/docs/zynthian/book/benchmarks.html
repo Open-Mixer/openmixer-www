@@ -17,7 +17,3409 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1>Every benchmark table</h1>
-<h2>Effects: chains, workers, pools and auto on the Pi 5</h2>
+<p>Measured on a Raspberry Pi 5 (4 cores, 4 GB) running Zynthian (Debian 13 trixie, arm64, kernel 6.18.50+rpt-rpi-2712, governor performance). Each section names its date, the packages it measured, the rate and quantum, and how it was run, and every figure in it is generated from the run's own record; a table with a cell not measured is not published. Where a figure was not measured, the page says UNMEASURED.</p>
+<h2>The guitar rack (29 November 2026)</h2>
+<p>Seven LV2 guitar plugins, zynthian-sys's 003-Stomp pedalboard with every stomp on, under every host: plugin-hostd 0.22.4 with omx-clap-host 0.36.0 (a worker per plugin, the chain in one worker, a pool), mod-host 0.10.6 and jalv 1.6.9 (both built from source, not packaged), jack2 1.9.22~dfsg-4+omx1, omx-plugins 0.22.5. 48000 Hz at 128 frames on the Mbox 2 and on the dummy driver, and 64 frames on the dummy driver; three repeats each. Command: <code>bench/run.sh --class rpi5 --scenarios pedal7 --hosts H2,H3,H4 --rates 48000 --frames 128 --repeats 3 --alsa hw:M2 --periods 3</code> (plugin-hostd's bench harness) for the Mbox 2 rows, and the same scenario on JACK's dummy driver at 128 and 64 frames.</p>
+<h3>The guitar rack: every host, two drivers, two quanta</h3>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>JACK driver</th>
+<th>Host, placement</th>
+<th>Rate/frames</th>
+<th>DSP load % mean (max)</th>
+<th>xruns</th>
+<th>Processes</th>
+<th>PSS MB</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>alsa hw:M2</td>
+<td>plugin-hostd, a worker each</td>
+<td>48000/128</td>
+<td>13.49 (15.62)</td>
+<td>0</td>
+<td>8</td>
+<td>118.7</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>alsa hw:M2</td>
+<td>plugin-hostd, one chain worker</td>
+<td>48000/128</td>
+<td>11.38 (11.61)</td>
+<td>0</td>
+<td>2</td>
+<td>45.7</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>alsa hw:M2</td>
+<td>plugin-hostd, a pool</td>
+<td>48000/128</td>
+<td>12.86 (13.79)</td>
+<td>0</td>
+<td>2</td>
+<td>46.0</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>alsa hw:M2</td>
+<td>mod-host, one process</td>
+<td>48000/128</td>
+<td>12.51 (12.95)</td>
+<td>0</td>
+<td>1</td>
+<td>63.2</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>alsa hw:M2</td>
+<td>jalv, a process each</td>
+<td>48000/128</td>
+<td>13.08 (13.82)</td>
+<td>6</td>
+<td>7</td>
+<td>193.5</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>dummy</td>
+<td>plugin-hostd, a worker each</td>
+<td>48000/128</td>
+<td>12.67 (15.2)</td>
+<td>0</td>
+<td>8</td>
+<td>118.2</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>dummy</td>
+<td>plugin-hostd, one chain worker</td>
+<td>48000/128</td>
+<td>10.54 (11.85)</td>
+<td>0</td>
+<td>2</td>
+<td>45.5</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>dummy</td>
+<td>plugin-hostd, a pool</td>
+<td>48000/128</td>
+<td>12.44 (14.96)</td>
+<td>0</td>
+<td>2</td>
+<td>45.8</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>dummy</td>
+<td>mod-host, one process</td>
+<td>48000/128</td>
+<td>12.16 (14.5)</td>
+<td>0</td>
+<td>1</td>
+<td>63.1</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>dummy</td>
+<td>jalv, a process each</td>
+<td>48000/128</td>
+<td>12.91 (15.37)</td>
+<td>0</td>
+<td>7</td>
+<td>193.4</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>dummy</td>
+<td>plugin-hostd, a worker each</td>
+<td>48000/64</td>
+<td>22.34 (26.0)</td>
+<td>6</td>
+<td>8</td>
+<td>118.2</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>dummy</td>
+<td>plugin-hostd, one chain worker</td>
+<td>48000/64</td>
+<td>17.52 (19.79)</td>
+<td>0</td>
+<td>2</td>
+<td>45.5</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>dummy</td>
+<td>plugin-hostd, a pool</td>
+<td>48000/64</td>
+<td>18.87 (19.72)</td>
+<td>0</td>
+<td>2</td>
+<td>45.8</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>dummy</td>
+<td>mod-host, one process</td>
+<td>48000/64</td>
+<td>19.7 (21.66)</td>
+<td>4</td>
+<td>1</td>
+<td>63.1</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>rpi5-20261129-1</td>
+<td>dummy</td>
+<td>jalv, a process each</td>
+<td>48000/64</td>
+<td>20.6 (23.87)</td>
+<td>15</td>
+<td>7</td>
+<td>193.6</td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
+<p>Generated from the run files rpi5-20261129-1 (ALSA on the Avid Mbox 2, <code>hw:M2</code>, 3 periods, and JACK's dummy driver), one row per host and placement; DSP load is JACK's, the mean of the window with its maximum; PSS is the whole process set. The run's own gate marked two cells unstable (a spread over 10 % of the median across the repeats): plugin-hostd's chain on the Mbox 2 at 128 frames (11.28 to 12.59) and jalv on the dummy driver at 128 frames (12.44 to 15.08).</p>
+<h2>Every placement at 48 kHz (run 20261211T193902Z, 11 and 12 December 2026)</h2>
+<p>Five instruments and one effects chain, each at 1, 2, 4 and 8 instances, under every placement plugin-hostd offers (<code>own</code>, <code>chain</code>, <code>pool</code>, <code>auto</code>), under omx-clap-host run directly, under mod-host and jalv, and under the native engine where Zynthian runs one. plugin-hostd 0.24.0 (9a3155dc, the planner's placement of a chain's siblings in one worker) a build installed on the Pi before its release, and omx-clap-host 0.38.2; mod-host 0.10.11-1, jalv 1.6.8-1+b2 and jack2 1.9.22~dfsg-4+omx1 as installed on the Pi. 48000 Hz, 256 frames, the dummy driver; three repeats, the median with its range. A row that played nothing is SILENT and a row that peaked above 0 dBFS is CLIPPED; neither counts as working. Run by the Pi bench harness, one row of its row list per instrument; <a href="19-placement.html">chapter 6</a> reads the tables.</p>
+<h3>ZynAddSubFX: every placement against mod-host, jalv and the native engine</h3>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Instances</th>
+<th>Status</th>
+<th>DSP mean %</th>
+<th>DSP max %</th>
+<th>CPU % (4 cores)</th>
+<th>xruns</th>
+<th>Memory MB</th>
+<th>Processes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>1</td>
+<td>ok</td>
+<td>2.0</td>
+<td>2.1</td>
+<td>1.7 (1.3-1.9)</td>
+<td>0</td>
+<td>67.3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>2</td>
+<td>ok</td>
+<td>1.4 (1.4-1.5)</td>
+<td>1.5</td>
+<td>2.4 (1.8-2.7)</td>
+<td>0</td>
+<td>86.8</td>
+<td>3</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>4</td>
+<td>ok</td>
+<td>1.2 (1.1-1.2)</td>
+<td>1.4</td>
+<td>3.2 (3.0-3.6)</td>
+<td>0</td>
+<td>122.2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>8</td>
+<td>ok</td>
+<td>2.0 (1.9-2.1)</td>
+<td>3.2</td>
+<td>5.9 (5.6-7.1)</td>
+<td>0</td>
+<td>189.0</td>
+<td>9</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>2.0 (2.0-2.3)</td>
+<td>2.4</td>
+<td>1.6 (1.2-2.3)</td>
+<td>0</td>
+<td>67.3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>2.3 (2.2-2.6)</td>
+<td>2.7</td>
+<td>2.1 (1.4-2.1)</td>
+<td>0</td>
+<td>81.6 (81.6-81.7)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>2.7</td>
+<td>2.8</td>
+<td>3.4 (2.7-4.0)</td>
+<td>0</td>
+<td>108.6 (108.1-108.6)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>3.7 (3.6-4.0)</td>
+<td>4.2</td>
+<td>4.2 (3.8-4.3)</td>
+<td>0</td>
+<td>162.5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>2.0</td>
+<td>2.1</td>
+<td>1.5 (1.2-1.9)</td>
+<td>0</td>
+<td>68.3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>1.4</td>
+<td>1.4</td>
+<td>1.7 (1.6-1.8)</td>
+<td>0</td>
+<td>74.7</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>1.1 (1.1-1.2)</td>
+<td>1.7</td>
+<td>3.2 (3.0-3.8)</td>
+<td>0</td>
+<td>92.8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>1.8 (1.8-1.9)</td>
+<td>2.2</td>
+<td>5.0 (4.8-75.9)</td>
+<td>0</td>
+<td>137.8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>1</td>
+<td>ok</td>
+<td>2.1 (2.0-2.3)</td>
+<td>2.4</td>
+<td>1.8 (1.5-23.0)</td>
+<td>0</td>
+<td>153.1 (130.3-153.9)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>2</td>
+<td>ok</td>
+<td>1.4</td>
+<td>1.8</td>
+<td>1.4 (1.2-1.8)</td>
+<td>0</td>
+<td>137.1 (136.9-160.6)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>4</td>
+<td>ok</td>
+<td>1.1</td>
+<td>1.2</td>
+<td>3.0 (2.9-4.6)</td>
+<td>0</td>
+<td>178.9 (155.1-179.7)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>8</td>
+<td>ok</td>
+<td>1.8 (1.7-1.8)</td>
+<td>2.3</td>
+<td>4.0 (3.8-70.3)</td>
+<td>0</td>
+<td>199.8 (199.7-221.3)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>1</td>
+<td>ok</td>
+<td>2.0 (2.0-2.3)</td>
+<td>2.4</td>
+<td>1.6 (1.1-1.9)</td>
+<td>0</td>
+<td>49.1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>2</td>
+<td>ok</td>
+<td>1.4 (1.4-1.5)</td>
+<td>1.5</td>
+<td>2.2 (1.3-3.7)</td>
+<td>0</td>
+<td>57.2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>4</td>
+<td>ok</td>
+<td>1.1 (1.1-1.2)</td>
+<td>1.7</td>
+<td>2.7 (2.7-3.4)</td>
+<td>0</td>
+<td>78.0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>8</td>
+<td>ok</td>
+<td>1.7 (1.7-1.8)</td>
+<td>1.8</td>
+<td>4.0 (3.8-4.8)</td>
+<td>0</td>
+<td>126.2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>1</td>
+<td>ok</td>
+<td>2.5 (2.5-2.6)</td>
+<td>2.6</td>
+<td>1.6 (1.2-23.6)</td>
+<td>0</td>
+<td>61.7</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>2</td>
+<td>ok</td>
+<td>1.4 (1.4-1.5)</td>
+<td>1.6</td>
+<td>2.0 (1.9-2.1)</td>
+<td>0</td>
+<td>70.0 (70.0-70.1)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>4</td>
+<td>ok</td>
+<td>1.2</td>
+<td>1.5</td>
+<td>2.8 (2.8-3.0)</td>
+<td>0</td>
+<td>91.3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>8</td>
+<td>ok</td>
+<td>1.8 (1.7-1.9)</td>
+<td>2.0</td>
+<td>6.3 (3.9-80.3)</td>
+<td>0</td>
+<td>140.4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>1</td>
+<td>ok</td>
+<td>2.0 (2.0-2.3)</td>
+<td>2.4</td>
+<td>1.0 (0.8-14.7)</td>
+<td>0</td>
+<td>51.5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>2</td>
+<td>ok</td>
+<td>1.5</td>
+<td>1.7</td>
+<td>4.0 (2.2-4.7)</td>
+<td>0</td>
+<td>81.6 (81.6-81.7)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>4</td>
+<td>ok</td>
+<td>1.1 (1.1-1.2)</td>
+<td>1.3</td>
+<td>3.2 (2.9-3.2)</td>
+<td>0</td>
+<td>131.4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>8</td>
+<td>ok</td>
+<td>1.9 (1.9-2.0)</td>
+<td>3.1</td>
+<td>6.2 (4.6-6.4)</td>
+<td>0</td>
+<td>221.3 (221.2-221.3)</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Zynthian's native engine</td>
+<td>1</td>
+<td>ok</td>
+<td>0.9 (0.8-0.9)</td>
+<td>0.9</td>
+<td>1.8 (1.6-13.3)</td>
+<td>0</td>
+<td>85.3 (85.3-85.4)</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Generated from the Pi grouped run's result files (ops/tools/zynthian-book/grouped-tables.py); 48 kHz, 256 frames, the dummy driver; each figure is the median of three repeats with the range in brackets. Placements of plugin-hostd and omx-clap-host run directly: plugin-hostd 0.24.0 (9a3155dc, the planner's slice b) and omx-clap-host 0.38.2, as the devel channel installs them; mod-host, jalv and the native engines: as installed on the Pi. SILENT: an instance below the audible floor, never ok.</p>
+<h3>Pianoteq (demo): every placement against mod-host, jalv and the native engine</h3>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Instances</th>
+<th>Status</th>
+<th>DSP mean %</th>
+<th>DSP max %</th>
+<th>CPU % (4 cores)</th>
+<th>xruns</th>
+<th>Memory MB</th>
+<th>Processes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>1</td>
+<td>ok</td>
+<td>11.6 (11.6-12.0)</td>
+<td>12.4</td>
+<td>8.0 (2.3-26.0)</td>
+<td>0</td>
+<td>267.5 (267.1-267.5)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>2</td>
+<td>ok</td>
+<td>18.7 (18.6-18.8)</td>
+<td>19.2</td>
+<td>63.0 (62.2-63.4)</td>
+<td>5</td>
+<td>440.0 (439.8-440.3)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>4</td>
+<td>ok</td>
+<td>30.6 (30.6-31.1)</td>
+<td>31.6</td>
+<td>147.3 (118.7-148.4)</td>
+<td>0</td>
+<td>781.9 (780.9-782.4)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>8</td>
+<td>ok</td>
+<td>71.8 (70.7-72.8)</td>
+<td>82.4</td>
+<td>263.0 (254.6-280.5)</td>
+<td>193</td>
+<td>1458.6 (1457.4-1459.4)</td>
+<td>9</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>11.7 (11.7-11.9)</td>
+<td>12.1</td>
+<td>35.7 (2.7-36.2)</td>
+<td>1</td>
+<td>267.1 (267.0-267.4)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>23.8 (23.4-24.6)</td>
+<td>24.8</td>
+<td>39.9 (27.9-41.0)</td>
+<td>2</td>
+<td>335.5 (334.9-335.7)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>48.9 (48.3-49.5)</td>
+<td>50.5</td>
+<td>72.9 (65.1-80.8)</td>
+<td>14</td>
+<td>477.5 (477.4-477.5)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>11.7 (11.7-12.0)</td>
+<td>13.4</td>
+<td>16.2 (2.5-36.6)</td>
+<td>0</td>
+<td>267.4 (267.2-267.4)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>17.6 (16.0-18.4)</td>
+<td>19.0</td>
+<td>70.2 (68.6-70.3)</td>
+<td>3</td>
+<td>328.3 (328.2-328.4)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>30.4 (29.4-34.2)</td>
+<td>62.6</td>
+<td>111.7 (66.3-117.5)</td>
+<td>23</td>
+<td>461.5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>1</td>
+<td>ok</td>
+<td>11.9 (11.9-12.3)</td>
+<td>12.5</td>
+<td>6.5 (2.7-36.4)</td>
+<td>2</td>
+<td>329.4 (329.4-352.1)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>2</td>
+<td>ok</td>
+<td>18.1 (18.1-19.3)</td>
+<td>27.5</td>
+<td>22.0 (8.6-36.7)</td>
+<td>4</td>
+<td>391.9 (390.3-392.2)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>4</td>
+<td>ok</td>
+<td>30.0 (29.8-33.8)</td>
+<td>63.3</td>
+<td>138.1 (112.1-144.5)</td>
+<td>18</td>
+<td>540.2 (525.0-546.6)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>1</td>
+<td>ok</td>
+<td>11.8 (11.7-12.0)</td>
+<td>12.2</td>
+<td>2.4 (2.2-2.6)</td>
+<td>0</td>
+<td>248.0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>2</td>
+<td>ok</td>
+<td>15.9 (15.8-16.1)</td>
+<td>16.9</td>
+<td>75.6 (73.1-84.5)</td>
+<td>2</td>
+<td>311.2 (310.6-311.6)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>4</td>
+<td>ok</td>
+<td>30.8 (29.6-31.8)</td>
+<td>47.3</td>
+<td>131.3 (87.0-145.7)</td>
+<td>19</td>
+<td>446.8</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>1</td>
+<td>ok</td>
+<td>11.7 (11.7-16.8)</td>
+<td>53.7</td>
+<td>18.1 (2.2-35.9)</td>
+<td>0</td>
+<td>261.1 (261.1-261.2)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>2</td>
+<td>ok</td>
+<td>15.8 (15.7-16.1)</td>
+<td>17.2</td>
+<td>26.6 (4.9-30.6)</td>
+<td>5</td>
+<td>325.3 (325.2-326.0)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>4</td>
+<td>ok</td>
+<td>29.7 (29.7-30.8)</td>
+<td>38.1</td>
+<td>142.6 (85.9-143.5)</td>
+<td>23</td>
+<td>464.0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>1</td>
+<td>ok</td>
+<td>11.5 (11.4-11.7)</td>
+<td>12.2</td>
+<td>38.8 (5.6-46.0)</td>
+<td>0</td>
+<td>252.2 (252.0-252.3)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>2</td>
+<td>ok</td>
+<td>15.9 (15.8-16.1)</td>
+<td>17.0</td>
+<td>72.9 (72.7-74.0)</td>
+<td>8</td>
+<td>436.0 (435.7-436.8)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>4</td>
+<td>ok</td>
+<td>30.1 (29.9-30.7)</td>
+<td>31.8</td>
+<td>145.5 (108.9-148.1)</td>
+<td>13</td>
+<td>793.7 (793.7-794.7)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Zynthian's native engine</td>
+<td>1</td>
+<td>ok</td>
+<td>11.0 (10.8-11.3)</td>
+<td>12.9</td>
+<td>4.7 (2.3-31.2)</td>
+<td>5</td>
+<td>262.4 (262.4-262.8)</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Generated from the Pi grouped run's result files (ops/tools/zynthian-book/grouped-tables.py); 48 kHz, 256 frames, the dummy driver; each figure is the median of three repeats with the range in brackets. Placements of plugin-hostd and omx-clap-host run directly: plugin-hostd 0.24.0 (9a3155dc, the planner's slice b) and omx-clap-host 0.38.2, as the devel channel installs them; mod-host, jalv and the native engines: as installed on the Pi. SILENT: an instance below the audible floor, never ok.</p>
+<h3>setBfree: every placement against mod-host, jalv and the native engine</h3>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Instances</th>
+<th>Status</th>
+<th>DSP mean %</th>
+<th>DSP max %</th>
+<th>CPU % (4 cores)</th>
+<th>xruns</th>
+<th>Memory MB</th>
+<th>Processes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>1</td>
+<td>ok</td>
+<td>2.1</td>
+<td>2.1</td>
+<td>1.4 (1.0-1.4)</td>
+<td>0</td>
+<td>52.7</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>2</td>
+<td>ok</td>
+<td>2.2 (2.1-2.3)</td>
+<td>2.3</td>
+<td>2.5 (1.4-43.1)</td>
+<td>0</td>
+<td>60.5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>4</td>
+<td>ok</td>
+<td>2.3 (2.3-2.4)</td>
+<td>3.2</td>
+<td>2.1 (2.1-2.3)</td>
+<td>0</td>
+<td>72.5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>8</td>
+<td>ok</td>
+<td>4.7 (4.7-4.8)</td>
+<td>5.0</td>
+<td>4.3 (3.4-85.9)</td>
+<td>0</td>
+<td>92.5 (92.5-92.6)</td>
+<td>9</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>2.0</td>
+<td>2.1</td>
+<td>1.3 (0.9-1.4)</td>
+<td>0</td>
+<td>52.7</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>3.8</td>
+<td>4.0</td>
+<td>1.2 (1.1-22.1)</td>
+<td>0</td>
+<td>56.8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>7.0 (6.9-7.2)</td>
+<td>7.9</td>
+<td>14.2 (1.9-20.9)</td>
+<td>0</td>
+<td>61.6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>13.5 (13.5-13.6)</td>
+<td>13.7</td>
+<td>23.8 (1.6-24.0)</td>
+<td>0</td>
+<td>71.3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>2.1 (2.0-2.1)</td>
+<td>2.2</td>
+<td>1.9 (1.6-4.8)</td>
+<td>0</td>
+<td>53.0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>2.1 (2.1-2.2)</td>
+<td>2.2</td>
+<td>1.6 (1.2-30.0)</td>
+<td>0</td>
+<td>48.5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>2.3</td>
+<td>2.5</td>
+<td>2.1 (1.5-3.1)</td>
+<td>0</td>
+<td>44.9 (44.8-44.9)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>4.4 (4.4-4.7)</td>
+<td>4.8</td>
+<td>3.6 (2.7-3.9)</td>
+<td>0</td>
+<td>46.6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>1</td>
+<td>ok</td>
+<td>2.1</td>
+<td>2.3</td>
+<td>1.6 (0.9-4.5)</td>
+<td>0</td>
+<td>115.0 (114.7-137.8)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>2</td>
+<td>ok</td>
+<td>2.2 (2.1-2.2)</td>
+<td>2.3</td>
+<td>1.7 (1.6-37.2)</td>
+<td>0</td>
+<td>110.5 (108.3-133.5)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>4</td>
+<td>ok</td>
+<td>2.2</td>
+<td>2.3</td>
+<td>2.0 (2.0-13.8)</td>
+<td>0</td>
+<td>107.2 (107.0-129.3)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>8</td>
+<td>ok</td>
+<td>4.7 (4.5-4.9)</td>
+<td>6.1</td>
+<td>3.5 (3.5-7.5)</td>
+<td>0</td>
+<td>108.8 (108.6-131.6)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>1</td>
+<td>ok</td>
+<td>2.1</td>
+<td>2.1</td>
+<td>1.7 (1.6-1.8)</td>
+<td>0</td>
+<td>33.8</td>
+<td>1</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>2</td>
+<td>ok</td>
+<td>2.1</td>
+<td>2.2</td>
+<td>1.7 (1.3-36.2)</td>
+<td>0</td>
+<td>31.0 (31.0-31.1)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>4</td>
+<td>ok</td>
+<td>2.2 (2.2-2.3)</td>
+<td>2.4</td>
+<td>2.8 (1.9-3.3)</td>
+<td>0</td>
+<td>30.1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>8</td>
+<td>ok</td>
+<td>4.4 (4.4-4.5)</td>
+<td>4.5</td>
+<td>3.1 (2.2-3.7)</td>
+<td>0</td>
+<td>34.9</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>1</td>
+<td>ok</td>
+<td>2.2 (2.1-2.2)</td>
+<td>2.2</td>
+<td>1.0 (0.8-1.2)</td>
+<td>0</td>
+<td>47.3 (47.2-47.3)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>2</td>
+<td>ok</td>
+<td>2.2 (2.1-2.2)</td>
+<td>2.4</td>
+<td>1.9 (1.3-7.5)</td>
+<td>0</td>
+<td>44.5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>4</td>
+<td>ok</td>
+<td>2.2 (2.2-2.3)</td>
+<td>2.3</td>
+<td>2.0 (1.9-2.4)</td>
+<td>0</td>
+<td>43.5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>8</td>
+<td>ok</td>
+<td>4.4 (4.3-4.4)</td>
+<td>4.7</td>
+<td>2.9 (2.4-3.8)</td>
+<td>0</td>
+<td>48.1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>1</td>
+<td>ok</td>
+<td>2.0 (2.0-2.1)</td>
+<td>2.3</td>
+<td>1.3 (0.9-2.2)</td>
+<td>0</td>
+<td>44.9</td>
+<td>1</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>2</td>
+<td>ok</td>
+<td>2.1 (2.0-2.1)</td>
+<td>2.1</td>
+<td>1.4 (1.1-39.0)</td>
+<td>0</td>
+<td>71.4 (71.4-71.5)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>4</td>
+<td>ok</td>
+<td>2.2</td>
+<td>2.6</td>
+<td>2.5 (2.1-2.8)</td>
+<td>0</td>
+<td>113.8</td>
+<td>4</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>8</td>
+<td>ok</td>
+<td>4.4 (4.4-4.5)</td>
+<td>5.4</td>
+<td>2.8 (2.4-2.8)</td>
+<td>0</td>
+<td>189.1</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Zynthian's native engine</td>
+<td>1</td>
+<td>ok</td>
+<td>2.0</td>
+<td>2.0</td>
+<td>1.2 (0.9-1.3)</td>
+<td>0</td>
+<td>34.4</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Generated from the Pi grouped run's result files (ops/tools/zynthian-book/grouped-tables.py); 48 kHz, 256 frames, the dummy driver; each figure is the median of three repeats with the range in brackets. Placements of plugin-hostd and omx-clap-host run directly: plugin-hostd 0.24.0 (9a3155dc, the planner's slice b) and omx-clap-host 0.38.2, as the devel channel installs them; mod-host, jalv and the native engines: as installed on the Pi. SILENT: an instance below the audible floor, never ok.</p>
+<h3>FluidSynth: every placement against mod-host, jalv and the native engine</h3>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Instances</th>
+<th>Status</th>
+<th>DSP mean %</th>
+<th>DSP max %</th>
+<th>CPU % (4 cores)</th>
+<th>xruns</th>
+<th>Memory MB</th>
+<th>Processes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>1</td>
+<td>ok</td>
+<td>1.6 (1.6-2.3)</td>
+<td>7.5</td>
+<td>1.5 (1.2-6.4)</td>
+<td>0</td>
+<td>213.5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>2</td>
+<td>ok</td>
+<td>1.3 (1.3-1.4)</td>
+<td>1.4</td>
+<td>1.6 (1.3-1.6)</td>
+<td>0</td>
+<td>378.4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>4</td>
+<td>ok</td>
+<td>1.3 (1.3-1.4)</td>
+<td>2.0</td>
+<td>2.8 (2.4-3.2)</td>
+<td>1</td>
+<td>704.2 (704.2-704.3)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>8</td>
+<td>ok</td>
+<td>2.7 (2.6-2.7)</td>
+<td>2.8</td>
+<td>3.8 (3.3-84.1)</td>
+<td>0</td>
+<td>1351.6 (1351.5-1351.6)</td>
+<td>9</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>1.6</td>
+<td>1.7</td>
+<td>1.5 (1.4-1.7)</td>
+<td>0</td>
+<td>213.5 (213.4-213.6)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>2.0 (1.9-2.0)</td>
+<td>2.1</td>
+<td>1.8 (1.1-10.1)</td>
+<td>0</td>
+<td>226.8 (226.7-226.8)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>2.9 (2.8-3.0)</td>
+<td>3.9</td>
+<td>1.7 (1.6-22.0)</td>
+<td>0</td>
+<td>252.9</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>4.7 (4.6-4.7)</td>
+<td>5.0</td>
+<td>1.8 (1.6-2.7)</td>
+<td>2</td>
+<td>305.2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>1.6</td>
+<td>1.9</td>
+<td>1.6 (1.3-2.0)</td>
+<td>0</td>
+<td>213.5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>1.4 (1.3-1.4)</td>
+<td>1.7</td>
+<td>2.2 (1.5-34.2)</td>
+<td>0</td>
+<td>219.5 (219.5-219.6)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>1.3 (1.2-1.4)</td>
+<td>2.4</td>
+<td>14.5 (2.8-60.5)</td>
+<td>3</td>
+<td>236.9 (236.9-237.0)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>2.4 (2.4-2.5)</td>
+<td>2.8</td>
+<td>2.6 (2.6-3.0)</td>
+<td>2</td>
+<td>280.6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>1</td>
+<td>ok</td>
+<td>1.6</td>
+<td>1.8</td>
+<td>1.7 (1.2-15.8)</td>
+<td>2</td>
+<td>276.5 (273.2-300.8)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>2</td>
+<td>ok</td>
+<td>1.4 (1.4-1.7)</td>
+<td>2.9</td>
+<td>1.6 (1.4-10.6)</td>
+<td>1</td>
+<td>281.7 (281.6-305.4)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>4</td>
+<td>ok</td>
+<td>1.2</td>
+<td>1.3</td>
+<td>2.1 (2.0-31.4)</td>
+<td>0</td>
+<td>299.1 (298.6-299.2)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>8</td>
+<td>ok</td>
+<td>3.8 (2.7-5.6)</td>
+<td>26.7</td>
+<td>4.2 (4.1-5.8)</td>
+<td>13</td>
+<td>342.8 (342.6-343.8)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>1</td>
+<td>ok</td>
+<td>1.6 (1.5-1.6)</td>
+<td>1.7</td>
+<td>1.3 (1.2-1.7)</td>
+<td>0</td>
+<td>194.3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>2</td>
+<td>ok</td>
+<td>1.3</td>
+<td>1.3</td>
+<td>1.5 (1.3-1.9)</td>
+<td>0</td>
+<td>202.1 (202.0-202.1)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>4</td>
+<td>ok</td>
+<td>1.2 (1.2-1.5)</td>
+<td>2.4</td>
+<td>2.6 (1.8-51.1)</td>
+<td>0</td>
+<td>222.3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>8</td>
+<td>ok</td>
+<td>2.4 (2.4-4.1)</td>
+<td>14.9</td>
+<td>4.4 (3.3-60.7)</td>
+<td>4</td>
+<td>269.2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>1</td>
+<td>ok</td>
+<td>1.7 (1.7-1.8)</td>
+<td>2.3</td>
+<td>1.6 (1.3-19.2)</td>
+<td>1</td>
+<td>207.8</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>2</td>
+<td>ok</td>
+<td>1.3 (1.3-1.5)</td>
+<td>2.9</td>
+<td>1.9 (1.7-13.1)</td>
+<td>1</td>
+<td>217.1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>4</td>
+<td>ok</td>
+<td>1.2</td>
+<td>1.3</td>
+<td>2.5 (2.4-2.8)</td>
+<td>0</td>
+<td>240.2 (240.2-240.4)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>8</td>
+<td>ok</td>
+<td>2.3 (2.2-5.4)</td>
+<td>26.7</td>
+<td>3.6 (3.3-4.7)</td>
+<td>3</td>
+<td>293.0 (293.0-293.6)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>1</td>
+<td>ok</td>
+<td>1.5</td>
+<td>1.6</td>
+<td>1.6 (1.4-1.7)</td>
+<td>0</td>
+<td>198.8</td>
+<td>1</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>2</td>
+<td>ok</td>
+<td>1.5 (1.3-1.5)</td>
+<td>3.1</td>
+<td>3.1 (1.5-5.5)</td>
+<td>0</td>
+<td>375.4 (375.4-375.5)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>4</td>
+<td>ok</td>
+<td>1.2 (1.2-1.3)</td>
+<td>1.7</td>
+<td>3.6 (2.8-22.0)</td>
+<td>0</td>
+<td>717.5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>8</td>
+<td>ok</td>
+<td>2.5 (2.4-2.6)</td>
+<td>3.9</td>
+<td>3.2 (3.2-3.5)</td>
+<td>1</td>
+<td>1392.1 (1392.0-1392.1)</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Zynthian's native engine</td>
+<td>1</td>
+<td>ok</td>
+<td>1.3 (1.2-1.4)</td>
+<td>1.6</td>
+<td>3.2 (2.1-3.2)</td>
+<td>1</td>
+<td>193.4</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Generated from the Pi grouped run's result files (ops/tools/zynthian-book/grouped-tables.py); 48 kHz, 256 frames, the dummy driver; each figure is the median of three repeats with the range in brackets. Placements of plugin-hostd and omx-clap-host run directly: plugin-hostd 0.24.0 (9a3155dc, the planner's slice b) and omx-clap-host 0.38.2, as the devel channel installs them; mod-host, jalv and the native engines: as installed on the Pi. SILENT: an instance below the audible floor, never ok.</p>
+<h3>Surge XT: every placement against mod-host, jalv and the native engine</h3>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Instances</th>
+<th>Status</th>
+<th>DSP mean %</th>
+<th>DSP max %</th>
+<th>CPU % (4 cores)</th>
+<th>xruns</th>
+<th>Memory MB</th>
+<th>Processes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>1</td>
+<td>ok</td>
+<td>3.6 (3.5-3.6)</td>
+<td>4.2</td>
+<td>1.7 (1.2-2.9)</td>
+<td>0</td>
+<td>89.1 (89.0-90.0)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>2</td>
+<td>ok</td>
+<td>2.6 (2.6-2.7)</td>
+<td>2.8</td>
+<td>1.8 (1.3-2.0)</td>
+<td>0</td>
+<td>126.8</td>
+<td>3</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>4</td>
+<td>ok</td>
+<td>2.5 (2.4-2.7)</td>
+<td>3.7</td>
+<td>3.6 (2.5-4.6)</td>
+<td>0</td>
+<td>197.9 (197.9-198.0)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>8</td>
+<td>ok</td>
+<td>5.6 (5.6-5.7)</td>
+<td>5.8</td>
+<td>33.9 (5.2-46.0)</td>
+<td>0</td>
+<td>336.3 (336.2-336.3)</td>
+<td>9</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>3.6</td>
+<td>3.7</td>
+<td>1.9 (1.3-21.7)</td>
+<td>0</td>
+<td>89.4 (89.4-90.8)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>4.5</td>
+<td>4.6</td>
+<td>1.8 (1.3-3.0)</td>
+<td>0</td>
+<td>110.8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>6.5 (6.5-6.9)</td>
+<td>8.5</td>
+<td>1.7 (1.2-3.3)</td>
+<td>0</td>
+<td>150.7 (150.6-150.7)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>11.1 (11.0-11.2)</td>
+<td>11.7</td>
+<td>7.3 (3.9-23.5)</td>
+<td>0</td>
+<td>231.3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>3.6 (3.6-3.7)</td>
+<td>4.1</td>
+<td>2.9 (1.0-14.2)</td>
+<td>0</td>
+<td>89.4 (89.4-90.4)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>2.6</td>
+<td>2.7</td>
+<td>2.2 (1.3-3.7)</td>
+<td>0</td>
+<td>102.2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>2.3 (2.3-5.3)</td>
+<td>25.8</td>
+<td>2.4 (2.0-3.1)</td>
+<td>4</td>
+<td>133.1 (133.1-133.2)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>5.3 (4.8-6.4)</td>
+<td>16.6</td>
+<td>4.5 (3.5-86.7)</td>
+<td>4</td>
+<td>203.8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>1</td>
+<td>ok</td>
+<td>3.6 (3.5-3.7)</td>
+<td>4.1</td>
+<td>1.7 (1.6-2.5)</td>
+<td>0</td>
+<td>151.4 (149.2-172.7)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>2</td>
+<td>ok</td>
+<td>2.6</td>
+<td>2.7</td>
+<td>1.2 (1.0-1.3)</td>
+<td>0</td>
+<td>164.3 (162.3-164.5)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>4</td>
+<td>ok</td>
+<td>2.3</td>
+<td>2.4</td>
+<td>2.3 (2.1-32.1)</td>
+<td>0</td>
+<td>195.5 (194.9-209.2)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>8</td>
+<td>ok</td>
+<td>5.0 (4.9-5.0)</td>
+<td>5.3</td>
+<td>4.0 (3.3-6.2)</td>
+<td>1</td>
+<td>266.4 (266.0-289.1)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>1</td>
+<td>ok</td>
+<td>3.6 (3.5-3.6)</td>
+<td>3.7</td>
+<td>1.4 (1.1-3.1)</td>
+<td>0</td>
+<td>67.6 (67.6-67.7)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>2</td>
+<td>ok</td>
+<td>2.6</td>
+<td>2.8</td>
+<td>5.4 (1.7-27.4)</td>
+<td>0</td>
+<td>82.9</td>
+<td>1</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>4</td>
+<td>ok</td>
+<td>2.3</td>
+<td>2.5</td>
+<td>2.4 (2.4-3.7)</td>
+<td>0</td>
+<td>116.3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>8</td>
+<td>ok</td>
+<td>5.0 (5.0-5.2)</td>
+<td>5.6</td>
+<td>9.6 (3.3-45.7)</td>
+<td>0</td>
+<td>189.7 (189.3-189.7)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>1</td>
+<td>ok</td>
+<td>3.6 (3.5-3.7)</td>
+<td>4.2</td>
+<td>3.4 (1.0-15.2)</td>
+<td>0</td>
+<td>84.4 (84.3-84.4)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>2</td>
+<td>ok</td>
+<td>2.6</td>
+<td>3.3</td>
+<td>1.4 (1.3-2.2)</td>
+<td>0</td>
+<td>95.8 (95.8-95.9)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>4</td>
+<td>ok</td>
+<td>2.3</td>
+<td>2.4</td>
+<td>2.1 (2.0-2.8)</td>
+<td>0</td>
+<td>123.4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>8</td>
+<td>ok</td>
+<td>4.5 (4.5-4.6)</td>
+<td>4.8</td>
+<td>3.4 (2.9-4.2)</td>
+<td>0</td>
+<td>185.3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>1</td>
+<td>failed: jalv -c surge_xt_volume=0.85; CLIPPED: surge jalv (jalv, one process per instance) 48000/256/3 dummy driver; jal</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Zynthian's native engine</td>
+<td>-</td>
+<td>n/a: native (the engine's own JACK program) loads bin only; surge exists as clap lv2</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>Generated from the Pi grouped run's result files (ops/tools/zynthian-book/grouped-tables.py); 48 kHz, 256 frames, the dummy driver; each figure is the median of three repeats with the range in brackets. Placements of plugin-hostd and omx-clap-host run directly: plugin-hostd 0.24.0 (9a3155dc, the planner's slice b) and omx-clap-host 0.38.2, as the devel channel installs them; mod-host, jalv and the native engines: as installed on the Pi. SILENT: an instance below the audible floor, never ok.</p>
+<h3>Three Guitarix effects (GxAxisFace, GxBottleRocket, GxCreamMachine): every placement against mod-host, jalv and the native engine</h3>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Instances</th>
+<th>Status</th>
+<th>DSP mean %</th>
+<th>DSP max %</th>
+<th>CPU % (4 cores)</th>
+<th>xruns</th>
+<th>Memory MB</th>
+<th>Processes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>1</td>
+<td>ok</td>
+<td>1.0 (0.8-1.3)</td>
+<td>2.3</td>
+<td>0.6 (0.4-0.7)</td>
+<td>0</td>
+<td>228.3 (228.2-228.6)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>2</td>
+<td>ok</td>
+<td>1.5 (1.2-1.9)</td>
+<td>1.9</td>
+<td>1.3 (0.9-1.4)</td>
+<td>0</td>
+<td>342.6 (342.6-343.3)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>4</td>
+<td>ok</td>
+<td>2.7 (2.0-3.4)</td>
+<td>3.6</td>
+<td>2.4 (1.6-2.9)</td>
+<td>0</td>
+<td>571.5 (571.3-572.8)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, own (a worker each)</td>
+<td>8</td>
+<td>ok</td>
+<td>5.1 (3.6-6.3)</td>
+<td>6.4</td>
+<td>4.8 (3.6-6.1)</td>
+<td>0</td>
+<td>1029.5 (1029.2-1032.1)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>1.0 (0.8-1.2)</td>
+<td>1.6</td>
+<td>0.6 (0.4-0.7)</td>
+<td>0</td>
+<td>228.5 (228.5-228.8)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>1.4 (1.1-1.7)</td>
+<td>1.7</td>
+<td>1.0 (0.6-1.3)</td>
+<td>0</td>
+<td>229.0 (228.9-229.3)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>2.2 (1.5-2.8)</td>
+<td>2.8</td>
+<td>1.8 (1.1-2.3)</td>
+<td>0</td>
+<td>229.2 (229.2-229.5)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>3.8 (2.4-5.0)</td>
+<td>5.1</td>
+<td>3.3 (2.0-4.5)</td>
+<td>0</td>
+<td>229.8 (229.7-230.1)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>1.0 (0.8-1.2)</td>
+<td>1.7</td>
+<td>0.6 (0.3-0.7)</td>
+<td>0</td>
+<td>228.3 (228.3-228.7)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>1.5 (1.2-1.8)</td>
+<td>1.9</td>
+<td>1.0 (0.8-1.4)</td>
+<td>0</td>
+<td>228.8 (228.8-229.2)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>2.7 (1.8-3.3)</td>
+<td>3.4</td>
+<td>2.1 (1.4-2.8)</td>
+<td>0</td>
+<td>229.3 (229.3-229.6)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>4.6 (3.1-5.9)</td>
+<td>6.0</td>
+<td>4.1 (2.5-5.4)</td>
+<td>0</td>
+<td>230.2 (230.2-230.6)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>1</td>
+<td>ok</td>
+<td>1.1 (1.0-2.4)</td>
+<td>2.5</td>
+<td>0.7 (0.7-0.9)</td>
+<td>0</td>
+<td>228.8 (228.8-229.2)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>2</td>
+<td>ok</td>
+<td>1.4 (1.0-1.7)</td>
+<td>1.7</td>
+<td>0.9 (0.5-1.3)</td>
+<td>0</td>
+<td>229.2 (229.2-229.5)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>4</td>
+<td>ok</td>
+<td>2.2 (1.5-2.8)</td>
+<td>2.9</td>
+<td>1.8 (1.0-2.3)</td>
+<td>0</td>
+<td>229.4 (229.4-229.8)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>8</td>
+<td>ok</td>
+<td>3.8 (2.3-5.0)</td>
+<td>5.1</td>
+<td>3.3 (2.0-4.6)</td>
+<td>0</td>
+<td>229.9 (229.8-230.2)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>1</td>
+<td>ok</td>
+<td>1.0 (0.8-1.1)</td>
+<td>1.2</td>
+<td>0.5 (0.3-0.7)</td>
+<td>0</td>
+<td>114.6 (114.2-114.8)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>2</td>
+<td>ok</td>
+<td>1.5 (1.1-1.8)</td>
+<td>1.9</td>
+<td>1.1 (0.7-1.4)</td>
+<td>0</td>
+<td>115.1 (114.8-115.1)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>4</td>
+<td>ok</td>
+<td>2.5 (1.7-3.0)</td>
+<td>3.1</td>
+<td>2.1 (1.3-2.6)</td>
+<td>0</td>
+<td>115.3 (115.3-115.8)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>omx-clap-host run directly</td>
+<td>8</td>
+<td>ok</td>
+<td>4.7 (3.0-5.8)</td>
+<td>5.9</td>
+<td>4.0 (2.5-5.2)</td>
+<td>0</td>
+<td>116.2 (116.2-116.7)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>1</td>
+<td>ok</td>
+<td>1.2 (1.0-1.3)</td>
+<td>1.4</td>
+<td>0.6 (0.5-0.9)</td>
+<td>0</td>
+<td>125.7 (125.7-126.0)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>2</td>
+<td>ok</td>
+<td>1.8 (1.3-2.0)</td>
+<td>2.1</td>
+<td>1.2 (0.8-1.4)</td>
+<td>0</td>
+<td>126.1 (126.0-126.3)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>4</td>
+<td>ok</td>
+<td>2.7 (1.9-3.2)</td>
+<td>3.2</td>
+<td>2.1 (1.3-2.6)</td>
+<td>0</td>
+<td>126.9 (126.9-127.1)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>mod-host (one process)</td>
+<td>8</td>
+<td>ok</td>
+<td>4.5 (2.9-5.7)</td>
+<td>5.7</td>
+<td>3.9 (2.4-5.1)</td>
+<td>0</td>
+<td>128.5 (128.5-128.8)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>1</td>
+<td>ok</td>
+<td>1.0 (0.8-1.1)</td>
+<td>1.4</td>
+<td>0.5 (0.3-0.6)</td>
+<td>0</td>
+<td>116.1 (116.1-116.5)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>2</td>
+<td>ok</td>
+<td>1.4 (1.0-1.7)</td>
+<td>1.8</td>
+<td>0.9 (0.6-1.3)</td>
+<td>0</td>
+<td>232.3 (232.2-232.9)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>4</td>
+<td>ok</td>
+<td>2.4 (1.7-3.1)</td>
+<td>3.1</td>
+<td>2.0 (1.4-2.6)</td>
+<td>0</td>
+<td>464.7 (464.6-466.0)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>jalv (a process each)</td>
+<td>8</td>
+<td>ok</td>
+<td>4.6 (3.2-5.9)</td>
+<td>6.1</td>
+<td>4.2 (2.6-5.4)</td>
+<td>0</td>
+<td>929.9 (929.8-932.5)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Zynthian's native engine</td>
+<td>-</td>
+<td>n/a: native (the engine's own JACK program) loads bin only; fx-gx3 exists as lv2: Guitarix GxPlugins are LV2 only</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>Generated from the Pi grouped run's result files (ops/tools/zynthian-book/grouped-tables.py); 48 kHz, 256 frames, the dummy driver; each figure is the median of three repeats with the range in brackets. Placements of plugin-hostd and omx-clap-host run directly: plugin-hostd 0.24.0 (9a3155dc, the planner's slice b) and omx-clap-host 0.38.2, as the devel channel installs them; mod-host, jalv and the native engines: as installed on the Pi. SILENT: an instance below the audible floor, never ok.</p>
+<h3>One instance killed among the playing ones: what keeps playing</h3>
+<table>
+<thead>
+<tr>
+<th>name</th>
+<th>host</th>
+<th>placement</th>
+<th>instances</th>
+<th>repeat</th>
+<th>crashed</th>
+<th>process</th>
+<th>signal</th>
+<th>before peak db</th>
+<th>after peak db</th>
+<th>kept playing</th>
+<th>silent after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>zynaddsubfx-crash clap-host (omx-clap-host run directly, no daemon: one process) 48000/256/3 dummy driver; omx-clap-host 0.38.2</td>
+<td>clap-host</td>
+<td>one omx-clap-host process, no daemon</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>the clap-host process 890092, every instance in it</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-inf,-inf,-inf</td>
+<td>none</td>
+<td>1,2,3,4</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash clap-host (omx-clap-host run directly, no daemon: one process) 48000/256/3 dummy driver; omx-clap-host 0.38.2</td>
+<td>clap-host</td>
+<td>one omx-clap-host process, no daemon</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+<td>the clap-host process 890217, every instance in it</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-inf,-inf,-inf</td>
+<td>none</td>
+<td>1,2,3,4</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash clap-host (omx-clap-host run directly, no daemon: one process) 48000/256/3 dummy driver; omx-clap-host 0.38.2</td>
+<td>clap-host</td>
+<td>one omx-clap-host process, no daemon</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>the clap-host process 890343, every instance in it</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-inf,-inf,-inf</td>
+<td>none</td>
+<td>1,2,3,4</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash hostd (plugin-hostd, placement own: one worker per instance) 48000/256/3 dummy driver; plugin-hostd 0.24.0~git1796978322.9a3155dc, omx-clap-host 0.38.2</td>
+<td>hostd</td>
+<td>own (one worker per instance)</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>plugin-hostd worker 886659 (own) holding 1</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-19.2,-19.2,-19.2</td>
+<td>2,3,4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash hostd (plugin-hostd, placement own: one worker per instance) 48000/256/3 dummy driver; plugin-hostd 0.24.0~git1796978322.9a3155dc, omx-clap-host 0.38.2</td>
+<td>hostd</td>
+<td>own (one worker per instance)</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+<td>plugin-hostd worker 886824 (own) holding 1</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-19.2,-19.2,-19.2</td>
+<td>2,3,4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash hostd (plugin-hostd, placement own: one worker per instance) 48000/256/3 dummy driver; plugin-hostd 0.24.0~git1796978322.9a3155dc, omx-clap-host 0.38.2</td>
+<td>hostd</td>
+<td>own (one worker per instance)</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>plugin-hostd worker 887006 (own) holding 1</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-19.2,-19.2,-19.2</td>
+<td>2,3,4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash hostd-auto (plugin-hostd, placement auto: the daemon places them) 48000/256/3 dummy driver; plugin-hostd 0.24.0~git1796978322.9a3155dc, omx-clap-host 0.38.2</td>
+<td>hostd-auto</td>
+<td>auto (the daemon places them)</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>plugin-hostd worker 910369 (pool:rack1) holding 1,2,3,4</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-inf,-inf,-inf</td>
+<td>none</td>
+<td>1,2,3,4</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash hostd-auto (plugin-hostd, placement auto: the daemon places them) 48000/256/3 dummy driver; plugin-hostd 0.24.0~git1796978322.9a3155dc, omx-clap-host 0.38.2</td>
+<td>hostd-auto</td>
+<td>auto (the daemon places them)</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+<td>plugin-hostd worker 910616 (pool:rack1) holding 1,2,3,4</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-inf,-inf,-inf</td>
+<td>none</td>
+<td>1,2,3,4</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash hostd-auto (plugin-hostd, placement auto: the daemon places them) 48000/256/3 dummy driver; plugin-hostd 0.24.0~git1796978322.9a3155dc, omx-clap-host 0.38.2</td>
+<td>hostd-auto</td>
+<td>auto (the daemon places them)</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>plugin-hostd worker 910866 (pool:rack1) holding 1,2,3,4</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-inf,-inf,-inf</td>
+<td>none</td>
+<td>1,2,3,4</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash hostd-chain (plugin-hostd, placement chain: one worker's chain) 48000/256/3 dummy driver; plugin-hostd 0.24.0~git1796978322.9a3155dc, omx-clap-host 0.38.2</td>
+<td>hostd-chain</td>
+<td>chain (one worker's chain)</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>plugin-hostd worker 887302 (chain:1) holding 1,2,3,4</td>
+<td>KILL</td>
+<td>-7.2</td>
+<td>-inf</td>
+<td>none</td>
+<td>1</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash hostd-chain (plugin-hostd, placement chain: one worker's chain) 48000/256/3 dummy driver; plugin-hostd 0.24.0~git1796978322.9a3155dc, omx-clap-host 0.38.2</td>
+<td>hostd-chain</td>
+<td>chain (one worker's chain)</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>plugin-hostd worker 887537 (chain:1) holding 1,2,3,4</td>
+<td>KILL</td>
+<td>-7.2</td>
+<td>-inf</td>
+<td>none</td>
+<td>1</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash hostd-chain (plugin-hostd, placement chain: one worker's chain) 48000/256/3 dummy driver; plugin-hostd 0.24.0~git1796978322.9a3155dc, omx-clap-host 0.38.2</td>
+<td>hostd-chain</td>
+<td>chain (one worker's chain)</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>plugin-hostd worker 887774 (chain:1) holding 1,2,3,4</td>
+<td>KILL</td>
+<td>-7.2</td>
+<td>-inf</td>
+<td>none</td>
+<td>1</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash hostd-pool (plugin-hostd, placement pool: one worker holds them) 48000/256/3 dummy driver; plugin-hostd 0.24.0~git1796978322.9a3155dc, omx-clap-host 0.38.2</td>
+<td>hostd-pool</td>
+<td>pool (one worker holds them)</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>plugin-hostd worker 887989 (pool:fx) holding 1,2,3,4</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-inf,-inf,-inf</td>
+<td>none</td>
+<td>1,2,3,4</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash hostd-pool (plugin-hostd, placement pool: one worker holds them) 48000/256/3 dummy driver; plugin-hostd 0.24.0~git1796978322.9a3155dc, omx-clap-host 0.38.2</td>
+<td>hostd-pool</td>
+<td>pool (one worker holds them)</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+<td>plugin-hostd worker 888202 (pool:fx) holding 1,2,3,4</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-inf,-inf,-inf</td>
+<td>none</td>
+<td>1,2,3,4</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash hostd-pool (plugin-hostd, placement pool: one worker holds them) 48000/256/3 dummy driver; plugin-hostd 0.24.0~git1796978322.9a3155dc, omx-clap-host 0.38.2</td>
+<td>hostd-pool</td>
+<td>pool (one worker holds them)</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>plugin-hostd worker 888395 (pool:fx) holding 1,2,3,4</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-inf,-inf,-inf</td>
+<td>none</td>
+<td>1,2,3,4</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash jalv (jalv, one process per instance) 48000/256/3 dummy driver; jalv 1.6.8-1+b2</td>
+<td>jalv</td>
+<td>one jalv per instance</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>jalv process 890947 of instance 1</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-19.2,-19.2,-19.2</td>
+<td>2,3,4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash jalv (jalv, one process per instance) 48000/256/3 dummy driver; jalv 1.6.8-1+b2</td>
+<td>jalv</td>
+<td>one jalv per instance</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+<td>jalv process 891087 of instance 1</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-19.2,-19.2,-19.2</td>
+<td>2,3,4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash jalv (jalv, one process per instance) 48000/256/3 dummy driver; jalv 1.6.8-1+b2</td>
+<td>jalv</td>
+<td>one jalv per instance</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>jalv process 891229 of instance 1</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-19.2,-19.2,-19.2</td>
+<td>2,3,4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash mod-host (mod-host, one process) 48000/256/3 dummy driver; mod-host 0.10.11-1</td>
+<td>mod-host</td>
+<td>one mod-host process</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>the mod-host process 890512, every instance in it</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-inf,-inf,-inf</td>
+<td>none</td>
+<td>1,2,3,4</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash mod-host (mod-host, one process) 48000/256/3 dummy driver; mod-host 0.10.11-1</td>
+<td>mod-host</td>
+<td>one mod-host process</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+<td>the mod-host process 890641, every instance in it</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-inf,-inf,-inf</td>
+<td>none</td>
+<td>1,2,3,4</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash mod-host (mod-host, one process) 48000/256/3 dummy driver; mod-host 0.10.11-1</td>
+<td>mod-host</td>
+<td>one mod-host process</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>the mod-host process 890773, every instance in it</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-inf,-inf,-inf</td>
+<td>none</td>
+<td>1,2,3,4</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash native (the engine's own JACK program) 48000/256/3 dummy driver; the engine as packaged</td>
+<td>cmd</td>
+<td>the engine's own processes</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>cmd process 891411 of instance 1</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-19.2,-19.2,-19.2</td>
+<td>2,3,4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash native (the engine's own JACK program) 48000/256/3 dummy driver; the engine as packaged</td>
+<td>cmd</td>
+<td>the engine's own processes</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+<td>cmd process 891647 of instance 1</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-19.2,-19.2,-19.2</td>
+<td>2,3,4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>zynaddsubfx-crash native (the engine's own JACK program) 48000/256/3 dummy driver; the engine as packaged</td>
+<td>cmd</td>
+<td>the engine's own processes</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>cmd process 891885 of instance 1</td>
+<td>KILL</td>
+<td>-19.2,-19.2,-19.2,-19.2</td>
+<td>-inf,-19.2,-19.2,-19.2</td>
+<td>2,3,4</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Generated from the crash row's crash.tsv: one process of the set killed while every instance plays; the level of each instance before and after.</p>
+<h2>The planner at 96 kHz (run pi-grouped-planner-96k-20261217T011252Z, 17 December 2026)</h2>
+<p>The planner's three placements, <code>auto</code>, <code>chain</code> and <code>pool</code>, again at 96 kHz with the same packages (plugin-hostd 0.24.0, 9a3155dc, and omx-clap-host 0.38.2), the same rows, notes and clip rule as the 48 kHz run, on the dummy driver at 96000 Hz and 512 frames (the same 5.33 ms period as 256 frames at 48 kHz); three repeats each, 1 to 8 instances. <code>auto</code> reads the better of <code>chain</code> and <code>pool</code> on every row: at 8 instances Surge XT 8.0 % (pool 8.0, chain 20.5), ZynAddSubFX 2.7 (pool 2.7, chain 6.9), setBfree 7.5 (pool 7.6, chain 24.4); at 4, FluidSynth 1.8 (pool 1.8, chain 5.0) and Pianoteq 33.3 (pool 33.3, chain 59.3); the Guitarix effects in series at 8, 7.9 (chain 7.9, pool 8.9). Pianoteq at 8 instances is more than the Pi does at 96 kHz under any placement (<code>auto</code> 96.7 % with 2105 xruns).</p>
+<h3>Surge XT: auto, chain and pool at 96 kHz</h3>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Instances</th>
+<th>Status</th>
+<th>DSP mean %</th>
+<th>DSP max %</th>
+<th>CPU % (4 cores)</th>
+<th>xruns</th>
+<th>Memory MB</th>
+<th>Processes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>6.8</td>
+<td>6.9</td>
+<td>2.6 (2.2-2.7)</td>
+<td>0</td>
+<td>88.0 (88.0-89.4)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>8.4</td>
+<td>8.6</td>
+<td>10.9 (2.3-23.5)</td>
+<td>0</td>
+<td>109.4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>12.2 (12.2-12.3)</td>
+<td>12.5</td>
+<td>7.2 (2.6-27.0)</td>
+<td>0</td>
+<td>149.2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>20.5 (20.5-20.9)</td>
+<td>21.1</td>
+<td>27.8 (9.9-28.0)</td>
+<td>0</td>
+<td>229.9</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>6.9</td>
+<td>7.1</td>
+<td>2.8 (2.6-2.9)</td>
+<td>0</td>
+<td>88.0 (88.0-89.4)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>4.6 (4.6-4.7)</td>
+<td>4.7</td>
+<td>4.1 (3.6-44.4)</td>
+<td>0</td>
+<td>100.9</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>4.0 (3.9-4.0)</td>
+<td>4.8</td>
+<td>4.2 (4.0-4.9)</td>
+<td>0</td>
+<td>131.9</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>8.0 (8.0-8.1)</td>
+<td>8.4</td>
+<td>6.3 (5.0-88.7)</td>
+<td>0</td>
+<td>202.7</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>1</td>
+<td>ok</td>
+<td>6.9 (6.8-6.9)</td>
+<td>7.0</td>
+<td>20.0 (3.1-23.7)</td>
+<td>0</td>
+<td>149.3 (145.6-174.9)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>2</td>
+<td>ok</td>
+<td>4.6 (4.6-4.7)</td>
+<td>4.8</td>
+<td>3.2 (2.7-25.7)</td>
+<td>0</td>
+<td>160.3 (159.9-164.3)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>4</td>
+<td>ok</td>
+<td>4.0 (3.9-4.0)</td>
+<td>4.1</td>
+<td>5.8 (4.6-6.2)</td>
+<td>0</td>
+<td>193.6 (193.4-194.2)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>8</td>
+<td>ok</td>
+<td>8.0 (7.9-8.1)</td>
+<td>8.2</td>
+<td>79.8 (4.9-88.3)</td>
+<td>0</td>
+<td>264.6 (264.5-265.7)</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Generated from the run's result files; 96000 Hz, 512 frames, the dummy driver; each figure is the median of three repeats with the range in brackets; a placement's climb stops at the first instance count with xruns in every repeat. SILENT: an instance below the audible floor, never ok.</p>
+<h3>ZynAddSubFX: auto, chain and pool at 96 kHz</h3>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Instances</th>
+<th>Status</th>
+<th>DSP mean %</th>
+<th>DSP max %</th>
+<th>CPU % (4 cores)</th>
+<th>xruns</th>
+<th>Memory MB</th>
+<th>Processes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>4.4 (3.8-4.4)</td>
+<td>4.4</td>
+<td>21.6 (21.6-22.1)</td>
+<td>0</td>
+<td>65.7</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>4.2 (4.1-4.8)</td>
+<td>4.9</td>
+<td>1.8 (1.1-21.6)</td>
+<td>0</td>
+<td>79.9</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>5.0 (4.9-5.1)</td>
+<td>6.0</td>
+<td>1.8 (1.7-1.9)</td>
+<td>0</td>
+<td>106.8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>6.9 (6.6-7.2)</td>
+<td>7.3</td>
+<td>4.0 (3.7-6.7)</td>
+<td>0</td>
+<td>160.4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>4.4 (3.7-4.4)</td>
+<td>4.5</td>
+<td>1.1 (0.7-1.1)</td>
+<td>0</td>
+<td>66.7</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>2.4</td>
+<td>2.4</td>
+<td>1.3 (1.2-1.4)</td>
+<td>0</td>
+<td>73.1 (73.1-73.2)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>1.8 (1.6-8.0)</td>
+<td>50.8</td>
+<td>3.3 (1.8-3.5)</td>
+<td>0</td>
+<td>91.2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>2.7 (2.5-2.8)</td>
+<td>2.9</td>
+<td>3.4 (3.1-5.3)</td>
+<td>1</td>
+<td>135.9 (135.9-136.0)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>1</td>
+<td>ok</td>
+<td>3.8 (3.7-4.4)</td>
+<td>4.4</td>
+<td>1.4 (1.2-1.7)</td>
+<td>0</td>
+<td>128.9 (125.9-151.5)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>2</td>
+<td>ok</td>
+<td>2.7 (2.3-2.7)</td>
+<td>2.7</td>
+<td>1.3 (0.9-1.5)</td>
+<td>0</td>
+<td>135.4 (135.2-135.5)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>4</td>
+<td>ok</td>
+<td>1.6 (1.6-1.7)</td>
+<td>1.7</td>
+<td>2.3 (2.2-3.3)</td>
+<td>0</td>
+<td>153.2 (152.9-153.2)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>8</td>
+<td>ok</td>
+<td>2.7 (2.5-2.7)</td>
+<td>2.8</td>
+<td>5.5 (3.1-6.3)</td>
+<td>0</td>
+<td>198.2 (196.8-219.5)</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Generated from the run's result files; 96000 Hz, 512 frames, the dummy driver; each figure is the median of three repeats with the range in brackets; a placement's climb stops at the first instance count with xruns in every repeat. SILENT: an instance below the audible floor, never ok.</p>
+<h3>setBfree: auto, chain and pool at 96 kHz</h3>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Instances</th>
+<th>Status</th>
+<th>DSP mean %</th>
+<th>DSP max %</th>
+<th>CPU % (4 cores)</th>
+<th>xruns</th>
+<th>Memory MB</th>
+<th>Processes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>3.6</td>
+<td>3.7</td>
+<td>0.8 (0.7-0.9)</td>
+<td>0</td>
+<td>51.9</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>6.8</td>
+<td>6.9</td>
+<td>0.8 (0.7-1.0)</td>
+<td>0</td>
+<td>57.3 (57.2-57.3)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>12.7 (12.7-12.8)</td>
+<td>12.9</td>
+<td>22.9 (1.0-23.5)</td>
+<td>0</td>
+<td>63.4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>24.4 (24.4-24.8)</td>
+<td>24.8</td>
+<td>26.2 (25.9-26.5)</td>
+<td>1</td>
+<td>75.6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>3.6 (3.6-3.7)</td>
+<td>3.7</td>
+<td>1.1 (0.9-13.1)</td>
+<td>0</td>
+<td>52.2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>3.7</td>
+<td>3.8</td>
+<td>1.5 (1.0-1.5)</td>
+<td>0</td>
+<td>48.5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>3.8 (3.8-3.9)</td>
+<td>3.9</td>
+<td>41.4 (1.4-83.4)</td>
+<td>0</td>
+<td>46.4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>7.6 (7.5-7.7)</td>
+<td>7.9</td>
+<td>14.9 (3.3-45.1)</td>
+<td>0</td>
+<td>50.9</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>1</td>
+<td>ok</td>
+<td>3.6 (3.6-3.7)</td>
+<td>4.1</td>
+<td>0.8 (0.8-9.8)</td>
+<td>0</td>
+<td>112.1 (108.7-115.2)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>2</td>
+<td>ok</td>
+<td>3.7 (3.7-3.8)</td>
+<td>3.8</td>
+<td>1.0 (0.5-44.0)</td>
+<td>0</td>
+<td>110.7 (110.5-133.5)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>4</td>
+<td>ok</td>
+<td>3.9 (3.8-3.9)</td>
+<td>4.0</td>
+<td>2.0 (1.6-2.1)</td>
+<td>0</td>
+<td>129.9 (107.4-131.4)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>8</td>
+<td>ok</td>
+<td>7.5 (7.5-7.7)</td>
+<td>7.8</td>
+<td>2.0 (1.9-2.1)</td>
+<td>0</td>
+<td>114.8 (113.0-132.7)</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Generated from the run's result files; 96000 Hz, 512 frames, the dummy driver; each figure is the median of three repeats with the range in brackets; a placement's climb stops at the first instance count with xruns in every repeat. SILENT: an instance below the audible floor, never ok.</p>
+<h3>FluidSynth: auto, chain and pool at 96 kHz</h3>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Instances</th>
+<th>Status</th>
+<th>DSP mean %</th>
+<th>DSP max %</th>
+<th>CPU % (4 cores)</th>
+<th>xruns</th>
+<th>Memory MB</th>
+<th>Processes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>2.8 (2.7-2.9)</td>
+<td>3.6</td>
+<td>1.8 (0.9-1.8)</td>
+<td>0</td>
+<td>210.2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>3.5 (3.4-3.5)</td>
+<td>3.5</td>
+<td>1.0 (0.8-1.6)</td>
+<td>0</td>
+<td>223.4 (223.4-223.5)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>5.0 (5.0-5.2)</td>
+<td>5.6</td>
+<td>1.5 (1.0-1.5)</td>
+<td>1</td>
+<td>249.6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>8.5 (8.4-8.5)</td>
+<td>10.5</td>
+<td>1.2 (1.2-3.0)</td>
+<td>3</td>
+<td>301.9</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>2.7</td>
+<td>2.8</td>
+<td>0.7 (0.5-2.3)</td>
+<td>1</td>
+<td>210.1 (210.1-210.2)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>2.0</td>
+<td>2.2</td>
+<td>0.9 (0.7-1.3)</td>
+<td>0</td>
+<td>216.4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>1.8 (1.8-1.9)</td>
+<td>2.1</td>
+<td>1.5 (1.3-23.8)</td>
+<td>8</td>
+<td>233.8 (233.7-233.8)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>1</td>
+<td>ok</td>
+<td>2.7 (2.7-3.0)</td>
+<td>4.0</td>
+<td>1.3 (0.5-1.7)</td>
+<td>0</td>
+<td>271.9 (269.7-272.0)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>2</td>
+<td>ok</td>
+<td>2.0 (2.0-2.1)</td>
+<td>2.3</td>
+<td>0.8</td>
+<td>1</td>
+<td>278.5 (278.3-303.3)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>4</td>
+<td>ok</td>
+<td>1.8</td>
+<td>1.9</td>
+<td>1.9 (1.3-78.3)</td>
+<td>0</td>
+<td>296.1 (295.9-321.3)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>8</td>
+<td>ok</td>
+<td>3.8 (3.7-3.8)</td>
+<td>3.9</td>
+<td>2.2 (1.6-2.7)</td>
+<td>0</td>
+<td>340.7 (339.8-362.5)</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Generated from the run's result files; 96000 Hz, 512 frames, the dummy driver; each figure is the median of three repeats with the range in brackets; a placement's climb stops at the first instance count with xruns in every repeat. SILENT: an instance below the audible floor, never ok.</p>
+<h3>Pianoteq (demo): auto, chain and pool at 96 kHz</h3>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Instances</th>
+<th>Status</th>
+<th>DSP mean %</th>
+<th>DSP max %</th>
+<th>CPU % (4 cores)</th>
+<th>xruns</th>
+<th>Memory MB</th>
+<th>Processes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>14.6 (14.5-14.6)</td>
+<td>15.3</td>
+<td>33.4 (28.4-46.2)</td>
+<td>0</td>
+<td>264.9 (264.8-265.4)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>29.0 (28.9-29.4)</td>
+<td>29.8</td>
+<td>41.2 (35.9-41.6)</td>
+<td>2</td>
+<td>332.7 (331.9-333.7)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>59.3 (58.8-59.6)</td>
+<td>60.8</td>
+<td>74.7 (68.5-80.7)</td>
+<td>10</td>
+<td>473.6 (473.6-473.7)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>3.9 (0.8-4.0)</td>
+<td>25.7</td>
+<td>131.7 (130.2-134.1)</td>
+<td>806</td>
+<td>757.3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>14.5 (14.5-14.6)</td>
+<td>16.3</td>
+<td>37.2 (33.1-40.4)</td>
+<td>5</td>
+<td>265.1 (264.5-265.3)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>19.8 (19.8-19.9)</td>
+<td>20.3</td>
+<td>61.5 (23.5-68.2)</td>
+<td>1</td>
+<td>326.9 (326.2-326.9)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>33.3 (33.1-33.4)</td>
+<td>33.9</td>
+<td>133.1 (133.1-152.1)</td>
+<td>7</td>
+<td>457.9 (457.8-457.9)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>1</td>
+<td>ok</td>
+<td>14.4 (14.1-14.6)</td>
+<td>14.7</td>
+<td>5.1 (4.3-12.5)</td>
+<td>0</td>
+<td>324.6 (324.5-350.7)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>2</td>
+<td>ok</td>
+<td>20.6 (20.2-22.4)</td>
+<td>39.4</td>
+<td>67.2 (22.0-67.6)</td>
+<td>2</td>
+<td>389.5 (387.6-410.9)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>4</td>
+<td>ok</td>
+<td>33.3 (33.2-33.6)</td>
+<td>35.6</td>
+<td>134.0 (131.5-135.2)</td>
+<td>10</td>
+<td>520.0 (519.9-545.5)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>8</td>
+<td>ok</td>
+<td>96.7 (66.3-96.8)</td>
+<td>100.0</td>
+<td>282.7 (269.2-285.9)</td>
+<td>2105</td>
+<td>794.7 (794.5-795.0)</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Generated from the run's result files; 96000 Hz, 512 frames, the dummy driver; each figure is the median of three repeats with the range in brackets; a placement's climb stops at the first instance count with xruns in every repeat. SILENT: an instance below the audible floor, never ok.</p>
+<h3>Three Guitarix effects in series (GxAxisFace, GxBottleRocket, GxCreamMachine): auto, chain and pool at 96 kHz</h3>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Instances</th>
+<th>Status</th>
+<th>DSP mean %</th>
+<th>DSP max %</th>
+<th>CPU % (4 cores)</th>
+<th>xruns</th>
+<th>Memory MB</th>
+<th>Processes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>1.6 (1.1-1.7)</td>
+<td>1.8</td>
+<td>1.1 (0.6-1.2)</td>
+<td>0</td>
+<td>228.9 (228.7-229.0)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>2.5 (1.4-2.8)</td>
+<td>2.9</td>
+<td>2.0 (1.1-2.3)</td>
+<td>0</td>
+<td>229.3 (229.1-229.4)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>4.3 (2.3-4.9)</td>
+<td>5.0</td>
+<td>3.9 (1.9-4.5)</td>
+<td>0</td>
+<td>229.6 (229.3-229.7)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, chain (one worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>7.9 (4.0-9.2)</td>
+<td>9.3</td>
+<td>7.5 (3.5-8.8)</td>
+<td>0</td>
+<td>230.2 (229.8-230.2)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>1</td>
+<td>ok</td>
+<td>1.6 (1.1-1.9)</td>
+<td>3.4</td>
+<td>1.1 (0.6-1.2)</td>
+<td>0</td>
+<td>228.7 (228.4-228.8)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>2</td>
+<td>ok</td>
+<td>2.6 (1.6-2.9)</td>
+<td>3.1</td>
+<td>2.1 (1.2-2.5)</td>
+<td>0</td>
+<td>229.2 (228.9-229.3)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>4</td>
+<td>ok</td>
+<td>4.9 (2.9-5.5)</td>
+<td>5.5</td>
+<td>4.2 (2.3-4.9)</td>
+<td>0</td>
+<td>229.7 (229.4-229.8)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, pool (shared worker)</td>
+<td>8</td>
+<td>ok</td>
+<td>8.9 (4.9-10.1)</td>
+<td>10.2</td>
+<td>8.3 (4.3-9.5)</td>
+<td>0</td>
+<td>230.7 (230.4-230.8)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>1</td>
+<td>ok</td>
+<td>1.5 (1.1-1.7)</td>
+<td>1.7</td>
+<td>1.1 (0.7-1.3)</td>
+<td>0</td>
+<td>229.3 (229.1-229.5)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>2</td>
+<td>ok</td>
+<td>2.5 (1.4-2.8)</td>
+<td>2.8</td>
+<td>2.1 (1.0-2.3)</td>
+<td>0</td>
+<td>229.6 (229.4-229.7)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>4</td>
+<td>ok</td>
+<td>4.3 (2.3-5.0)</td>
+<td>5.0</td>
+<td>3.8 (1.9-4.5)</td>
+<td>0</td>
+<td>229.9 (229.6-230.1)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>plugin-hostd, auto</td>
+<td>8</td>
+<td>ok</td>
+<td>7.9 (4.0-9.3)</td>
+<td>9.3</td>
+<td>7.5 (3.5-8.8)</td>
+<td>0</td>
+<td>230.4 (230.1-230.5)</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>Generated from the run's result files; 96000 Hz, 512 frames, the dummy driver; each figure is the median of three repeats with the range in brackets; a placement's climb stops at the first instance count with xruns in every repeat. SILENT: an instance below the audible floor, never ok.</p>
+<h2>Qualification of every plugin on the Pi (20 December 2026)</h2>
+<p>Every plugin on the Pi that no record covered (126 LV2 bundles holding 180 plugins, and 36 CLAP files: 162 items), measured in one pass of 1793 s at three cells, 48000/128, 48000/256 and 96000/256, by plugin-qualification's <code>plugin-qualify</code> (plugin-qualify 0.25.0, plugin-hostd 0.25.0 and omx-clap-host 0.38.2 as the Pi had them, each plugin in an isolated probe) with jack2 at 48000/256 on the Pi's RME Babyface Pro and Zynthian's engines stopped. Of the 180 LV2 plugins, omx-clap-host rates 162 suitable and 13 conditional at every cell; 5 have no verdict: ZynAddSubFX's Reverb crashed its probe (recorded with the code probe.crashed), Guitarix's gx_detune hung it (probe.timeout), Surge XT's LV2 went over the probe's memory limit (probe.memory-limit), and two were silent under a note (Calf Fluidsynth and Dusk's Chord Analyzer). All 36 CLAP plugins are suitable.</p>
+<h3>Every plugin on the Pi, qualified at three cells</h3>
+<table>
+<thead>
+<tr>
+<th>Cell (Hz/frames)</th>
+<th>Records</th>
+<th>omx-clap-host verdicts</th>
+<th>Neither suitable nor conditional</th>
+<th>Pi profile verdicts (the 4 GB and 8 GB profiles together)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48000/128</td>
+<td>252</td>
+<td>CLAP: 36 no verdict, 36 suitable; LV2: 13 conditional, 162 suitable, 5 unknown</td>
+<td>calf: Fluidsynth (omx-clap-host.silent-under-note); dusk-audio: chord-analyzer (omx-clap-host.silent-under-note); guitarix: gx_detune_#<em>detune</em> (probe.timeout); surge-synthesizer: surge-xt (probe.memory-limit); zynaddsubfx: fx#Reverb (probe.crashed)</td>
+<td>422 unknown (hosting.memory.unmeasured), 4 unknown (omx-clap-host.silent-under-note), 2 unknown (probe.crashed), 2 unknown (probe.memory-limit), 2 unknown (probe.timeout)</td>
+</tr>
+<tr>
+<td>48000/256</td>
+<td>252</td>
+<td>CLAP: 36 no verdict, 36 suitable; LV2: 13 conditional, 162 suitable, 5 unknown</td>
+<td>calf: Fluidsynth (omx-clap-host.silent-under-note); dusk-audio: chord-analyzer (omx-clap-host.silent-under-note); guitarix: gx_detune_#<em>detune</em> (probe.timeout); surge-synthesizer: surge-xt (probe.memory-limit); zynaddsubfx: fx#Reverb (probe.crashed)</td>
+<td>422 unknown (hosting.memory.unmeasured), 4 unknown (omx-clap-host.silent-under-note), 2 unknown (probe.crashed), 2 unknown (probe.memory-limit), 2 unknown (probe.timeout)</td>
+</tr>
+<tr>
+<td>96000/256</td>
+<td>252</td>
+<td>CLAP: 36 no verdict, 36 suitable; LV2: 13 conditional, 162 suitable, 5 unknown</td>
+<td>calf: Fluidsynth (omx-clap-host.silent-under-note); dusk-audio: chord-analyzer (omx-clap-host.silent-under-note); guitarix: gx_detune_#<em>detune</em> (probe.timeout); surge-synthesizer: surge-xt (probe.memory-limit); zynaddsubfx: fx#Reverb (probe.crashed)</td>
+<td>422 unknown (hosting.memory.unmeasured), 4 unknown (omx-clap-host.silent-under-note), 2 unknown (probe.crashed), 2 unknown (probe.memory-limit), 2 unknown (probe.timeout)</td>
+</tr>
+</tbody>
+</table>
+<p>Counted from the records of the grid (plugin-qualification-db, records/rpi5/zynthian-vangelis-fill-1220-<rate>-<quantum>, commit 2b0d4b52). A CLAP plugin has two records, its default and its custom setting; the custom one carries no verdict. The Pi profiles read unknown on every record: these records carry no memory run, so the Pi verdicts are UNMEASURED.</p>
+<h2>Earlier runs</h2>
+<p>The runs before the ones above, kept so a figure can be compared with what it was; each table names its own run, and none is the current figure for a placement or a package.</p>
+<h3>Effects: chains, workers, pools and auto on the Pi 5</h3>
 <table>
 <thead>
 <tr>
@@ -243,7 +3645,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <p>Software: calf-plugins 5:0.90.3-1kxstudio3, jack 1.9.22~dfsg-4+omx1, jalv 1.6.8-1+b2, kernel 6.18.50+rpt-rpi-2712, libomx-clap1 0.38.2, mod-host 0.10.11-1, omx-clap-host 0.38.2, omx-plugins-clap 0.22.11, omx-plugins-lv2 0.22.11, plugin-hostd 0.23.9, plugin-qualification-db 0.1.11, plugin-qualification-records 0.1.11, plugin-qualify 0.23.6; channel testing.</p>
 <p><img alt="DSP load per host and rate" src="img/graph-pi-matrix-dsp.svg" /></p>
 <p><img alt="Memory (PSS) per host and rate" src="img/graph-pi-matrix-pss.svg" /></p>
-<h2>Instruments on the Pi 5</h2>
+<h3>Instruments on the Pi 5</h3>
 <table>
 <thead>
 <tr>
@@ -498,7 +3900,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </table>
 <p>Software: calf-plugins 5:0.90.3-1kxstudio3, jack 1.9.22~dfsg-4+omx1, jalv 1.6.8-1+b2, kernel 6.18.50+rpt-rpi-2712, libomx-clap1 0.38.2, mod-host 0.10.11-1, omx-clap-host 0.38.2, omx-plugins-clap 0.22.11, omx-plugins-lv2 0.22.11, plugin-hostd 0.23.9, plugin-qualification-db 0.1.11, plugin-qualification-records 0.1.11, plugin-qualify 0.23.6; channel testing.</p>
 <p><img alt="Instruments: DSP load per rate" src="img/graph-pi-instruments-dsp.svg" /></p>
-<h2>Instruments on the Pi 5: ZynAddSubFX as a plugin and as Zynthian's engine</h2>
+<h3>Instruments on the Pi 5: ZynAddSubFX as a plugin and as Zynthian's engine</h3>
 <table>
 <thead>
 <tr>
@@ -524,7 +3926,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tbody>
 </table>
 <p>Software: calf-plugins 5:0.90.3-1kxstudio3, jack 1.9.22~dfsg-4+omx1, jalv 1.6.8-1+b2, kernel 6.18.50+rpt-rpi-2712, libomx-clap1 0.38.2, mod-host 0.10.11-1, omx-clap-host 0.38.2, omx-plugins-clap 0.22.11, omx-plugins-lv2 0.22.11, plugin-hostd 0.23.9, plugin-qualification-db 0.1.11, plugin-qualification-records 0.1.11, plugin-qualify 0.23.6; channel testing.</p>
-<h2>Every zynthian.org engine and effect, smoke-tested</h2>
+<h3>Every zynthian.org engine and effect, smoke-tested</h3>
 <table>
 <thead>
 <tr>
@@ -1107,7 +4509,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>jack2 against PipeWire, guitar rack</h2>
+<h3>jack2 against PipeWire, guitar rack</h3>
 <table>
 <thead>
 <tr>
@@ -1149,7 +4551,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>Zynthian's native engines against their LV2 builds in plugin-hostd</h2>
+<h3>Zynthian's native engines against their LV2 builds in plugin-hostd</h3>
 <table>
 <thead>
 <tr>
@@ -1271,7 +4673,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tbody>
 </table>
 <p>Software: calf-plugins 5:0.90.3-1kxstudio3, jack 1.9.22~dfsg-4+omx1, jalv 1.6.8-1+b2, kernel 6.18.50+rpt-rpi-2712, libomx-clap1 0.38.2, mod-host 0.10.11-1, omx-clap-host 0.38.2, omx-plugins-clap 0.22.11, omx-plugins-lv2 0.22.11, plugin-hostd 0.23.9, plugin-qualification-db 0.1.11, plugin-qualification-records 0.1.11, plugin-qualify 0.23.6; channel testing.</p>
-<h2>Dexed: every measure</h2>
+<h3>Dexed: every measure</h3>
 <table>
 <thead>
 <tr>
@@ -1460,7 +4862,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>FluidSynth: Zynthian's engine against its LV2 build: every measure</h2>
+<h3>FluidSynth: Zynthian's engine against its LV2 build: every measure</h3>
 <table>
 <thead>
 <tr>
@@ -1691,7 +5093,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>Guitar rack (zynthian-sys 003-Stomp, 7 LV2 stomps): every measure</h2>
+<h3>Guitar rack (zynthian-sys 003-Stomp, 7 LV2 stomps): every measure</h3>
 <table>
 <thead>
 <tr>
@@ -2006,7 +5408,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>Pianoteq on 4 channels: every measure</h2>
+<h3>Pianoteq on 4 channels: every measure</h3>
 <table>
 <thead>
 <tr>
@@ -2223,7 +5625,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>Sfizz on 8 channels: every measure</h2>
+<h3>Sfizz on 8 channels: every measure</h3>
 <table>
 <thead>
 <tr>
@@ -2454,7 +5856,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>A native engine into three hosted effects: every measure</h2>
+<h3>A native engine into three hosted effects: every measure</h3>
 <table>
 <thead>
 <tr>
@@ -2727,7 +6129,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>Pianoteq (demo), 8-note chords: every measure</h2>
+<h3>Pianoteq (demo), 8-note chords: every measure</h3>
 <table>
 <thead>
 <tr>
@@ -3084,7 +6486,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>Pianoteq into x42 fil4, x42 darc, MVerb: every measure</h2>
+<h3>Pianoteq into x42 fil4, x42 darc, MVerb: every measure</h3>
 <table>
 <thead>
 <tr>
@@ -3273,7 +6675,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>Surge XT into x42 fil4, x42 darc, MVerb: every measure</h2>
+<h3>Surge XT into x42 fil4, x42 darc, MVerb: every measure</h3>
 <table>
 <thead>
 <tr>
@@ -3420,7 +6822,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>The same compressor eight times (omx-comp LV2): every measure</h2>
+<h3>The same compressor eight times (omx-comp LV2): every measure</h3>
 <table>
 <thead>
 <tr>
@@ -3735,7 +7137,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>The same EQ eight times (x42 fil4): every measure</h2>
+<h3>The same EQ eight times (x42 fil4): every measure</h3>
 <table>
 <thead>
 <tr>
@@ -4050,7 +7452,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>setBfree: Zynthian's engine against its LV2 build: every measure</h2>
+<h3>setBfree: Zynthian's engine against its LV2 build: every measure</h3>
 <table>
 <thead>
 <tr>
@@ -4281,7 +7683,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>Sfizz: every measure</h2>
+<h3>Sfizz: every measure</h3>
 <table>
 <thead>
 <tr>
@@ -4470,7 +7872,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>16-strip channel set (omx-comp, omx-delay, omx-drive, LV2 on every host): every measure</h2>
+<h3>16-strip channel set (omx-comp, omx-delay, omx-drive, LV2 on every host): every measure</h3>
 <table>
 <thead>
 <tr>
@@ -4785,7 +8187,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>Surge XT (CLAP): every measure</h2>
+<h3>Surge XT (CLAP): every measure</h3>
 <table>
 <thead>
 <tr>
@@ -5016,7 +8418,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>Ten third-party LV2 effects in series: every measure</h2>
+<h3>Ten third-party LV2 effects in series: every measure</h3>
 <table>
 <thead>
 <tr>
@@ -5331,7 +8733,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>ZynAddSubFX: Zynthian's engine against its LV2 build: every measure</h2>
+<h3>ZynAddSubFX: Zynthian's engine against its LV2 build: every measure</h3>
 <table>
 <thead>
 <tr>
@@ -5562,7 +8964,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>Who wins each measure</h2>
+<h3>Who wins each measure</h3>
 <table>
 <thead>
 <tr>
@@ -6529,1943 +9931,5 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 </tr>
 </tbody>
 </table>
-<h2>ZynAddSubFX: every placement against mod-host, jalv and the native engine</h2>
-<table>
-<thead>
-<tr>
-<th>Placement</th>
-<th>Instances</th>
-<th>Status</th>
-<th>DSP mean %</th>
-<th>DSP max %</th>
-<th>CPU % (4 cores)</th>
-<th>xruns</th>
-<th>Memory MB</th>
-<th>Processes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>1</td>
-<td>ok</td>
-<td>2.4 (2.4-2.5)</td>
-<td>2.6</td>
-<td>1.4 (1.2-19.6)</td>
-<td>0</td>
-<td>50.7</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>2</td>
-<td>ok</td>
-<td>1.6 (1.4-1.6)</td>
-<td>1.8</td>
-<td>1.9 (1.8-3.4)</td>
-<td>0</td>
-<td>76.1</td>
-<td>3</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>4</td>
-<td>ok</td>
-<td>1.2</td>
-<td>1.4</td>
-<td>3.2 (3.2-3.3)</td>
-<td>0</td>
-<td>116.0 (115.9-116.0)</td>
-<td>5</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>8</td>
-<td>ok</td>
-<td>1.9 (1.9-2.0)</td>
-<td>2.1</td>
-<td>4.3 (3.8-6.6)</td>
-<td>10</td>
-<td>185.7</td>
-<td>9</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>1</td>
-<td>ok</td>
-<td>2.4 (2.3-2.7)</td>
-<td>5.3</td>
-<td>0.7 (0.5-0.9)</td>
-<td>0</td>
-<td>50.7</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>2</td>
-<td>ok</td>
-<td>3.9 (3.8-4.4)</td>
-<td>4.5</td>
-<td>1.3 (1.0-1.7)</td>
-<td>0</td>
-<td>65.2</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>4</td>
-<td>ok</td>
-<td>7.6 (7.6-8.8)</td>
-<td>9.0</td>
-<td>2.6 (2.3-16.9)</td>
-<td>0</td>
-<td>92.5</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>8</td>
-<td>ok</td>
-<td>17.7 (17.6-17.9)</td>
-<td>18.5</td>
-<td>15.4 (3.6-27.3)</td>
-<td>2</td>
-<td>146.8</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>1</td>
-<td>ok</td>
-<td>2.3 (2.3-2.4)</td>
-<td>2.6</td>
-<td>1.8 (1.1-11.1)</td>
-<td>0</td>
-<td>51.7</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>2</td>
-<td>ok</td>
-<td>1.5</td>
-<td>1.5</td>
-<td>1.3 (0.8-1.3)</td>
-<td>0</td>
-<td>59.9</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>4</td>
-<td>ok</td>
-<td>1.1 (1.0-1.2)</td>
-<td>1.7</td>
-<td>2.3 (1.7-2.7)</td>
-<td>0</td>
-<td>80.8</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>8</td>
-<td>ok</td>
-<td>1.8 (1.7-4.8)</td>
-<td>25.7</td>
-<td>4.4 (4.2-5.3)</td>
-<td>5</td>
-<td>129.0</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>1</td>
-<td>ok</td>
-<td>2.5 (2.4-2.5)</td>
-<td>3.8</td>
-<td>1.2 (0.9-1.6)</td>
-<td>0</td>
-<td>113.5 (113.4-113.6)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>2</td>
-<td>ok</td>
-<td>4.4 (3.9-4.5)</td>
-<td>4.6</td>
-<td>1.7 (1.5-5.9)</td>
-<td>1</td>
-<td>148.8 (127.4-152.9)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>4</td>
-<td>ok</td>
-<td>7.5 (7.5-8.8)</td>
-<td>8.9</td>
-<td>2.2 (1.9-23.1)</td>
-<td>0</td>
-<td>155.1 (154.7-180.0)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>8</td>
-<td>ok</td>
-<td>7.8 (6.5-8.1)</td>
-<td>18.3</td>
-<td>5.0 (4.3-5.2)</td>
-<td>9</td>
-<td>233.2 (233.2-256.0)</td>
-<td>5</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>1</td>
-<td>ok</td>
-<td>2.0 (2.0-2.3)</td>
-<td>2.3</td>
-<td>1.2 (1.0-2.2)</td>
-<td>1</td>
-<td>48.8</td>
-<td>1</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>2</td>
-<td>ok</td>
-<td>1.5 (1.5-1.6)</td>
-<td>1.9</td>
-<td>1.2 (0.6-27.1)</td>
-<td>0</td>
-<td>57.0</td>
-<td>1</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>4</td>
-<td>ok</td>
-<td>1.1 (1.1-1.2)</td>
-<td>1.3</td>
-<td>2.7 (2.3-51.9)</td>
-<td>0</td>
-<td>77.9</td>
-<td>1</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>8</td>
-<td>ok</td>
-<td>1.8 (1.7-1.8)</td>
-<td>2.2</td>
-<td>4.4 (3.6-4.8)</td>
-<td>0</td>
-<td>126.2</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>1</td>
-<td>ok</td>
-<td>2.5 (2.5-2.6)</td>
-<td>2.6</td>
-<td>1.0 (0.8-1.3)</td>
-<td>0</td>
-<td>61.6</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>2</td>
-<td>ok</td>
-<td>1.6 (1.5-1.6)</td>
-<td>1.8</td>
-<td>1.5 (1.3-2.4)</td>
-<td>1</td>
-<td>70.0</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>4</td>
-<td>ok</td>
-<td>1.2 (1.2-2.6)</td>
-<td>13.3</td>
-<td>2.7 (2.4-25.4)</td>
-<td>3</td>
-<td>91.3</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>8</td>
-<td>ok</td>
-<td>1.8 (1.7-1.8)</td>
-<td>1.9</td>
-<td>4.2 (3.6-5.0)</td>
-<td>0</td>
-<td>140.4 (140.4-140.5)</td>
-<td>1</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>1</td>
-<td>ok</td>
-<td>2.0 (2.0-2.3)</td>
-<td>2.5</td>
-<td>0.8 (0.8-17.0)</td>
-<td>1</td>
-<td>51.4</td>
-<td>1</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>2</td>
-<td>ok</td>
-<td>1.5 (1.5-1.7)</td>
-<td>2.7</td>
-<td>1.9 (1.4-28.0)</td>
-<td>0</td>
-<td>81.6</td>
-<td>2</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>4</td>
-<td>ok</td>
-<td>1.1 (1.1-1.2)</td>
-<td>1.7</td>
-<td>2.9 (1.7-4.1)</td>
-<td>0</td>
-<td>131.3</td>
-<td>4</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>8</td>
-<td>ok</td>
-<td>2.1 (1.9-2.7)</td>
-<td>7.9</td>
-<td>4.2 (4.2-4.4)</td>
-<td>3</td>
-<td>221.1</td>
-<td>8</td>
-</tr>
-<tr>
-<td>Zynthian's native engine</td>
-<td>1</td>
-<td>ok</td>
-<td>0.9 (0.8-0.9)</td>
-<td>1.3</td>
-<td>0.7 (0.5-1.0)</td>
-<td>0</td>
-<td>85.1</td>
-<td>1</td>
-</tr>
-</tbody>
-</table>
-<p>Generated from the Pi grouped run's result files (ops/tools/zynthian-book/grouped-tables.py); 48 kHz, 256 frames, the dummy driver; each figure is the median of three repeats with the range in brackets. Placements of plugin-hostd and omx-clap-host run directly: n36 heads, before release (omx-clap-core d77f109d159f, plugin-hostd 59364f5c216b); mod-host, jalv and the native engines: as installed on the Pi. SILENT: an instance below the audible floor, never ok.</p>
-<h2>Pianoteq (demo): every placement against mod-host, jalv and the native engine</h2>
-<table>
-<thead>
-<tr>
-<th>Placement</th>
-<th>Instances</th>
-<th>Status</th>
-<th>DSP mean %</th>
-<th>DSP max %</th>
-<th>CPU % (4 cores)</th>
-<th>xruns</th>
-<th>Memory MB</th>
-<th>Processes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>1</td>
-<td>SILENT</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>2</td>
-<td>SILENT</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>4</td>
-<td>SILENT</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>8</td>
-<td>SILENT: placement own (one worker per instance): 8 instance(s) in 8 worker(s); SILENT: pianoteq hostd (plugin-hostd, pla</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>1</td>
-<td>ok</td>
-<td>11.3 (11.2-11.4)</td>
-<td>11.8</td>
-<td>1.9 (1.6-3.8)</td>
-<td>2</td>
-<td>250.7 (250.5-251.3)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>2</td>
-<td>ok</td>
-<td>26.9 (26.8-27.5)</td>
-<td>28.6</td>
-<td>40.9 (40.4-48.0)</td>
-<td>2</td>
-<td>318.9 (318.4-318.9)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>4</td>
-<td>ok</td>
-<td>58.5 (58.0-59.2)</td>
-<td>59.9</td>
-<td>89.6 (81.9-106.3)</td>
-<td>7</td>
-<td>461.1</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>8</td>
-<td>ok</td>
-<td>75.1 (74.6-75.6)</td>
-<td>77.1</td>
-<td>111.2 (106.7-127.6)</td>
-<td>24</td>
-<td>739.6 (739.5-739.6)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>1</td>
-<td>ok</td>
-<td>11.4 (11.3-11.6)</td>
-<td>12.6</td>
-<td>2.8 (2.4-5.3)</td>
-<td>1</td>
-<td>251.1 (251.0-251.2)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>2</td>
-<td>ok</td>
-<td>17.9 (16.1-17.9)</td>
-<td>18.6</td>
-<td>32.2 (25.1-60.8)</td>
-<td>4</td>
-<td>313.4 (313.2-313.6)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>4</td>
-<td>ok</td>
-<td>29.2 (28.5-29.8)</td>
-<td>37.2</td>
-<td>67.9 (66.2-109.8)</td>
-<td>19</td>
-<td>449.5 (449.5-449.6)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>1</td>
-<td>ok</td>
-<td>11.6 (11.4-12.0)</td>
-<td>16.8</td>
-<td>2.3 (1.8-2.5)</td>
-<td>1</td>
-<td>312.1 (310.2-312.5)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>2</td>
-<td>ok</td>
-<td>27.4 (26.5-27.4)</td>
-<td>27.8</td>
-<td>40.0 (35.7-42.4)</td>
-<td>5</td>
-<td>402.4 (381.5-404.7)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>4</td>
-<td>ok</td>
-<td>58.0 (57.9-58.4)</td>
-<td>60.0</td>
-<td>85.3 (75.8-105.1)</td>
-<td>6</td>
-<td>522.8 (521.4-523.0)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>8</td>
-<td>ok</td>
-<td>75.5 (74.2-75.8)</td>
-<td>86.6</td>
-<td>109.3 (101.7-109.5)</td>
-<td>20</td>
-<td>802.4 (801.1-826.0)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>1</td>
-<td>ok</td>
-<td>11.5 (11.3-11.7)</td>
-<td>12.0</td>
-<td>3.0 (2.3-38.3)</td>
-<td>1</td>
-<td>247.7 (247.6-247.7)</td>
-<td>1</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>2</td>
-<td>ok</td>
-<td>15.1 (14.7-15.7)</td>
-<td>15.9</td>
-<td>74.7 (72.7-76.5)</td>
-<td>6</td>
-<td>311.4 (311.3-311.6)</td>
-<td>1</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>4</td>
-<td>ok</td>
-<td>29.2 (28.8-30.6)</td>
-<td>38.5</td>
-<td>82.9 (68.8-133.7)</td>
-<td>21</td>
-<td>446.7</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>1</td>
-<td>ok</td>
-<td>11.7 (11.0-11.7)</td>
-<td>13.1</td>
-<td>2.3 (1.3-23.6)</td>
-<td>2</td>
-<td>261.0</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>2</td>
-<td>ok</td>
-<td>15.8 (14.8-15.8)</td>
-<td>16.8</td>
-<td>74.2 (73.2-78.9)</td>
-<td>2</td>
-<td>325.1 (325.1-325.7)</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>4</td>
-<td>ok</td>
-<td>29.1 (28.7-29.5)</td>
-<td>30.4</td>
-<td>130.0 (105.9-141.8)</td>
-<td>17</td>
-<td>464.0 (463.9-464.0)</td>
-<td>1</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>1</td>
-<td>ok</td>
-<td>11.1 (10.9-11.3)</td>
-<td>11.8</td>
-<td>1.9 (1.3-39.4)</td>
-<td>3</td>
-<td>252.0 (251.8-252.0)</td>
-<td>1</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>2</td>
-<td>ok</td>
-<td>15.6 (15.5-20.6)</td>
-<td>55.6</td>
-<td>72.1 (41.3-72.9)</td>
-<td>4</td>
-<td>436.5 (435.8-436.7)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>4</td>
-<td>ok</td>
-<td>29.9 (29.4-30.3)</td>
-<td>31.2</td>
-<td>148.3 (72.8-148.8)</td>
-<td>8</td>
-<td>792.5 (792.2-792.6)</td>
-<td>4</td>
-</tr>
-<tr>
-<td>Zynthian's native engine</td>
-<td>1</td>
-<td>failed: no audio outputs and note input on ['Pianoteq92']</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-</tr>
-</tbody>
-</table>
-<p>Generated from the Pi grouped run's result files (ops/tools/zynthian-book/grouped-tables.py); 48 kHz, 256 frames, the dummy driver; each figure is the median of three repeats with the range in brackets. Placements of plugin-hostd and omx-clap-host run directly: n36 heads, before release (omx-clap-core d77f109d159f, plugin-hostd 59364f5c216b); mod-host, jalv and the native engines: as installed on the Pi. SILENT: an instance below the audible floor, never ok.</p>
-<h2>setBfree: every placement against mod-host, jalv and the native engine</h2>
-<table>
-<thead>
-<tr>
-<th>Placement</th>
-<th>Instances</th>
-<th>Status</th>
-<th>DSP mean %</th>
-<th>DSP max %</th>
-<th>CPU % (4 cores)</th>
-<th>xruns</th>
-<th>Memory MB</th>
-<th>Processes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>1</td>
-<td>ok</td>
-<td>2.0 (2.0-2.1)</td>
-<td>2.1</td>
-<td>1.1 (0.8-1.1)</td>
-<td>0</td>
-<td>36.1</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>2</td>
-<td>ok</td>
-<td>2.2 (2.1-2.2)</td>
-<td>2.2</td>
-<td>0.7 (0.6-20.9)</td>
-<td>0</td>
-<td>49.8</td>
-<td>3</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>4</td>
-<td>ok</td>
-<td>2.3</td>
-<td>2.4</td>
-<td>53.7 (1.7-77.8)</td>
-<td>0</td>
-<td>66.3</td>
-<td>5</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>8</td>
-<td>ok</td>
-<td>4.6 (4.6-4.7)</td>
-<td>4.9</td>
-<td>2.8 (1.7-53.3)</td>
-<td>0</td>
-<td>89.5</td>
-<td>9</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>1</td>
-<td>ok</td>
-<td>2.0 (2.0-2.1)</td>
-<td>2.1</td>
-<td>1.1 (0.5-1.1)</td>
-<td>0</td>
-<td>36.1</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>2</td>
-<td>ok</td>
-<td>4.0</td>
-<td>4.1</td>
-<td>0.8 (0.8-0.9)</td>
-<td>0</td>
-<td>40.3</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>4</td>
-<td>ok</td>
-<td>8.2 (8.2-8.3)</td>
-<td>8.6</td>
-<td>0.8 (0.8-0.9)</td>
-<td>0</td>
-<td>45.1</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>8</td>
-<td>ok</td>
-<td>18.5 (18.3-18.7)</td>
-<td>19.0</td>
-<td>1.7 (0.8-24.7)</td>
-<td>0</td>
-<td>54.8</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>1</td>
-<td>ok</td>
-<td>2.0 (2.0-2.1)</td>
-<td>2.1</td>
-<td>0.8 (0.7-1.1)</td>
-<td>0</td>
-<td>36.4</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>2</td>
-<td>ok</td>
-<td>2.1</td>
-<td>2.2</td>
-<td>0.8 (0.5-1.7)</td>
-<td>0</td>
-<td>33.7</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>4</td>
-<td>ok</td>
-<td>2.3 (2.2-2.3)</td>
-<td>2.3</td>
-<td>1.9 (1.4-2.5)</td>
-<td>0</td>
-<td>33.0</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>8</td>
-<td>ok</td>
-<td>4.5 (4.4-4.6)</td>
-<td>4.9</td>
-<td>5.2 (2.4-85.0)</td>
-<td>0</td>
-<td>37.9</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>1</td>
-<td>ok</td>
-<td>2.0</td>
-<td>2.1</td>
-<td>0.7 (0.6-1.2)</td>
-<td>0</td>
-<td>119.9 (96.4-124.0)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>2</td>
-<td>ok</td>
-<td>4.0 (4.0-4.1)</td>
-<td>4.1</td>
-<td>1.1 (0.6-21.4)</td>
-<td>0</td>
-<td>101.6 (101.5-126.1)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>4</td>
-<td>ok</td>
-<td>8.2 (8.2-8.3)</td>
-<td>8.5</td>
-<td>0.8 (0.5-1.3)</td>
-<td>0</td>
-<td>106.4 (105.9-127.9)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>8</td>
-<td>ok</td>
-<td>18.4 (18.3-18.4)</td>
-<td>18.6</td>
-<td>24.5 (1.4-24.8)</td>
-<td>3</td>
-<td>117.5 (116.5-141.8)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>1</td>
-<td>ok</td>
-<td>2.0</td>
-<td>2.1</td>
-<td>0.7 (0.7-19.7)</td>
-<td>0</td>
-<td>33.5</td>
-<td>1</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>2</td>
-<td>ok</td>
-<td>2.1</td>
-<td>2.2</td>
-<td>1.6 (1.3-5.4)</td>
-<td>0</td>
-<td>30.9</td>
-<td>1</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>4</td>
-<td>ok</td>
-<td>2.2</td>
-<td>2.3</td>
-<td>2.9 (1.2-3.6)</td>
-<td>0</td>
-<td>30.0</td>
-<td>1</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>8</td>
-<td>ok</td>
-<td>4.5 (4.4-4.5)</td>
-<td>4.6</td>
-<td>4.1 (1.8-10.0)</td>
-<td>0</td>
-<td>35.0</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>1</td>
-<td>ok</td>
-<td>2.1</td>
-<td>2.2</td>
-<td>1.0 (0.7-1.1)</td>
-<td>0</td>
-<td>47.1</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>2</td>
-<td>ok</td>
-<td>2.1</td>
-<td>2.2</td>
-<td>1.2 (0.5-16.7)</td>
-<td>0</td>
-<td>44.4</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>4</td>
-<td>ok</td>
-<td>2.3 (2.2-2.3)</td>
-<td>2.3</td>
-<td>2.2 (1.6-26.4)</td>
-<td>0</td>
-<td>43.4</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>8</td>
-<td>ok</td>
-<td>4.4</td>
-<td>4.5</td>
-<td>2.4 (2.3-3.1)</td>
-<td>0</td>
-<td>48.1 (48.0-48.1)</td>
-<td>1</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>1</td>
-<td>ok</td>
-<td>2.0</td>
-<td>2.0</td>
-<td>1.0 (0.9-1.1)</td>
-<td>0</td>
-<td>44.8</td>
-<td>1</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>2</td>
-<td>ok</td>
-<td>2.1 (2.0-2.1)</td>
-<td>2.2</td>
-<td>0.7 (0.7-1.4)</td>
-<td>0</td>
-<td>71.3</td>
-<td>2</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>4</td>
-<td>ok</td>
-<td>2.2 (2.1-2.2)</td>
-<td>2.3</td>
-<td>1.4 (1.2-1.8)</td>
-<td>0</td>
-<td>113.7</td>
-<td>4</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>8</td>
-<td>ok</td>
-<td>4.4 (4.3-4.4)</td>
-<td>5.0</td>
-<td>2.8 (1.6-3.0)</td>
-<td>0</td>
-<td>189.0</td>
-<td>8</td>
-</tr>
-<tr>
-<td>Zynthian's native engine</td>
-<td>1</td>
-<td>ok</td>
-<td>1.9</td>
-<td>2.0</td>
-<td>0.5 (0.4-0.7)</td>
-<td>0</td>
-<td>34.3</td>
-<td>1</td>
-</tr>
-</tbody>
-</table>
-<p>Generated from the Pi grouped run's result files (ops/tools/zynthian-book/grouped-tables.py); 48 kHz, 256 frames, the dummy driver; each figure is the median of three repeats with the range in brackets. Placements of plugin-hostd and omx-clap-host run directly: n36 heads, before release (omx-clap-core d77f109d159f, plugin-hostd 59364f5c216b); mod-host, jalv and the native engines: as installed on the Pi. SILENT: an instance below the audible floor, never ok.</p>
-<h2>FluidSynth: every placement against mod-host, jalv and the native engine</h2>
-<table>
-<thead>
-<tr>
-<th>Placement</th>
-<th>Instances</th>
-<th>Status</th>
-<th>DSP mean %</th>
-<th>DSP max %</th>
-<th>CPU % (4 cores)</th>
-<th>xruns</th>
-<th>Memory MB</th>
-<th>Processes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>1</td>
-<td>ok</td>
-<td>1.6</td>
-<td>2.2</td>
-<td>15.8 (1.1-20.5)</td>
-<td>1</td>
-<td>196.4 (196.3-196.4)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>2</td>
-<td>ok</td>
-<td>1.3 (1.3-1.4)</td>
-<td>1.6</td>
-<td>1.5 (1.2-34.4)</td>
-<td>0</td>
-<td>367.1 (367.1-367.2)</td>
-<td>3</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>4</td>
-<td>ok</td>
-<td>1.3 (1.3-1.7)</td>
-<td>4.3</td>
-<td>1.8 (1.5-64.5)</td>
-<td>1</td>
-<td>697.4 (697.4-697.5)</td>
-<td>5</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>8</td>
-<td>ok</td>
-<td>2.6 (2.6-2.7)</td>
-<td>3.1</td>
-<td>3.2 (2.4-6.2)</td>
-<td>1</td>
-<td>1347.6 (1347.5-1347.6)</td>
-<td>9</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>1</td>
-<td>ok</td>
-<td>1.6 (1.6-1.7)</td>
-<td>2.4</td>
-<td>1.1 (0.7-1.1)</td>
-<td>0</td>
-<td>196.3</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>2</td>
-<td>ok</td>
-<td>2.9 (2.9-3.0)</td>
-<td>3.2</td>
-<td>1.0 (0.8-1.2)</td>
-<td>0</td>
-<td>209.7</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>4</td>
-<td>ok</td>
-<td>5.8 (5.8-5.9)</td>
-<td>6.4</td>
-<td>1.1 (0.7-1.4)</td>
-<td>4</td>
-<td>235.8</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>8</td>
-<td>ok</td>
-<td>11.9 (11.8-12.0)</td>
-<td>12.4</td>
-<td>16.1 (1.1-24.2)</td>
-<td>3</td>
-<td>288.1</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>1</td>
-<td>ok</td>
-<td>1.6 (1.5-1.6)</td>
-<td>1.6</td>
-<td>1.1 (0.9-1.3)</td>
-<td>0</td>
-<td>196.3 (196.2-196.3)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>2</td>
-<td>ok</td>
-<td>1.3</td>
-<td>1.4</td>
-<td>1.1 (0.8-1.7)</td>
-<td>0</td>
-<td>204.1</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>4</td>
-<td>ok</td>
-<td>1.2 (1.2-1.3)</td>
-<td>1.8</td>
-<td>1.9 (1.4-13.6)</td>
-<td>0</td>
-<td>224.3</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>8</td>
-<td>ok</td>
-<td>2.4 (2.3-2.4)</td>
-<td>2.6</td>
-<td>3.8 (2.7-78.5)</td>
-<td>0</td>
-<td>271.3 (271.2-271.3)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>1</td>
-<td>ok</td>
-<td>1.6 (1.5-1.6)</td>
-<td>1.8</td>
-<td>0.8 (0.5-16.0)</td>
-<td>0</td>
-<td>258.3 (258.1-258.3)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>2</td>
-<td>ok</td>
-<td>3.0 (2.9-3.4)</td>
-<td>5.8</td>
-<td>1.2 (1.0-17.3)</td>
-<td>0</td>
-<td>273.1 (271.4-293.9)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>4</td>
-<td>ok</td>
-<td>5.9 (5.9-6.0)</td>
-<td>7.5</td>
-<td>22.1 (1.0-22.2)</td>
-<td>0</td>
-<td>297.8 (297.7-298.6)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>8</td>
-<td>ok</td>
-<td>12.0 (11.8-12.1)</td>
-<td>12.9</td>
-<td>22.9 (1.1-23.7)</td>
-<td>2</td>
-<td>374.5 (349.6-375.1)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>1</td>
-<td>ok</td>
-<td>1.6</td>
-<td>1.8</td>
-<td>0.9 (0.8-1.2)</td>
-<td>0</td>
-<td>193.5</td>
-<td>1</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>2</td>
-<td>ok</td>
-<td>1.3</td>
-<td>1.3</td>
-<td>1.2 (1.0-1.3)</td>
-<td>0</td>
-<td>201.3</td>
-<td>1</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>4</td>
-<td>ok</td>
-<td>1.2</td>
-<td>1.5</td>
-<td>1.7 (1.5-2.0)</td>
-<td>0</td>
-<td>221.5</td>
-<td>1</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>8</td>
-<td>ok</td>
-<td>2.4 (2.3-2.4)</td>
-<td>2.6</td>
-<td>3.0 (2.5-59.2)</td>
-<td>1</td>
-<td>268.5</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>1</td>
-<td>ok</td>
-<td>1.7 (1.7-1.8)</td>
-<td>2.0</td>
-<td>1.0 (0.7-1.2)</td>
-<td>0</td>
-<td>207.2</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>2</td>
-<td>ok</td>
-<td>1.3</td>
-<td>1.4</td>
-<td>0.9 (0.7-1.2)</td>
-<td>0</td>
-<td>216.5</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>4</td>
-<td>ok</td>
-<td>1.2 (1.2-1.3)</td>
-<td>2.1</td>
-<td>2.5 (1.5-2.9)</td>
-<td>0</td>
-<td>239.7</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>8</td>
-<td>ok</td>
-<td>2.3 (2.2-2.9)</td>
-<td>5.6</td>
-<td>2.3 (2.2-2.9)</td>
-<td>6</td>
-<td>292.6 (292.6-293.2)</td>
-<td>1</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>1</td>
-<td>ok</td>
-<td>1.5 (1.5-1.8)</td>
-<td>3.4</td>
-<td>1.0 (0.6-1.3)</td>
-<td>0</td>
-<td>198.3</td>
-<td>1</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>2</td>
-<td>ok</td>
-<td>1.2 (1.2-1.4)</td>
-<td>2.7</td>
-<td>1.5 (1.0-29.8)</td>
-<td>0</td>
-<td>375.0 (374.9-375.0)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>4</td>
-<td>ok</td>
-<td>1.2 (1.1-1.4)</td>
-<td>3.0</td>
-<td>36.5 (0.8-50.7)</td>
-<td>1</td>
-<td>717.3</td>
-<td>4</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>8</td>
-<td>ok</td>
-<td>2.3 (2.3-2.4)</td>
-<td>3.2</td>
-<td>3.2 (3.0-3.2)</td>
-<td>0</td>
-<td>1391.8 (1391.6-1391.9)</td>
-<td>8</td>
-</tr>
-<tr>
-<td>Zynthian's native engine</td>
-<td>1</td>
-<td>ok</td>
-<td>1.3 (1.2-1.4)</td>
-<td>2.4</td>
-<td>1.8 (1.2-18.9)</td>
-<td>0</td>
-<td>192.6 (192.5-192.6)</td>
-<td>1</td>
-</tr>
-</tbody>
-</table>
-<p>Generated from the Pi grouped run's result files (ops/tools/zynthian-book/grouped-tables.py); 48 kHz, 256 frames, the dummy driver; each figure is the median of three repeats with the range in brackets. Placements of plugin-hostd and omx-clap-host run directly: n36 heads, before release (omx-clap-core d77f109d159f, plugin-hostd 59364f5c216b); mod-host, jalv and the native engines: as installed on the Pi. SILENT: an instance below the audible floor, never ok.</p>
-<h2>Surge XT: every placement against mod-host, jalv and the native engine</h2>
-<table>
-<thead>
-<tr>
-<th>Placement</th>
-<th>Instances</th>
-<th>Status</th>
-<th>DSP mean %</th>
-<th>DSP max %</th>
-<th>CPU % (4 cores)</th>
-<th>xruns</th>
-<th>Memory MB</th>
-<th>Processes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>1</td>
-<td>ok</td>
-<td>3.7</td>
-<td>3.7</td>
-<td>0.9 (0.7-1.3)</td>
-<td>0</td>
-<td>70.0 (70.0-71.2)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>2</td>
-<td>ok</td>
-<td>2.7 (2.7-2.8)</td>
-<td>2.8</td>
-<td>2.7 (1.1-45.2)</td>
-<td>0</td>
-<td>110.9</td>
-<td>3</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>4</td>
-<td>ok</td>
-<td>2.7</td>
-<td>2.8</td>
-<td>2.2 (1.8-3.0)</td>
-<td>0</td>
-<td>182.0</td>
-<td>5</td>
-</tr>
-<tr>
-<td>plugin-hostd, own (a worker each)</td>
-<td>8</td>
-<td>ok</td>
-<td>6.6 (6.4-6.8)</td>
-<td>7.1</td>
-<td>3.3 (2.7-88.0)</td>
-<td>0</td>
-<td>314.3</td>
-<td>9</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>1</td>
-<td>ok</td>
-<td>3.7</td>
-<td>3.8</td>
-<td>1.2 (0.7-19.7)</td>
-<td>0</td>
-<td>70.1 (70.1-71.6)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>2</td>
-<td>ok</td>
-<td>7.3</td>
-<td>7.4</td>
-<td>1.2 (0.9-8.3)</td>
-<td>0</td>
-<td>93.0 (92.9-93.0)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>4</td>
-<td>ok</td>
-<td>14.6 (14.5-14.9)</td>
-<td>16.7</td>
-<td>25.9 (23.9-34.2)</td>
-<td>1</td>
-<td>133.7</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, chain (one worker)</td>
-<td>8</td>
-<td>ok</td>
-<td>32.4 (32.3-32.7)</td>
-<td>35.3</td>
-<td>35.4 (34.9-47.5)</td>
-<td>3</td>
-<td>215.2</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>1</td>
-<td>ok</td>
-<td>3.7</td>
-<td>3.8</td>
-<td>3.3 (0.4-21.7)</td>
-<td>0</td>
-<td>70.1 (70.1-71.6)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>2</td>
-<td>ok</td>
-<td>2.7 (2.7-2.8)</td>
-<td>3.3</td>
-<td>3.1 (1.6-25.9)</td>
-<td>0</td>
-<td>85.4</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>4</td>
-<td>ok</td>
-<td>2.4 (2.4-2.5)</td>
-<td>3.0</td>
-<td>3.8 (3.7-72.8)</td>
-<td>0</td>
-<td>118.9 (118.8-118.9)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, pool (shared worker)</td>
-<td>8</td>
-<td>ok</td>
-<td>5.2 (5.2-5.5)</td>
-<td>6.5</td>
-<td>6.7 (3.0-85.6)</td>
-<td>1</td>
-<td>192.2 (192.2-192.3)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>1</td>
-<td>failed: add 1 answered resp -2; this plugin-hostd predates place=auto (#354, answered 'resp 1 chain pins-off,cost-unknow</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>2</td>
-<td>ok</td>
-<td>7.5 (7.3-9.1)</td>
-<td>10.4</td>
-<td>22.4 (15.0-58.6)</td>
-<td>0</td>
-<td>154.8 (153.7-155.2)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>4</td>
-<td>ok</td>
-<td>14.6 (14.4-14.6)</td>
-<td>15.0</td>
-<td>25.1 (0.9-26.5)</td>
-<td>0</td>
-<td>194.2 (194.2-194.4)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>plugin-hostd, auto</td>
-<td>8</td>
-<td>ok</td>
-<td>31.8 (31.7-33.0)</td>
-<td>33.2</td>
-<td>28.4 (27.6-32.6)</td>
-<td>7</td>
-<td>275.3 (275.2-275.3)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>1</td>
-<td>ok</td>
-<td>3.7 (3.7-3.8)</td>
-<td>4.3</td>
-<td>4.5 (1.2-21.1)</td>
-<td>0</td>
-<td>67.4 (67.1-67.4)</td>
-<td>1</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>2</td>
-<td>ok</td>
-<td>2.7 (2.6-2.7)</td>
-<td>3.1</td>
-<td>3.1 (1.4-5.4)</td>
-<td>0</td>
-<td>82.6</td>
-<td>1</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>4</td>
-<td>ok</td>
-<td>2.4</td>
-<td>2.5</td>
-<td>2.1 (1.4-2.4)</td>
-<td>0</td>
-<td>116.0 (116.0-116.1)</td>
-<td>1</td>
-</tr>
-<tr>
-<td>omx-clap-host run directly</td>
-<td>8</td>
-<td>ok</td>
-<td>5.3 (5.3-5.4)</td>
-<td>5.5</td>
-<td>77.0 (2.7-85.6)</td>
-<td>0</td>
-<td>189.5</td>
-<td>1</td>
-</tr>
-<tr>
-<td>mod-host (one process)</td>
-<td>1</td>
-<td>SILENT: SILENT: surge mod-host (mod-host, one process) 48000/256/3 dummy driver; mod-host 0.10.11-1 on mod-host: instanc</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td>jalv (a process each)</td>
-<td>1</td>
-<td>failed: no audio outputs and note input on ['inst_1']</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td>Zynthian's native engine</td>
-<td>-</td>
-<td>n/a: native (the engine's own JACK program) loads bin only; surge exists as clap lv2</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
-</tr>
-</tbody>
-</table>
-<p>Generated from the Pi grouped run's result files (ops/tools/zynthian-book/grouped-tables.py); 48 kHz, 256 frames, the dummy driver; each figure is the median of three repeats with the range in brackets. Placements of plugin-hostd and omx-clap-host run directly: n36 heads, before release (omx-clap-core d77f109d159f, plugin-hostd 59364f5c216b); mod-host, jalv and the native engines: as installed on the Pi. SILENT: an instance below the audible floor, never ok.</p>
-<h2>One instance killed among the playing ones: what keeps playing</h2>
-<table>
-<thead>
-<tr>
-<th>name</th>
-<th>host</th>
-<th>placement</th>
-<th>instances</th>
-<th>repeat</th>
-<th>crashed</th>
-<th>process</th>
-<th>signal</th>
-<th>before peak db</th>
-<th>after peak db</th>
-<th>kept playing</th>
-<th>silent after</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>zynaddsubfx-crash clap-host (omx-clap-host run directly, no daemon: one process) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>clap-host</td>
-<td>one omx-clap-host process, no daemon</td>
-<td>4</td>
-<td>1</td>
-<td>1</td>
-<td>the clap-host process 4043579, every instance in it</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-inf,-inf,-inf</td>
-<td>none</td>
-<td>1,2,3,4</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash clap-host (omx-clap-host run directly, no daemon: one process) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>clap-host</td>
-<td>one omx-clap-host process, no daemon</td>
-<td>4</td>
-<td>2</td>
-<td>1</td>
-<td>the clap-host process 4043684, every instance in it</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-inf,-inf,-inf</td>
-<td>none</td>
-<td>1,2,3,4</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash clap-host (omx-clap-host run directly, no daemon: one process) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>clap-host</td>
-<td>one omx-clap-host process, no daemon</td>
-<td>4</td>
-<td>3</td>
-<td>1</td>
-<td>the clap-host process 4043791, every instance in it</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-inf,-inf,-inf</td>
-<td>none</td>
-<td>1,2,3,4</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash hostd (plugin-hostd, placement own: one worker per instance) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>hostd</td>
-<td>own (one worker per instance)</td>
-<td>4</td>
-<td>1</td>
-<td>1</td>
-<td>plugin-hostd worker 4041190 (own) holding 1</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-19.2,-19.2,-19.2</td>
-<td>2,3,4</td>
-<td>1</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash hostd (plugin-hostd, placement own: one worker per instance) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>hostd</td>
-<td>own (one worker per instance)</td>
-<td>4</td>
-<td>2</td>
-<td>1</td>
-<td>plugin-hostd worker 4041342 (own) holding 1</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-19.2,-19.2,-19.2</td>
-<td>2,3,4</td>
-<td>1</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash hostd (plugin-hostd, placement own: one worker per instance) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>hostd</td>
-<td>own (one worker per instance)</td>
-<td>4</td>
-<td>3</td>
-<td>1</td>
-<td>plugin-hostd worker 4041504 (own) holding 1</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-19.2,-19.2,-19.2</td>
-<td>2,3,4</td>
-<td>1</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash hostd-auto (plugin-hostd, placement auto: the daemon places them) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>hostd-auto</td>
-<td>auto (the daemon places them)</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>plugin-hostd worker 4042991 (chain:1) holding 1,2,3,4</td>
-<td>KILL</td>
-<td>3.3</td>
-<td>-inf</td>
-<td>none</td>
-<td>1</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash hostd-auto (plugin-hostd, placement auto: the daemon places them) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>hostd-auto</td>
-<td>auto (the daemon places them)</td>
-<td>1</td>
-<td>2</td>
-<td>1</td>
-<td>plugin-hostd worker 4043173 (chain:1) holding 1,2,3,4</td>
-<td>KILL</td>
-<td>3.3</td>
-<td>-inf</td>
-<td>none</td>
-<td>1</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash hostd-auto (plugin-hostd, placement auto: the daemon places them) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>hostd-auto</td>
-<td>auto (the daemon places them)</td>
-<td>1</td>
-<td>3</td>
-<td>1</td>
-<td>plugin-hostd worker 4043359 (chain:1) holding 1,2,3,4</td>
-<td>KILL</td>
-<td>3.3</td>
-<td>-inf</td>
-<td>none</td>
-<td>1</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash hostd-chain (plugin-hostd, placement chain: one worker's chain) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>hostd-chain</td>
-<td>chain (one worker's chain)</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-<td>plugin-hostd worker 4041783 (chain:1) holding 1,2,3,4</td>
-<td>KILL</td>
-<td>3.3</td>
-<td>-inf</td>
-<td>none</td>
-<td>1</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash hostd-chain (plugin-hostd, placement chain: one worker's chain) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>hostd-chain</td>
-<td>chain (one worker's chain)</td>
-<td>1</td>
-<td>2</td>
-<td>1</td>
-<td>plugin-hostd worker 4042003 (chain:1) holding 1,2,3,4</td>
-<td>KILL</td>
-<td>3.3</td>
-<td>-inf</td>
-<td>none</td>
-<td>1</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash hostd-chain (plugin-hostd, placement chain: one worker's chain) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>hostd-chain</td>
-<td>chain (one worker's chain)</td>
-<td>1</td>
-<td>3</td>
-<td>1</td>
-<td>plugin-hostd worker 4042224 (chain:1) holding 1,2,3,4</td>
-<td>KILL</td>
-<td>3.3</td>
-<td>-inf</td>
-<td>none</td>
-<td>1</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash hostd-pool (plugin-hostd, placement pool: one worker holds them) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>hostd-pool</td>
-<td>pool (one worker holds them)</td>
-<td>4</td>
-<td>1</td>
-<td>1</td>
-<td>plugin-hostd worker 4042420 (pool:fx) holding 1,2,3,4</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-inf,-inf,-inf</td>
-<td>none</td>
-<td>1,2,3,4</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash hostd-pool (plugin-hostd, placement pool: one worker holds them) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>hostd-pool</td>
-<td>pool (one worker holds them)</td>
-<td>4</td>
-<td>2</td>
-<td>1</td>
-<td>plugin-hostd worker 4042599 (pool:fx) holding 1,2,3,4</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-inf,-inf,-inf</td>
-<td>none</td>
-<td>1,2,3,4</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash hostd-pool (plugin-hostd, placement pool: one worker holds them) 48000/256/3 dummy driver; n36 heads omx-clap-core@d77f109d159f plugin-hostd@59364f5c216b, before release; from /root/omx-bench-n36/prefix/usr</td>
-<td>hostd-pool</td>
-<td>pool (one worker holds them)</td>
-<td>4</td>
-<td>3</td>
-<td>1</td>
-<td>plugin-hostd worker 4042773 (pool:fx) holding 1,2,3,4</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-inf,-inf,-inf</td>
-<td>none</td>
-<td>1,2,3,4</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash jalv (jalv, one process per instance) 48000/256/3 dummy driver; jalv 1.6.8-1+b2</td>
-<td>jalv</td>
-<td>one jalv per instance</td>
-<td>4</td>
-<td>1</td>
-<td>1</td>
-<td>jalv process 4044308 of instance 1</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-19.2,-19.2,-19.2</td>
-<td>2,3,4</td>
-<td>1</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash jalv (jalv, one process per instance) 48000/256/3 dummy driver; jalv 1.6.8-1+b2</td>
-<td>jalv</td>
-<td>one jalv per instance</td>
-<td>4</td>
-<td>2</td>
-<td>1</td>
-<td>jalv process 4044428 of instance 1</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-19.2,-19.2,-19.2</td>
-<td>2,3,4</td>
-<td>1</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash jalv (jalv, one process per instance) 48000/256/3 dummy driver; jalv 1.6.8-1+b2</td>
-<td>jalv</td>
-<td>one jalv per instance</td>
-<td>4</td>
-<td>3</td>
-<td>1</td>
-<td>jalv process 4044549 of instance 1</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-19.2,-19.2,-19.2</td>
-<td>2,3,4</td>
-<td>1</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash mod-host (mod-host, one process) 48000/256/3 dummy driver; mod-host 0.10.11-1</td>
-<td>mod-host</td>
-<td>one mod-host process</td>
-<td>4</td>
-<td>1</td>
-<td>1</td>
-<td>the mod-host process 4043938, every instance in it</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-inf,-inf,-inf</td>
-<td>none</td>
-<td>1,2,3,4</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash mod-host (mod-host, one process) 48000/256/3 dummy driver; mod-host 0.10.11-1</td>
-<td>mod-host</td>
-<td>one mod-host process</td>
-<td>4</td>
-<td>2</td>
-<td>1</td>
-<td>the mod-host process 4044046, every instance in it</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-inf,-inf,-inf</td>
-<td>none</td>
-<td>1,2,3,4</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash mod-host (mod-host, one process) 48000/256/3 dummy driver; mod-host 0.10.11-1</td>
-<td>mod-host</td>
-<td>one mod-host process</td>
-<td>4</td>
-<td>3</td>
-<td>1</td>
-<td>the mod-host process 4044158, every instance in it</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-inf,-inf,-inf</td>
-<td>none</td>
-<td>1,2,3,4</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash native (the engine's own JACK program) 48000/256/3 dummy driver; the engine as packaged</td>
-<td>cmd</td>
-<td>the engine's own processes</td>
-<td>4</td>
-<td>1</td>
-<td>1</td>
-<td>cmd process 4044706 of instance 1</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-19.2,-19.2,-19.2</td>
-<td>2,3,4</td>
-<td>1</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash native (the engine's own JACK program) 48000/256/3 dummy driver; the engine as packaged</td>
-<td>cmd</td>
-<td>the engine's own processes</td>
-<td>4</td>
-<td>2</td>
-<td>1</td>
-<td>cmd process 4044851 of instance 1</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-19.2,-19.2,-19.2</td>
-<td>2,3,4</td>
-<td>1</td>
-</tr>
-<tr>
-<td>zynaddsubfx-crash native (the engine's own JACK program) 48000/256/3 dummy driver; the engine as packaged</td>
-<td>cmd</td>
-<td>the engine's own processes</td>
-<td>4</td>
-<td>3</td>
-<td>1</td>
-<td>cmd process 4044994 of instance 1</td>
-<td>KILL</td>
-<td>-19.2,-19.2,-19.2,-19.2</td>
-<td>-inf,-19.2,-19.2,-19.2</td>
-<td>2,3,4</td>
-<td>1</td>
-</tr>
-</tbody>
-</table>
-<p>Generated from the crash row's crash.tsv: one process of the set killed while every instance plays; the level of each instance before and after.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

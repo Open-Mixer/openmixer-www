@@ -44,7 +44,7 @@ jobs:
     uses: Open-Mixer/.github/.github/workflows/pr-fixes-issue.yml@openmixer-v1
 
   # The site's own text checks, the same scripts pages.yml runs before it builds: every page in English and Catalan key
-  # for key with the Catalan style rules, the README rule and no date in a page's text. Run only by the dispatched
+  # for key with the Catalan style rules, the README rule, no date in a page's text and no retired name (check-names.mjs). Run only by the dispatched
   # pages.yml, a refusal reached main green and stopped the next publish (#189).
   site-text:
     name: the pages' text checks pages.yml runs (i18n, readme, dates)
@@ -60,3 +60,4 @@ jobs:
       - run: npm run check:i18n
       - run: npm run check:readme
       - run: npm run check:dates
+      - run: npm run check:names

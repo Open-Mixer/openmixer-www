@@ -37,7 +37,7 @@ staging packages plugin-hostd 0.23.9 and omx-clap-host 0.38.2. The evidence is i
   NO-BUILD here; <a href="17-native-engines-as-plugins.html">chapter 2</a> covers them.</li>
 <li><strong>The 13 failures have 4 causes:</strong></li>
 <li>9 LSP samplers are silent in a chain and pass their input in a worker of their own
-    (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/310">omx-clap-core#310</a>). They are instruments with an
+    (<a href="https://github.com/Open-Mixer/omx-clap/issues/310">omx-clap#310</a>). They are instruments with an
     audio input, and a chain feeds such a member silence.</li>
 <li>Surge XT as CLAP: its file name has a space, and the <code>%20</code> in its URI reaches the scan undecoded
     (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/414">plugin-hostd#414</a>).</li>
@@ -545,7 +545,7 @@ staging packages plugin-hostd 0.23.9 and omx-clap-host 0.38.2. The evidence is i
 <td>160 to 727</td>
 <td>peak -19.9 to 2.0 dBFS</td>
 <td>0</td>
-<td><a href="https://github.com/Open-Mixer/omx-clap-core/issues/310">omx-clap-core#310</a>, <a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a></td>
+<td><a href="https://github.com/Open-Mixer/omx-clap/issues/310">omx-clap#310</a>, <a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a></td>
 </tr>
 <tr>
 <td>LSP</td>
@@ -558,7 +558,7 @@ staging packages plugin-hostd 0.23.9 and omx-clap-host 0.38.2. The evidence is i
 <td>65 to 630</td>
 <td>peak -19.9 to 2.0 dBFS</td>
 <td>0</td>
-<td><a href="https://github.com/Open-Mixer/omx-clap-core/issues/310">omx-clap-core#310</a></td>
+<td><a href="https://github.com/Open-Mixer/omx-clap/issues/310">omx-clap#310</a></td>
 </tr>
 <tr>
 <td>AIDA-X</td>
@@ -722,7 +722,7 @@ through and are removed cleanly. Loading a model (a file property) was not part 
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/Open-Mixer/omx-clap-core/issues/310">omx-clap-core#310</a></td>
+<td><a href="https://github.com/Open-Mixer/omx-clap/issues/310">omx-clap#310</a></td>
 <td>A chain feeds silence to an instrument's audio input, so a sampler that passes its input is silent at <code>place=chain</code> and audible at <code>place=own</code></td>
 <td>LSP Sampler, Multi-Sampler x12, x12 DirectOut, x24 DirectOut (LV2 and CLAP), x48 DirectOut (CLAP)</td>
 </tr>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 20 of 33: tools/convert_snapshots_to_ph.py: move saved snapshots from jalv to PH, never in place · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-20-of-33-toolsconvert_snapshots_to_phpy-move-saved-snapshots-from-jalv-to-ph-never-in-place">Part 20 of 33: tools/convert_snapshots_to_ph.py: move saved snapshots from jalv to PH, never in place</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/659">zynthian/zynthian-ui#659</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-19-ui-14-panel-screen.html">part 19</a>. <strong>In one line:</strong> a tool that copies jalv snapshots to PH, never in place.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
+<hr />
+<p><strong>Part 20 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 19 (#658). This branch carries the parts below it; the new commit of this part is <code>22db4930</code> (1 commit):
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/22db49304c44836966577bf9ecd58ec8a5b87519">22db4930</a> Add a converter that moves a snapshot's jalv plugins to plugin-hostd</p>
+<p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> A user who switches to the PH engine has snapshots full of jalv processors and no way to move them but rebuilding each chain. This adds a tool run once by hand that writes <code>foo.ph.zss</code> beside each <code>foo.zss</code>, with the same plugins, values and presets on PH, and lists any plugin it could not move with the reason. Nothing is overwritten, and Zynthian never converts a snapshot when it loads one. To try it: run <code>tools/convert_snapshots_to_ph.py</code>, then load a <code>.ph.zss</code> with the PH engine chosen.</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-ui/pull/659">the pull request</a>.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

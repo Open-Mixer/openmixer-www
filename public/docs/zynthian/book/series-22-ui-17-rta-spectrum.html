@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 22 of 33: Panel screen: the measured spectrum under a curve, with its mode chosen in the processor&#x27;s options · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-22-of-33-panel-screen-the-measured-spectrum-under-a-curve-with-its-mode-chosen-in-the-processors-options">Part 22 of 33: Panel screen: the measured spectrum under a curve, with its mode chosen in the processor's options</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/661">zynthian/zynthian-ui#661</a>, opened 2026-12-20, open. <strong>Kind:</strong> useful without the PH engine. <strong>Stacked on</strong> <a href="series-21-ui-16-chain-survives-restart.html">part 21</a>. <strong>In one line:</strong> the measured spectrum under an EQ curve.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
+<hr />
+<p><strong>Part 22 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 21 (#660). This branch carries the parts below it; the new commits of this part are <code>b9de94aa..51602d9f</code> (3 commits):
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/b9de94aadadfb72b19376d12e6b4bacd28322f0e">b9de94aa</a> Panel screen: the measured spectrum under a curve, with its mode chosen in the processor's options
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/80d17f25e786a75e828b7b61fb337f87fa3da9dd">80d17f25</a> Panel screen: draw the spectrum as bars or as a line, chosen in the processor's options
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/51602d9f2cd0adc33dda89049b59bb406432b603">51602d9f</a> Panel screen: the spectrum's line style draws its trace in the text grey, the input dashed in both</p>
+<p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> An EQ curve shows what the EQ is set to do, not what it does to the sound; mixing desks show the measured spectrum under the curve (an RTA). While a panel with a curve is shown, this draws the measured spectrum of the processor's input or output under it, ten times a second, with the mode (post, pre, both, the difference, or off) and the style (bars or a line) chosen in the processor's options. It only listens to the ports and never feeds the mix. Only PH panels with a curve are affected. To try it: an EQ on the PH engine with omx-dsp's spectrum reader installed, then its options under Spectrum.</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-ui/pull/661">the pull request</a>.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every new import is optional · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="every-new-import-is-optional">Every new import is optional</h1>
+<p>A Zynthian that never installed any of our packages still starts, and with the PH engine off it imports none of them.
+That is kept by a test, not by care: part 26 of the series,
+<a href="https://github.com/zynthian/zynthian-ui/pull/665">zynthian/zynthian-ui#665</a>
+(<a href="series-26-ui-20-openmixer-imports-optional.html">its text</a>), adds the test that reads it from the code,
+<code>tests/architecture/test_openmixer_imports_optional.py</code>.</p>
+<h2 id="what-the-test-checks">What the test checks</h2>
+<ul>
+<li><strong>Which modules are ours.</strong> A module whose name starts with <code>omx</code>, <code>plugin_hostd</code>, <code>plugin_db</code> or
+  <code>plugin_qualification</code> is one of the OpenMixer packages' modules. The test does not keep a list of them: it reads
+  every <code>import</code> and <code>from ... import</code> in Zynthian's own Python code and keeps the ones that name such a module.</li>
+<li><strong>Where each import is.</strong> Every such import must be inside a function, or inside a <code>try</code> whose handler takes
+  <code>ImportError</code>. An import at the top of a module, outside such a <code>try</code>, fails the test: it would run when Zynthian
+  starts, PH or not.</li>
+<li><strong>That Zynthian starts without them.</strong> In a fresh interpreter in which every one of those modules is made absent, the
+  test imports <code>zyngine</code> and every module that names one of ours. Any of them failing to import is a failure.</li>
+</ul>
+<p>An older test, <code>tests/test_plugin_hostd_optional.py</code>, names five modules by hand; this one reads the names from the
+code, so a new import cannot slip past it.</p>
+<h2 id="how-it-was-checked">How it was checked</h2>
+<p>Upstream's CI steps (<code>ruff check .</code>, the native build, <code>xvfb-run pytest -ra</code>) in <code>python:3.13-trixie</code> with no OpenMixer
+package installed, on the part's head merged with Zynthian's <code>tomita</code>: ruff clean, 1201 passed, 0 failed (<code>tomita</code>
+alone in the same container: 1036 passed). The test is red on the fork's <code>tomita</code>, whose PH modules import
+<code>plugin_hostd_protocol</code>, <code>omx_contract</code> and <code>plugin_db</code> unconditionally, and green on the series. The figures
+are the pull request's own (<a href="series-26-ui-20-openmixer-imports-optional.html">part 26</a>).</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

@@ -41,6 +41,26 @@
         "title": "Un qualify.conf que encara porta qualification_dir",
         "p1": "A partir de plugin-qualify 0.21.2 els registres són al magatzem de qualificació (/var/lib/omx/qualification/qualification.sqlite) i qualification_dir ja no és cap paràmetre. L'instal·lador escriu /etc/omx/qualify.conf una sola vegada i una actualització el deixa tal com és; per tant, qualsevol instal·lació amb una línia qualification_dir al qualify.conf la conserva i la sincronització de la qualificació es nega a funcionar. Mostra plugin-qualify-sync: /etc/omx/qualify.conf:12: qualification_dir is not a setting (el número és el de la línia) i surt amb el codi 2. Com a root, esborreu la línia a mà i torneu a engegar la sincronització:",
         "p2": "Els registres que conté un qualification_dir antic no es llegeixen, no s'importen ni s'esborren: la sincronització comença el seu estat de nou i torna a passar per tots els plugins, en segon pla."
+      },
+      "testing": {
+        "title": "Proveu la versió següent: les branques plugin-hostd i tomita-pipewire",
+        "p1": "Hi ha dues branques de proves als forks d'Open-Mixer dels sis repositoris que la pàgina Software Version del webconf canvia alhora: zynthian-ui, zynthian-webconf, zyncoder, zynthian-sys, zynthian-data i zynthian-help. Totes dues són la tomita de Zynthian amb els nostres canvis fusionats a sobre; segueixen la tomita només amb fusions, de manera que una actualització sempre avança sense reescriure res. Un repositori sense res nostre porta la mateixa tomita amb aquest nom.",
+        "pipewire": "tomita-pipewire: la tomita més el servidor d'àudio PipeWire opcional, sense res més.",
+        "hostd": "plugin-hostd: la tomita més totes les nostres pull requests encara obertes als repositoris de Zynthian, més la sèrie de plugin-hostd. És la que cal per provar-ho tot junt.",
+        "point": "Com a root al Zynthian, apunteu els sis repositoris als forks i feu-ne el fetch:",
+        "webconf": "Després, al webconf, obriu Software Version, poseu Version a custom, activeu la vista avançada (zyncoder, zynthian-sys, zynthian-data i zynthian-help només hi surten), trieu plugin-hostd (o tomita-pipewire) per als sis i deseu. Llavors executeu Update Software. Després del canvi, el camp Version mostra el nom de la branca, que no és cap de les seves opcions: si torneu a desar la pàgina, deixeu-hi custom.",
+        "refresh": "No premeu Refresh available software versions per a això: a més del fetch, esborra totes les branques locals dels sis repositoris. El fetch d'abans ja basta perquè el webconf llisti les branques.",
+        "shell": "El mateix canvi sense el webconf, com a root:",
+        "offTitle": "El que afegeix la branca està desactivat fins que ho activeu:",
+        "off": {
+          "pipewire": "El servidor d'àudio continua sent jack2. PipeWire només funciona després de zynthian_pipewire.sh enable; disable torna a jack2 (vegeu PipeWire, més avall).",
+          "knobBar": "Knob Bar, a Admin, comença sense marcar (ZYNTHIAN_UI_KNOB_BAR és off si no s'ha definit).",
+          "portable": "Portable Snapshot Paths, a Admin, comença sense marcar (ZYNTHIAN_UI_SNAPSHOT_PORTABLE_PATHS).",
+          "engine": "El motor de plugins de la interfície continua sent jalv i el backend del MOD-UI continua sent jack_load fins que els canvieu (Activar-lo i desactivar-lo, més amunt)."
+        },
+        "packages": "El motor plugin-hostd necessita paquets del repositori d'OpenMixer: plugin-hostd 0.26.0 o posterior i omx-clap 0.42.0 o posterior. Encara no estan publicats, així que de moment deixeu el motor a jalv. La branca no comprova aquestes versions: amb unes de més antigues instal·lades el motor s'engega igualment; les cadenes de plugin-hostd que vam carregar en un Pi 5 amb plugin-hostd 0.25.0 i omx-clap 0.38.2 no van fer cap so. Actualitzeu-les abans d'activar el motor.",
+        "back": "Per tornar enrere, apunteu els sis repositoris altra vegada als de Zynthian, agafeu la branca que fèieu servir abans i actualitzeu:",
+        "recipes": "Update Software també executa les receptes d'actualització pròpies de Zynthian per al nivell de pedaç de la branca, que instal·len i treuen paquets. Tornar enrere no les desfà."
       }
     },
     "use": {
@@ -449,7 +469,7 @@
         },
         "contract": {
           "label": "2  el contracte del responsable (en)",
-          "value": "contract.d/3/<owner>/",
+          "value": "contract.d/<owner>/",
           "note": "una frase original en anglès per codi"
         },
         "pack": {
@@ -478,7 +498,7 @@
         "title": "Activar-lo i tornar enrere",
         "enable": "Com a root: instal·leu els paquets, comproveu que pipewire-jack porta la correcció que necessita (més avall), activeu-lo i reinicieu.",
         "debsrc": "La recepta necessita la línia deb-src de l'arxiu d'on ve pipewire. A Raspberry Pi OS és a /etc/apt/sources.list.d/raspi.list, comentada: descomenteu-la i executeu apt-get update abans que s'executi la recepta (la recepta nomena la línia quan falta).",
-        "disable": "Tornar a jack2: disable esborra tots els fitxers que va escriure enable, així jack2.service torna a ser jackd. Els paquets queden instal·lats però no es fan servir.",
+        "disable": "Tornar a jack2: disable esborra tots els fitxers que va escriure enable, així jack2.service torna a ser jackd. Els paquets queden instal·lats però no es fan servir. Reinicieu en l'ordre de sota: primer s'atura la interfície, després es reinicien jack2 i a2jmidid; finalment s'engega la interfície.",
         "status": "zynthian_pipewire.sh status escriu pipewire o jack2."
       },
       "refuses": {
@@ -676,7 +696,7 @@
         "runs": "Les xifres són una sola execució, en una Pi i una targeta. Mostren ordres de magnitud, no marges. Pianoteq és la versió Trial."
       },
       "links": {
-        "clap": "omx-clap-core, pull request 294: l'entrada UMP",
+        "clap": "omx-clap, pull request 294: l'entrada UMP",
         "hostd": "plugin-hostd, pull request 379: la seva part de plugin-hostd",
         "bridge": "zynthian-ui, issue 212: el dispositiu amb pont no es connecta"
       },
@@ -848,17 +868,17 @@
         "pianoteq": "Pianoteq: el seu LV2, a l'arxiu de Modartt al costat del programa, sona a través de plugin-hostd igual que amb mod-host i jalv. Zynthian el deixa fora del camí LV2 perquè jalv només ofereixi el Pianoteq natiu; un canvi preparat dona el seu directori només a plugin-hostd i la mateixa addició que es refusava respon en 1,4 s. El seu LV2 no té controls musicals, ni presets, ni declaració MPE, així que el Pianoteq natiu continua sent el que cal per tocar-lo.",
         "fluidsynth": "FluidSynth: els 25 jocs de so fixos de FluidPlug sonen a través de plugin-hostd, en un procés propi i en una cadena, amb el so del motor natiu. Per a un SF2 propi de l'usuari, Fluida és l'única forma de plugin on l'amfitrió pot triar la font de so; encara no té paquet ni compilació arm64 i no s'ha provat en una Pi.",
         "aeolus": "Aeolus: no existeix cap forma de plugin del mateix Aeolus. Una reimplementació amb JUCE, amb compilacions CLAP i LV2, sona diferent i no té compilació arm64, així que Aeolus continua sent un motor natiu.",
-        "smoke": "Tots els motors de la pàgina, executats a plugin-hostd a la Pi amb el JACK i la targeta del mateix Zynthian (48 kHz, 256 mostres), amb plugin-hostd 0.23.9 i omx-clap-host 0.38.2: de 463 connectors, 448 passen, 13 fallen i 2 no tenen versió de connector a la Pi (LinuxSampler i Aeolus). Tots els sintetitzadors sonen en un procés propi i en una cadena, llevat de Surge XT com a CLAP (incidència 414 de plugin-hostd); cadascun fa el pic al nivell que dona jalv amb menys de 0,7 dB de diferència, tret de Calf Wavetable, a 2,9 dB, una taula d'ones amb una fase que canvia d'un inici a l'altre. Els altres errors són els samplers de LSP en una cadena (incidència 310 d'omx-clap-core), dues càrregues lentes que es corregeixen després de la 0.23.9 i Gx Tape Stereo sense la recepta de guitarix de la bifurcació. Cap xrun en tota l'execució.",
+        "smoke": "Tots els motors de la pàgina, executats a plugin-hostd a la Pi amb el JACK i la targeta del mateix Zynthian (48 kHz, 256 mostres), amb plugin-hostd 0.23.9 i omx-clap-host 0.38.2: de 463 connectors, 448 passen, 13 fallen i 2 no tenen versió de connector a la Pi (LinuxSampler i Aeolus). Tots els sintetitzadors sonen en un procés propi i en una cadena, llevat de Surge XT com a CLAP (incidència 414 de plugin-hostd); cadascun fa el pic al nivell que dona jalv amb menys de 0,7 dB de diferència, tret de Calf Wavetable, a 2,9 dB, una taula d'ones amb una fase que canvia d'un inici a l'altre. Els altres errors són els samplers de LSP en una cadena (incidència 310 d'omx-clap), dues càrregues lentes que es corregeixen després de la 0.23.9 i Gx Tape Stereo sense la recepta de guitarix de la bifurcació. Cap xrun en tota l'execució.",
         "pictures": "Les imatges, a Zynthian V4 i Zynthian V5: la llista d'instruments amb la fitxa d'un plugin PH, el controlador del fitxer SFZ de Sfizz, Dexed com a plugin PH; Sfizz i Pianoteq en capes, que avui és cosa del mateix Zynthian (dues cadenes en un mateix canal MIDI sonen juntes)."
       }
     },
     "coming": {
-      "production": "plugin-hostd 0.23.9, el lector del magatzem de plugins 0.1.10 i els nostres plugins arriben a producció amb l'onada de desenvolupament que ara està en marxa (n22).",
+      "production": "Producció serveix plugin-hostd 0.25.0, el lector del magatzem de plugins 0.1.14 i els nostres plugins 0.22.11 per a la Pi (arm64). El motor PH de la sèrie espera el conjunt següent, plugin-hostd 0.26 amb el seu protocol 0.24.",
       "qualify": "La qualificació passa al nivell de plugin-hostd: un sol motor, que fa servir el prequalificador per avançat i plugin-hostd per completar la comprovació d'un plugin en el primer ús, tots dos escrivint en un sol magatzem.",
-      "upstream": "La sèrie per al projecte original, 20 peticions d'incorporació a zynthian-ui i 5 a zynthian-sys, està preparada. Es publica després d'una passada a la Pi amb els paquets de producció, amb imatges en directe a Zynthian V4 i V5 i mesures noves.",
-      "pipewire": "El conjunt de PipeWire, cinc peticions d'incorporació, espera una prova amb una interfície d'àudio real (una RME).",
+      "upstream": "La sèrie per al projecte original està publicada: 33 peticions d'incorporació, 29 a zynthian-ui i 4 a zynthian-sys, amb una presentació que l'explica sencera (issue 1913 de zynthian-issue-tracking).",
+      "pipewire": "L'opció de PipeWire està publicada com a tres peticions d'incorporació pròpies (zynthian-sys 250, zynthian-ui 638 i zynthian-webconf 222), mesurada amb una Avid Mbox 2 i amb el controlador dummy de JACK.",
       "pwRound2": "PipeWire contra jack2, segona ronda, primera part (el rack de guitarra en una Raspberry Pi 5, 48 kHz, 128 mostres, targeta dummy): la mateixa càrrega de DSP; amb PipeWire el servidor fa servir uns 37 MB menys de memòria i els motors uns 24 MB menys; la latència és un període més curta; xruns en tres passades: PipeWire 10, jack2 3. Els resultats complets arriben quan s'hagin mesurat els conjunts deep i wide.",
-      "chains": "A l'onada de desenvolupament n27 (plugin-hostd 0.23.11, omx-clap-core 0.38.2, plugin-hostd-protocol 0.22.4): cadenes d'instruments i capes (Sfizz i Pianoteq en una cadena fan un pic de -24,3 dBFS), la classe d'instrument LV2, segments de rack més enllà de 64, l'estat d'una instància retinguda declarat pel protocol, fixacions llegides només en carregar perquè un dimoni inactiu no gasti CPU; un fil de treball LV2 que dorm entre peticions (un conjunt de Zynthian es desperta 16,6 vegades per bloc a 48 kHz en lloc de 26,6).",
+      "chains": "Amb plugin-hostd 0.23.11, omx-clap 0.38.2 i plugin-hostd-protocol 0.22.4: cadenes d'instruments i capes (Sfizz i Pianoteq en una cadena fan un pic de -24,3 dBFS), la classe d'instrument LV2, segments de rack més enllà de 64, l'estat d'una instància retinguda declarat pel protocol, fixacions llegides només en carregar perquè un dimoni inactiu no gasti CPU; un fil de treball LV2 que dorm entre peticions (un conjunt de Zynthian es desperta 16,6 vegades per bloc a 48 kHz en lloc de 26,6).",
       "placement": "Els plugins que comparteixen un binari s'agrupen en col·locar-los: un conjunt de Zynthian té fins a set instàncies de Sfizz o LinuxSampler; setBfree hi és tres vegades (issue 400 de plugin-hostd)."
     },
     "book": {

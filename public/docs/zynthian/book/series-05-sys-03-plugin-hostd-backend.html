@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 5 of 33: plugin-hostd as an opt-in mod-host backend for MOD-UI, and the start helper the UI&#x27;s PH engine uses · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-5-of-33-plugin-hostd-as-an-opt-in-mod-host-backend-for-mod-ui-and-the-start-helper-the-uis-ph-engine-uses">Part 5 of 33: plugin-hostd as an opt-in mod-host backend for MOD-UI, and the start helper the UI's PH engine uses</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-sys/pull/251">zynthian/zynthian-sys#251</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <code>tomita</code>. <strong>In one line:</strong> plugin-hostd as an opt-in mod-host backend, and its start helper.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
+<hr />
+<p><strong>Part 5 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). It depends on no other part: it applies to tomita alone. The commits of this part are <code>18b8a5aa..99cc9ce4</code> (2 commits):
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/18b8a5aa106196bfafc8f28d08fff89708bde9ca">18b8a5aa</a> Add plugin-hostd as a mod-host backend and as the UI's plugin engine
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/99cc9ce471bd79782c10f5ffb28f88a22a5788d4">99cc9ce4</a> update_zynthian_sys.sh: fill mod-host.service's config and sys dir placeholders</p>
+<p>It merges cleanly with tomita b48dff1c (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> The system side of the series. It lets MOD-UI's pedalboards run in plugin-hostd instead of mod-host (a crashing plugin then stops only its own worker, and CLAP plugins can be used), and adds the helper that starts plugin-hostd for the UI's plugin-hostd engine (zynthian-ui part 8). Both are opt-in: <code>ZYNTHIAN_MODHOST_BACKEND</code> stays <code>jack_load</code> (mod-host as today) and <code>ZYNTHIAN_PLUGIN_ENGINE</code> stays <code>jalv</code>; on an image without plugin-hostd nothing changes, and a backend set to plugin-hostd falls back to mod-host when it is not installed. To try it: <code>set_modhost_backend.sh plugin-hostd</code>, with plugin-hostd installed from https://www.openmixer.org/deb. The second commit makes <code>update_zynthian_sys.sh</code> fill the two new placeholders of <code>mod-host.service</code>, which systemd would otherwise refuse; <code>tests/systemd-placeholders-check.sh</code> checks every placeholder of every unit.</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-sys/pull/251">the pull request</a>.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

@@ -1,0 +1,20 @@
+{
+ "names": {
+  "repo": "Open-Mixer/omx-contract",
+  "path": "naming/modules.json",
+  "commit": "0f983ad146e8a1206f0eed148b0875a968970e06",
+  "sha256": "48d17010b9042940dd1f9ed44ca7e8fd383cc14c669a651184ed4317b9334335"
+ },
+ "served": "https://www.openmixer.org/deb/debian/trixie/Packages",
+ "scope": [
+  "public/docs/zynthian",
+  "public/z",
+  "app/data/zynthian-book.json",
+  "app/pages/docs/zynthian.vue",
+  "app/pages/docs/grouped-vs-processes.vue",
+  "i18n/locales/en/docsZynthian.json",
+  "i18n/locales/ca/docsZynthian.json",
+  "content/technical-notes/the-grouping-planner.en.md",
+  "content/technical-notes/the-grouping-planner.ca.md"
+ ]
+}

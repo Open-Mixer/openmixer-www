@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 11 of 33: plugin-hostd: an opt-in MIDI 2.0 input for the UI&#x27;s plugin engine (ZYNTHIAN_PLUGIN_HOSTD_MIDI2) · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-11-of-33-plugin-hostd-an-opt-in-midi-20-input-for-the-uis-plugin-engine-zynthian_plugin_hostd_midi2">Part 11 of 33: plugin-hostd: an opt-in MIDI 2.0 input for the UI's plugin engine (ZYNTHIAN_PLUGIN_HOSTD_MIDI2)</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-sys/pull/254">zynthian/zynthian-sys#254</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-07-sys-05-plugin-hostd-start-migration.html">part 7</a>. <strong>In one line:</strong> opt-in MIDI 2.0 input for plugin-hostd.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
+<hr />
+<p><strong>Part 11 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 7 (#253). This branch carries the parts below it; the new commits of this part are <code>6fda61e0..47e8d4b4</code> (2 commits):
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/6fda61e0ad9b8293d95f35f750be39ea8e4a2c01">6fda61e0</a> plugin-hostd-start.sh: an opt-in MIDI 2.0 input for the UI's plugin-hostd
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/47e8d4b49ef31b7e990f416f984b2b3d10c3cd14">47e8d4b4</a> plugin-hostd-start.sh: ask omx-modgui-look.sh for the bundles' folder only where it is</p>
+<p>It merges cleanly with tomita b48dff1c (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> Zynthian carries MIDI over JACK, which is MIDI 1.0, so a MIDI 2.0 controller's 16-bit velocity, high-resolution controllers and per-note pitch bend are lost before a plugin sees them. plugin-hostd's workers can read MIDI 2.0 straight from the ALSA sequencer; this adds the one setting that turns that on, <code>ZYNTHIAN_PLUGIN_HOSTD_MIDI2=alsa</code>, default <code>0</code> (off, as today). Off, nothing changes. To try it: the PH engine (zynthian-ui part 8), plugin-hostd 0.26, plugin-hostd-protocol 0.24 and omx-clap 0.42 or later, the setting, and zynthian-ui part 12 for the routing. Its second commit is a small fix to the start helper of part 7: it asks for a look script only where that script exists, so a stock tree no longer logs a missing file at every start.</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-sys/pull/254">the pull request</a>.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

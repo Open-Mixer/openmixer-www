@@ -17,15 +17,17 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="zynthian-and-openmixer-what-we-propose-to-zynthian">Zynthian and OpenMixer: what we propose to Zynthian</h1>
-<p><strong>Status: offered for study</strong> (6 December 2026). Our Zynthian work is consolidated on the <code>tomita</code> branch of the
-Open-Mixer forks (Zynthian's development branch, with everything of ours merged on it), and the series is cut from it
-onto Zynthian's tips of today: every part can be read on GitHub on the forks; no pull request is open for it. The parts
-are opened upstream only when the maintainers want them, one at a time, instruments first.</p>
-<p>This is the home of the whole series: the problem we bring, the cut, its order, what we wait for, and what is in
-progress. Every part, with its branch, its own commits, its tests and its pull request text, is in
+<p><strong>Status: posted upstream</strong> (20 December 2026). The series is 33 pull requests to Zynthian's <code>tomita</code>, 29 on
+zynthian-ui and 4 on zynthian-sys, with one cover that explains it whole:
+<a href="https://github.com/zynthian/zynthian-issue-tracking/issues/1913">zynthian/zynthian-issue-tracking#1913</a>. The fixes
+that stand on their own were posted before it, each by itself (<a href="20-upstream-pull-requests.html">the upstream pull requests</a>).
+Everything can be tried on a Zynthian on one test branch before it is merged
+(<a href="00-ph-engine-test-branch.html">how it is made and kept</a>).</p>
+<p>This is the home of the whole series: the problem we bring, what each part does, what we wait for, and what is in
+progress. Every part, with its pull request and its own text, is in
 <a href="series-readme.html">proposals/series/</a>; the thematic chapters that explain the larger pieces are in
 [proposals/] (index below). The upstream map with every link is <a href="research.html">research.md</a>. Data,
-pictures and logs are under [evidence/].</p>
+pictures and logs are under [evidence/]; every benchmark table is on <a href="https://www.openmixer.org/docs/zynthian/book/benchmarks.html">one page</a>.</p>
 <h2 id="what-zynthian-gains">What Zynthian gains</h2>
 <p><strong>For a Zynthian user</strong>, the PH engine runs every plugin in plugin-hostd: CLAP synths and effects beside the LV2 ones,
 a synth and its effects in one chain in one process, a plugin's standing and cost on this Pi shown before it is loaded,
@@ -87,7 +89,7 @@ change nothing for a user who does not choose them:</p>
 <ol>
 <li><strong>Keyboard expander</strong>: Zynthian's synths and its native engines as LV2 and CLAP plugins in plugin-hostd, in a
    worker of their own or in a chain with their effects, with the native engine's sound; notes, bend, sustain, MPE
-   (declared by the plugin, part 11, ui-07 (mpe-declared-by-plugin)) and MIDI 2.0 on PipeWire. Chapters <a href="15-instruments-midi-mpe.html">1</a>,
+   (declared by the plugin, part 10, ui-07 (mpe-declared-by-plugin)) and MIDI 2.0 on PipeWire. Chapters <a href="15-instruments-midi-mpe.html">1</a>,
    <a href="17-native-engines-as-plugins.html">2</a> and <a href="18-zynthian-engines-in-plugin-hostd.html">3</a>.</li>
 <li><strong>Sample-based instruments</strong>: Sfizz and the FluidPlug sets as plugins, their samples back after a snapshot.
    Chapter <a href="16-sfizz.html">4</a>.</li>
@@ -119,14 +121,14 @@ change nothing for a user who does not choose them:</p>
 <td><a href="https://github.com/Open-Mixer/plugin-hostd">plugin-hostd</a></td>
 </tr>
 <tr>
-<td>omx-clap-host, omx-clap-core</td>
+<td>omx-clap-host, omx-clap</td>
 <td>The worker: hosts CLAP plugins, and LV2 plugins through an adapter</td>
-<td><a href="https://github.com/Open-Mixer/omx-clap-core">omx-clap-core</a></td>
+<td><a href="https://github.com/Open-Mixer/omx-clap">omx-clap</a></td>
 </tr>
 <tr>
 <td>plugin-qualify, plugin-db</td>
 <td>Measure every installed plugin on the device for real-time safety and cost, and keep the verdicts in a store the menus read</td>
-<td><a href="https://github.com/Open-Mixer/plugin-qualify">plugin-qualify</a>, <a href="https://github.com/Open-Mixer/plugin-db">plugin-db</a></td>
+<td><a href="https://github.com/Open-Mixer/plugin-qualification">plugin-qualification</a>, <a href="https://github.com/Open-Mixer/plugin-db">plugin-db</a></td>
 </tr>
 <tr>
 <td>The series</td>
@@ -152,49 +154,11 @@ change nothing for a user who does not choose them:</p>
 </table>
 <p>With PH off (the default), a Zynthian with this series behaves as tomita does, imports nothing new, and its menus,
 engines and screens are unchanged.</p>
-<h2 id="upstream-today">Upstream, today</h2>
-<p>None of our pull requests is open on Zynthian's repositories: everything we offer is in the series below.</p>
-<table>
-<thead>
-<tr>
-<th>Ours</th>
-<th>What</th>
-<th>State</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/zynthian/zynthian-sys/pull/229">zynthian/zynthian-sys#229</a></td>
-<td>install_mod-ui.sh on Python 3.13</td>
-<td>closed 6 December: Zynthian installs mod-ui in a virtual environment of its own now, and the series does not need it</td>
-</tr>
-<tr>
-<td><a href="https://github.com/zynthian/zynthian-sys/pull/230">zynthian/zynthian-sys#230</a></td>
-<td>Install the LV2 forms of ZynAddSubFX and setBfree</td>
-<td>closed 6 December: the same change is part 5 of the series, sys-01 (native-engines-lv2), re-cut on today's tomita</td>
-</tr>
-<tr>
-<td><a href="https://github.com/brummer10/guitarix/pull/307">brummer10/guitarix#307</a></td>
-<td>Gx Tape Stereo: use the stereo noiser, as the other stereo plugins do</td>
-<td>merged; part 33, sys-v2 (guitarix-gxtape-st), carries the same patch in Zynthian's recipe until the recipe builds a guitarix that has it</td>
-</tr>
-<tr>
-<td><a href="https://github.com/KXStudio/Repository/issues/331">KXStudio/Repository#331</a></td>
-<td>linuxsampler 2.1.1: SFZ files with loccN/hiccN on two controllers crash; a rebuild with LinuxSampler r3593 fixes it</td>
-<td>open</td>
-</tr>
-</tbody>
-</table>
-<h2 id="the-cut-6-december-2026">The cut: 6 December 2026</h2>
-<p>Our work is consolidated first: the forks' <code>tomita</code> branch is Zynthian's <code>tomita</code> with everything of ours merged on
-it (zynthian-ui, zynthian-sys and zynthian-webconf), and the series is cut from it. Every part is a branch on the
-Open-Mixer forks, prefix <code>upstream/2026-12-06/</code>, cut on zynthian-ui <code>tomita</code> c615f57d, zynthian-sys <code>tomita</code> 88a6cbf3
-and zynthian-webconf <code>tomita</code> c6ede97a; the three small fixes for Zynthian's stable branch on <code>vangelis</code> (zynthian-ui
-17064108, zynthian-sys bb24c3a8): <strong>33 parts, 22 on zynthian-ui, 10 on zynthian-sys and 1 on zynthian-webconf</strong>,
-and one patch for dcoredump/dexed.lv2. In each repository the <code>tomita</code> parts are one stack, each part a branch on the
-one before it. The index, with the links to each branch and its own commits:
-<a href="series-readme.html">proposals/series/README.md</a>. Check logs:
-<a href="annex-ci-readme.html">evidence/ci-20261206/</a>.</p>
+<h2 id="the-series-posted-20-december-2026">The series, posted 20 December 2026</h2>
+<p>Every part is a pull request to Zynthian's <code>tomita</code>, from a branch of the Open-Mixer forks; in each repository the
+parts are one stack, each part a branch on the one before it, so a part's own commits are the last ones GitHub shows.
+Each part's page names its pull request, what it is stacked on and what it does
+(<a href="series-readme.html">the index</a>).</p>
 <table>
 <thead>
 <tr>
@@ -204,52 +168,36 @@ one before it. The index, with the links to each branch and its own commits:
 </thead>
 <tbody>
 <tr>
-<td>1 to 11</td>
-<td>Instruments, MIDI and MPE: the controllers' position law and hooks, plugin-hostd's readers and MIDI routes (1 to 4); the native engines' LV2 forms, Sfizz's LV2, plugin-hostd's start helper and MOD-UI backend, Pianoteq's LV2 for the daemon (5 to 8); the PH engine, its tests, and MPE declared by the plugin (9 to 11)</td>
+<td>1 to 12</td>
+<td>Instruments, MIDI and MPE: the controllers' position law and hooks (1, 2), plugin-hostd's readers and MIDI routes (3, 4), plugin-hostd as MOD-UI's backend, Pianoteq's LV2 for it and its start helper (5 to 7), the optional PH engine and its tests (8, 9), MPE from the plugin's declaration (10), MIDI 2.0 input (11, 12)</td>
 </tr>
 <tr>
-<td>12 to 20</td>
-<td>The screen and the controllers: menus, processor options, controller pages, gestures, the vintage look and its look files (with the webconf colour preset, held), the panel data and the panel screen</td>
+<td>13 to 19</td>
+<td>The screen and the controllers: menus, processor options, controller pages, gestures, the vintage look, the panel data and the panel screen</td>
 </tr>
 <tr>
-<td>21 to 25</td>
+<td>20 to 24</td>
 <td>Snapshots and the rest: the snapshot converter, a chain that survives a restart, the measured spectrum, the panels' docs, the plugin card's Placement</td>
 </tr>
 <tr>
-<td>26 to 30</td>
-<td>PipeWire as an opt-in audio server (jack2 stays the default): autoconnect on PipeWire, the option, the pipewire-jack fix and its docs; needs none of our packages</td>
-</tr>
-<tr>
-<td>31 to 33</td>
-<td>Small fixes for <code>vangelis</code>: the engine selector's category column on 480x320, the Dexed recipe, Guitarix's Gx Tape Stereo</td>
+<td>25 to 33</td>
+<td>The PH engine, finished: a declared widget wins (25), <a href="00-ph-engine-optional-imports.html">every new import stays optional</a> (26), the chain placement view (27), portable sample paths (28), Run isolated (29), Sfizz under PH (30), the plugin folders from one list (31), a plugin's identity (32), every text fits its zone (33)</td>
 </tr>
 </tbody>
 </table>
-<p>With plugin-hostd neither installed nor chosen, the catalogue adds no PH row: the menus are exactly tomita's
-(<code>tests/test_plugin_hostd_optional.py</code> checks both cases). Every zynthian-ui part passes upstream's CI steps (<code>ruff check .</code> and <code>xvfb-run pytest</code> without the native build, none of our packages): ruff clean, 0 failed; tomita itself: 663 passed, the top of the stack 836. With the production channel's packages installed, 6 tests fail on every PH part: the grouping domain ships only in plugin-hostd-contract, which production does not serve yet; with the staging channel added the top of the stack runs 1240 passed, 0 failed.</p>
-<h2 id="order">Order</h2>
-<ol>
-<li><strong>Instruments, MIDI and MPE</strong> (parts 1 to 11), in order: zynthian-ui 01 to 04, then zynthian-sys 01 to 04, then
-   zynthian-ui 05 to 07. Each part after the one before it in its repository merges, re-cut on that day's tomita.</li>
-<li><strong>The screen and the controllers</strong> (parts 12 to 20): zynthian-ui 08 to 14 in order, zynthian-sys 05 (the look
-   files) with zynthian-ui 12 (the vintage look); the zynthian-webconf colour preset is held (below).</li>
-<li><strong>Snapshots, the spectrum, the docs and the Placement card</strong> (parts 21 to 25): zynthian-ui 15 to 19.</li>
-<li><strong>The PipeWire opt-in</strong> (parts 26 to 30): zynthian-ui 20 and 21, zynthian-sys 06 to 08; zynthian-sys 06 must not
-   merge without 07.</li>
-<li><strong>The small fixes for vangelis</strong> (parts 31 to 33) any time, each on its own.</li>
-</ol>
+<p>With plugin-hostd neither installed nor chosen, the catalogue adds no PH row: the menus are exactly tomita's. The
+PipeWire option is not in the series: it is three pull requests of its own, open,
+<a href="https://github.com/zynthian/zynthian-sys/pull/250">zynthian/zynthian-sys#250</a>,
+<a href="https://github.com/zynthian/zynthian-ui/pull/638">zynthian/zynthian-ui#638</a> and
+<a href="https://github.com/zynthian/zynthian-webconf/pull/222">zynthian/zynthian-webconf#222</a>. The fixes, the small ones for
+<code>vangelis</code> among them, were posted each by itself (<a href="20-upstream-pull-requests.html">the upstream pull requests</a>).</p>
 <h2 id="what-we-wait-for">What we wait for</h2>
 <ol>
-<li><strong>Production packages</strong>: production serves omx-clap-host 0.38.2, omx-panel 0.17.7, omx-dsp 0.34.12 (omx-rta-read),
-   plugin-db 0.5.4, plugin-qualification-db 0.1.10 and mod-host 0.10.11; plugin-hostd 0.23.12, plugin-qualify 0.23.6,
-   plugin-qualification-db 0.1.11 and omx-plugins 0.22.11 are on the staging channel (read 6 December 2026). Each
-   plugin-hostd part's "Preparing a Zynthian to test" says how to add the staging channel until then.</li>
-<li><strong>The bench on the newest packages</strong>: the Pi runs plugin-hostd 0.23.12, plugin-hostd-protocol 0.22.7, omx-dsp
-   0.34.12 and plugin-qualify 0.23.7; its qualification store holds 1,599 plugins, 1,526 offered, 0 refused. The bench
-   and the V4 and V5 pictures on that set are running; every figure that waits for them says so in its part
-   ("FIGURE: pending bench").</li>
-<li><strong>The zynthian-webconf colour preset</strong> offers only the looks that set all seventeen settings it reads; the vintage
-   look file leaves the font as it is, so the preset waits until the look files and the page agree.</li>
+<li><strong>Production packages</strong>: served by the production channel: plugin-hostd 0.25.0, plugin-qualify 0.25.0, plugin-qualification-db 0.1.14, omx-plugins 0.22.11, omx-clap-host 0.39.0, mod-host 0.10.11-1 (the production channel, read 20 December 2026). Nothing to enable beyond openmixer-release. The PH engine of the series needs the
+   next set, plugin-hostd 0.26 with its protocol 0.24, which is not served yet; until then a tester keeps the plugin
+   engine on jalv, and everything else on the test branch works with what is served
+   (<a href="00-ph-engine-arm64-packages.html">what is served for arm64</a>).</li>
+<li><strong>Review upstream</strong>, part by part, in the order of the series.</li>
 </ol>
 <h2 id="the-pipewire-set-what-is-measured">The PipeWire set: what is measured</h2>
 <p>Round 2 on the Pi 5, guitar rack, 48 kHz / 128 frames, dummy driver, 3 runs per stack
@@ -295,23 +243,24 @@ one before it. The index, with the links to each branch and its own commits:
 </tr>
 </tbody>
 </table>
-<p>Still to come: the deep and wide passes of round 2. The figures above are on the dummy driver; a real-card
-(RME Babyface Pro) row, with round-trip latency and 96 and 192 kHz on the card, will be added when the card is available.</p>
+<p>The figures above are on the dummy driver. A real-card row, with round-trip latency and 96 and 192 kHz on the card,
+is UNMEASURED.</p>
 <h2 id="in-progress">In progress</h2>
 <ul>
 <li><strong>plugin-hostd#377</strong>: the memory and CPU pass, profiling first
   (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/377">plugin-hostd#377</a>).</li>
-<li><strong>Zynthian's native engines as plugins</strong> (chapters 4 and 2): their packaging is in the series now
-  (parts 5, 6 and 8: the LV2 forms of ZynAddSubFX and setBfree, Sfizz's LV2, Pianoteq's LV2 for the PH daemon). An
-  instrument heads a chain since omx-clap-host 0.38.2.</li>
+<li><strong>Zynthian's native engines as plugins</strong> (chapters 4 and 2): Pianoteq's LV2 for the PH daemon is
+  part 6 of the series; the LV2 forms of ZynAddSubFX and setBfree
+  (<a href="https://github.com/zynthian/zynthian-sys/pull/230">zynthian/zynthian-sys#230</a>) were closed upstream unmerged, and
+  Sfizz's LV2 stays prepared on the fork. An instrument heads a chain since omx-clap-host 0.38.2.</li>
 <li><strong>The engines smoke, once its three fixes ship</strong> (chapter 3): the LSP samplers in a chain
-  (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/310">omx-clap-core#310</a>), Surge XT as CLAP
+  (<a href="https://github.com/Open-Mixer/omx-clap/issues/310">omx-clap#310</a>), Surge XT as CLAP
   (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/414">plugin-hostd#414</a>) and a slow add
   (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a>). Today 448 of the 463 plugins pass.</li>
-<li><strong>The benchmarks, redone</strong> on the Pi's newest set (plugin-hostd 0.23.12, plugin-hostd-protocol 0.22.7, omx-dsp
-  0.34.12, plugin-qualify 0.23.7), with our pools and workers measured (the published ones miss them, our best
-  cases): running; the figures that wait for it say "FIGURE: pending bench".</li>
-<li><strong>The Placement card on the Pi</strong> (<a href="13-placement-card.html">chapter 7</a>, part 25, ui-19 (placement-card)) <strong>and the thread pool</strong>
+<li><strong>The benchmarks</strong> are current to plugin-hostd 0.24.0 (every placement at 48 and 96 kHz) and plugin-hostd 0.25.0
+  (every plugin on the Pi qualified at three cells): <a href="https://www.openmixer.org/docs/zynthian/book/benchmarks.html">every table, with its run</a>.
+  The Pi profiles' memory verdicts are UNMEASURED (the grid's records carry no memory run).</li>
+<li><strong>The Placement card on the Pi</strong> (<a href="13-placement-card.html">chapter 7</a>, part 24, ui-19 (placement-card)) <strong>and the thread pool</strong>
   (<a href="14-thread-pool-and-memory.html">chapter 8</a>): built; the run on the Pi and its V4 and V5 pictures follow the
   production packages.</li>
 <li><strong>Real-finger touch</strong>: every touch claim was checked on a virtual multi-touch screen; a real finger is still to do.</li>
@@ -342,12 +291,12 @@ reading order.</p>
 <tr>
 <td>1</td>
 <td><a href="15-instruments-midi-mpe.html">Instruments, MIDI and MPE on a Pi</a></td>
-<td>none (a proof run); ui-07 (part 11) for MPE</td>
+<td>none (a proof run); ui-07 (part 10) for MPE, parts 11 and 12 for MIDI 2.0</td>
 </tr>
 <tr>
 <td>2</td>
 <td><a href="17-native-engines-as-plugins.html">Zynthian's native engines as LV2 and CLAP plugins</a></td>
-<td>sys-01, sys-02, sys-04 (parts 5, 6 and 8)</td>
+<td>sys-04 (part 6)</td>
 </tr>
 <tr>
 <td>3</td>
@@ -362,7 +311,7 @@ reading order.</p>
 <tr>
 <td>4</td>
 <td><a href="16-sfizz.html">Sfizz as a plugin in plugin-hostd</a></td>
-<td>sys-02 (part 6)</td>
+<td>ui-24 (part 30)</td>
 </tr>
 <tr>
 <td><strong>Part III. Effects unit</strong></td>
@@ -372,17 +321,17 @@ reading order.</p>
 <tr>
 <td>5</td>
 <td><a href="00-ph-engine-readme.html">The PH engine</a></td>
-<td>ui-01 to ui-06 (parts 1 to 4, 9 and 10)</td>
+<td>ui-01 to ui-06 (parts 1 to 4, 8 and 9)</td>
 </tr>
 <tr>
 <td>6</td>
 <td><a href="19-placement.html">Where a plugin runs: every placement plugin-hostd offers</a></td>
-<td>none (plugin-hostd)</td>
+<td>ui-21 (part 27)</td>
 </tr>
 <tr>
 <td>7</td>
 <td><a href="13-placement-card.html">The plugin card's Placement option</a></td>
-<td>ui-19 (part 25)</td>
+<td>ui-19 (part 24)</td>
 </tr>
 <tr>
 <td>8</td>
@@ -392,7 +341,7 @@ reading order.</p>
 <tr>
 <td>9</td>
 <td><a href="10-sys-plugin-hostd-backend.html">plugin-hostd as a mod-host backend, and its start helper</a></td>
-<td>sys-03 (part 7)</td>
+<td>sys-03 and sys-05 (parts 5 and 7)</td>
 </tr>
 <tr>
 <td><strong>Part IV. The screen and the controllers</strong></td>
@@ -402,27 +351,27 @@ reading order.</p>
 <tr>
 <td>10</td>
 <td><a href="01-plugin-menus.html">Plugin menus</a></td>
-<td>ui-08 (part 12)</td>
+<td>ui-08 (part 13)</td>
 </tr>
 <tr>
 <td>11</td>
 <td><a href="02-processor-options.html">Processor options</a></td>
-<td>ui-09 (part 13)</td>
+<td>ui-09 (part 14)</td>
 </tr>
 <tr>
 <td>12</td>
 <td><a href="03-controller-pages.html">Controller pages</a></td>
-<td>ui-10 (part 14)</td>
+<td>ui-10 (part 15)</td>
 </tr>
 <tr>
 <td>13</td>
 <td><a href="04-panel-screen.html">The panel screen, drawn in Tk, and the vintage look</a></td>
-<td>ui-11 to ui-14 (parts 15, 16, 19 and 20)</td>
+<td>ui-11 to ui-14 (parts 16 to 19)</td>
 </tr>
 <tr>
 <td>14</td>
 <td><a href="08-rta-spectrum.html">The measured spectrum under a curve</a></td>
-<td>ui-17 (part 23)</td>
+<td>ui-17 (part 22)</td>
 </tr>
 <tr>
 <td>15</td>
@@ -432,12 +381,12 @@ reading order.</p>
 <tr>
 <td>16</td>
 <td><a href="11-sys-ui-looks.html">The look files</a></td>
-<td>sys-05 (part 17)</td>
+<td>none: not in the posted series</td>
 </tr>
 <tr>
 <td>17</td>
 <td><a href="09-user-docs.html">User documentation</a></td>
-<td>ui-18 (part 24)</td>
+<td>ui-18 (part 23)</td>
 </tr>
 <tr>
 <td><strong>Part V. Snapshots</strong></td>
@@ -447,12 +396,12 @@ reading order.</p>
 <tr>
 <td>18</td>
 <td><a href="05-snapshot-converter.html">Snapshot converter</a></td>
-<td>ui-15 (part 21)</td>
+<td>ui-15 (part 20)</td>
 </tr>
 <tr>
 <td>19</td>
 <td><a href="06-chain-survives-restart.html">A chain survives a restart</a></td>
-<td>ui-16 (part 22)</td>
+<td>ui-16 (part 21)</td>
 </tr>
 <tr>
 <td><strong>Part VI. Adopting it: the series and its checks</strong></td>
@@ -467,7 +416,7 @@ reading order.</p>
 <tr>
 <td>21</td>
 <td><a href="20-upstream-pull-requests.html">The upstream pull requests</a></td>
-<td>all (messages/upstream-2026-12-06/POSTED.md)</td>
+<td>all 33, and the fixes posted on their own</td>
 </tr>
 </tbody>
 </table>

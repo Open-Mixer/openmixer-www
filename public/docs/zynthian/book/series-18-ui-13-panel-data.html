@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 18 of 33: PH engine: give a plugin&#x27;s declared panel to omx-panel, and read its curve from plugin-hostd · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-18-of-33-ph-engine-give-a-plugins-declared-panel-to-omx-panel-and-read-its-curve-from-plugin-hostd">Part 18 of 33: PH engine: give a plugin's declared panel to omx-panel, and read its curve from plugin-hostd</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/657">zynthian/zynthian-ui#657</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-17-ui-12-vintage-look.html">part 17</a>. <strong>In one line:</strong> a plugin's declared panel and its curve, as data.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
+<hr />
+<p><strong>Part 18 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 17 (#656). This branch carries the parts below it; the new commit of this part is <code>c84eae16</code> (1 commit):
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/c84eae16582b986e826faab11e637c69f04fae08">c84eae16</a> PH engine: give a plugin's declared panel to omx-panel, and read its curve from plugin-hostd</p>
+<p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> The data half of the panel screen (part 19): a plugin that declares a panel (an EQ's curve, a delay's taps) gets that panel's layout from the omx-panel tool as data, and the curve's points from plugin-hostd, computed from the plugin's own values. There is no screen yet, so nothing a user sees changes. Most of the diff is test fixtures (three real panel descriptions). Nothing to try on its own.</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-ui/pull/657">the pull request</a>.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

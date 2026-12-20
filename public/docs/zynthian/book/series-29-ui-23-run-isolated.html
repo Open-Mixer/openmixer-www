@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 29 of 33: PH: a plugin plugin-hostd refused runs only by the person&#x27;s Run isolated on its row, saved with the chain · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-29-of-33-ph-a-plugin-plugin-hostd-refused-runs-only-by-the-persons-run-isolated-on-its-row-saved-with-the-chain">Part 29 of 33: PH: a plugin plugin-hostd refused runs only by the person's Run isolated on its row, saved with the chain</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/668">zynthian/zynthian-ui#668</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-28-ui-22-ph-samplers.html">part 28</a>. <strong>In one line:</strong> a refused plugin runs only when the user chooses Run isolated.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
+<hr />
+<p><strong>Part 29 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 28 (#667). This branch carries the parts below it; the new commit of this part is <code>c04fd61e</code> (1 commit):
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/c04fd61ed80934a0046443e8c75af5a57b62a579">c04fd61e</a> PH: a plugin plugin-hostd refused runs only by the person's Run isolated on its row, saved with the chain</p>
+<p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> plugin-hostd can refuse a plugin that failed its checks on this machine (it crashed, or it would hold up the audio). Until now a refused plugin could not be used at all. With this, when the Plugin bar is set to list refused plugins, a refused row shows its reason and offers "Run isolated": the plugin runs in a worker process of its own, so a crash stays there, and the choice is saved with the chain. It is never done automatically, and under the default bar refused plugins stay unavailable. To try it: Admin, Plugin bar, load all, then pick a refused plugin.</p>
+<p>Under a bar that lists refused plugins (load all), a refused row is marked with its reason, and choosing it asks
+first: "Run isolated" runs it in a worker of its own, so a crash stays there; never under mod-host or jalv, and never
+by itself. The choice goes with the add in the engine's own config ({"isolated": true}) and rides the chain's
+snapshot, so a loaded chain is still isolated. Without it, or under qualified only, the bar alone accepts no refused
+plugin: the pin the daemon may keep from an earlier time is taken back and the add says why. A held instance whose
+check refused it is accepted only by the same choice.</p>
+<p>tests/test_run_isolated.py: the refused row asks and its add is refused without the choice; Run isolated accepts the
+pin and adds it in a worker of its own; the choice is saved with the chain, and a loaded chain is still isolated; the
+held-and-refused instance's JACK client is absent while the daemon holds it.</p>
+<p>Checked on 789c9da3 (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 982 passed, 107 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error. With the OpenMixer packages (the fork's openmixer-tests install on amd64 debian:trixie) and the Python side of the release this needs laid over them (plugin-hostd-protocol 0.24.0, plugin-db 0.6.0 with its golden answers, omx-contract 0.29.2, omx-panel 0.19.0): 1447 passed, 440 skipped, 17 xfailed. As the channel serves them today (plugin-hostd-protocol 0.22.5): 1450 passed, 437 skipped, 17 xfailed.</p>
+<p>Checked 19 December 2026 on c04fd61e merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1271 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

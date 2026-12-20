@@ -17,7 +17,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
 <div class="banner" style="display:none"></div>
 <h1 id="ui-10-evidence-the-measured-spectrum-under-a-curve-its-mode-in-the-processors-options">ui-10 evidence: the measured spectrum under a curve, its mode in the processor's options</h1>
-<p>State: <strong>COMPLETE</strong> (remaining device items are other waves', listed at the end). Branch <code>zynthian-ui:upstream-series-t20261130/10-rta-spectrum</code>
+<p>State: <strong>COMPLETE</strong> (remaining device items are listed at the end). Branch <code>zynthian-ui:upstream-series-t20261130/10-rta-spectrum</code>
 98c4a981 on ui-8 (951b8144).</p>
 <h2 id="the-users-problem">The user's problem</h2>
 <p>An EQ's curve says what the EQ is set to do, not what it does to the audio; seeing the audio needs an external
@@ -89,7 +89,7 @@ and kept by snapshots. Rebased on the Tk panel: no renderer entry is used any mo
 </tbody>
 </table>
 <p>Pictures, pink noise at -18 dBFS through omx-eq8 at 800x480, taken with the fork's capture tool on the series tip in
-an image of the packages published on 2026-11-29 (staging and devel n12; no curve is drawn until n13 and n14):</p>
+an image of the packages published on 2026-11-29 (staging and devel that day; no curve was drawn until plugin-qualification#229 and omx-clap 0.36.1, both published since):</p>
 <p>Before (ui-5 alone: the curve, no spectrum): [before]</p>
 <p>After: [post] [pre] [both]
 [delta] [options]</p>
@@ -104,9 +104,9 @@ an image of the packages published on 2026-11-29 (staging and devel n12; no curv
   sabotage red). On the Pi with this re-cut: panel shown, 1 reader; main mixer shown over it, 0 after 3 s; panel shown
   again, 1 (<code>omx-rta-read --post effect_1000:out_1 --post effect_1000:out_2 --bands 64</code>).</li>
 </ul>
-<h2 id="not-proven-missing-recorded-carried-by-other-waves">Not proven / missing (recorded, carried by other waves)</h2>
+<h2 id="not-proven-missing-recorded-carried-by-later-releases">Not proven / missing (recorded, carried by later releases)</h2>
 <ul>
-<li>The spectrum on the device with real audio: needs the curves (plugin-qualify#229 in wave n13, omx-clap 0.36.1 in n14) and a source at the chain's input; shown in
+<li>The spectrum on the device with real audio: needs the curves (plugin-qualification#229 and omx-clap 0.36.1, both published since) and a source at the chain's input; shown in
   the container with pink noise.</li>
 <li>Real finger: virtual touch only (the touch lane).</li>
 </ul>

@@ -32,6 +32,34 @@ const storeFix = [
   'sudo systemctl start plugin-qualify-sync.service',
 ];
 
+/** The six repositories webconf's Software Version page switches together, as one shell word list. */
+const ZYN_REPOS = 'zynthian-ui zynthian-webconf zyncoder zynthian-sys zynthian-data zynthian-help';
+/** Point the six at Open-Mixer's forks and fetch, so webconf lists the testing branches. */
+const testPoint = [
+  `for r in ${ZYN_REPOS}; do`,
+  '  git -C /zynthian/$r remote set-url origin https://github.com/Open-Mixer/$r',
+  '  git -C /zynthian/$r fetch origin',
+  'done',
+];
+/** The same switch without webconf: check the branch out in the six, then Zynthian's own update. */
+const testShell = [
+  'B=plugin-hostd   # or B=tomita-pipewire',
+  `for r in ${ZYN_REPOS}; do git -C /zynthian/$r checkout -B $B --track origin/$B; done`,
+  '/zynthian/zynthian-sys/scripts/update_zynthian.sh',
+];
+/** Back to Zynthian's repositories and the branch the Zynthian ran before (tomita here). */
+const testBack = [
+  'B=tomita   # the branch you ran before: vangelis, tomita, ...',
+  `for r in ${ZYN_REPOS}; do`,
+  '  git -C /zynthian/$r remote set-url origin https://github.com/zynthian/$r',
+  '  git -C /zynthian/$r fetch origin',
+  '  git -C /zynthian/$r checkout $B',
+  'done',
+  '/zynthian/zynthian-sys/scripts/update_zynthian.sh',
+];
+/** The new settings the plugin-hostd branch adds, all off until set. */
+const TEST_OFF = ['pipewire', 'knobBar', 'portable', 'engine'] as const;
+
 /** PipeWire in jack2's place, opt-in (zynthian-sys sbin/zynthian_pipewire.sh); jack2 stays the default. */
 const pwEnable = [
   'apt-get install --no-install-recommends pipewire pipewire-jack wireplumber',
@@ -41,7 +69,9 @@ const pwEnable = [
 ];
 const pwDisable = [
   '/zynthian/zynthian-sys/sbin/zynthian_pipewire.sh disable',
-  'systemctl restart jack2 zynthian',
+  'systemctl stop zynthian',
+  'systemctl restart jack2 a2jmidid',
+  'systemctl start zynthian',
 ];
 /** The A/B rows, measured on the Zynthian Pi 5 with an Mbox 2 (zynthian-sys pull request 68, tools/ab/results). */
 const PW_ROWS = ['xr256', 'xr128', 'xr96', 'xr192', 'boot', 'hotplug', 'pss', 'dsp', 'latency'] as const;
@@ -184,7 +214,7 @@ useSeoMeta({
             <li v-for="k in INSTR_GAPS" :key="k">{{ t(`docsZynthian.instruments.gaps.${k}`) }}</li>
           </ul>
           <p class="flex flex-wrap gap-x-6">
-            <a href="https://github.com/Open-Mixer/omx-clap-core/pull/294" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.clap') }}</a>
+            <a href="https://github.com/Open-Mixer/omx-clap/pull/294" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.clap') }}</a>
             <a href="https://github.com/Open-Mixer/plugin-hostd/pull/379" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.hostd') }}</a>
             <a href="https://github.com/Open-Mixer/zynthian-ui/issues/212" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.bridge') }}</a>
           </p>
@@ -315,6 +345,26 @@ useSeoMeta({
           <p>{{ t('docsZynthian.install.store.p1') }}</p>
           <CodeBlock :lines="storeFix" />
           <p>{{ t('docsZynthian.install.store.p2') }}</p>
+          <h3 id="testing-branch" class="pt-4 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.testing.title') }}</h3>
+          <p>{{ t('docsZynthian.install.testing.p1') }}</p>
+          <ul class="list-disc space-y-2 pl-6">
+            <li>{{ t('docsZynthian.install.testing.pipewire') }}</li>
+            <li>{{ t('docsZynthian.install.testing.hostd') }}</li>
+          </ul>
+          <p>{{ t('docsZynthian.install.testing.point') }}</p>
+          <CodeBlock :lines="testPoint" />
+          <p>{{ t('docsZynthian.install.testing.webconf') }}</p>
+          <p>{{ t('docsZynthian.install.testing.refresh') }}</p>
+          <p>{{ t('docsZynthian.install.testing.shell') }}</p>
+          <CodeBlock :lines="testShell" />
+          <p>{{ t('docsZynthian.install.testing.offTitle') }}</p>
+          <ul class="list-disc space-y-2 pl-6">
+            <li v-for="k in TEST_OFF" :key="k">{{ t(`docsZynthian.install.testing.off.${k}`) }}</li>
+          </ul>
+          <p>{{ t('docsZynthian.install.testing.packages') }}</p>
+          <p>{{ t('docsZynthian.install.testing.back') }}</p>
+          <CodeBlock :lines="testBack" />
+          <p>{{ t('docsZynthian.install.testing.recipes') }}</p>
         </div>
       </div>
     </section>

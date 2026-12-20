@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 6 of 33: Pianoteq&#x27;s LV2 for plugin-hostd, with Zynthian&#x27;s parameter order as data · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-6-of-33-pianoteqs-lv2-for-plugin-hostd-with-zynthians-parameter-order-as-data">Part 6 of 33: Pianoteq's LV2 for plugin-hostd, with Zynthian's parameter order as data</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-sys/pull/252">zynthian/zynthian-sys#252</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-05-sys-03-plugin-hostd-backend.html">part 5</a>. <strong>In one line:</strong> Pianoteq's LV2 for plugin-hostd, with its parameter order as data.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
+<hr />
+<p><strong>Part 6 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 5 (#251). This branch carries the parts below it; the new commits of this part are <code>ecde5e8b..53ba5a3b</code> (3 commits):
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/ecde5e8bd8b7c6f4ebee8dd4fcc2d05970b93555">ecde5e8b</a> plugin-hostd-start.sh: give the daemon Pianoteq's LV2
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/f2969910754ea907ce88688ceaa6a79c0d8d9333">f2969910</a> Pianoteq 9: its LV2 parameters in the order of the native engine, as data
+- <a href="https://github.com/Open-Mixer/zynthian-sys/commit/53ba5a3b71352bde1d5535c46beac81e730f89e5">53ba5a3b</a> Pianoteq layout manifest: say what reads it whatever the bundle order</p>
+<p>It merges cleanly with tomita b48dff1c (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> Pianoteq ships an LV2 plugin beside its native engine, and Zynthian hides that LV2 from jalv on purpose. This lets plugin-hostd (and only plugin-hostd) find it, so Pianoteq can sit in a plugin-hostd chain, and writes down once, as data, the order in which Zynthian's native Pianoteq engine shows its parameters, because the LV2 gives its 215 parameters no order. jalv's menus and the native Pianoteq engine are unchanged, and nothing is added when Pianoteq is not installed. To try it: Pianoteq installed, the plugin-hostd engine chosen (zynthian-ui part 8), and add Pianoteq to a chain.</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-sys/pull/252">the pull request</a>.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

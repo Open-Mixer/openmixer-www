@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 21 of 33: A restored chain is never silent for want of its mixer strip, and a PH chain survives a slow daemon start · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-21-of-33-a-restored-chain-is-never-silent-for-want-of-its-mixer-strip-and-a-ph-chain-survives-a-slow-daemon-start">Part 21 of 33: A restored chain is never silent for want of its mixer strip, and a PH chain survives a slow daemon start</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/660">zynthian/zynthian-ui#660</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-20-ui-15-snapshot-converter.html">part 20</a>. <strong>In one line:</strong> a restored chain is never silent, a PH chain survives a slow start.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
+<hr />
+<p><strong>Part 21 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 20 (#659). This branch carries the parts below it; the new commit of this part is <code>d86da4d3</code> (1 commit):
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/d86da4d338539852dd8c9cc97790eeac9d28d01a">d86da4d3</a> Keep a PH chain whole across a restart</p>
+<p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> Two ways to lose sound after a restart. For any engine: a snapshot whose sound chain has no mixer strip (written by hand or by a tool) loads silent, and nothing says why; the chain now gets its strip back, with a warning naming it. For PH: a plugin that could not be rebuilt at start (the daemon not ready yet) was dropped from its chain and the next saved snapshot lost it; it is now kept until it is built. Nothing changes for a snapshot that loads correctly today. To try it: load a snapshot with a chain that has no strip, or restart with a PH chain while plugin-hostd starts slowly.</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-ui/pull/660">the pull request</a>.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

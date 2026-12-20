@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 32 of 33: PH identity: a plugin&#x27;s address is plugin-hostd-protocol&#x27;s codec, and an old CLAP key still loads · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="part-32-of-33-ph-identity-a-plugins-address-is-plugin-hostd-protocols-codec-and-an-old-clap-key-still-loads">Part 32 of 33: PH identity: a plugin's address is plugin-hostd-protocol's codec, and an old CLAP key still loads</h1>
+<p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/671">zynthian/zynthian-ui#671</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-31-ui-25-search-paths.html">part 31</a>. <strong>In one line:</strong> a CLAP plugin's name spelled by plugin-hostd's codec; old snapshots load.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
+<hr />
+<p><strong>Part 32 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 31 (#670). This branch carries the parts below it; the new commit of this part is <code>a1bd7abb</code> (1 commit):
+- <a href="https://github.com/Open-Mixer/zynthian-ui/commit/a1bd7abb49552828bc93c1789d9f896e46635043">a1bd7abb</a> PH identity: a plugin's address is plugin-hostd-protocol's codec, and an old CLAP key still loads</p>
+<p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
+<p><strong>In plain words.</strong> A CLAP plugin is named by its file and id. The UI spelled that name itself, so a <code>.clap</code> file with a space or a <code>%</code> in its name could be split or mangled on the way to the daemon. It is now formatted and read by plugin-hostd's own protocol library, and a snapshot saved with the old spelling still loads the same plugin (the file is not rewritten). Without plugin-hostd's client, or with one too old to have this, nothing changes for the rest of Zynthian. To try it: a CLAP plugin whose file name has a space, on the PH engine, saved and reloaded.</p>
+<p>A CLAP plugin's address, clap:<path>#<id>, is formatted and read by plugin-hostd-protocol's codec (clap_address,
+clap_address_of, clap_address_parts), re-exported by zynthian_plugin_hostd_protocol: the catalogue, the engine and
+plugin-db's reader stop spelling it. Before, a .clap with a space in its name was a quoted or split word on the
+daemon's line, and a '%' in it an escape the daemon decoded; the codec percent-encodes the path.</p>
+<p>A snapshot saved with a CLAP plugin's key of before ("PH/clap:/usr/lib/clap/Surge XT.clap#<id>") loads the same
+plugin: a key the catalogue does not hold is read through clap_address_of, and the snapshot file is not rewritten.
+plugin-db names a plugin of an address by its id (clap:<id>), and a clap: word the codec refuses names no plugin, never
+an LV2 URI. Without plugin-hostd's client, or with one before the codec, nothing changes for the rest of Zynthian: the
+module says so (MISSING), no CLAP plugin is listed, a saved key is kept as it is, and no address is read.</p>
+<p>tests/test_identity_ratchet.py: the protocol's identity ratchet over this tree (tests and tools included, no
+allow-list) and its self-test, a hand-built address planted in a copy of the catalogue refused, and the codec's
+address of a spaced CLAP; they skip without the client and its ratchet. tests/test_plugin_hostd_signal_path.py: an
+old key loads the plugin.</p>
+<p>Checked on 4464a97f (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 985 passed, 114 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error. With the OpenMixer packages (the fork's openmixer-tests install on amd64 debian:trixie) and the Python side of the release this needs laid over them (plugin-hostd-protocol 0.24.0, plugin-db 0.6.0 with its golden answers, omx-contract 0.29.2, omx-panel 0.19.0): 1475 passed, 440 skipped, 17 xfailed. As the channel serves them today (plugin-hostd-protocol 0.22.5): 941 passed, 484 skipped, 17 xfailed.</p>
+<p>Checked 19 December 2026 on a1bd7abb merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1274 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the Debian repository serves a Zynthian (arm64) · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="what-the-debian-repository-serves-a-zynthian-arm64">What the Debian repository serves a Zynthian (arm64)</h1>
+<p>Read on 20 December 2026 from the repository's own index, <a href="https://www.openmixer.org/deb/debian/trixie/Packages">https://www.openmixer.org/deb/debian/trixie/Packages</a> (sha-256 <code>bcb221057f638d8b</code>): every package a Raspberry Pi running Zynthian (Debian 13 trixie, arm64) can install from it, 109 packages from 16 sources. A package built for arm64 says <code>arm64</code>; one with no architecture of its own says <code>all</code>. The newest version is the one apt installs; the repository keeps the earlier ones beside it.</p>
+<p>The repository is added by the <code>openmixer-release</code> package, as <a href="00-ph-engine-install.html">the install page</a> says. This page is generated from the index by the book's own tooling, never written by hand; the site does not rebuild it when the repository is published, so the date above is when it was last read.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Package</th>
+<th>Architecture</th>
+<th>Newest</th>
+<th>Every version served</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clap-headers</td>
+<td><code>clap-headers</code></td>
+<td>all</td>
+<td>1.2.10-1</td>
+<td>1.2.10-1</td>
+</tr>
+<tr>
+<td>jackd2</td>
+<td><code>jackd2</code></td>
+<td>arm64</td>
+<td>1.9.22~dfsg-4+omx1</td>
+<td>1.9.22~dfsg-4+omx1</td>
+</tr>
+<tr>
+<td>jackd2</td>
+<td><code>libjack-jackd2-0</code></td>
+<td>arm64</td>
+<td>1.9.22~dfsg-4+omx1</td>
+<td>1.9.22~dfsg-4+omx1</td>
+</tr>
+<tr>
+<td>jackd2</td>
+<td><code>libjack-jackd2-dev</code></td>
+<td>arm64</td>
+<td>1.9.22~dfsg-4+omx1</td>
+<td>1.9.22~dfsg-4+omx1</td>
+</tr>
+<tr>
+<td>libdiginet</td>
+<td><code>diginet-tools</code></td>
+<td>arm64</td>
+<td>0.1.13</td>
+<td>0.1.12, 0.1.13</td>
+</tr>
+<tr>
+<td>libdiginet</td>
+<td><code>libdiginet-dev</code></td>
+<td>arm64</td>
+<td>0.1.13</td>
+<td>0.1.12, 0.1.13</td>
+</tr>
+<tr>
+<td>libdiginet</td>
+<td><code>libdiginet-transport0</code></td>
+<td>arm64</td>
+<td>0.1.13</td>
+<td>0.1.12, 0.1.13</td>
+</tr>
+<tr>
+<td>libdiginet</td>
+<td><code>libdiginet0</code></td>
+<td>arm64</td>
+<td>0.1.13</td>
+<td>0.1.12, 0.1.13</td>
+</tr>
+<tr>
+<td>mod-host</td>
+<td><code>libmod-host-protocol-dev</code></td>
+<td>arm64</td>
+<td>0.10.11-1</td>
+<td>0.10.11-1</td>
+</tr>
+<tr>
+<td>mod-host</td>
+<td><code>libmod-host-protocol0</code></td>
+<td>arm64</td>
+<td>0.10.11-1</td>
+<td>0.10.11-1</td>
+</tr>
+<tr>
+<td>mod-host</td>
+<td><code>mod-host</code></td>
+<td>arm64</td>
+<td>0.10.11-1</td>
+<td>0.10.11-1</td>
+</tr>
+<tr>
+<td>omx-clap-host</td>
+<td><code>libomx-clap-dev</code></td>
+<td>arm64</td>
+<td>0.39.0</td>
+<td>0.36.0, 0.37.0, 0.38.1, 0.38.2, 0.39.0</td>
+</tr>
+<tr>
+<td>omx-clap-host</td>
+<td><code>libomx-clap-lv2-dev</code></td>
+<td>arm64</td>
+<td>0.39.0</td>
+<td>0.36.0, 0.37.0, 0.38.1, 0.38.2, 0.39.0</td>
+</tr>
+<tr>
+<td>omx-clap-host</td>
+<td><code>libomx-clap1</code></td>
+<td>arm64</td>
+<td>0.39.0</td>
+<td>0.36.0, 0.37.0, 0.38.1, 0.38.2, 0.39.0</td>
+</tr>
+<tr>
+<td>omx-clap-host</td>
+<td><code>omx-clap-contract</code></td>
+<td>all</td>
+<td>0.39.0</td>
+<td>0.36.0, 0.37.0, 0.38.1, 0.38.2, 0.39.0</td>
+</tr>
+<tr>
+<td>omx-clap-host</td>
+<td><code>omx-clap-host</code></td>
+<td>arm64</td>
+<td>0.39.0</td>
+<td>0.36.0, 0.37.0, 0.38.1, 0.38.2, 0.39.0</td>
+</tr>
+<tr>
+<td>omx-clap-host</td>
+<td><code>omx-clap-host-l10n-ca</code></td>
+<td>all</td>
+<td>0.39.0</td>
+<td>0.36.0, 0.37.0, 0.38.1, 0.38.2, 0.39.0</td>
+</tr>
+<tr>
+<td>omx-clap-host</td>
+<td><code>omx-clap-host-l10n-de</code></td>
+<td>all</td>
+<td>0.39.0</td>
+<td>0.36.0, 0.37.0, 0.38.1, 0.38.2, 0.39.0</td>
+</tr>
+<tr>
+<td>omx-clap-host</td>
+<td><code>omx-clap-host-l10n-es</code></td>
+<td>all</td>
+<td>0.39.0</td>
+<td>0.36.0, 0.37.0, 0.38.1, 0.38.2, 0.39.0</td>
+</tr>
+<tr>
+<td>omx-clap-host</td>
+<td><code>omx-clap-host-l10n-fr</code></td>
+<td>all</td>
+<td>0.39.0</td>
+<td>0.36.0, 0.37.0, 0.38.1, 0.38.2, 0.39.0</td>
+</tr>
+<tr>
+<td>omx-clap-host</td>
+<td><code>omx-clap-host-l10n-it</code></td>
+<td>all</td>
+<td>0.39.0</td>
+<td>0.36.0, 0.37.0, 0.38.1, 0.38.2, 0.39.0</td>
+</tr>
+<tr>
+<td>omx-clap-host</td>
+<td><code>omx-clap-host-l10n-pt</code></td>
+<td>all</td>
+<td>0.39.0</td>
+<td>0.36.0, 0.37.0, 0.38.1, 0.38.2, 0.39.0</td>
+</tr>
+<tr>
+<td>omx-clap-host</td>
+<td><code>omx-clap-host-tests</code></td>
+<td>arm64</td>
+<td>0.39.0</td>
+<td>0.36.0, 0.37.0, 0.38.1, 0.38.2, 0.39.0</td>
+</tr>
+<tr>
+<td>omx-contract</td>
+<td><code>libomx-contract-dev</code></td>
+<td>all</td>
+<td>0.27.0</td>
+<td>0.25.0, 0.25.1, 0.27.0</td>
+</tr>
+<tr>
+<td>omx-contract</td>
+<td><code>libomx-domain-dev</code></td>
+<td>arm64</td>
+<td>0.27.0</td>
+<td>0.25.0, 0.25.1, 0.27.0</td>
+</tr>
+<tr>
+<td>omx-contract</td>
+<td><code>libomx-domain0</code></td>
+<td>arm64</td>
+<td>0.27.0</td>
+<td>0.25.0, 0.25.1, 0.27.0</td>
+</tr>
+<tr>
+<td>omx-contract</td>
+<td><code>omx-contract</code></td>
+<td>all</td>
+<td>0.27.0</td>
+<td>0.25.0, 0.25.1, 0.27.0</td>
+</tr>
+<tr>
+<td>omx-contract</td>
+<td><code>omx-contract-data</code></td>
+<td>all</td>
+<td>0.27.0</td>
+<td>0.25.0, 0.25.1, 0.27.0</td>
+</tr>
+<tr>
+<td>omx-contract</td>
+<td><code>omx-contract-l10n-ca</code></td>
+<td>all</td>
+<td>0.27.0</td>
+<td>0.25.0, 0.25.1, 0.27.0</td>
+</tr>
+<tr>
+<td>omx-contract</td>
+<td><code>omx-contract-l10n-de</code></td>
+<td>all</td>
+<td>0.27.0</td>
+<td>0.25.0, 0.25.1, 0.27.0</td>
+</tr>
+<tr>
+<td>omx-contract</td>
+<td><code>omx-contract-l10n-es</code></td>
+<td>all</td>
+<td>0.27.0</td>
+<td>0.25.0, 0.25.1, 0.27.0</td>
+</tr>
+<tr>
+<td>omx-contract</td>
+<td><code>omx-contract-l10n-fr</code></td>
+<td>all</td>
+<td>0.27.0</td>
+<td>0.25.0, 0.25.1, 0.27.0</td>
+</tr>
+<tr>
+<td>omx-contract</td>
+<td><code>omx-contract-l10n-it</code></td>
+<td>all</td>
+<td>0.27.0</td>
+<td>0.25.0, 0.25.1, 0.27.0</td>
+</tr>
+<tr>
+<td>omx-contract</td>
+<td><code>omx-contract-l10n-pt</code></td>
+<td>all</td>
+<td>0.27.0</td>
+<td>0.25.0, 0.25.1, 0.27.0</td>
+</tr>
+<tr>
+<td>omx-contract</td>
+<td><code>python3-omx-contract</code></td>
+<td>all</td>
+<td>0.27.0</td>
+<td>0.25.0, 0.25.1, 0.27.0</td>
+</tr>
+<tr>
+<td>omx-dsp</td>
+<td><code>libomxdsp-dev</code></td>
+<td>arm64</td>
+<td>0.35.1-2</td>
+<td>0.34.11, 0.34.12, 0.35.1-2</td>
+</tr>
+<tr>
+<td>omx-dsp</td>
+<td><code>libomxdsp-view0</code></td>
+<td>arm64</td>
+<td>0.35.1-2</td>
+<td>0.34.11, 0.34.12, 0.35.1-2</td>
+</tr>
+<tr>
+<td>omx-dsp</td>
+<td><code>omx-dsp-contract</code></td>
+<td>all</td>
+<td>0.35.1-2</td>
+<td>0.34.11, 0.34.12, 0.35.1-2</td>
+</tr>
+<tr>
+<td>omx-dsp</td>
+<td><code>omx-dsp-wasm</code></td>
+<td>all</td>
+<td>0.35.1-2</td>
+<td>0.34.11, 0.34.12, 0.35.1-2</td>
+</tr>
+<tr>
+<td>omx-dsp</td>
+<td><code>omx-rt-gate</code></td>
+<td>arm64</td>
+<td>0.35.1-2</td>
+<td>0.34.11, 0.34.12, 0.35.1-2</td>
+</tr>
+<tr>
+<td>omx-dsp</td>
+<td><code>omx-rta-read</code></td>
+<td>arm64</td>
+<td>0.35.1-2</td>
+<td>0.34.11, 0.34.12, 0.35.1-2</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>libomx-panel-render-dev</code></td>
+<td>arm64</td>
+<td>0.18.0</td>
+<td>0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>libomx-panel-render1</code></td>
+<td>arm64</td>
+<td>0.18.0</td>
+<td>0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>libomx-panel-store-dev</code></td>
+<td>arm64</td>
+<td>0.18.0</td>
+<td>0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>libomx-panel-store0</code></td>
+<td>arm64</td>
+<td>0.18.0</td>
+<td>0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>omx-panel</code></td>
+<td>all</td>
+<td>0.18.0</td>
+<td>0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>omx-panel-contract</code></td>
+<td>all</td>
+<td>0.18.0</td>
+<td>0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>omx-panel-descriptions</code></td>
+<td>all</td>
+<td>0.18.0</td>
+<td>0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>omx-panel-l10n-ca</code></td>
+<td>all</td>
+<td>0.18.0</td>
+<td>0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>omx-panel-l10n-de</code></td>
+<td>all</td>
+<td>0.18.0</td>
+<td>0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>omx-panel-l10n-es</code></td>
+<td>all</td>
+<td>0.18.0</td>
+<td>0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>omx-panel-l10n-fr</code></td>
+<td>all</td>
+<td>0.18.0</td>
+<td>0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>omx-panel-l10n-it</code></td>
+<td>all</td>
+<td>0.18.0</td>
+<td>0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>omx-panel-l10n-pt</code></td>
+<td>all</td>
+<td>0.18.0</td>
+<td>0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>omx-panel-store</code></td>
+<td>arm64</td>
+<td>0.18.0</td>
+<td>0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-panel</td>
+<td><code>python3-omx-panel</code></td>
+<td>all</td>
+<td>0.18.0</td>
+<td>0.17.4, 0.17.5, 0.17.6, 0.17.7, 0.18.0</td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td><code>omx-plugins</code></td>
+<td>arm64</td>
+<td>0.22.11</td>
+<td>0.22.11</td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td><code>omx-plugins-clap</code></td>
+<td>arm64</td>
+<td>0.22.11</td>
+<td>0.22.11</td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td><code>omx-plugins-contract</code></td>
+<td>all</td>
+<td>0.22.11</td>
+<td>0.22.11</td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td><code>omx-plugins-dev</code></td>
+<td>arm64</td>
+<td>0.22.11</td>
+<td>0.22.11</td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td><code>omx-plugins-l10n-ca</code></td>
+<td>all</td>
+<td>0.22.11</td>
+<td>0.22.11</td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td><code>omx-plugins-l10n-de</code></td>
+<td>all</td>
+<td>0.22.11</td>
+<td>0.22.11</td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td><code>omx-plugins-l10n-es</code></td>
+<td>all</td>
+<td>0.22.11</td>
+<td>0.22.11</td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td><code>omx-plugins-l10n-fr</code></td>
+<td>all</td>
+<td>0.22.11</td>
+<td>0.22.11</td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td><code>omx-plugins-l10n-it</code></td>
+<td>all</td>
+<td>0.22.11</td>
+<td>0.22.11</td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td><code>omx-plugins-l10n-pt</code></td>
+<td>all</td>
+<td>0.22.11</td>
+<td>0.22.11</td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td><code>omx-plugins-lv2</code></td>
+<td>arm64</td>
+<td>0.22.11</td>
+<td>0.22.11</td>
+</tr>
+<tr>
+<td>omx-plugins</td>
+<td><code>omx-plugins-test</code></td>
+<td>arm64</td>
+<td>0.22.11</td>
+<td>0.22.11</td>
+</tr>
+<tr>
+<td>openmixer-release</td>
+<td><code>openmixer-release</code></td>
+<td>all</td>
+<td>1-15</td>
+<td>1-11, 1-15</td>
+</tr>
+<tr>
+<td>plugin-db</td>
+<td><code>plugin-db</code></td>
+<td>arm64</td>
+<td>0.5.4</td>
+<td>0.5.3, 0.5.4</td>
+</tr>
+<tr>
+<td>plugin-db</td>
+<td><code>plugin-db-contract</code></td>
+<td>all</td>
+<td>0.5.4</td>
+<td>0.5.3, 0.5.4</td>
+</tr>
+<tr>
+<td>plugin-db</td>
+<td><code>plugin-db-dev</code></td>
+<td>arm64</td>
+<td>0.5.4</td>
+<td>0.5.3, 0.5.4</td>
+</tr>
+<tr>
+<td>plugin-db</td>
+<td><code>plugin-db-l10n-ca</code></td>
+<td>all</td>
+<td>0.5.4</td>
+<td>0.5.3, 0.5.4</td>
+</tr>
+<tr>
+<td>plugin-db</td>
+<td><code>plugin-db-l10n-de</code></td>
+<td>all</td>
+<td>0.5.4</td>
+<td>0.5.3, 0.5.4</td>
+</tr>
+<tr>
+<td>plugin-db</td>
+<td><code>plugin-db-l10n-es</code></td>
+<td>all</td>
+<td>0.5.4</td>
+<td>0.5.3, 0.5.4</td>
+</tr>
+<tr>
+<td>plugin-db</td>
+<td><code>plugin-db-l10n-fr</code></td>
+<td>all</td>
+<td>0.5.4</td>
+<td>0.5.3, 0.5.4</td>
+</tr>
+<tr>
+<td>plugin-db</td>
+<td><code>plugin-db-l10n-it</code></td>
+<td>all</td>
+<td>0.5.4</td>
+<td>0.5.3, 0.5.4</td>
+</tr>
+<tr>
+<td>plugin-db</td>
+<td><code>plugin-db-l10n-pt</code></td>
+<td>all</td>
+<td>0.5.4</td>
+<td>0.5.3, 0.5.4</td>
+</tr>
+<tr>
+<td>plugin-db</td>
+<td><code>python3-plugin-db</code></td>
+<td>all</td>
+<td>0.5.4</td>
+<td>0.5.3, 0.5.4</td>
+</tr>
+<tr>
+<td>plugin-db-qualification</td>
+<td><code>libplugin-qualification-db-dev</code></td>
+<td>arm64</td>
+<td>0.1.14</td>
+<td>0.1.10, 0.1.13, 0.1.14</td>
+</tr>
+<tr>
+<td>plugin-db-qualification</td>
+<td><code>libplugin-qualification-db0</code></td>
+<td>arm64</td>
+<td>0.1.14</td>
+<td>0.1.10, 0.1.13, 0.1.14</td>
+</tr>
+<tr>
+<td>plugin-db-qualification</td>
+<td><code>plugin-qualification-db</code></td>
+<td>arm64</td>
+<td>0.1.14</td>
+<td>0.1.10, 0.1.13, 0.1.14</td>
+</tr>
+<tr>
+<td>plugin-db-qualification</td>
+<td><code>plugin-qualification-db-schema</code></td>
+<td>all</td>
+<td>0.1.14</td>
+<td>0.1.10, 0.1.13, 0.1.14</td>
+</tr>
+<tr>
+<td>plugin-db-qualification</td>
+<td><code>plugin-qualification-db-write</code></td>
+<td>all</td>
+<td>0.1.14</td>
+<td>0.1.10, 0.1.13, 0.1.14</td>
+</tr>
+<tr>
+<td>plugin-db-qualification</td>
+<td><code>plugin-qualification-records</code></td>
+<td>arm64</td>
+<td>0.1.14</td>
+<td>0.1.10, 0.1.13, 0.1.14</td>
+</tr>
+<tr>
+<td>plugin-hostd</td>
+<td><code>plugin-hostd</code></td>
+<td>arm64</td>
+<td>0.25.0</td>
+<td>0.23.12, 0.24.0~git1796978322.9a3155dc, 0.25.0</td>
+</tr>
+<tr>
+<td>plugin-hostd</td>
+<td><code>plugin-hostd-contract</code></td>
+<td>all</td>
+<td>0.25.0</td>
+<td>0.23.12, 0.24.0~git1796978322.9a3155dc, 0.25.0</td>
+</tr>
+<tr>
+<td>plugin-hostd</td>
+<td><code>plugin-hostd-dev</code></td>
+<td>all</td>
+<td>0.25.0</td>
+<td>0.23.12, 0.24.0~git1796978322.9a3155dc, 0.25.0</td>
+</tr>
+<tr>
+<td>plugin-hostd</td>
+<td><code>plugin-hostd-tests</code></td>
+<td>arm64</td>
+<td>0.25.0</td>
+<td>0.23.12, 0.24.0~git1796978322.9a3155dc, 0.25.0</td>
+</tr>
+<tr>
+<td>plugin-hostd-protocol</td>
+<td><code>libplugin-hostd-protocol-dev</code></td>
+<td>arm64</td>
+<td>0.23.1</td>
+<td>0.22.1, 0.22.2, 0.22.4, 0.22.5, 0.22.7-7, 0.23.1</td>
+</tr>
+<tr>
+<td>plugin-hostd-protocol</td>
+<td><code>libplugin-hostd-protocol0</code></td>
+<td>arm64</td>
+<td>0.23.1</td>
+<td>0.22.1, 0.22.2, 0.22.4, 0.22.5, 0.22.7-7, 0.23.1</td>
+</tr>
+<tr>
+<td>plugin-hostd-protocol</td>
+<td><code>nodejs-plugin-hostd-protocol</code></td>
+<td>all</td>
+<td>0.23.1</td>
+<td>0.22.1, 0.22.2, 0.22.4, 0.22.5, 0.22.7-7, 0.23.1</td>
+</tr>
+<tr>
+<td>plugin-hostd-protocol</td>
+<td><code>plugin-hostd-protocol-contract</code></td>
+<td>all</td>
+<td>0.23.1</td>
+<td>0.22.1, 0.22.2, 0.22.4, 0.22.5, 0.22.7-7, 0.23.1</td>
+</tr>
+<tr>
+<td>plugin-hostd-protocol</td>
+<td><code>plugin-hostd-protocol-l10n-ca</code></td>
+<td>all</td>
+<td>0.23.1</td>
+<td>0.22.1, 0.22.2, 0.22.4, 0.22.5, 0.22.7-7, 0.23.1</td>
+</tr>
+<tr>
+<td>plugin-hostd-protocol</td>
+<td><code>plugin-hostd-protocol-l10n-de</code></td>
+<td>all</td>
+<td>0.23.1</td>
+<td>0.22.1, 0.22.2, 0.22.4, 0.22.5, 0.22.7-7, 0.23.1</td>
+</tr>
+<tr>
+<td>plugin-hostd-protocol</td>
+<td><code>plugin-hostd-protocol-l10n-es</code></td>
+<td>all</td>
+<td>0.23.1</td>
+<td>0.22.1, 0.22.2, 0.22.4, 0.22.5, 0.22.7-7, 0.23.1</td>
+</tr>
+<tr>
+<td>plugin-hostd-protocol</td>
+<td><code>plugin-hostd-protocol-l10n-fr</code></td>
+<td>all</td>
+<td>0.23.1</td>
+<td>0.22.1, 0.22.2, 0.22.4, 0.22.5, 0.22.7-7, 0.23.1</td>
+</tr>
+<tr>
+<td>plugin-hostd-protocol</td>
+<td><code>plugin-hostd-protocol-l10n-it</code></td>
+<td>all</td>
+<td>0.23.1</td>
+<td>0.22.1, 0.22.2, 0.22.4, 0.22.5, 0.22.7-7, 0.23.1</td>
+</tr>
+<tr>
+<td>plugin-hostd-protocol</td>
+<td><code>plugin-hostd-protocol-l10n-pt</code></td>
+<td>all</td>
+<td>0.23.1</td>
+<td>0.22.1, 0.22.2, 0.22.4, 0.22.5, 0.22.7-7, 0.23.1</td>
+</tr>
+<tr>
+<td>plugin-hostd-protocol</td>
+<td><code>python3-plugin-hostd-client</code></td>
+<td>all</td>
+<td>0.23.1</td>
+<td>0.22.1, 0.22.2, 0.22.4, 0.22.5, 0.22.7-7, 0.23.1</td>
+</tr>
+<tr>
+<td>plugin-hostd-protocol</td>
+<td><code>python3-plugin-hostd-protocol</code></td>
+<td>all</td>
+<td>0.23.1</td>
+<td>0.22.1, 0.22.2, 0.22.4, 0.22.5, 0.22.7-7, 0.23.1</td>
+</tr>
+<tr>
+<td>plugin-qualify</td>
+<td><code>plugin-qualify</code></td>
+<td>arm64</td>
+<td>0.25.0</td>
+<td>0.25.0</td>
+</tr>
+<tr>
+<td>plugin-qualify</td>
+<td><code>plugin-qualify-l10n-ca</code></td>
+<td>all</td>
+<td>0.25.0</td>
+<td>0.25.0</td>
+</tr>
+<tr>
+<td>plugin-qualify</td>
+<td><code>plugin-qualify-l10n-de</code></td>
+<td>all</td>
+<td>0.25.0</td>
+<td>0.25.0</td>
+</tr>
+<tr>
+<td>plugin-qualify</td>
+<td><code>plugin-qualify-l10n-es</code></td>
+<td>all</td>
+<td>0.25.0</td>
+<td>0.25.0</td>
+</tr>
+<tr>
+<td>plugin-qualify</td>
+<td><code>plugin-qualify-l10n-fr</code></td>
+<td>all</td>
+<td>0.25.0</td>
+<td>0.25.0</td>
+</tr>
+<tr>
+<td>plugin-qualify</td>
+<td><code>plugin-qualify-l10n-it</code></td>
+<td>all</td>
+<td>0.25.0</td>
+<td>0.25.0</td>
+</tr>
+<tr>
+<td>plugin-qualify</td>
+<td><code>plugin-qualify-l10n-pt</code></td>
+<td>all</td>
+<td>0.25.0</td>
+<td>0.25.0</td>
+</tr>
+<tr>
+<td>rme-control</td>
+<td><code>rme-control</code></td>
+<td>arm64</td>
+<td>0.1.0-3</td>
+<td>0.1.0-3</td>
+</tr>
+</tbody>
+</table>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>

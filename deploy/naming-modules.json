@@ -1,0 +1,2304 @@
+{
+ "description": "The naming standard as data (docs/naming.md): one module per package, the include directory it installs its headers under, the pkg-config names it installs and the contract directories (<contractdir>/<dir>/) it owns. `omx-contract check-names <repo dir>` reads this table. Each module's `migrate` row holds the renames migrate-names applies, and check-names refuses a tree that still spells a name a repo, libs, tools or source row renames; `forges` names the owners a repository is named under.",
+ "forges": [
+  "Open-Mixer",
+  "git.openmixer.org"
+ ],
+ "modules": [
+  {
+   "module": "omx-contract",
+   "repo": "omx-contract",
+   "pc": [
+    "omx-contract",
+    "omx-contract-domain"
+   ],
+   "contractDirs": [
+    "omx-contract",
+    "contract",
+    "param",
+    "law",
+    "meter",
+    "tempo",
+    "rme",
+    "graph",
+    "oracle",
+    "engine",
+    "console"
+   ],
+   "migrate": {
+    "headers": [
+     {
+      "from": "include/omx_contract_codes.h",
+      "to": "include/omx-contract/codes.h",
+      "was": [
+       "omxcontract/omx_contract_codes.h"
+      ]
+     },
+     {
+      "from": "include/omx_contract.h",
+      "to": "include/omx-contract/numbers.h",
+      "was": [
+       "omxcontract/omx_contract.h"
+      ]
+     },
+     {
+      "from": "include/omx_domain.h",
+      "to": "include/omx-contract/domain.h",
+      "was": [
+       "omxcontract/omx_domain.h"
+      ]
+     },
+     {
+      "from": "include/omx_check.h",
+      "to": "include/omx-contract/check.h",
+      "was": [
+       "omxcontract/omx_check.h"
+      ]
+     },
+     {
+      "from": "include/omx_json_write.h",
+      "to": "include/omx-contract/json_write.h",
+      "was": [
+       "omxcontract/omx_json_write.h"
+      ]
+     },
+     {
+      "from": "include/omx_resource_hints.h",
+      "to": "include/omx-contract/resource_hints.h",
+      "was": [
+       "omxcontract/omx_resource_hints.h"
+      ]
+     },
+     {
+      "from": "include/omx_travel_shape.h",
+      "to": "include/omx-contract/travel_shape.h",
+      "was": [
+       "omxcontract/omx_travel_shape.h"
+      ]
+     },
+     {
+      "from": "include/omx_vocabulary.h",
+      "to": "include/omx-contract/vocabulary.h",
+      "was": [
+       "omxcontract/omx_vocabulary.h"
+      ]
+     },
+     {
+      "was": [
+       "omx_host_verbs.h",
+       "omxcontract/omx_host_verbs.h"
+      ],
+      "is": "omx-contract/host_verbs.h"
+     },
+     {
+      "from": "test/fixtures/domain-from-words/golden/xb_codes.h",
+      "to": "test/fixtures/domain-from-words/golden/pkg-b/xb_codes.h"
+     },
+     {
+      "from": "test/golden/verbs/c/verbs_fixture_host_verbs.h",
+      "to": "test/golden/verbs/c/verbs-fixture/host.h"
+     },
+     {
+      "from": "test/golden/verbs/c/verbs_fixture_vocabulary.h",
+      "to": "test/golden/verbs/c/verbs-fixture/vocabulary.h"
+     }
+    ],
+    "pc": [
+     {
+      "from": "libomx-domain.pc.in",
+      "to": "omx-contract-domain.pc.in",
+      "was": "libomx-domain",
+      "is": "omx-contract-domain"
+     }
+    ],
+    "dirs": [
+     {
+      "was": "omxcontract",
+      "is": "omx-contract"
+     }
+    ],
+    "words": [
+     {
+      "was": "contract.d/3/",
+      "is": "contract.d/"
+     }
+    ],
+    "libs": [
+     {
+      "was": "libomx-domain",
+      "is": "libomx-contract-domain"
+     }
+    ]
+   }
+  },
+  {
+   "module": "omx-dsp",
+   "repo": "omx-dsp",
+   "pc": [
+    "omx-dsp",
+    "omx-dsp-contracts",
+    "omx-dsp-tsan"
+   ],
+   "contractDirs": [
+    "omx-dsp"
+   ],
+   "migrate": {
+    "headers": [
+     {
+      "from": "include/omxdsp/analysis/omx_align_fit.h",
+      "to": "include/omx-dsp/analysis/align_fit.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_band_report.h",
+      "to": "include/omx-dsp/analysis/band_report.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_fbs_detect.h",
+      "to": "include/omx-dsp/analysis/fbs_detect.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_fbs_lv2.h",
+      "to": "include/omx-dsp/analysis/fbs_lv2.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_fbs_place.h",
+      "to": "include/omx-dsp/analysis/fbs_place.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_hrp_attribute.h",
+      "to": "include/omx-dsp/analysis/hrp_attribute.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_hrp_baseline.h",
+      "to": "include/omx-dsp/analysis/hrp_baseline.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_hrp_correct.h",
+      "to": "include/omx-dsp/analysis/hrp_correct.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_hrp_lv2.h",
+      "to": "include/omx-dsp/analysis/hrp_lv2.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_hrp_pitch.h",
+      "to": "include/omx-dsp/analysis/hrp_pitch.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_hrp_place.h",
+      "to": "include/omx-dsp/analysis/hrp_place.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_hrp_render.h",
+      "to": "include/omx-dsp/analysis/hrp_render.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_hrp_track.h",
+      "to": "include/omx-dsp/analysis/hrp_track.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_live_shell.h",
+      "to": "include/omx-dsp/analysis/live_shell.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_place_clamp.h",
+      "to": "include/omx-dsp/analysis/place_clamp.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_room.h",
+      "to": "include/omx-dsp/analysis/room.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_rta.h",
+      "to": "include/omx-dsp/analysis/rta.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_rta_bands.h",
+      "to": "include/omx-dsp/analysis/rta_bands.h"
+     },
+     {
+      "from": "include/omxdsp/analysis/omx_sweep.h",
+      "to": "include/omx-dsp/analysis/sweep.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_balancer_instance.h",
+      "to": "include/omx-dsp/fx/balancer_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_chorus.h",
+      "to": "include/omx-dsp/fx/chorus.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_chorus_instance.h",
+      "to": "include/omx-dsp/fx/chorus_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_clipper_instance.h",
+      "to": "include/omx-dsp/fx/clipper_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_comp_instance.h",
+      "to": "include/omx-dsp/fx/comp_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_deesser.h",
+      "to": "include/omx-dsp/fx/deesser.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_deesser_instance.h",
+      "to": "include/omx-dsp/fx/deesser_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_delay.h",
+      "to": "include/omx-dsp/fx/delay.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_delay_instance.h",
+      "to": "include/omx-dsp/fx/delay_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_doubler_instance.h",
+      "to": "include/omx-dsp/fx/doubler_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_drive.h",
+      "to": "include/omx-dsp/fx/drive.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_drive_design.h",
+      "to": "include/omx-dsp/fx/drive_design.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_drive_design_corpus.h",
+      "to": "include/omx-dsp/fx/drive_design_corpus.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_drive_instance.h",
+      "to": "include/omx-dsp/fx/drive_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_dyneq_instance.h",
+      "to": "include/omx-dsp/fx/dyneq_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_eq_instance.h",
+      "to": "include/omx-dsp/fx/eq_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_flanger.h",
+      "to": "include/omx-dsp/fx/flanger.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_flanger_instance.h",
+      "to": "include/omx-dsp/fx/flanger_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_fx_face.h",
+      "to": "include/omx-dsp/fx/face.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_fx_kernels.h",
+      "to": "include/omx-dsp/fx/kernels.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_gate_instance.h",
+      "to": "include/omx-dsp/fx/gate_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_geq.h",
+      "to": "include/omx-dsp/fx/geq.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_geq_instance.h",
+      "to": "include/omx-dsp/fx/geq_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_glue_instance.h",
+      "to": "include/omx-dsp/fx/glue_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_instance_io.h",
+      "to": "include/omx-dsp/fx/instance_io.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_leveler_instance.h",
+      "to": "include/omx-dsp/fx/leveler_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_limiter.h",
+      "to": "include/omx-dsp/fx/limiter.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_limiter_instance.h",
+      "to": "include/omx-dsp/fx/limiter_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_loudlevel_instance.h",
+      "to": "include/omx-dsp/fx/loudlevel_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_mbcomp.h",
+      "to": "include/omx-dsp/fx/mbcomp.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_mbcomp_instance.h",
+      "to": "include/omx-dsp/fx/mbcomp_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_phaser.h",
+      "to": "include/omx-dsp/fx/phaser.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_phaser_instance.h",
+      "to": "include/omx-dsp/fx/phaser_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_pitch.h",
+      "to": "include/omx-dsp/fx/pitch.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_pitch_instance.h",
+      "to": "include/omx-dsp/fx/pitch_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_plosive_instance.h",
+      "to": "include/omx-dsp/fx/plosive_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_reverb.h",
+      "to": "include/omx-dsp/fx/reverb.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_reverb_instance.h",
+      "to": "include/omx-dsp/fx/reverb_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_reverse_render.h",
+      "to": "include/omx-dsp/fx/reverse_render.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_rotary.h",
+      "to": "include/omx-dsp/fx/rotary.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_rotary_instance.h",
+      "to": "include/omx-dsp/fx/rotary_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_rotor.h",
+      "to": "include/omx-dsp/fx/rotor.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_spring_instance.h",
+      "to": "include/omx-dsp/fx/spring_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_suboct_instance.h",
+      "to": "include/omx-dsp/fx/suboct_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_tone_instance.h",
+      "to": "include/omx-dsp/fx/tone_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_transient.h",
+      "to": "include/omx-dsp/fx/transient.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_transient_instance.h",
+      "to": "include/omx-dsp/fx/transient_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_tremolo.h",
+      "to": "include/omx-dsp/fx/tremolo.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_tremolo_instance.h",
+      "to": "include/omx-dsp/fx/tremolo_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_trim_instance.h",
+      "to": "include/omx-dsp/fx/trim_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_upward_instance.h",
+      "to": "include/omx-dsp/fx/upward_instance.h"
+     },
+     {
+      "from": "include/omxdsp/fx/omx_width_instance.h",
+      "to": "include/omx-dsp/fx/width_instance.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_automix.h",
+      "to": "include/omx-dsp/mix/automix.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_loudness_rider.h",
+      "to": "include/omx-dsp/mix/loudness_rider.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_bus_out.h",
+      "to": "include/omx-dsp/mix/bus_out.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_bus_stage.h",
+      "to": "include/omx-dsp/mix/bus_stage.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_bus_sum.h",
+      "to": "include/omx-dsp/mix/bus_sum.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_key.h",
+      "to": "include/omx-dsp/mix/key.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_meter.h",
+      "to": "include/omx-dsp/mix/meter.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_meter_view.h",
+      "to": "include/omx-dsp/mix/meter_view.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_mix_coef.h",
+      "to": "include/omx-dsp/mix/coef.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_pan_law.h",
+      "to": "include/omx-dsp/mix/pan_law.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_route_gain.h",
+      "to": "include/omx-dsp/mix/route_gain.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_rt_load.h",
+      "to": "include/omx-dsp/mix/rt_load.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_rta_tap.h",
+      "to": "include/omx-dsp/mix/rta_tap.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_slew.h",
+      "to": "include/omx-dsp/mix/slew.h"
+     },
+     {
+      "from": "include/omxdsp/mix/omx_src_blend.h",
+      "to": "include/omx-dsp/mix/src_blend.h"
+     },
+     {
+      "from": "include/omxdsp/omx_align.h",
+      "to": "include/omx-dsp/align.h"
+     },
+     {
+      "from": "include/omxdsp/omx_allpass.h",
+      "to": "include/omx-dsp/allpass.h"
+     },
+     {
+      "from": "include/omxdsp/omx_balance_law.h",
+      "to": "include/omx-dsp/balance_law.h"
+     },
+     {
+      "from": "include/omxdsp/omx_band_dyn.h",
+      "to": "include/omx-dsp/band_dyn.h"
+     },
+     {
+      "from": "include/omxdsp/omx_biquad.h",
+      "to": "include/omx-dsp/biquad.h"
+     },
+     {
+      "from": "include/omxdsp/omx_clipper.h",
+      "to": "include/omx-dsp/clipper.h"
+     },
+     {
+      "from": "include/omxdsp/omx_contract.h",
+      "to": "include/omx-dsp/laws.h"
+     },
+     {
+      "from": "include/omxdsp/omx_curve.h",
+      "to": "include/omx-dsp/curve.h"
+     },
+     {
+      "from": "include/omxdsp/omx_curve_json.h",
+      "to": "include/omx-dsp/curve_json.h"
+     },
+     {
+      "from": "include/omxdsp/omx_denormal.h",
+      "to": "include/omx-dsp/denormal.h"
+     },
+     {
+      "from": "include/omxdsp/omx_divider.h",
+      "to": "include/omx-dsp/divider.h"
+     },
+     {
+      "from": "include/omxdsp/omx_doppler.h",
+      "to": "include/omx-dsp/doppler.h"
+     },
+     {
+      "from": "include/omxdsp/omx_dsp_vocabulary.h",
+      "to": "include/omx-dsp/vocabulary.h"
+     },
+     {
+      "from": "include/omxdsp/omx_duck.h",
+      "to": "include/omx-dsp/duck.h"
+     },
+     {
+      "from": "include/omxdsp/omx_dyn.h",
+      "to": "include/omx-dsp/dyn.h"
+     },
+     {
+      "from": "include/omxdsp/omx_envelope.h",
+      "to": "include/omx-dsp/envelope.h"
+     },
+     {
+      "from": "include/omxdsp/omx_eq_defaults.h",
+      "to": "include/omx-dsp/eq_defaults.h"
+     },
+     {
+      "from": "include/omxdsp/omx_eq_design.h",
+      "to": "include/omx-dsp/eq_design.h"
+     },
+     {
+      "from": "include/omxdsp/omx_fader_law.h",
+      "to": "include/omx-dsp/fader_law.h"
+     },
+     {
+      "from": "include/omxdsp/omx_fastmath.h",
+      "to": "include/omx-dsp/fastmath.h"
+     },
+     {
+      "from": "include/omxdsp/omx_fdelay.h",
+      "to": "include/omx-dsp/fdelay.h"
+     },
+     {
+      "from": "include/omxdsp/omx_fft.h",
+      "to": "include/omx-dsp/fft.h"
+     },
+     {
+      "from": "include/omxdsp/omx_gaincomp.h",
+      "to": "include/omx-dsp/gaincomp.h"
+     },
+     {
+      "from": "include/omxdsp/omx_gate.h",
+      "to": "include/omx-dsp/gate.h"
+     },
+     {
+      "from": "include/omxdsp/omx_gen.h",
+      "to": "include/omx-dsp/gen.h"
+     },
+     {
+      "from": "include/omxdsp/omx_idelay.h",
+      "to": "include/omx-dsp/idelay.h"
+     },
+     {
+      "from": "include/omxdsp/omx_kernel_desc.h",
+      "to": "include/omx-dsp/kernel_desc.h"
+     },
+     {
+      "from": "include/omxdsp/omx_lfo.h",
+      "to": "include/omx-dsp/lfo.h"
+     },
+     {
+      "from": "include/omxdsp/omx_lookahead.h",
+      "to": "include/omx-dsp/lookahead.h"
+     },
+     {
+      "from": "include/omxdsp/omx_loudness.h",
+      "to": "include/omx-dsp/loudness.h"
+     },
+     {
+      "from": "include/omxdsp/omx_magnitude.h",
+      "to": "include/omx-dsp/magnitude.h"
+     },
+     {
+      "from": "include/omxdsp/omx_matched_pair.h",
+      "to": "include/omx-dsp/matched_pair.h"
+     },
+     {
+      "from": "include/omxdsp/omx_mixmatrix.h",
+      "to": "include/omx-dsp/mixmatrix.h"
+     },
+     {
+      "from": "include/omxdsp/omx_note_map.h",
+      "to": "include/omx-dsp/note_map.h"
+     },
+     {
+      "from": "include/omxdsp/omx_onepole.h",
+      "to": "include/omx-dsp/onepole.h"
+     },
+     {
+      "from": "include/omxdsp/omx_oversampler.h",
+      "to": "include/omx-dsp/oversampler.h"
+     },
+     {
+      "from": "include/omxdsp/omx_param.h",
+      "to": "include/omx-dsp/param.h"
+     },
+     {
+      "from": "include/omxdsp/omx_port_int.h",
+      "to": "include/omx-dsp/port_int.h"
+     },
+     {
+      "from": "include/omxdsp/omx_ramp.h",
+      "to": "include/omx-dsp/ramp.h"
+     },
+     {
+      "from": "include/omxdsp/omx_src.h",
+      "to": "include/omx-dsp/src.h"
+     },
+     {
+      "from": "include/omxdsp/omx_tilt.h",
+      "to": "include/omx-dsp/tilt.h"
+     },
+     {
+      "from": "include/omxdsp/omx_trim.h",
+      "to": "include/omx-dsp/trim.h"
+     },
+     {
+      "from": "include/omxdsp/omx_truepeak.h",
+      "to": "include/omx-dsp/truepeak.h"
+     },
+     {
+      "from": "include/omxdsp/omx_units.h",
+      "to": "include/omx-dsp/units.h"
+     },
+     {
+      "from": "include/omxdsp/omx_wetdry.h",
+      "to": "include/omx-dsp/wetdry.h"
+     },
+     {
+      "from": "include/omxdsp/omx_width.h",
+      "to": "include/omx-dsp/width.h"
+     },
+     {
+      "from": "include/omxdsp/omx_xover.h",
+      "to": "include/omx-dsp/xover.h"
+     },
+     {
+      "from": "include/omxdsp/omxdsp.h",
+      "to": "include/omx-dsp/all.h"
+     },
+     {
+      "from": "include/omxdsp/omxdsp_definitions.h",
+      "to": "include/omx-dsp/definitions.h"
+     }
+    ],
+    "pc": [
+     {
+      "from": "omxdsp.pc.in",
+      "to": "omx-dsp.pc.in",
+      "was": "omxdsp",
+      "is": "omx-dsp"
+     },
+     {
+      "was": "omxdsp-contracts",
+      "is": "omx-dsp-contracts"
+     },
+     {
+      "was": "omxdsp-tsan",
+      "is": "omx-dsp-tsan"
+     }
+    ],
+    "dirs": [
+     {
+      "was": "omxdsp",
+      "is": "omx-dsp"
+     }
+    ],
+    "libs": [
+     {
+      "was": "libomxdsp-view",
+      "is": "libomx-dsp-view"
+     }
+    ],
+    "files": [
+     {
+      "from": "door/omxdsp-view.map",
+      "to": "door/omx-dsp-view.map"
+     }
+    ],
+    "tools": [
+     {
+      "was": "omx-rt-gate",
+      "is": "omx-dsp-rt-gate"
+     },
+     {
+      "was": "omx-rta-read",
+      "is": "omx-dsp-rta-read"
+     }
+    ]
+   }
+  },
+  {
+   "module": "omx-clap",
+   "repo": "omx-clap",
+   "pc": [
+    "omx-clap",
+    "omx-clap-lv2"
+   ],
+   "contractDirs": [
+    "omx-clap",
+    "clap",
+    "hosting",
+    "omx-clap-scale",
+    "omx-param-contract",
+    "scan"
+   ],
+   "migrate": {
+    "headers": [
+     {
+      "from": "lv2/clap/omx_clap_lv2.h",
+      "to": "include/omx-clap/lv2.h",
+      "was": [
+       "omx_clap_lv2.h",
+       "omx-clap-lv2/omx_clap_lv2.h"
+      ]
+     },
+     {
+      "from": "lv2/core/omx_lv2_features.h",
+      "to": "include/omx-clap/lv2_features.h",
+      "was": [
+       "omx-clap-lv2/omx_lv2_features.h",
+       "omx_lv2_features.h"
+      ]
+     },
+     {
+      "from": "src/abi_guard.h",
+      "to": "include/omx-clap/abi_guard.h",
+      "was": [
+       "omx-clap-lv2/abi_guard.h",
+       "omx-clap-host/abi_guard.h"
+      ]
+     },
+     {
+      "from": "src/clap_chain.h",
+      "to": "include/omx-clap/chain.h",
+      "was": [
+       "omx-clap-host/clap_chain.h"
+      ]
+     },
+     {
+      "from": "src/clap_host.h",
+      "to": "include/omx-clap/host.h",
+      "was": [
+       "omx-clap-host/clap_host.h"
+      ]
+     },
+     {
+      "from": "src/clap_host_extensions.h",
+      "to": "include/omx-clap/host_extensions.h",
+      "was": [
+       "omx-clap-host/clap_host_extensions.h"
+      ]
+     },
+     {
+      "from": "src/clap_host_limits.h",
+      "to": "include/omx-clap/host_limits.h",
+      "was": [
+       "omx-clap-host/clap_host_limits.h"
+      ]
+     },
+     {
+      "from": "src/clap_meters.h",
+      "to": "include/omx-clap/meters.h",
+      "was": [
+       "omx-clap-host/clap_meters.h"
+      ]
+     },
+     {
+      "from": "src/clap_stage.h",
+      "to": "include/omx-clap/stage.h",
+      "was": [
+       "omx-clap-host/clap_stage.h"
+      ]
+     },
+     {
+      "from": "src/fault_trap.h",
+      "to": "include/omx-clap/fault_trap.h",
+      "was": [
+       "omx-clap-host/fault_trap.h"
+      ]
+     },
+     {
+      "from": "src/hosted_stage.h",
+      "to": "include/omx-clap/hosted_stage.h",
+      "was": [
+       "omx-clap-host/hosted_stage.h"
+      ]
+     },
+     {
+      "from": "src/hosted_stage_limits.h",
+      "to": "include/omx-clap/hosted_stage_limits.h",
+      "was": [
+       "omx-clap-host/hosted_stage_limits.h"
+      ]
+     },
+     {
+      "from": "src/omx_clap_ext.h",
+      "to": "include/omx-clap/ext.h",
+      "was": [
+       "omx-clap-host/omx_clap_ext.h"
+      ]
+     },
+     {
+      "from": "src/omx_clap_midi.h",
+      "to": "include/omx-clap/midi.h",
+      "was": [
+       "omx-clap-host/omx_clap_midi.h"
+      ]
+     },
+     {
+      "from": "src/omx_clap_raw.h",
+      "to": "include/omx-clap/raw.h",
+      "was": [
+       "omx-clap-host/omx_clap_raw.h"
+      ]
+     },
+     {
+      "from": "src/omx_clap_vocabulary.h",
+      "to": "include/omx-clap/vocabulary.h",
+      "was": [
+       "omx-clap-host/omx_clap_vocabulary.h"
+      ]
+     },
+     {
+      "from": "src/omx_msgring.h",
+      "to": "include/omx-clap/msgring.h",
+      "was": [
+       "omx-clap-host/omx_msgring.h"
+      ]
+     },
+     {
+      "from": "src/omx_param_scales.h",
+      "to": "include/omx-clap/param_scales.h",
+      "was": [
+       "omx-clap-host/omx_param_scales.h"
+      ]
+     },
+     {
+      "from": "src/omx_param_unit_ids.h",
+      "to": "include/omx-clap/param_unit_ids.h",
+      "was": [
+       "omx-clap-host/omx_param_unit_ids.h"
+      ]
+     },
+     {
+      "from": "src/omx_param_units.h",
+      "to": "include/omx-clap/param_units.h",
+      "was": [
+       "omx-clap-host/omx_param_units.h"
+      ]
+     }
+    ],
+    "repo": {
+     "was": "omx-clap-core",
+     "is": "omx-clap"
+    },
+    "source": {
+     "was": "omx-clap-host",
+     "is": "omx-clap"
+    }
+   }
+  },
+  {
+   "module": "omx-panel",
+   "repo": "omx-panel",
+   "pc": [
+    "omx-panel-render",
+    "omx-panel-ui",
+    "omx-panel-window",
+    "omx-panel-db"
+   ],
+   "contractDirs": [
+    "panel",
+    "gestures",
+    "look"
+   ],
+   "migrate": {
+    "headers": [
+     {
+      "from": "include/omxdomain/panel_codes.h",
+      "to": "include/omx-panel/codes.h"
+     },
+     {
+      "from": "renderer/include/omx_panel_gesture.h",
+      "to": "renderer/include/omx-panel/gesture.h"
+     },
+     {
+      "from": "renderer/include/omx_panel_render.h",
+      "to": "renderer/include/omx-panel/render.h"
+     },
+     {
+      "from": "renderer/include/omx_panel_ui.h",
+      "to": "renderer/include/omx-panel/ui.h"
+     },
+     {
+      "from": "renderer/include/omx_panel_window.h",
+      "to": "renderer/include/omx-panel/window.h"
+     },
+     {
+      "from": "store/include/omx-panel/omx_panel_store.h",
+      "to": "store/include/omx-panel/db.h"
+     }
+    ],
+    "pc": [
+     {
+      "from": "store/omx-panel-store.pc.in",
+      "to": "store/omx-panel-db.pc.in",
+      "was": "omx-panel-store",
+      "is": "omx-panel-db"
+     }
+    ],
+    "files": [
+     {
+      "from": "man/omx-panel-store.1",
+      "to": "man/omx-panel-db.1"
+     }
+    ],
+    "dirs": [
+     {
+      "was": "omxdomain",
+      "is": "omx-panel"
+     }
+    ],
+    "words": [
+     {
+      "was": "omx-panel-store",
+      "is": "omx-panel-db",
+      "stem": true
+     },
+     {
+      "was": "libomx-panel-store",
+      "is": "libomx-panel-db",
+      "stem": true
+     },
+     {
+      "was": "omx-panel-descriptions",
+      "is": "omx-panel-db-base",
+      "stem": true
+     }
+    ]
+   }
+  },
+  {
+   "module": "omx-plugins",
+   "repo": "omx-plugins",
+   "pc": [
+    "omx-plugins"
+   ],
+   "contractDirs": [
+    "omx-plugins",
+    "omx-plugin-labels"
+   ],
+   "migrate": {
+    "headers": [
+     {
+      "from": "include/omx_clap_face.h",
+      "to": "include/omx-plugins/clap_face.h"
+     },
+     {
+      "from": "include/omx_clap_rows.h",
+      "to": "include/omx-plugins/clap_rows.h"
+     },
+     {
+      "from": "include/omx_clap_static.h",
+      "to": "include/omx-plugins/clap_static.h",
+      "was": [
+       "omx-plugins/omx_clap_static.h"
+      ]
+     },
+     {
+      "from": "include/omx_eq_family_core.h",
+      "to": "include/omx-plugins/eq_family_core.h"
+     },
+     {
+      "from": "include/omx_face_meters.h",
+      "to": "include/omx-plugins/face_meters.h"
+     },
+     {
+      "from": "include/omx_live_clap_face.h",
+      "to": "include/omx-plugins/live_clap_face.h"
+     },
+     {
+      "from": "include/omx_live_face.h",
+      "to": "include/omx-plugins/live_face.h"
+     },
+     {
+      "from": "include/omx_lv2_face.h",
+      "to": "include/omx-plugins/lv2_face.h"
+     },
+     {
+      "from": "include/omx_meter_ring.h",
+      "to": "include/omx-plugins/meter_ring.h"
+     },
+     {
+      "from": "include/omx_panel_description.h",
+      "to": "include/omx-plugins/panel_description.h"
+     },
+     {
+      "from": "include/omx_param_contract.h",
+      "to": "include/omx-plugins/param_contract.h"
+     },
+     {
+      "from": "include/omx_plugin_face.h",
+      "to": "include/omx-plugins/face.h"
+     },
+     {
+      "from": "include/omx_plugin_face_ids.h",
+      "to": "include/omx-plugins/face_ids.h",
+      "was": [
+       "omx-plugins/omx_plugin_face_ids.h"
+      ]
+     },
+     {
+      "from": "include/omx_plugin_param.h",
+      "to": "include/omx-plugins/param.h"
+     },
+     {
+      "from": "include/omx_preset_file.h",
+      "to": "include/omx-plugins/preset_file.h"
+     },
+     {
+      "from": "plugins/omx-balancer/generated/omx_balancer_params.h",
+      "to": "plugins/omx-balancer/generated/balancer_params.h",
+      "is": "omx-plugins/balancer_params.h",
+      "was": [
+       "omx-plugins/omx_balancer_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-balancer/omx_balancer_core.h",
+      "to": "plugins/omx-balancer/balancer_core.h",
+      "is": "omx-plugins/balancer_core.h",
+      "was": [
+       "omx-plugins/omx_balancer_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-chorus/generated/omx_chorus_params.h",
+      "to": "plugins/omx-chorus/generated/chorus_params.h",
+      "is": "omx-plugins/chorus_params.h",
+      "was": [
+       "omx-plugins/omx_chorus_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-chorus/omx_chorus_core.h",
+      "to": "plugins/omx-chorus/chorus_core.h",
+      "is": "omx-plugins/chorus_core.h",
+      "was": [
+       "omx-plugins/omx_chorus_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-clipper/generated/omx_clipper_params.h",
+      "to": "plugins/omx-clipper/generated/clipper_params.h",
+      "is": "omx-plugins/clipper_params.h",
+      "was": [
+       "omx-plugins/omx_clipper_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-clipper/omx_clipper_core.h",
+      "to": "plugins/omx-clipper/clipper_core.h",
+      "is": "omx-plugins/clipper_core.h",
+      "was": [
+       "omx-plugins/omx_clipper_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-comp/generated/omx_comp_params.h",
+      "to": "plugins/omx-comp/generated/comp_params.h",
+      "is": "omx-plugins/comp_params.h",
+      "was": [
+       "omx-plugins/omx_comp_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-comp/omx_comp_core.h",
+      "to": "plugins/omx-comp/comp_core.h",
+      "is": "omx-plugins/comp_core.h",
+      "was": [
+       "omx-plugins/omx_comp_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-deesser/generated/omx_deesser_params.h",
+      "to": "plugins/omx-deesser/generated/deesser_params.h",
+      "is": "omx-plugins/deesser_params.h",
+      "was": [
+       "omx-plugins/omx_deesser_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-deesser/omx_deesser_core.h",
+      "to": "plugins/omx-deesser/deesser_core.h",
+      "is": "omx-plugins/deesser_core.h",
+      "was": [
+       "omx-plugins/omx_deesser_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-delay/generated/omx_delay_params.h",
+      "to": "plugins/omx-delay/generated/delay_params.h",
+      "is": "omx-plugins/delay_params.h",
+      "was": [
+       "omx-plugins/omx_delay_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-delay/omx_delay_core.h",
+      "to": "plugins/omx-delay/delay_core.h",
+      "is": "omx-plugins/delay_core.h",
+      "was": [
+       "omx-plugins/omx_delay_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-doubler/generated/omx_doubler_params.h",
+      "to": "plugins/omx-doubler/generated/doubler_params.h",
+      "is": "omx-plugins/doubler_params.h",
+      "was": [
+       "omx-plugins/omx_doubler_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-doubler/omx_doubler_core.h",
+      "to": "plugins/omx-doubler/doubler_core.h",
+      "is": "omx-plugins/doubler_core.h",
+      "was": [
+       "omx-plugins/omx_doubler_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-drive/generated/omx_drive_params.h",
+      "to": "plugins/omx-drive/generated/drive_params.h",
+      "is": "omx-plugins/drive_params.h",
+      "was": [
+       "omx-plugins/omx_drive_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-drive/omx_drive_core.h",
+      "to": "plugins/omx-drive/drive_core.h",
+      "is": "omx-plugins/drive_core.h",
+      "was": [
+       "omx-plugins/omx_drive_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-ducker/generated/omx_ducker_params.h",
+      "to": "plugins/omx-ducker/generated/ducker_params.h",
+      "is": "omx-plugins/ducker_params.h",
+      "was": [
+       "omx-plugins/omx_ducker_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-ducker/omx_ducker_core.h",
+      "to": "plugins/omx-ducker/ducker_core.h",
+      "is": "omx-plugins/ducker_core.h",
+      "was": [
+       "omx-plugins/omx_ducker_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-dyneq/generated/omx_dyneq_params.h",
+      "to": "plugins/omx-dyneq/generated/dyneq_params.h",
+      "is": "omx-plugins/dyneq_params.h",
+      "was": [
+       "omx-plugins/omx_dyneq_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-dyneq/omx_dyneq_core.h",
+      "to": "plugins/omx-dyneq/dyneq_core.h",
+      "is": "omx-plugins/dyneq_core.h",
+      "was": [
+       "omx-plugins/omx_dyneq_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-eq16/generated/omx_eq16_params.h",
+      "to": "plugins/omx-eq16/generated/eq16_params.h",
+      "is": "omx-plugins/eq16_params.h",
+      "was": [
+       "omx-plugins/omx_eq16_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-eq16/omx_eq16_core.h",
+      "to": "plugins/omx-eq16/eq16_core.h",
+      "is": "omx-plugins/eq16_core.h",
+      "was": [
+       "omx-plugins/omx_eq16_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-eq32/generated/omx_eq32_params.h",
+      "to": "plugins/omx-eq32/generated/eq32_params.h",
+      "is": "omx-plugins/eq32_params.h",
+      "was": [
+       "omx-plugins/omx_eq32_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-eq32/omx_eq32_core.h",
+      "to": "plugins/omx-eq32/eq32_core.h",
+      "is": "omx-plugins/eq32_core.h",
+      "was": [
+       "omx-plugins/omx_eq32_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-eq8/generated/omx_eq8_params.h",
+      "to": "plugins/omx-eq8/generated/eq8_params.h",
+      "is": "omx-plugins/eq8_params.h",
+      "was": [
+       "omx-plugins/omx_eq8_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-eq8/omx_eq8_core.h",
+      "to": "plugins/omx-eq8/eq8_core.h",
+      "is": "omx-plugins/eq8_core.h",
+      "was": [
+       "omx-plugins/omx_eq8_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-fbs/generated/omx_fbs_face.h",
+      "to": "plugins/omx-fbs/generated/fbs_face.h",
+      "is": "omx-plugins/fbs_face.h",
+      "was": [
+       "omx-plugins/omx_fbs_face.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-flanger/generated/omx_flanger_params.h",
+      "to": "plugins/omx-flanger/generated/flanger_params.h",
+      "is": "omx-plugins/flanger_params.h",
+      "was": [
+       "omx-plugins/omx_flanger_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-flanger/omx_flanger_core.h",
+      "to": "plugins/omx-flanger/flanger_core.h",
+      "is": "omx-plugins/flanger_core.h",
+      "was": [
+       "omx-plugins/omx_flanger_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-geq/generated/omx_geq_params.h",
+      "to": "plugins/omx-geq/generated/geq_params.h",
+      "is": "omx-plugins/geq_params.h",
+      "was": [
+       "omx-plugins/omx_geq_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-geq/omx_geq_core.h",
+      "to": "plugins/omx-geq/geq_core.h",
+      "is": "omx-plugins/geq_core.h",
+      "was": [
+       "omx-plugins/omx_geq_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-glue/generated/omx_glue_params.h",
+      "to": "plugins/omx-glue/generated/glue_params.h",
+      "is": "omx-plugins/glue_params.h",
+      "was": [
+       "omx-plugins/omx_glue_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-glue/omx_glue_core.h",
+      "to": "plugins/omx-glue/glue_core.h",
+      "is": "omx-plugins/glue_core.h",
+      "was": [
+       "omx-plugins/omx_glue_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-hrp/generated/omx_hrp_face.h",
+      "to": "plugins/omx-hrp/generated/hrp_face.h",
+      "is": "omx-plugins/hrp_face.h",
+      "was": [
+       "omx-plugins/omx_hrp_face.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-keyed-gate/generated/omx_gate_params.h",
+      "to": "plugins/omx-keyed-gate/generated/gate_params.h",
+      "is": "omx-plugins/gate_params.h",
+      "was": [
+       "omx-plugins/omx_gate_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-keyed-gate/omx_gate_core.h",
+      "to": "plugins/omx-keyed-gate/gate_core.h",
+      "is": "omx-plugins/gate_core.h",
+      "was": [
+       "omx-plugins/omx_gate_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-leveler/generated/omx_leveler_params.h",
+      "to": "plugins/omx-leveler/generated/leveler_params.h",
+      "is": "omx-plugins/leveler_params.h",
+      "was": [
+       "omx-plugins/omx_leveler_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-leveler/omx_leveler_core.h",
+      "to": "plugins/omx-leveler/leveler_core.h",
+      "is": "omx-plugins/leveler_core.h",
+      "was": [
+       "omx-plugins/omx_leveler_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-limiter/generated/omx_limiter_params.h",
+      "to": "plugins/omx-limiter/generated/limiter_params.h",
+      "is": "omx-plugins/limiter_params.h",
+      "was": [
+       "omx-plugins/omx_limiter_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-limiter/omx_limiter_core.h",
+      "to": "plugins/omx-limiter/limiter_core.h",
+      "is": "omx-plugins/limiter_core.h",
+      "was": [
+       "omx-plugins/omx_limiter_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-loudlevel/generated/omx_loudlevel_params.h",
+      "to": "plugins/omx-loudlevel/generated/loudlevel_params.h",
+      "is": "omx-plugins/loudlevel_params.h",
+      "was": [
+       "omx-plugins/omx_loudlevel_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-loudlevel/omx_loudlevel_core.h",
+      "to": "plugins/omx-loudlevel/loudlevel_core.h",
+      "is": "omx-plugins/loudlevel_core.h",
+      "was": [
+       "omx-plugins/omx_loudlevel_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-multiband/generated/omx_mbcomp_params.h",
+      "to": "plugins/omx-multiband/generated/mbcomp_params.h",
+      "is": "omx-plugins/mbcomp_params.h",
+      "was": [
+       "omx-plugins/omx_mbcomp_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-multiband/omx_mbcomp_core.h",
+      "to": "plugins/omx-multiband/mbcomp_core.h",
+      "is": "omx-plugins/mbcomp_core.h",
+      "was": [
+       "omx-plugins/omx_mbcomp_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-phaser/generated/omx_phaser_params.h",
+      "to": "plugins/omx-phaser/generated/phaser_params.h",
+      "is": "omx-plugins/phaser_params.h",
+      "was": [
+       "omx-plugins/omx_phaser_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-phaser/omx_phaser_core.h",
+      "to": "plugins/omx-phaser/phaser_core.h",
+      "is": "omx-plugins/phaser_core.h",
+      "was": [
+       "omx-plugins/omx_phaser_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-pitch/generated/omx_pitch_params.h",
+      "to": "plugins/omx-pitch/generated/pitch_params.h",
+      "is": "omx-plugins/pitch_params.h",
+      "was": [
+       "omx-plugins/omx_pitch_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-pitch/omx_pitch_core.h",
+      "to": "plugins/omx-pitch/pitch_core.h",
+      "is": "omx-plugins/pitch_core.h",
+      "was": [
+       "omx-plugins/omx_pitch_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-plosive/generated/omx_plosive_params.h",
+      "to": "plugins/omx-plosive/generated/plosive_params.h",
+      "is": "omx-plugins/plosive_params.h",
+      "was": [
+       "omx-plugins/omx_plosive_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-plosive/omx_plosive_core.h",
+      "to": "plugins/omx-plosive/plosive_core.h",
+      "is": "omx-plugins/plosive_core.h",
+      "was": [
+       "omx-plugins/omx_plosive_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-reverb/generated/omx_reverb_params.h",
+      "to": "plugins/omx-reverb/generated/reverb_params.h",
+      "is": "omx-plugins/reverb_params.h",
+      "was": [
+       "omx-plugins/omx_reverb_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-reverb/omx_reverb_core.h",
+      "to": "plugins/omx-reverb/reverb_core.h",
+      "is": "omx-plugins/reverb_core.h",
+      "was": [
+       "omx-plugins/omx_reverb_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-rotary/generated/omx_rotary_params.h",
+      "to": "plugins/omx-rotary/generated/rotary_params.h",
+      "is": "omx-plugins/rotary_params.h",
+      "was": [
+       "omx-plugins/omx_rotary_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-rotary/omx_rotary_core.h",
+      "to": "plugins/omx-rotary/rotary_core.h",
+      "is": "omx-plugins/rotary_core.h",
+      "was": [
+       "omx-plugins/omx_rotary_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-spring/generated/omx_spring_params.h",
+      "to": "plugins/omx-spring/generated/spring_params.h",
+      "is": "omx-plugins/spring_params.h",
+      "was": [
+       "omx-plugins/omx_spring_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-spring/omx_spring_core.h",
+      "to": "plugins/omx-spring/spring_core.h",
+      "is": "omx-plugins/spring_core.h",
+      "was": [
+       "omx-plugins/omx_spring_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-strip/generated/omx_strip_params.h",
+      "to": "plugins/omx-strip/generated/strip_params.h",
+      "is": "omx-plugins/strip_params.h",
+      "was": [
+       "omx-plugins/omx_strip_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-strip/omx_strip_core.h",
+      "to": "plugins/omx-strip/strip_core.h",
+      "is": "omx-plugins/strip_core.h",
+      "was": [
+       "omx-plugins/omx_strip_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-suboct/generated/omx_suboct_params.h",
+      "to": "plugins/omx-suboct/generated/suboct_params.h",
+      "is": "omx-plugins/suboct_params.h",
+      "was": [
+       "omx-plugins/omx_suboct_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-suboct/omx_suboct_core.h",
+      "to": "plugins/omx-suboct/suboct_core.h",
+      "is": "omx-plugins/suboct_core.h",
+      "was": [
+       "omx-plugins/omx_suboct_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-test-note-echo/generated/omx_test_note_echo_decl.h",
+      "to": "plugins/omx-test-note-echo/generated/test_note_echo_decl.h",
+      "is": "omx-plugins/test_note_echo_decl.h",
+      "was": [
+       "omx-plugins/omx_test_note_echo_decl.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-test-pool-voice/generated/omx_test_pool_voice_decl.h",
+      "to": "plugins/omx-test-pool-voice/generated/test_pool_voice_decl.h",
+      "is": "omx-plugins/test_pool_voice_decl.h",
+      "was": [
+       "omx-plugins/omx_test_pool_voice_decl.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-test-sine-voice/generated/omx_test_sine_voice_decl.h",
+      "to": "plugins/omx-test-sine-voice/generated/test_sine_voice_decl.h",
+      "is": "omx-plugins/test_sine_voice_decl.h",
+      "was": [
+       "omx-plugins/omx_test_sine_voice_decl.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-test-transport-probe/generated/omx_test_transport_probe_decl.h",
+      "to": "plugins/omx-test-transport-probe/generated/test_transport_probe_decl.h",
+      "is": "omx-plugins/test_transport_probe_decl.h",
+      "was": [
+       "omx-plugins/omx_test_transport_probe_decl.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-test-transport-probe/omx_test_transport_probe.h",
+      "to": "plugins/omx-test-transport-probe/test_transport_probe.h",
+      "is": "omx-plugins/test_transport_probe.h",
+      "was": [
+       "omx-plugins/omx_test_transport_probe.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-tone/generated/omx_tone_params.h",
+      "to": "plugins/omx-tone/generated/tone_params.h",
+      "is": "omx-plugins/tone_params.h",
+      "was": [
+       "omx-plugins/omx_tone_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-tone/omx_tone_core.h",
+      "to": "plugins/omx-tone/tone_core.h",
+      "is": "omx-plugins/tone_core.h",
+      "was": [
+       "omx-plugins/omx_tone_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-transient/generated/omx_transient_params.h",
+      "to": "plugins/omx-transient/generated/transient_params.h",
+      "is": "omx-plugins/transient_params.h",
+      "was": [
+       "omx-plugins/omx_transient_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-transient/omx_transient_core.h",
+      "to": "plugins/omx-transient/transient_core.h",
+      "is": "omx-plugins/transient_core.h",
+      "was": [
+       "omx-plugins/omx_transient_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-tremolo/generated/omx_tremolo_params.h",
+      "to": "plugins/omx-tremolo/generated/tremolo_params.h",
+      "is": "omx-plugins/tremolo_params.h",
+      "was": [
+       "omx-plugins/omx_tremolo_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-tremolo/omx_tremolo_core.h",
+      "to": "plugins/omx-tremolo/tremolo_core.h",
+      "is": "omx-plugins/tremolo_core.h",
+      "was": [
+       "omx-plugins/omx_tremolo_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-trim/generated/omx_trim_params.h",
+      "to": "plugins/omx-trim/generated/trim_params.h",
+      "is": "omx-plugins/trim_params.h",
+      "was": [
+       "omx-plugins/omx_trim_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-trim/omx_trim_core.h",
+      "to": "plugins/omx-trim/trim_core.h",
+      "is": "omx-plugins/trim_core.h",
+      "was": [
+       "omx-plugins/omx_trim_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-upward/generated/omx_upward_params.h",
+      "to": "plugins/omx-upward/generated/upward_params.h",
+      "is": "omx-plugins/upward_params.h",
+      "was": [
+       "omx-plugins/omx_upward_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-upward/omx_upward_core.h",
+      "to": "plugins/omx-upward/upward_core.h",
+      "is": "omx-plugins/upward_core.h",
+      "was": [
+       "omx-plugins/omx_upward_core.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-width/generated/omx_width_params.h",
+      "to": "plugins/omx-width/generated/width_params.h",
+      "is": "omx-plugins/width_params.h",
+      "was": [
+       "omx-plugins/omx_width_params.h"
+      ]
+     },
+     {
+      "from": "plugins/omx-width/omx_width_core.h",
+      "to": "plugins/omx-width/width_core.h",
+      "is": "omx-plugins/width_core.h",
+      "was": [
+       "omx-plugins/omx_width_core.h"
+      ]
+     }
+    ],
+    "pc": [
+     {
+      "from": "lib/omxplugins.pc.in",
+      "to": "lib/omx-plugins.pc.in",
+      "was": "omxplugins",
+      "is": "omx-plugins"
+     }
+    ],
+    "words": [
+     {
+      "was": "omx_{{kernel}}_core.h",
+      "is": "{{kernel}}_core.h"
+     },
+     {
+      "was": "omx_{{kernel}}_params.h",
+      "is": "{{kernel}}_params.h"
+     }
+    ]
+   }
+  },
+  {
+   "module": "plugin-db",
+   "repo": "plugin-db",
+   "pc": [
+    "plugin-db"
+   ],
+   "contractDirs": [
+    "plugin-db",
+    "format",
+    "lv2",
+    "plugin-feature"
+   ],
+   "migrate": {
+    "headers": [
+     {
+      "from": "include/plugin-db/db.h",
+      "to": "include/plugin-db/api.h"
+     },
+     {
+      "from": "include/plugin-db/plugin_db_codes.h",
+      "to": "include/plugin-db/codes.h"
+     },
+     {
+      "from": "include/plugin-db/plugin_db_constants.h",
+      "to": "include/plugin-db/constants.h"
+     },
+     {
+      "from": "include/plugin-db/plugin_db_tables.h",
+      "to": "include/plugin-db/tables.h"
+     },
+     {
+      "from": "include/plugin-db/plugin_db_vocabulary.h",
+      "to": "include/plugin-db/vocabulary.h"
+     }
+    ]
+   }
+  },
+  {
+   "module": "plugin-qualification-db",
+   "repo": "plugin-qualification-db",
+   "pc": [
+    "plugin-qualification-db"
+   ],
+   "contractDirs": [],
+   "migrate": {
+    "words": [
+     {
+      "was": "plugin-qualification-records",
+      "is": "plugin-qualification-db-base"
+     },
+     {
+      "was": "plugin-db-qualification",
+      "is": "plugin-qualification-db"
+     }
+    ],
+    "repo": {
+     "was": "plugin-db-qualification",
+     "is": "plugin-qualification-db"
+    }
+   }
+  },
+  {
+   "module": "plugin-hostd",
+   "repo": "plugin-hostd",
+   "pc": [
+    "plugin-hostd"
+   ],
+   "contractDirs": [
+    "plugin-hostd",
+    "machine"
+   ],
+   "migrate": {
+    "headers": [
+     {
+      "from": "include/plugin-hostd/plugin_hostd_vocabulary.h",
+      "to": "include/plugin-hostd/vocabulary.h"
+     }
+    ],
+    "files": [
+     {
+      "from": "include/plugin-hostd/plugin_hostd_vocabulary.h.rendered-with",
+      "to": "include/plugin-hostd/vocabulary.h.rendered-with"
+     }
+    ]
+   }
+  },
+  {
+   "module": "plugin-hostd-protocol",
+   "repo": "plugin-hostd-protocol",
+   "pc": [
+    "plugin-hostd-protocol"
+   ],
+   "contractDirs": [
+    "plugin-hostd-protocol",
+    "estimate",
+    "host",
+    "hosting-verb",
+    "pin",
+    "probe",
+    "identity",
+    "search-paths"
+   ],
+   "migrate": {
+    "headers": [
+     {
+      "from": "include/host-backend.h",
+      "to": "include/plugin-hostd-protocol/backend.h"
+     },
+     {
+      "from": "include/host-dispatch.h",
+      "to": "include/plugin-hostd-protocol/dispatch.h"
+     },
+     {
+      "from": "include/host-errors.h",
+      "to": "include/plugin-hostd-protocol/errors.h"
+     },
+     {
+      "from": "include/host-scenario.h",
+      "to": "include/plugin-hostd-protocol/scenario.h"
+     },
+     {
+      "from": "include/mod-host.h",
+      "to": "include/plugin-hostd-protocol/mod_host.h"
+     },
+     {
+      "from": "include/plugin-hostd/estimate_codes.h",
+      "to": "include/plugin-hostd-protocol/estimate_codes.h"
+     },
+     {
+      "from": "include/plugin-hostd/pin_codes.h",
+      "to": "include/plugin-hostd-protocol/pin_codes.h"
+     },
+     {
+      "from": "include/plugin-hostd/plugin_hostd_protocol_host_verbs.h",
+      "to": "include/plugin-hostd-protocol/verbs.h"
+     },
+     {
+      "from": "include/plugin-hostd/plugin_hostd_protocol_vocabulary.h",
+      "to": "include/plugin-hostd-protocol/vocabulary.h"
+     },
+     {
+      "from": "include/plugin-hostd/probe_codes.h",
+      "to": "include/plugin-hostd-protocol/probe_codes.h"
+     },
+     {
+      "from": "include/plugin-hostd/protocol.h",
+      "to": "include/plugin-hostd-protocol/surface.h"
+     },
+     {
+      "from": "include/plugin-hostd/search_paths.h",
+      "to": "include/plugin-hostd-protocol/search_paths.h"
+     },
+     {
+      "from": "include/protocol.h",
+      "to": "include/plugin-hostd-protocol/commands.h"
+     },
+     {
+      "from": "include/socket.h",
+      "to": "include/plugin-hostd-protocol/socket.h"
+     },
+     {
+      "from": "include/utils.h",
+      "to": "include/plugin-hostd-protocol/utils.h"
+     }
+    ]
+   }
+  },
+  {
+   "module": "plugin-qualification",
+   "repo": "plugin-qualification",
+   "pc": [
+    "plugin-qualification"
+   ],
+   "contractDirs": [
+    "plugin-qualification",
+    "qualify",
+    "qualification"
+   ],
+   "migrate": {
+    "words": [
+     {
+      "was": "@openmixer/plugin-qualify",
+      "is": "@openmixer/plugin-qualification"
+     }
+    ],
+    "repo": {
+     "was": "plugin-qualify",
+     "is": "plugin-qualification"
+    }
+   }
+  },
+  {
+   "module": "diginet",
+   "repo": "libdiginet",
+   "pc": [
+    "diginet",
+    "diginet-transport",
+    "diginet-emu"
+   ],
+   "contractDirs": [],
+   "library": true,
+   "migrate": {
+    "headers": [
+     {
+      "from": "include/diginet/diginet.h",
+      "to": "include/diginet/frame.h"
+     },
+     {
+      "from": "include/diginet/diginet_census.h",
+      "to": "include/diginet/census.h"
+     },
+     {
+      "from": "include/diginet/diginet_codec.h",
+      "to": "include/diginet/codec.h"
+     },
+     {
+      "from": "include/diginet/transport/diginet_io.h",
+      "to": "include/diginet/transport/io.h"
+     },
+     {
+      "from": "include/diginet/transport/diginet_mux.h",
+      "to": "include/diginet/transport/mux.h"
+     },
+     {
+      "from": "include/diginet/transport/diginet_session.h",
+      "to": "include/diginet/transport/session.h"
+     }
+    ],
+    "pc": [
+     {
+      "from": "packaging/libdiginet-emu.pc.in",
+      "to": "packaging/diginet-emu.pc.in",
+      "was": "libdiginet-emu",
+      "is": "diginet-emu"
+     },
+     {
+      "from": "packaging/libdiginet-transport.pc.in",
+      "to": "packaging/diginet-transport.pc.in",
+      "was": "libdiginet-transport",
+      "is": "diginet-transport"
+     },
+     {
+      "from": "packaging/libdiginet.pc.in",
+      "to": "packaging/diginet.pc.in",
+      "was": "libdiginet",
+      "is": "diginet"
+     }
+    ]
+   }
+  },
+  {
+   "module": "mackie",
+   "repo": "libmackie",
+   "pc": [
+    "mackie"
+   ],
+   "contractDirs": [],
+   "library": true,
+   "migrate": {
+    "headers": [
+     {
+      "from": "include/mackie/mackie.h",
+      "to": "include/mackie/protocol.h"
+     },
+     {
+      "from": "include/mackie/mackie_codec.h",
+      "to": "include/mackie/codec.h"
+     }
+    ],
+    "pc": [
+     {
+      "from": "packaging/libmackie.pc.in",
+      "to": "packaging/mackie.pc.in",
+      "was": "libmackie",
+      "is": "mackie"
+     }
+    ]
+   }
+  },
+  {
+   "module": "surface",
+   "repo": "libsurface",
+   "pc": [
+    "surface",
+    "surface-diginet",
+    "surface-mackie"
+   ],
+   "contractDirs": [],
+   "library": true,
+   "migrate": {
+    "headers": [
+     {
+      "from": "include/surface/surface.h",
+      "to": "include/surface/device.h"
+     },
+     {
+      "from": "include/surface/surface_diginet.h",
+      "to": "include/surface/diginet.h"
+     },
+     {
+      "from": "include/surface/surface_diginet_keys.h",
+      "to": "include/surface/diginet_keys.h"
+     },
+     {
+      "from": "include/surface/surface_mackie.h",
+      "to": "include/surface/mackie.h"
+     }
+    ],
+    "pc": [
+     {
+      "from": "packaging/libsurface-diginet.pc.in",
+      "to": "packaging/surface-diginet.pc.in",
+      "was": "libsurface-diginet",
+      "is": "surface-diginet"
+     },
+     {
+      "from": "packaging/libsurface-mackie.pc.in",
+      "to": "packaging/surface-mackie.pc.in",
+      "was": "libsurface-mackie",
+      "is": "surface-mackie"
+     },
+     {
+      "from": "packaging/libsurface.pc.in",
+      "to": "packaging/surface.pc.in",
+      "was": "libsurface",
+      "is": "surface"
+     }
+    ]
+   }
+  },
+  {
+   "module": "mod-host",
+   "repo": "mod-host",
+   "pc": [
+    "mod-host-protocol"
+   ],
+   "contractDirs": [],
+   "migrate": {
+    "headers": [
+     {
+      "from": "src/host-backend.h",
+      "to": "include/mod-host/backend.h"
+     },
+     {
+      "from": "src/host-dispatch.h",
+      "to": "include/mod-host/dispatch.h"
+     },
+     {
+      "from": "src/host-errors.h",
+      "to": "include/mod-host/errors.h"
+     },
+     {
+      "from": "src/host-scenario.h",
+      "to": "include/mod-host/scenario.h"
+     },
+     {
+      "from": "src/mod-host.h",
+      "to": "include/mod-host/commands.h"
+     },
+     {
+      "from": "src/protocol.h",
+      "to": "include/mod-host/protocol.h"
+     },
+     {
+      "from": "src/socket.h",
+      "to": "include/mod-host/socket.h"
+     },
+     {
+      "from": "src/utils.h",
+      "to": "include/mod-host/utils.h"
+     }
+    ]
+   }
+  },
+  {
+   "module": "openmixer",
+   "repo": "openmixer",
+   "pc": [],
+   "contractDirs": [
+    "openmixer"
+   ]
+  }
+ ],
+ "renames": {
+  "description": "Packages renamed by the naming standard (owner 2026-11-28): for ONE release each new package carries the upgrade path from its old name, rpm Obsoletes and Provides, deb Replaces and Breaks; check-names holds the new package's stanza to it. The entries go with the next release. A renamed tool's entry says provides false: rpm Obsoletes only, deb Replaces and Breaks, and no Provides of the old name.",
+  "packages": [
+   {
+    "module": "omx-panel",
+    "kind": "rpm",
+    "old": "omx-panel-store",
+    "new": "omx-panel-db"
+   },
+   {
+    "module": "omx-panel",
+    "kind": "rpm",
+    "old": "omx-panel-store-devel",
+    "new": "omx-panel-db-devel"
+   },
+   {
+    "module": "omx-panel",
+    "kind": "rpm",
+    "old": "omx-panel-descriptions",
+    "new": "omx-panel-db-base"
+   },
+   {
+    "module": "omx-panel",
+    "kind": "deb",
+    "old": "libomx-panel-store0",
+    "new": "libomx-panel-db0"
+   },
+   {
+    "module": "omx-panel",
+    "kind": "deb",
+    "old": "libomx-panel-store-dev",
+    "new": "libomx-panel-db-dev"
+   },
+   {
+    "module": "omx-panel",
+    "kind": "deb",
+    "old": "omx-panel-store",
+    "new": "omx-panel-db"
+   },
+   {
+    "module": "omx-panel",
+    "kind": "deb",
+    "old": "omx-panel-descriptions",
+    "new": "omx-panel-db-base"
+   },
+   {
+    "module": "omx-clap",
+    "kind": "rpm",
+    "old": "omx-clap-libs",
+    "new": "omx-clap"
+   },
+   {
+    "module": "plugin-qualification-db",
+    "kind": "rpm",
+    "old": "plugin-qualification-records",
+    "new": "plugin-qualification-db-base"
+   },
+   {
+    "module": "plugin-qualification-db",
+    "kind": "deb",
+    "old": "plugin-qualification-records",
+    "new": "plugin-qualification-db-base"
+   },
+   {
+    "module": "plugin-qualification",
+    "kind": "rpm",
+    "old": "plugin-qualify",
+    "new": "plugin-qualification"
+   },
+   {
+    "module": "plugin-qualification",
+    "kind": "deb",
+    "old": "plugin-qualify",
+    "new": "plugin-qualification"
+   },
+   {
+    "module": "plugin-qualification",
+    "kind": "rpm",
+    "old": "plugin-qualify-langpack-ca",
+    "new": "plugin-qualification-langpack-ca"
+   },
+   {
+    "module": "plugin-qualification",
+    "kind": "rpm",
+    "old": "plugin-qualify-langpack-es",
+    "new": "plugin-qualification-langpack-es"
+   },
+   {
+    "module": "plugin-qualification",
+    "kind": "rpm",
+    "old": "plugin-qualify-langpack-fr",
+    "new": "plugin-qualification-langpack-fr"
+   },
+   {
+    "module": "plugin-qualification",
+    "kind": "rpm",
+    "old": "plugin-qualify-langpack-de",
+    "new": "plugin-qualification-langpack-de"
+   },
+   {
+    "module": "plugin-qualification",
+    "kind": "rpm",
+    "old": "plugin-qualify-langpack-it",
+    "new": "plugin-qualification-langpack-it"
+   },
+   {
+    "module": "plugin-qualification",
+    "kind": "rpm",
+    "old": "plugin-qualify-langpack-pt",
+    "new": "plugin-qualification-langpack-pt"
+   },
+   {
+    "module": "plugin-qualification",
+    "kind": "deb",
+    "old": "plugin-qualify-l10n-ca",
+    "new": "plugin-qualification-l10n-ca"
+   },
+   {
+    "module": "plugin-qualification",
+    "kind": "deb",
+    "old": "plugin-qualify-l10n-es",
+    "new": "plugin-qualification-l10n-es"
+   },
+   {
+    "module": "plugin-qualification",
+    "kind": "deb",
+    "old": "plugin-qualify-l10n-fr",
+    "new": "plugin-qualification-l10n-fr"
+   },
+   {
+    "module": "plugin-qualification",
+    "kind": "deb",
+    "old": "plugin-qualify-l10n-de",
+    "new": "plugin-qualification-l10n-de"
+   },
+   {
+    "module": "plugin-qualification",
+    "kind": "deb",
+    "old": "plugin-qualify-l10n-it",
+    "new": "plugin-qualification-l10n-it"
+   },
+   {
+    "module": "plugin-qualification",
+    "kind": "deb",
+    "old": "plugin-qualify-l10n-pt",
+    "new": "plugin-qualification-l10n-pt"
+   },
+   {
+    "module": "omx-contract",
+    "kind": "rpm",
+    "old": "libomx-domain",
+    "new": "libomx-contract-domain"
+   },
+   {
+    "module": "omx-contract",
+    "kind": "rpm",
+    "old": "libomx-domain-devel",
+    "new": "libomx-contract-domain-devel"
+   },
+   {
+    "module": "omx-contract",
+    "kind": "deb",
+    "old": "libomx-domain0",
+    "new": "libomx-contract-domain0"
+   },
+   {
+    "module": "omx-contract",
+    "kind": "deb",
+    "old": "libomx-domain-dev",
+    "new": "libomx-contract-domain-dev"
+   },
+   {
+    "module": "omx-dsp",
+    "kind": "deb",
+    "old": "libomxdsp-view0",
+    "new": "libomx-dsp-view0"
+   },
+   {
+    "module": "omx-dsp",
+    "kind": "rpm",
+    "old": "omx-rt-gate",
+    "new": "omx-dsp-rt-gate",
+    "provides": false
+   },
+   {
+    "module": "omx-dsp",
+    "kind": "rpm",
+    "old": "omx-rta-read",
+    "new": "omx-dsp-rta-read",
+    "provides": false
+   },
+   {
+    "module": "omx-dsp",
+    "kind": "deb",
+    "old": "omx-rt-gate",
+    "new": "omx-dsp-rt-gate",
+    "provides": false
+   },
+   {
+    "module": "omx-dsp",
+    "kind": "deb",
+    "old": "omx-rta-read",
+    "new": "omx-dsp-rta-read",
+    "provides": false
+   }
+  ]
+ },
+ "keep": [
+  "naming/modules.json",
+  "docs/naming.md",
+  "test/check-names.test.mjs",
+  "test/migrate-names.test.mjs",
+  "debian/changelog",
+  "CHANGELOG.md",
+  "NEWS.md",
+  "test/fixtures/domain-map/clap.json",
+  "test/fixtures/domain-map/lv2.json",
+  "tools/rt-gate/tables/omxdsp.abi",
+  "tools/rt-gate/sabotage.sh",
+  "test/no-typed-floors.test.mjs"
+ ]
+}

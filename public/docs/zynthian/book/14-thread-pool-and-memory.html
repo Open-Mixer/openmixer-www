@@ -21,7 +21,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 
 <p><strong>Series PR:</strong> none in zynthian-ui. These are changes below Zynthian that the PH engine inherits:
 <a href="https://github.com/Open-Mixer/plugin-hostd/issues/355">plugin-hostd#355</a> (the CLAP thread pool for chain workers) and
-<a href="https://github.com/Open-Mixer/omx-clap-core/issues/277">omx-clap-core#277</a> (each instance sized to the ports it
+<a href="https://github.com/Open-Mixer/omx-clap/issues/277">omx-clap#277</a> (each instance sized to the ports it
 declares). Zynthian sees them as a new package version and nothing else.
 <strong>State:</strong> both are open issues; #355 is RULED (plugin-hostd <code>docs/groupings.md</code>,
 <a href="https://github.com/Open-Mixer/plugin-hostd/pull/356">#356</a>).</p>
@@ -38,7 +38,7 @@ declares). Zynthian sees them as a new package version and nothing else.
 <li><strong>plugin-hostd#355:</strong> a chain worker gets the thread pool when at least one of its plugins is pinned for it. The grant
   stays the qualification's decision, per plugin, and the worker list and placement reply say whether the worker has the
   pool.</li>
-<li><strong>omx-clap-core#277:</strong> each instance is allocated for the ports and note ports its plugin declares, and constant tables
+<li><strong>omx-clap#277:</strong> each instance is allocated for the ports and note ports its plugin declares, and constant tables
   are shared.</li>
 </ul>
 <h2 id="what-it-should-give-a-zynthian-user-from-the-figures-already-measured">What it should give a Zynthian user, from the figures already measured</h2>
@@ -73,7 +73,7 @@ declares). Zynthian sees them as a new package version and nothing else.
 </tbody>
 </table>
 <p>These are the reasons to build the changes, not their results. The measured results:
-<strong>pending: re-run after n20 publishes</strong> (the pedal7 rack and a heavy CLAP synth as a chain, with and without the pool;
+<strong>not re-run with the current packages: UNMEASURED</strong> (the pedal7 rack and a heavy CLAP synth as a chain, with and without the pool;
 PSS per worker before and after #277).</p>
 <h2 id="risk-and-how-to-back-it-out">Risk, and how to back it out</h2>
 <ul>

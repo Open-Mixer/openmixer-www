@@ -4,7 +4,7 @@
     {
       "repo": "zynthian-ui",
       "branch": "openmixer",
-      "commit": "20de10a4b306da0f2a1e032fa2f64730dbcac1b5",
+      "commit": "ce33ebc93a8fedae1bd49175cf3fe929626386f5",
       "docs": [
         "docs/openmixer-panels-on-zynthian.md",
         "docs/mixer-strip-on-restore.md",

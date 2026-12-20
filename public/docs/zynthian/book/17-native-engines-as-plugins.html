@@ -19,8 +19,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <h1 id="zynthians-native-engines-as-lv2-and-clap-plugins-so-they-run-in-plugin-hostd">Zynthian's native engines as LV2 and CLAP plugins, so they run in plugin-hostd</h1>
 <!-- summary: Shows Zynthian's own engines rebuilt as LV2 and CLAP plugins, so they run in plugin-hostd beside every other plugin. -->
 
-<p><strong>Series PR:</strong> two packaging parts on the Open-Mixer fork of zynthian-sys, not opened upstream (see "Prepared"), and
-<a href="https://github.com/zynthian/zynthian-sys/pull/230">zynthian-sys#230</a>, already open, for ZynAddSubFX and setBfree. The
+<p><strong>Pull request:</strong> Pianoteq's LV2 for plugin-hostd is part 6, <a href="https://github.com/zynthian/zynthian-sys/pull/252">zynthian/zynthian-sys#252</a> (<a href="series-06-sys-04-pianoteq-lv2-ph.html">its text</a>). Sfizz's LV2 stays prepared on the Open-Mixer fork of zynthian-sys (see "Prepared"); the LV2 forms of ZynAddSubFX and setBfree, <a href="https://github.com/zynthian/zynthian-sys/pull/230">zynthian-sys#230</a>, were closed upstream unmerged. The
 rest of this chapter is a survey and a plan; it changes nothing in zynthian-ui.
 <strong>State:</strong> surveyed on 4 December 2026 against zynthian-ui <code>tomita</code> a8643374 and zynthian-sys <code>tomita</code> 88a6cbf3, and
 on the Zynthian Pi 5 (Debian trixie, arm64) with plugin-hostd 0.23.9 and omx-clap-host 0.38.1. The sound and cost
@@ -220,10 +219,10 @@ Sources: <code>evidence/sfizz/native/&lt;tag&gt;/rows.tsv</code>.</p>
 while each ZynAddSubFX plugin is a whole ZynAddSubFX in its 57 MB. From the second ZY chain on, the native engine is
 the lighter.</p>
 <h2 id="what-is-missing-for-each-engine-to-run-in-plugin-hostd">What is missing for each engine to run in plugin-hostd</h2>
-<p>plugin-hostd runs an LV2 through omx-clap-core's LV2 adapter. What the adapter gives a plugin, today: the worker
+<p>plugin-hostd runs an LV2 through omx-clap's LV2 adapter. What the adapter gives a plugin, today: the worker
 extension, LV2 state with <code>mapPath</code> and <code>makePath</code>, <code>patch:Path</code> properties (a file chosen by the host), the bundle's
 LV2 presets (<code>pset:Preset</code>, listed and loaded), MIDI in and out, and MPE for a plugin whose note input declares it
-(chapter 1, part 11, ui-07 (mpe-declared-by-plugin)). It does not read KXStudio's programs extension or an LV2 plugin's MIDNAM.</p>
+(chapter 1, part 10, ui-07 (mpe-declared-by-plugin)). It does not read KXStudio's programs extension or an LV2 plugin's MIDNAM.</p>
 <p>On the Zynthian side, the PH engine shows a plugin's control ports as controllers, a <code>patch:Path</code> property as a file
 controller (<a href="https://github.com/Open-Mixer/zynthian-ui/issues/213">zynthian-ui#213</a>, fixed on the fork), and two
 preset banks, Factory (the plugin's LV2 presets) and User. A snapshot keeps the controllers, the file and the plugin's
@@ -279,7 +278,7 @@ state blob.</p>
 <td>MIDI 1.0</td>
 <td>none</td>
 <td><code>sfizz:sfzfile</code> and its tuning file: proven, through a snapshot (chapter 4)</td>
-<td><a href="https://github.com/Open-Mixer/plugin-hostd/issues/396">plugin-hostd#396</a> (<code>patch_get</code> answers before the plugin loaded); <a href="https://github.com/Open-Mixer/plugin-qualify/issues/253">plugin-qualify#253</a> (qualified with no file, 9.5 MB against 175 to 212 MB with a piano)</td>
+<td><a href="https://github.com/Open-Mixer/plugin-hostd/issues/396">plugin-hostd#396</a> (<code>patch_get</code> answers before the plugin loaded); <a href="https://github.com/Open-Mixer/plugin-qualification/issues/253">plugin-qualification#253</a> (qualified with no file, 9.5 MB against 175 to 212 MB with a piano)</td>
 </tr>
 <tr>
 <td>LinuxSampler</td>
@@ -318,9 +317,9 @@ state blob.</p>
 <p>Two gaps were common to all of them and are ours; the first is closed:</p>
 <ul>
 <li><strong>An instrument heads a shared chain</strong> (closed 4 December 2026). <code>place=chain</code> used to answer -501 for a plugin with
-  no audio input; the walk from an instrument's output (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/300">omx-clap-core#300</a>)
+  no audio input; the walk from an instrument's output (<a href="https://github.com/Open-Mixer/omx-clap/issues/300">omx-clap#300</a>)
   fixed it, and the chapter 3 rerun plays every synth both in a worker of its own and in a chain
-  (<a href="https://github.com/Open-Mixer/omx-clap-core/issues/299">omx-clap-core#299</a>, closed).</li>
+  (<a href="https://github.com/Open-Mixer/omx-clap/issues/299">omx-clap#299</a>, closed).</li>
 <li><strong>A slow instrument is killed while it loads.</strong> An add that takes longer than <code>rpc_timeout_ms</code> (5 s by default) kills
   the worker: Pianoteq cold, and the large LSP samplers
   (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a>).</li>
@@ -334,7 +333,7 @@ with effects, in a worker that is respawned if it crashes, with a qualification 
 <ol>
 <li><strong>ZynAddSubFX</strong>: the LV2 from Debian, held (<a href="https://github.com/zynthian/zynthian-sys/pull/230">#230</a>, open). For
    the banks, either the PH engine groups an LV2 plugin's presets by the bank their label names (a zynthian-ui change,
-   ours to write), or omx-clap-core's adapter reads KXStudio's programs extension, which ZynAddSubFX implements. We
+   ours to write), or omx-clap's adapter reads KXStudio's programs extension, which ZynAddSubFX implements. We
    propose the first: it needs nothing from ZynAddSubFX and serves any plugin that labels its presets the same way.</li>
 <li><strong>setBfree</strong>: <code>b_synth</code> installed by its recipe (#230). To give it Zynthian's configuration, the PH engine would
    write it where <code>b_synth</code> reads it, in the worker's configuration directory, before the add. To be designed with the
@@ -360,19 +359,19 @@ plugin build CLAP, ZynAddSubFX's to do) and the JUCE Aeolus (CLAP on x86_64). Wh
 without the LV2 adapter, and its MPE comes through CLAP's note dialects.</p>
 <h2 id="the-order">The order</h2>
 <ol>
-<li><strong>Packaging, ready</strong>: #230 (ZynAddSubFX, setBfree), then the two prepared parts below (Sfizz; Pianoteq once part 7, sys-03 (plugin-hostd-backend)
-   is in).</li>
-<li><strong>Ours, in plugin-hostd and omx-clap-core</strong>: a longer wait for a slow add
+<li><strong>Packaging</strong>: Pianoteq's LV2 for plugin-hostd is posted as part 6 (zynthian/zynthian-sys#252, on part 5); Sfizz's
+   recipe is prepared on the fork; the LV2 forms of ZynAddSubFX and setBfree (#230) were closed upstream unmerged.</li>
+<li><strong>Ours, in plugin-hostd and omx-clap</strong>: a longer wait for a slow add
    (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/392">plugin-hostd#392</a>), <code>patch_get</code> after a load
    (<a href="https://github.com/Open-Mixer/plugin-hostd/issues/396">plugin-hostd#396</a>), a sampler qualified with a file
-   (<a href="https://github.com/Open-Mixer/plugin-qualify/issues/253">plugin-qualify#253</a>).</li>
+   (<a href="https://github.com/Open-Mixer/plugin-qualification/issues/253">plugin-qualification#253</a>).</li>
 <li><strong>Ours, in the PH engine</strong>: presets grouped by bank (ZynAddSubFX), setBfree's configuration, a restated MPE
    declaration for Pianoteq's LV2 (chapter 20's mechanism) if the maintainers want MPE on it.</li>
 <li><strong>Others' releases</strong>: LinuxSampler with r3593; then a Fluida recipe and its proof run.</li>
 </ol>
-<h2 id="prepared-on-the-fork-not-opened-upstream">Prepared on the fork, not opened upstream</h2>
-<p>Each is a branch on Open-Mixer/zynthian-sys with the series prefix of today's cut, signed, and offered for study like
-the series' parts; neither is opened upstream.</p>
+<h2 id="prepared-on-the-fork">Prepared on the fork</h2>
+<p>Each is a branch on Open-Mixer/zynthian-sys, signed. The Sfizz recipe is not opened upstream; the Pianoteq branch is the
+earlier cut of part 6 (<a href="https://github.com/zynthian/zynthian-sys/pull/252">zynthian/zynthian-sys#252</a>).</p>
 <table>
 <thead>
 <tr>
@@ -391,14 +390,14 @@ the series' parts; neither is opened upstream.</p>
 </tr>
 <tr>
 <td><a href="https://github.com/Open-Mixer/zynthian-sys/tree/upstream/2026-12-06/04-pianoteq-lv2-ph"><code>upstream/2026-12-06/04-pianoteq-lv2-ph</code></a></td>
-<td>on part 7, sys-03 (plugin-hostd-backend) (<code>02-plugin-hostd-backend</code>)</td>
+<td>on part 5, sys-03 (plugin-hostd-backend) (<code>02-plugin-hostd-backend</code>)</td>
 <td><code>plugin-hostd-start.sh</code> adds the directory of the installed Pianoteq's LV2 bundle to the daemon's <code>LV2_PATH</code> only; jalv's <code>LV2_PATH</code> and the recipe are unchanged</td>
 <td><code>tests/plugin-hostd-ready-check.sh</code>: 5 new checks; removing the change turns 2 of them red. On the Pi, below</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Pianoteq, on the Pi</strong> (<code>evidence/native-engines/pianoteq-ph.txt</code>): a private plugin-hostd 0.23.9, its configuration
-with no <code>lv2_path</code> line as part 7, sys-03 (plugin-hostd-backend) ships it. Started by part 7, sys-03 (plugin-hostd-backend)'s helper, <code>add https://www.modartt.com/lv2/Pianoteq9 7
+with no <code>lv2_path</code> line as part 5, sys-03 (plugin-hostd-backend) ships it. Started by part 5, sys-03 (plugin-hostd-backend)'s helper, <code>add https://www.modartt.com/lv2/Pianoteq9 7
 place=own</code> answers -509 and the daemon logs "manifest.ttl is in no bundle of lv2_path naming the plugin". Started by
 this branch's helper, the same add answers <code>resp 7 own</code> in 1.4 s.</p>
 <p><strong>Sfizz, on the Pi</strong> (<code>evidence/native-engines/sfizz-recipe.txt</code>): the recipe, run with its source and plugin

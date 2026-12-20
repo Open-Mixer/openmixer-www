@@ -99,6 +99,12 @@ jobs:
       # No date in the text of a page, guide or note: versions in the text, the date in the footer data.
       - run: npm run check:dates
 
+      # No Zynthian book page, nor a page its cover links, names a package, repository, tool or header by a name the
+      # naming standard retired, or an internal release word: the renames are read from omx-contract's naming table
+      # (deploy/naming-source.json pins its copy), what is still served from the Debian repository
+      # (scripts/check-names.mjs).
+      - run: npm run check:names
+
       # The notes in both languages and the projects' documents, each copied file equal to its project's file at the
       # recorded commit (public repositories, fetched here); then the note rules, each refusal red.
       - run: npm run pages:verify

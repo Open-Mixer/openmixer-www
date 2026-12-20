@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The plugin-hostd test branch: how it is made and kept · Zynthian and OpenMixer</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5d5d58;--edge:#d9d6cf;--accent:#1f5f8b;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--ink:#ecebe6;--mute:#a6a59f;--edge:#363633;--accent:#7cb7e0;--warn:#e0a35a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1rem 16px 4rem}
+nav{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--edge)} a{color:var(--accent)}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--edge);padding:.3rem .5rem;vertical-align:top} img{max-width:100%;height:auto}
+code,pre{font-size:.88em} pre{overflow-x:auto;padding:.6rem;border:1px solid var(--edge)}
+.banner{border:2px solid var(--warn);color:var(--warn);padding:.5rem;font-weight:600;margin:1rem 0}
+.kits{display:flex;flex-wrap:wrap;gap:1rem} figure{margin:0} .pending div{border:1px dashed var(--edge);
+padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:0}
+</style></head><body><main>
+<nav><a href="/docs/zynthian/">Zynthian and OpenMixer: the contents</a></nav>
+<div class="banner" style="display:none"></div>
+<h1 id="the-plugin-hostd-test-branch-how-it-is-made-and-kept">The plugin-hostd test branch: how it is made and kept</h1>
+<p>The whole series can be tried on a Zynthian before any of it is merged, on one branch named <code>plugin-hostd</code> in the
+Open-Mixer forks of the six repositories webconf's Software Version page switches together: zynthian-ui,
+zynthian-webconf, zyncoder, zynthian-sys, zynthian-data and zynthian-help. A second branch, <code>tomita-pipewire</code>, is
+Zynthian's <code>tomita</code> with the optional PipeWire audio server alone. How to select either one on a Zynthian, from webconf
+or the shell, and how to go back, is on [the Zynthian page]; it was announced in
+<a href="https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715">zynthian/zynthian-sys#250</a>.</p>
+<h2 id="what-it-holds">What it holds</h2>
+<p><code>plugin-hostd</code> is, in each repository:</p>
+<ol>
+<li>Zynthian's <code>tomita</code>;</li>
+<li>every pull request of ours still open on that repository of zynthian/* against <code>tomita</code>, read from GitHub each time
+   the branch is updated (so a pull request we open or change joins it, and one that is merged or closed leaves the
+   list);</li>
+<li>the head of the plugin-hostd series in that repository: zynthian-ui and zynthian-sys carry its parts; the four
+   repositories with nothing of ours carry <code>tomita</code> under the same name, so webconf can switch all six together.</li>
+</ol>
+<h2 id="how-it-is-kept">How it is kept</h2>
+<ul>
+<li><strong>Merges only, never rewritten.</strong> Each update merges <code>tomita</code>, then each open pull request's head, then the series
+  head, each as a signed merge commit, and skips any of them the branch already contains. Nothing is rebased or forced,
+  so a Zynthian that follows the branch always fast-forwards when it updates.</li>
+<li><strong>A conflict stops that repository.</strong> If a merge does not apply, the update aborts it, leaves that repository's branch
+  as it was and says which files conflicted; the other repositories are still updated.</li>
+<li><strong>A part the series already carries</strong> (a pull request whose commits the series holds under other hashes, with its own
+  lines on top) is merged so that the branch records it, a conflicting hunk taking the series' side; the update says so
+  each time it applies this.</li>
+<li><strong><code>tomita-pipewire</code></strong> follows <code>tomita</code> the same way, by merge, and a repository with no PipeWire change carries
+  <code>tomita</code> under that name.</li>
+</ul>
+<h2 id="what-it-needs">What it needs</h2>
+<p>Everything the branch adds is off until it is set: jack2 stays the audio server, the new Admin options start
+unchecked, and the UI's plugin engine stays jalv. The PH engine needs our packages from the Debian repository
+(<a href="00-ph-engine-arm64-packages.html">what it serves for arm64</a>); the announcement says which versions the engine waits for.</p>
+<nav><a href="/docs/zynthian/">Back to the contents</a></nav>
+</main></body></html>
