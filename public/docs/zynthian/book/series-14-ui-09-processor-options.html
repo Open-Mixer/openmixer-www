@@ -18,38 +18,12 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <div class="banner" style="display:none"></div>
 <h1 id="part-14-of-33-processor-options-show-a-plugins-own-window-and-compare-four-settings-while-tuning">Part 14 of 33: Processor options: show a plugin's own window, and compare four settings while tuning</h1>
 <p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/653">zynthian/zynthian-ui#653</a>, opened 2026-12-20, open. <strong>Kind:</strong> useful without the PH engine. <strong>Stacked on</strong> <a href="series-13-ui-08-plugin-menus.html">part 13</a>. <strong>In one line:</strong> processor options: the plugin's own window, Compare A/B/C/D.</p>
-<p>The text below is the pull request's own, as posted.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
 <hr />
 <p><strong>Part 14 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 13 (#652). This branch carries the parts below it; the new commit of this part is <code>b7902d59</code> (1 commit):
 - <a href="https://github.com/Open-Mixer/zynthian-ui/commit/b7902d594730991ab28e5950ea94953970cb18b6">b7902d59</a> Processor options: show the plugin's own window, and Compare A/B/C/D</p>
 <p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
 <p><strong>In plain words.</strong> On the device a user cannot open a plugin's own window (on an HDMI screen or over VNC), and cannot try a change and go back: tuning means remembering the old values. For a processor on the PH engine, the processor options now offer "Show the plugin's window" and a Compare section with four slots (A/B/C/D) with undo and redo. Other engines' options are unchanged. To try it: a plugin on the PH engine (part 8), then its processor options.</p>
-<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
-<p>On the device a user cannot open a plugin's own GUI window (on an HDMI screen or over VNC), and cannot try a change
-and go back to the setting before it: tuning means remembering the old values.</p>
-<h2 id="what-changes">What changes</h2>
-<p>For a PH processor the processor options offer "Show the plugin's window" / "Hide it", and a Compare section with
-four slots (A/B/C/D): the current settings are kept in the chosen slot, another slot recalls its settings, "Copy A to
-B" duplicates, Undo and Redo step back and forth (moves closer than a second are one step). Other engines' options
-are unchanged.</p>
-<p>File: <code>zyngui/zynthian_gui_processor_options.py</code> (30 lines); the engine side is in part 8 (#648).</p>
-<h2 id="why-this-way">Why this way</h2>
-<p>The processor options are where Zynthian already puts per-processor actions (bypass, replace, MIDI learn clean), so
-nothing new to learn. Compare is offered only when the installed omx-panel says it supports it; the slots are kept by
-the engine, so a snapshot keeps them.</p>
-<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
-<p>Preparation: Preparing a Zynthian to test, at the end. part 8 (#648)'s setting. V4 or V5.</p>
-<ol>
-<li>On a PH processor's control screen, open its options (the long press of the select key, or the menu): you see
-   "Show the plugin's window" and, under "Compare", A, B, C and D with A checked.</li>
-<li>With an HDMI screen or VNC: "Show the plugin's window" opens the plugin's GUI; the entry now reads "Hide it".</li>
-<li>Move a control, choose B, move it again, choose A: the first value comes back; B brings the second.</li>
-<li>Save a snapshot, load it again: the slots are kept.</li>
-<li>The options of a jalv processor: no window entry, no Compare.</li>
-</ol>
-<h2 id="tests">Tests</h2>
-<p><code>tests/test_processor_options.py</code>, <code>tests/test_screen_calls.py</code>.</p>
-<p>Checked at the top of the stack, part 24 (#663) 2bedf682 (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 909 passed, 69 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error.</p>
-<p>Checked 19 December 2026 on b7902d59 merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1090 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-ui/pull/653">the pull request</a>.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

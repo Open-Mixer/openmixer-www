@@ -18,7 +18,7 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <div class="banner" style="display:none"></div>
 <h1 id="part-22-of-33-panel-screen-the-measured-spectrum-under-a-curve-with-its-mode-chosen-in-the-processors-options">Part 22 of 33: Panel screen: the measured spectrum under a curve, with its mode chosen in the processor's options</h1>
 <p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/661">zynthian/zynthian-ui#661</a>, opened 2026-12-20, open. <strong>Kind:</strong> useful without the PH engine. <strong>Stacked on</strong> <a href="series-21-ui-16-chain-survives-restart.html">part 21</a>. <strong>In one line:</strong> the measured spectrum under an EQ curve.</p>
-<p>The text below is the pull request's own, as posted.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
 <hr />
 <p><strong>Part 22 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 21 (#660). This branch carries the parts below it; the new commits of this part are <code>b9de94aa..51602d9f</code> (3 commits):
 - <a href="https://github.com/Open-Mixer/zynthian-ui/commit/b9de94aadadfb72b19376d12e6b4bacd28322f0e">b9de94aa</a> Panel screen: the measured spectrum under a curve, with its mode chosen in the processor's options
@@ -26,103 +26,6 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 - <a href="https://github.com/Open-Mixer/zynthian-ui/commit/51602d9f2cd0adc33dda89049b59bb406432b603">51602d9f</a> Panel screen: the spectrum's line style draws its trace in the text grey, the input dashed in both</p>
 <p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
 <p><strong>In plain words.</strong> An EQ curve shows what the EQ is set to do, not what it does to the sound; mixing desks show the measured spectrum under the curve (an RTA). While a panel with a curve is shown, this draws the measured spectrum of the processor's input or output under it, ten times a second, with the mode (post, pre, both, the difference, or off) and the style (bars or a line) chosen in the processor's options. It only listens to the ports and never feeds the mix. Only PH panels with a curve are affected. To try it: an EQ on the PH engine with omx-dsp's spectrum reader installed, then its options under Spectrum.</p>
-<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
-<p>An EQ's response curve shows what the EQ is set to do, not what it does to the signal. To see the audio, a Zynthian
-user has to route it to an external analyser. Mixing desks show the measured spectrum under the EQ curve (an RTA).</p>
-<h2 id="what-changes">What changes</h2>
-<p>While a panel with a response curve is shown, the panel runs a reader (<code>omx-dsp-rta-read</code>, from omx-dsp) that listens to
-the processor's JACK ports (it never feeds the mix) and, ten times a second, hands the levels of log-spaced bands to
-the panel, which draws them as bars under the curve on an analyser's usual axes (20 Hz to 20 kHz, the level window
-omx-dsp declares). Four modes, chosen in the processor's options under <strong>Spectrum</strong> (the shown one checked):</p>
-<table>
-<thead>
-<tr>
-<th>Mode</th>
-<th>What is drawn</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>post (default)</td>
-<td>the output's spectrum, filled</td>
-</tr>
-<tr>
-<td>pre</td>
-<td>the input's spectrum, filled</td>
-</tr>
-<tr>
-<td>both</td>
-<td>the output filled, the input as a line over it: where the fill rises above the line the EQ boosts</td>
-</tr>
-<tr>
-<td>delta</td>
-<td>the output less the input per band, as bars about the middle: up in one colour where the EQ boosts, down in another where it cuts, none within omx-dsp's deadband</td>
-</tr>
-</tbody>
-</table>
-<p>Under the modes, <strong>Draw</strong> chooses how the spectrum is drawn:</p>
-<table>
-<thead>
-<tr>
-<th>Draw</th>
-<th>What is drawn</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>bars (default)</td>
-<td>a bar per band, as in the table above</td>
-</tr>
-<tr>
-<td>line</td>
-<td>a line joining the band levels, in the text grey so it never reads as the red EQ curve: delta runs about the middle in the bars' colours (a boost above, a cut below, flat within the deadband); in both the output is the solid line and the input runs dashed</td>
-</tr>
-</tbody>
-</table>
-<p>The reader gives log-spaced bands only, so the line joins those; it is no full-FFT trace.</p>
-<p>The mode and the drawing are the processor's: a snapshot keeps them beside the Compare slots. The reader stops when the panel is hidden,
-its control screen is left for another screen, or it is destroyed, and starts again when it is back. Post is the processor's output ports and pre its input ports, told apart
-by each port's direction. A plugin inside a grouped chain that has no ports of its own shows no spectrum, and
-the log says why.</p>
-<p>Files: <code>zyngine/zynthian_omx_panel_data.py</code> (the reader and its wiring, the level window from omx-dsp's <code>rta.json</code>),
-<code>zyngui/zynthian_omx_panel_tk.py</code> (the bars, or the line, under a log-frequency curve), <code>zyngui/zynthian_widget_omx_panel.py</code>
-(start, stop, frames),
-<code>zyngui/zynthian_gui_processor_options.py</code> (the Spectrum section and its Draw rows, 16 lines), the engine (the mode and the drawing, kept by snapshots).</p>
-<h2 id="why-this-way">Why this way</h2>
-<p>The reader is a small separate process: a crash or a stall there cannot touch the UI or the audio, and it reads JACK
-ports like any meter. The level window and the analyser's axes are omx-dsp's, so the device shows what the desktop
-analyser shows. The mode lives in the processor's options, where Compare already is. Alternatives considered: a
-global RTA screen (loses the curve it is meant to be read against); computing the FFT in the UI process (CPU on the
-Tk thread).</p>
-<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
-<p>Preparation: Preparing a Zynthian to test, at the end (omx-dsp-rta-read on <code>PATH</code>; <code>ZYNTHIAN_OMX_RTA_READ</code> names another);
-the PH engine chosen; V4 or V5.</p>
-<ol>
-<li>Add omx-eq8 to an audio chain and play music or pink noise into it. On its panel, under the response curve, the
-   spectrum moves, filled (post).</li>
-<li>Open the processor's options: a Spectrum section lists post (checked), pre, both and delta. Choose delta: boost a band
-   and the bars rise above the middle there.</li>
-<li>Under Draw, choose line: the bars give way to a line joining the bands; choose bars: the bars are back.</li>
-<li>Choose delta and line; save a snapshot; reload it: delta and line are still chosen.</li>
-<li>With the panel shown, <code>pgrep -a omx-dsp-rta-read</code> finds one reader on the processor's output ports; go back to the
-   mixer: none within a second; open the panel again: one.</li>
-<li><code>apt remove omx-dsp-rta-read</code> (or rename it): the curve is drawn as before, without a spectrum, and the reason is
-   logged once.</li>
-</ol>
-<p>Pink noise at -18 dBFS through omx-eq8 (its curve set as in part 24 (#663) (panel-docs)'s pictures), 800x480:</p>
-<p><img alt="post" src="https://raw.githubusercontent.com/Open-Mixer/zynthian-ui/b75a4ced3cfc3f298b2935e875721c98d05ebcc9/ui-10/after-post.png" />
-<img alt="both" src="https://raw.githubusercontent.com/Open-Mixer/zynthian-ui/b75a4ced3cfc3f298b2935e875721c98d05ebcc9/ui-10/after-both.png" />
-<img alt="delta" src="https://raw.githubusercontent.com/Open-Mixer/zynthian-ui/b75a4ced3cfc3f298b2935e875721c98d05ebcc9/ui-10/after-delta.png" />
-<img alt="the options" src="https://raw.githubusercontent.com/Open-Mixer/zynthian-ui/b75a4ced3cfc3f298b2935e875721c98d05ebcc9/ui-10/after-options.png" /></p>
-<p>The four modes in bars and in line, drawn by this branch's panel code from modelled data (stamped "modelled"), V4 480x320 and V5 800x480:</p>
-<p><img alt="V4, the modes in bars and in line" src="https://raw.githubusercontent.com/Open-Mixer/zynthian-ui/b75a4ced3cfc3f298b2935e875721c98d05ebcc9/ui-10/v4-omx-eq8-rta-draw-styles.png" />
-<img alt="V5, the modes in bars and in line" src="https://raw.githubusercontent.com/Open-Mixer/zynthian-ui/b75a4ced3cfc3f298b2935e875721c98d05ebcc9/ui-10/v5-omx-eq8-rta-draw-styles.png" /></p>
-<h2 id="tests">Tests</h2>
-<p><code>tests/test_omx_panel_spectrum.py</code> (a stand-in reader: started when shown, gone when hidden or destroyed, the mode
-followed, no reader inside a grouped chain), <code>tests/test_omx_panel_data.py</code> (the reader's taps, the level window), <code>tests/test_omx_panel_tk.py</code> (the bars; the line drawn, the bars hidden, and back; delta and both as a line),
-<code>tests/test_processor_options.py</code> (the Spectrum rows; the Draw rows, the chosen one checked),
-<code>tests/test_engine_plugin_hostd.py</code> (the mode and the drawing kept by a snapshot).</p>
-<p>Checked at the top of the stack, part 24 (#663) 2bedf682 (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 909 passed, 69 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error.</p>
-<p>Checked 19 December 2026 on 51602d9f merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1195 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-ui/pull/661">the pull request</a>.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

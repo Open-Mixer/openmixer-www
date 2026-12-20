@@ -18,34 +18,12 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <div class="banner" style="display:none"></div>
 <h1 id="part-2-of-33-controllers-three-hooks-an-engine-can-use-for-a-plugins-own-control-names-and-pages">Part 2 of 33: Controllers: three hooks an engine can use for a plugin's own control names and pages</h1>
 <p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/645">zynthian/zynthian-ui#645</a>, opened 2026-12-20, open. <strong>Kind:</strong> useful without the PH engine. <strong>Stacked on</strong> <a href="series-01-ui-01-position-law.html">part 1</a>. <strong>In one line:</strong> three controller hooks: titles of words, empty page slots, a file property's URI.</p>
-<p>The text below is the pull request's own, as posted.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
 <hr />
 <p><strong>Part 2 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 1 (#641). This branch carries the parts below it; the new commit of this part is <code>509081b9</code> (1 commit):
 - <a href="https://github.com/Open-Mixer/zynthian-ui/commit/509081b9c0e33826ceca4c9609bcc4992f4a2f88">509081b9</a> Controllers: three hooks an engine can use for a plugin's own control names and pages</p>
 <p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
 <p><strong>In plain words.</strong> Three small hooks for the controller screens, used by no engine yet: a control title made of words ("Trim dB") can stay as written instead of being split at each capital ("Trim d B"); an engine can leave a slot of a page of four empty; and the LV2 port list also gives a file property's URI. Nothing changes on a Zynthian today: no existing engine sets them, and the defaults are today's behaviour. They are needed because the plugin-hostd engine (part 8) names its controls in words and lays them out in pages that follow the plugin's own groups. Nothing to install to try it; check that the controller screens of jalv plugins look as before.</p>
-<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
-<p>A plugin that names its controls in words ("Trim dB") gets them split at each case change on the controller screen
-("Trim d B"), because the screen expects an LV2 symbol. And an engine that lays its controls out in pages of four
-cannot leave a slot of a page empty: the next control slides into it.</p>
-<h2 id="what-changes">What changes</h2>
-<p>Three small hooks; no existing engine uses them, so nothing changes on a Zynthian today.</p>
-<ul>
-<li>a controller option <code>camel_title</code> (default True, today's behaviour); False keeps a title of words as it is
-  (<code>zynthian_controller.py</code>, read in <code>zynthian_gui_controller.py</code>);</li>
-<li>an engine attribute <code>blank_slots</code>: when set, a None in a page's list of controls stays an empty slot
-  (<code>zynthian_processor.py</code>);</li>
-<li><code>get_plugin_ports()</code> also returns the URI of a patch property, the name <code>patch:Set</code> needs (<code>zynthian_lv2.py</code>, one
-  line).</li>
-</ul>
-<h2 id="how-to-test">How to test</h2>
-<p>Nothing changes on a stock Zynthian: controller titles of jalv plugins read as before (an LV2 symbol is still split).</p>
-<h2 id="tests">Tests</h2>
-<p><code>tests/test_control_titles.py</code>: a title of words keeps <code>dB</code> whole, an LV2 symbol is still split. Runs on def3de93,
-upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 665 passed, 4 skipped, 17 xfailed.</p>
-<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
-<p>The defaults are today's behaviour. Back out: revert the commit; nothing reads the hooks yet.</p>
-<p>Checked at the top of the stack, part 24 (#663) 2bedf682 (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 909 passed, 69 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error.</p>
-<p>Checked 19 December 2026 on 509081b9 merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1039 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-ui/pull/645">the pull request</a>.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

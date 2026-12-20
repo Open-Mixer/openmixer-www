@@ -18,49 +18,13 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <div class="banner" style="display:none"></div>
 <h1 id="part-11-of-33-plugin-hostd-an-opt-in-midi-20-input-for-the-uis-plugin-engine-zynthian_plugin_hostd_midi2">Part 11 of 33: plugin-hostd: an opt-in MIDI 2.0 input for the UI's plugin engine (ZYNTHIAN_PLUGIN_HOSTD_MIDI2)</h1>
 <p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-sys/pull/254">zynthian/zynthian-sys#254</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-07-sys-05-plugin-hostd-start-migration.html">part 7</a>. <strong>In one line:</strong> opt-in MIDI 2.0 input for plugin-hostd.</p>
-<p>The text below is the pull request's own, as posted.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
 <hr />
 <p><strong>Part 11 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 7 (#253). This branch carries the parts below it; the new commits of this part are <code>6fda61e0..47e8d4b4</code> (2 commits):
 - <a href="https://github.com/Open-Mixer/zynthian-sys/commit/6fda61e0ad9b8293d95f35f750be39ea8e4a2c01">6fda61e0</a> plugin-hostd-start.sh: an opt-in MIDI 2.0 input for the UI's plugin-hostd
 - <a href="https://github.com/Open-Mixer/zynthian-sys/commit/47e8d4b49ef31b7e990f416f984b2b3d10c3cd14">47e8d4b4</a> plugin-hostd-start.sh: ask omx-modgui-look.sh for the bundles' folder only where it is</p>
 <p>It merges cleanly with tomita b48dff1c (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
 <p><strong>In plain words.</strong> Zynthian carries MIDI over JACK, which is MIDI 1.0, so a MIDI 2.0 controller's 16-bit velocity, high-resolution controllers and per-note pitch bend are lost before a plugin sees them. plugin-hostd's workers can read MIDI 2.0 straight from the ALSA sequencer; this adds the one setting that turns that on, <code>ZYNTHIAN_PLUGIN_HOSTD_MIDI2=alsa</code>, default <code>0</code> (off, as today). Off, nothing changes. To try it: the PH engine (zynthian-ui part 8), plugin-hostd 0.26, plugin-hostd-protocol 0.24 and omx-clap 0.42 or later, the setting, and zynthian-ui part 12 for the routing. Its second commit is a small fix to the start helper of part 7: it asks for a look script only where that script exists, so a stock tree no longer logs a missing file at every start.</p>
-<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
-<p>Zynthian carries MIDI as JACK MIDI, which is MIDI 1.0. A MIDI 2.0 controller reaches a plugin only after the ALSA
-sequencer has converted its packets down, so 16-bit velocity, 32-bit controllers and a pitch bend for one note are gone
-before the plugin sees them. plugin-hostd's workers can read the sequencer themselves, as MIDI 2.0 (UMP): the daemon's
-environment says so with <code>OMX_CLAP_UMP_INPUT=alsa</code>. Nothing on the image sets it, so today it takes a hand-written
-systemd drop-in.</p>
-<h2 id="what-changes">What changes</h2>
-<p>One setting, off by default.</p>
-<ul>
-<li><code>scripts/zynthian_envars.sh</code>: <code>ZYNTHIAN_PLUGIN_HOSTD_MIDI2="0"</code>. <code>alsa</code> turns it on.</li>
-<li><code>sbin/plugin-hostd-start.sh</code>, the script that starts the daemon of the UI's PH engine: with <code>alsa</code>, it puts
-  <code>OMX_CLAP_UMP_INPUT=alsa</code> in the daemon's environment, which every worker inherits. The value is read from the
-  environment, else from <code>zynthian_envars.sh</code>.</li>
-<li>It is left off, with a line on stderr that says why, when the installed <code>omx-clap-host</code> has no <code>--ump-input</code> (omx-clap
-  0.42.0 has it) or the value is not <code>0</code> or <code>alsa</code>. A daemon that is already running is not touched; the line says the
-  setting applies at its next start.</li>
-<li>The daemon on MOD-UI's port (5555, the mod-host backend) is never given it: a pedalboard's plugins keep their JACK
-  <code>midi_in</code>. Only the port <code>ZYNTHIAN_PLUGIN_HOSTD_PORT</code> names (5570) is.</li>
-</ul>
-<p>With the setting at <code>0</code>, or absent (an image whose <code>zynthian_envars.sh</code> was written before this PR), the daemon's
-environment is what it was.</p>
-<h2 id="the-default-stays-stock">The default stays stock</h2>
-<p><code>ZYNTHIAN_PLUGIN_HOSTD_MIDI2="0"</code>. Nothing here runs unless plugin-hostd is installed and the user has chosen the PH
-engine (<code>ZYNTHIAN_PLUGIN_ENGINE=plugin-hostd</code>) and then this setting.</p>
-<h2 id="what-it-needs-and-what-it-does-to-a-plugin">What it needs, and what it does to a plugin</h2>
-<p>omx-clap-host 0.42.0 or later and a kernel with the sequencer's UMP support (6.5 or later). With it on, each plugin
-that takes notes has one sequencer port, <code>alsa-seq:&lt;client&gt;:&lt;port&gt;</code> in plugin-hostd's <code>note_input</code> answer, as its only note
-input, and no JACK <code>midi_in</code>. Something has to subscribe a device to that port: the zynthian-ui pull request that goes
-with this one does it for the devices a chain listens to; by hand, <code>aconnect &lt;device&gt; &lt;client&gt;:&lt;port&gt;</code> does. Until then
-a plugin of the PH engine hears nothing from Zynthian's JACK side, so this is a setting for someone who is testing MIDI 2.0.</p>
-<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
-<p>Preparation: Preparing a Zynthian to test, at the end. V4 or V5:</p>
-<ol>
-<li>In <code>/zynthian/config/zynthian_envars.sh</code>, <code>export ZYNTHIAN_PLUGIN_HOSTD_MIDI2="alsa"</code> and <code>ZYNTHIAN_PLUGIN_ENGINE="plugin-hostd"</code>;
-   restart zynthian.</li>
-<li>`tr '\0' '\n' </li>
-</ol>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-sys/pull/254">the pull request</a>.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

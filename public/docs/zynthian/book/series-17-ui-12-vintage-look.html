@@ -18,39 +18,12 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <div class="banner" style="display:none"></div>
 <h1 id="part-17-of-33-an-optional-vintage-look-for-the-controllers-drawn-with-tk-and-pil">Part 17 of 33: An optional vintage look for the controllers, drawn with Tk and PIL</h1>
 <p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/656">zynthian/zynthian-ui#656</a>, opened 2026-12-20, open. <strong>Kind:</strong> useful without the PH engine. <strong>Stacked on</strong> <a href="series-16-ui-11-panel-gestures.html">part 16</a>. <strong>In one line:</strong> an optional vintage look for the controllers.</p>
-<p>The text below is the pull request's own, as posted.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
 <hr />
 <p><strong>Part 17 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 16 (#655). This branch carries the parts below it; the new commit of this part is <code>8730c2d4</code> (1 commit):
 - <a href="https://github.com/Open-Mixer/zynthian-ui/commit/8730c2d40e1bfe9cab307e0b375b491136e72880">8730c2d4</a> An optional vintage look for the controllers, drawn with Tk and PIL</p>
 <p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
 <p><strong>In plain words.</strong> Zynthian's controllers have one look, an arc and a number. This adds an optional "vintage" look that draws each controller as a hardware-style knob, switch or selector, with Tk and PIL (no new dependency). It is opt-in: <code>ZYNTHIAN_UI_LOOK=vintage</code>; the stock look stays the default and loads nothing new. Every colour and size is a setting, so a look is a set of settings and needs no code. To try it: set <code>ZYNTHIAN_UI_LOOK=vintage</code> and restart Zynthian; nothing else needs to be installed.</p>
-<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
-<p>Zynthian's controllers have one look, an arc and a number. A user who would rather see knobs, switches and selectors
-as on hardware has no setting for it.</p>
-<h2 id="what-changes">What changes</h2>
-<p><code>ZYNTHIAN_UI_LOOK=vintage</code> draws each controller as an aluminium knob with a tick ring and a pointer, a pill switch or
-a segmented selector (<code>zyngui/zynthian_gui_controller_tk.py</code>, drawn with Tk and PIL; the look's seven colours and 42
-geometry numbers in <code>zynthian_gui_config.py</code>, <code>zynthian_gui_controller.py</code> picks the drawing). A vintage setting short
-of any of them is refused by name and draws stock. Stock stays the default and imports nothing new. Documented in
-<code>docs/ui-look-vintage.md</code>.</p>
-<h2 id="why-this-way">Why this way</h2>
-<p>Tk and PIL are what Zynthian already draws with: no new dependency, nothing drawn off Tk's thread, and the knob face is
-drawn once and cached. Every number is a setting, so a look is a set of settings and needs no code.</p>
-<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
-<ol>
-<li>With the <code>set_ui_look.sh</code> helper (zynthian-sys, not part of this series): <code>/zynthian/zynthian-sys/sbin/set_ui_look.sh vintage &amp;&amp; systemctl restart zynthian</code> (or set the keys of
-   <code>docs/ui-look-vintage.md</code> by hand): the controllers are knobs, switches and selectors, on V4 and V5.</li>
-<li>Remove one of the look's keys and restart: the log names it and the stock drawing is used.</li>
-<li><code>set_ui_look.sh stock &amp;&amp; systemctl restart zynthian</code>: the stock drawing.</li>
-</ol>
-<h2 id="tests">Tests</h2>
-<p><code>tests/test_tk_controller.py</code> (the drawing from the settings, the refusal by name) and
-<code>tests/test_tk_controller_sabotage.py</code>; the ones that need PIL skip, saying so, where it is not installed. Runs on
-320a308b, upstream's CI steps in its image, without the native build (<code>ruff check .</code>, <code>xvfb-run -a python -m pytest -ra --ignore=tests/native</code>): ruff clean; 764 passed, 28 skipped, 17 xfailed.</p>
-<h2 id="risks-and-how-to-back-it-out">Risks and how to back it out</h2>
-<p>Opt-in: with <code>ZYNTHIAN_UI_LOOK</code> unset or <code>stock</code>, nothing new is imported or drawn. Back out on a device: unset it;
-in the tree: revert the commit.</p>
-<p>Checked at the top of the stack, part 24 (#663) 2bedf682 (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 909 passed, 69 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error.</p>
-<p>Checked 19 December 2026 on 8730c2d4 merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1138 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-ui/pull/656">the pull request</a>.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

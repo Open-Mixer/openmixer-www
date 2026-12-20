@@ -18,38 +18,12 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <div class="banner" style="display:none"></div>
 <h1 id="part-9-of-33-ph-engine-tests-of-the-signal-path-refusals-samples-and-mpe-and-two-proof-tools">Part 9 of 33: PH engine: tests of the signal path, refusals, samples and MPE, and two proof tools</h1>
 <p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/649">zynthian/zynthian-ui#649</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-08-ui-05-plugin-hostd-engine.html">part 8</a>. <strong>In one line:</strong> the engine's other tests, and two check tools.</p>
-<p>The text below is the pull request's own, as posted.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
 <hr />
 <p><strong>Part 9 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 8 (#648). This branch carries the parts below it; the new commit of this part is <code>c74a3aa1</code> (1 commit):
 - <a href="https://github.com/Open-Mixer/zynthian-ui/commit/c74a3aa1343ccbc36e90234e75dd8b9da5c97f10">c74a3aa1</a> PH engine: tests of the signal path, refusals, samples and MPE, and two proof tools</p>
 <p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
 <p><strong>In plain words.</strong> Tests and two check tools for the PH engine, kept out of part 8 so that one stays readable: the path audio and MIDI take through shared workers, what the user is told when a plugin is refused, samples and kits, MPE, and the cost estimate of a chain. No Zynthian code changes, so nothing a user sees changes. The tests run against a stand-in daemon and need nothing installed; the two tools run the same checks against a real plugin-hostd on a device.</p>
-<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
-<p>The engine's pull request (part 8 (#648)) carries the tests a reviewer needs to trust it, and no more, to stay readable. These
-are the rest.</p>
-<h2 id="what-changes">What changes</h2>
-<p>Tests only, against the fake daemon, and two tools. No Zynthian code changes.</p>
-<ul>
-<li>the path a chain's audio and MIDI take through grouped workers (<code>tests/test_plugin_hostd_signal_path.py</code>);</li>
-<li>a plugin the daemon refuses: what the user is told, and that the chain stays usable (<code>tests/test_refused_add.py</code>);</li>
-<li>samples and kits sent with <code>patch:Set</code>, the names a chain shows for its members, the MPE zone for the synths
-  Zynthian names, and the estimate of a chain's latency, CPU and memory (<code>test_plugin_hostd_samples.py</code>,
-  <code>test_plugin_hostd_member_names.py</code>, <code>test_chain_mpe.py</code>, <code>test_plugin_estimate.py</code>);</li>
-<li><code>tools/ph_signal_path_proof.py</code> and <code>tools/plugin_hostd_samples_proof.py</code> run the same checks against a real
-  plugin-hostd on a device.</li>
-</ul>
-<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
-<p>With the PH engine set up (part 8 (#648)) and a private JACK server running (<code>JACK_DEFAULT_SERVER</code>):</p>
-<ol>
-<li><code>tools/ph_signal_path_proof.py --uri 'clap:/usr/lib/clap/omx-eq8.clap#org.openmixer.eq8'</code> starts a daemon of its
-   own, sends a tone through each chain layout and reads the level back: two plugins in series +0.00 dB, two in
-   parallel +6.02 dB, a bypassed member +0.00 dB. Exit 1 when a level is not the right one.</li>
-<li><code>tools/plugin_hostd_samples_proof.py play samplv1 48000</code> (or <code>drumkv1</code>): a note played into the instance through the
-   engine sounds with its sample. This one is written for a Pi set up for it: its paths (<code>/root/ph-samples/...</code>) are
-   at the top of the file.</li>
-</ol>
-<h2 id="tests">Tests</h2>
-<p>Checked on c74a3aa1 (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 790 passed, 17 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error. With the OpenMixer packages (the fork's openmixer-tests install on amd64 debian:trixie) and the Python side of the release this needs laid over them (plugin-hostd-protocol 0.24.0, plugin-db 0.6.0 with its golden answers, omx-contract 0.29.2, omx-panel 0.19.0): 988 passed, 407 skipped, 17 xfailed.</p>
-<p>Checked 19 December 2026 on c74a3aa1 merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1079 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-ui/pull/649">the pull request</a>.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

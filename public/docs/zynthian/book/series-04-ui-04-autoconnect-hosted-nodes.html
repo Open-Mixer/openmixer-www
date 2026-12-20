@@ -18,27 +18,12 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <div class="banner" style="display:none"></div>
 <h1 id="part-4-of-33-zynautoconnect-tell-a-plugin-hostd-node-from-a-mod-ui-one-and-keep-its-midi-routes">Part 4 of 33: zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes</h1>
 <p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/647">zynthian/zynthian-ui#647</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-03-ui-03-plugin-hostd-readers.html">part 3</a>. <strong>In one line:</strong> autoconnect keeps the MIDI routes of plugin-hostd's clients.</p>
-<p>The text below is the pull request's own, as posted.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
 <hr />
 <p><strong>Part 4 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 3 (#646). This branch carries the parts below it; the new commit of this part is <code>861c899f</code> (1 commit):
 - <a href="https://github.com/Open-Mixer/zynthian-ui/commit/861c899f799a776dbee7a185923f8a01beda6a72">861c899f</a> zynautoconnect: tell a plugin-hostd node from a MOD-UI one, and keep its MIDI routes</p>
 <p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
 <p><strong>In plain words.</strong> MIDI autoconnect drops every route to a JACK client called <code>effect_*</code>, because those belong to MOD-UI, which wires them itself. plugin-hostd uses the same client names (it speaks mod-host's protocol), so a plugin it hosts for a Zynthian chain would lose its MIDI. This change tells the two apart by a tag plugin-hostd puts on its own clients, and keeps their routes. Without plugin-hostd there is no tag and autoconnect behaves exactly as today; MOD-UI is not affected. To try it: a chain on the plugin-hostd engine (part 8) keeps playing from the keyboard.</p>
-<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
-<p>MIDI autoconnect removes every route to a JACK client named <code>effect_*</code>, because those are MOD-UI's and MOD-UI wires
-them itself. plugin-hostd answers mod-host's protocol and names its clients the same way, so a plugin it hosts for a
-Zynthian chain would lose its MIDI route.</p>
-<h2 id="what-changes">What changes</h2>
-<p>A plugin-hostd client carries the daemon's instance key as JACK metadata. Autoconnect reads it: a client with the key
-keeps its routes, the others are dropped as before. Without plugin-hostd's protocol files there is no key and the
-behaviour is today's. The two helpers are modules of their own (<code>zynautoconnect/hosted_nodes.py</code>,
-<code>zynautoconnect/mod_ui_routes.py</code>); <code>zynthian_autoconnect.py</code> changes by 28 lines.</p>
-<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
-<p>With MOD-UI running a pedalboard: its <code>effect_*</code> clients are wired by MOD-UI as before, and autoconnect drops any
-route it did not make, as before.</p>
-<h2 id="tests">Tests</h2>
-<p><code>tests/test_hosted_nodes.py</code>, <code>tests/test_mod_ui_routes.py</code>.</p>
-<p>Checked on 861c899f (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 783 passed, 9 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error.</p>
-<p>Checked 19 December 2026 on 861c899f merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1072 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-ui/pull/647">the pull request</a>.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

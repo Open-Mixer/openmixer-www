@@ -18,35 +18,12 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <div class="banner" style="display:none"></div>
 <h1 id="part-7-of-33-plugin-hostd-startsh-wait-for-a-daemon-that-is-migrating-its-qualification-store">Part 7 of 33: plugin-hostd-start.sh: wait for a daemon that is migrating its qualification store</h1>
 <p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-sys/pull/253">zynthian/zynthian-sys#253</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-06-sys-04-pianoteq-lv2-ph.html">part 6</a>. <strong>In one line:</strong> the start helper waits for a daemon updating its store.</p>
-<p>The text below is the pull request's own, as posted.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
 <hr />
 <p><strong>Part 7 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 6 (#252). This branch carries the parts below it; the new commit of this part is <code>848963eb</code> (1 commit):
 - <a href="https://github.com/Open-Mixer/zynthian-sys/commit/848963eb1b45369e636f9aceeebb90f9e68916e1">848963eb</a> plugin-hostd-start.sh: wait for a daemon that says it is migrating its qualification store</p>
 <p>It merges cleanly with tomita b48dff1c (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
 <p><strong>In plain words.</strong> After an upgrade, plugin-hostd's first start can spend 20 to 40 s on a Pi 5 updating its store of what it knows about each plugin. The start helper gave up before that finished, stopped the daemon halfway, and the backend failed on that first boot. Now the helper waits longer while the daemon says it is updating, and quotes the daemon's last line when it does give up. Only used when plugin-hostd has been chosen; the defaults (<code>jack_load</code>, <code>jalv</code>) are unchanged. To try it: upgrade plugin-hostd and reboot with it chosen.</p>
-<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
-<p>The first start of plugin-hostd after an upgrade of its qualification store migrates the store before the daemon is
-ready: 20 to 40 s on a Raspberry Pi 5. plugin-hostd-start.sh gave up after READY_TIMEOUT and stopped the daemon in the
-middle of the migration, so the backend failed to start on the first boot after the upgrade.</p>
-<h2 id="what-changes">What changes</h2>
-<ul>
-<li>The daemon says first, in a line that starts with its opening line, that it is opening the store. While that line is
-  the last of the log the wait is MIGRATE_TIMEOUT seconds in all (120 by default), not READY_TIMEOUT; once the daemon
-  has printed anything after it, READY_TIMEOUT more seconds. A daemon that says nothing is still given up at
-  READY_TIMEOUT.</li>
-<li>The failure message quotes the last line of the log.</li>
-<li>The protocol file is read where libplugin-hostd-protocol0 installs it; the place of plugin-hostd before 0.16.0 is
-  gone.</li>
-</ul>
-<p>Nothing changes unless ZYNTHIAN_MODHOST_BACKEND or ZYNTHIAN_PLUGIN_ENGINE chooses plugin-hostd; jack_load and jalv stay
-the defaults.</p>
-<h2 id="tests">Tests</h2>
-<p><code>tests/plugin-hostd-ready-check.sh</code> (a fake daemon, no plugin-hostd needed): a silent daemon fails at READY_TIMEOUT and
-says the log is empty; the opening line then readiness after more than READY_TIMEOUT succeeds and prints the PID; the
-opening line and no readiness fails at MIGRATE_TIMEOUT and quotes the last log line; a daemon silent after the
-migration line ended fails at READY_TIMEOUT. Sabotage: the migration limit set back to READY_TIMEOUT turns 4 of them
-red.</p>
-<p>Checked on 0fb2a47f (18 December 2026), debian:trixie with jackd2: tests/plugin-hostd-ready-check.sh 0 failed (on the build host and in a second container run; one container run on a host at load 50 failed its timing check 'READY_TIMEOUT after it, not MIGRATE_TIMEOUT' once); tests/pianoteq-layout-check.sh ok; shellcheck -S warning of the changed scripts: 0 findings. tests/modhost-backend-check.sh needs plugin-hostd installed and does not run without it. Sabotage: the migration limit set back to READY_TIMEOUT turns 4 checks red.</p>
-<p>Checked 19 December 2026 on 6c10f3ad (upstream tomita b48dff1, up to date), debian:trixie with jackd2: the rows' tests/*.sh as on 18 December (modhost-backend-check needs plugin-hostd installed and says so); shellcheck -S warning: no finding on the lines this series adds (the test's empty PHD_PROTOCOL is now written ''; install_pianoteq_binary.sh's three warnings are in tomita's own lines).</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-sys/pull/253">the pull request</a>.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

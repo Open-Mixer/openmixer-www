@@ -18,26 +18,13 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <div class="banner" style="display:none"></div>
 <h1 id="part-25-of-33-ph-engine-a-declared-zynguiwidget-wins-through-zynthian_lv2get_engine_widget">Part 25 of 33: PH engine: a declared zyngui:widget wins, through zynthian_lv2.get_engine_widget</h1>
 <p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/664">zynthian/zynthian-ui#664</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-24-ui-19-placement-card.html">part 24</a>, and needs zynthian-ui#623. <strong>In one line:</strong> a declared zyngui:widget wins on PH too.</p>
-<p>The text below is the pull request's own, as posted.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
 <hr />
 <p><strong>Part 25 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 24 (#663) and #623. This branch carries the parts below it; the new commits of this part are <code>983c2582..efccc04b</code> (2 commits):
 - <a href="https://github.com/Open-Mixer/zynthian-ui/commit/983c2582d9fa747afada67ee35d847a6748c749e">983c2582</a> zynthian_lv2: the zyngui:widget lookup an LV2 host engine uses, for any such engine
 - <a href="https://github.com/Open-Mixer/zynthian-ui/commit/efccc04bcfcf19923a926d3870fef22b38a93a68">efccc04b</a> PH engine: a declared zyngui:widget wins, through zynthian_lv2.get_engine_widget</p>
 <p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
 <p><strong>In plain words.</strong> A plugin that declares its own Zynthian screen (<code>zyngui:widget</code>, such as the Pianoteq or Aeolus widgets) gets it under jalv but not under the PH engine, which showed its own screens instead. With this, the PH engine asks the same lookup jalv uses, so a declared widget wins on both. Nothing changes for jalv. It needs zynthian/zynthian-ui#623, which moves that lookup into <code>zynthian_lv2</code>: the first commit of this part is #623's change, and once #623 merges this branch will be rebased onto it. To try it: a plugin with a declared widget on the PH engine.</p>
-<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
-<p>A plugin that declares its own Zynthian widget (zyngui:widget) gets it under jalv but not under the plugin-hostd
-engine: PH showed its panel screen or the plain controller screens instead.</p>
-<h2 id="what-changes">What changes</h2>
-<p>The PH engine asks <code>zynthian_lv2.get_engine_widget(plugin_uri, plugin_name)</code> (#623), the lookup the jalv engine asks
-too, before it picks a screen: a declared widget is the plugin's screen, with its help page; without one, the panel's
-own screen when the panel has a bar group, a curve or a meter, else the plain controller screens, as before. No copy
-of the lookup in the engine, and nothing in the base engine.</p>
-<p>Needs #623 merged.</p>
-<h2 id="tests">Tests</h2>
-<p><code>tests/test_plugin_hostd_drawn.py</code>: a declared widget wins over the panel's own screen and brings its help page; with
-none declared the panel's own screen stays.</p>
-<p>Checked on e7327174 (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 915 passed, 69 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error. With the OpenMixer packages (the fork's openmixer-tests install on amd64 debian:trixie) and the Python side of the release this needs laid over them (plugin-hostd-protocol 0.24.0, plugin-db 0.6.0 with its golden answers, omx-contract 0.29.2, omx-panel 0.19.0): 1291 passed, 410 skipped, 17 xfailed. As the channel serves them today (plugin-hostd-protocol 0.22.5): 1294 passed, 407 skipped, 17 xfailed. tests/test_pages_conformance.py against omx-panel 0.19.0: green. tests/test_plugin_hostd_drawn.py: with the engine change taken out, the declared-widget test fails (the panel's own screen instead of the declared widget).</p>
-<p>Checked 19 December 2026 on efccc04b merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1204 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-ui/pull/664">the pull request</a>.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

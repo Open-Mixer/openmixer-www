@@ -18,32 +18,12 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <div class="banner" style="display:none"></div>
 <h1 id="part-20-of-33-toolsconvert_snapshots_to_phpy-move-saved-snapshots-from-jalv-to-ph-never-in-place">Part 20 of 33: tools/convert_snapshots_to_ph.py: move saved snapshots from jalv to PH, never in place</h1>
 <p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/659">zynthian/zynthian-ui#659</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-19-ui-14-panel-screen.html">part 19</a>. <strong>In one line:</strong> a tool that copies jalv snapshots to PH, never in place.</p>
-<p>The text below is the pull request's own, as posted.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
 <hr />
 <p><strong>Part 20 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 19 (#658). This branch carries the parts below it; the new commit of this part is <code>22db4930</code> (1 commit):
 - <a href="https://github.com/Open-Mixer/zynthian-ui/commit/22db49304c44836966577bf9ecd58ec8a5b87519">22db4930</a> Add a converter that moves a snapshot's jalv plugins to plugin-hostd</p>
 <p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
 <p><strong>In plain words.</strong> A user who switches to the PH engine has snapshots full of jalv processors and no way to move them but rebuilding each chain. This adds a tool run once by hand that writes <code>foo.ph.zss</code> beside each <code>foo.zss</code>, with the same plugins, values and presets on PH, and lists any plugin it could not move with the reason. Nothing is overwritten, and Zynthian never converts a snapshot when it loads one. To try it: run <code>tools/convert_snapshots_to_ph.py</code>, then load a <code>.ph.zss</code> with the PH engine chosen.</p>
-<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
-<p>A user who switches to PH has snapshots full of jalv processors and no way to move them except rebuilding each chain.</p>
-<h2 id="what-changes">What changes</h2>
-<p>A tool they run once by hand writes <code>foo.ph.zss</code> beside each <code>foo.zss</code>, with the same plugins, controller values and
-presets on PH; a plugin plugin-db reports as refused or absent is listed with the reason. Nothing is overwritten, and
-Zynthian never converts a snapshot when it loads one.</p>
-<p>File: <code>tools/convert_snapshots_to_ph.py</code> (222 lines) and its test.</p>
-<h2 id="why-this-way">Why this way</h2>
-<p>A separate file per snapshot keeps the original untouched and lets the user compare both. Converting at load time
-was rejected: a snapshot would change meaning with a setting.</p>
-<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
-<ol>
-<li><code>python3 /zynthian/zynthian-ui/tools/convert_snapshots_to_ph.py /zynthian/zynthian-my-data/snapshots/000</code></li>
-<li>Each <code>NNN-name.zss</code> with jalv processors gets a <code>NNN-name.ph.zss</code> beside it; the tool prints one line per plugin
-   it moved and one per plugin it could not, with the reason.</li>
-<li>With part 8 (#648)'s setting, load the <code>.ph.zss</code>: the same chains, on PH, with the same values.</li>
-</ol>
-<h2 id="tests">Tests</h2>
-<p><code>tests/test_convert_snapshots_to_ph.py</code> (uses zynthian-data's example snapshots, as upstream's CI checks them out).</p>
-<p>Checked on 592bdf2b (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 871 passed, 60 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error.</p>
-<p>Checked 19 December 2026 on 22db4930 merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1160 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-ui/pull/659">the pull request</a>.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>

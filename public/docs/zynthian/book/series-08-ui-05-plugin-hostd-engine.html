@@ -18,76 +18,12 @@ padding:2rem;color:var(--mute)} .part{color:var(--mute);font-size:.85rem;margin:
 <div class="banner" style="display:none"></div>
 <h1 id="part-8-of-33-add-an-optional-plugin-engine-ph-lv2-chains-in-shared-worker-processes-and-clap-plugins-run-by-plugin-hostd">Part 8 of 33: Add an optional plugin engine (PH): LV2 chains in shared worker processes, and CLAP plugins, run by plugin-hostd</h1>
 <p><strong>Pull request:</strong> <a href="https://github.com/zynthian/zynthian-ui/pull/648">zynthian/zynthian-ui#648</a>, opened 2026-12-20, open. <strong>Kind:</strong> the PH engine. <strong>Stacked on</strong> <a href="series-04-ui-04-autoconnect-hosted-nodes.html">part 4</a>, and needs sys:03-plugin-hostd-backend. <strong>In one line:</strong> the optional PH engine: shared worker processes, CLAP beside LV2.</p>
-<p>The text below is the pull request's own, as posted.</p>
+<p>The text below is the start of the pull request's own, as posted; a repository or package renamed since is written by its name of today.</p>
 <hr />
 <p><strong>Part 8 of 33 of the plugin-hostd series</strong> (cover: zynthian/zynthian-issue-tracking#1913). Depends on part 4 (#647) and part 5 (zynthian/zynthian-sys#251). This branch carries the parts below it; the new commit of this part is <code>e0593d5d</code> (1 commit):
 - <a href="https://github.com/Open-Mixer/zynthian-ui/commit/e0593d5dc0d6a84313c8628e7fbe6fa9d628da77">e0593d5d</a> Add the plugin-hostd engine (PH): LV2 and CLAP plugins in worker processes</p>
 <p>It merges cleanly with tomita bd559f0e (checked 20 December 2026). The whole series can be tried on the <code>plugin-hostd</code> test branch (https://github.com/zynthian/zynthian-sys/pull/250#issuecomment-7877632715).</p>
 <p><strong>In plain words.</strong> This is the core of the series: a new, optional plugin engine, PH, run by plugin-hostd. Today every jalv plugin is its own process and JACK client, a crash takes the plugin down for good, and CLAP plugins cannot be used at all. With PH, a chain's plugins share one worker process, a crash stops only that worker and the engine puts the plugins back, and CLAP plugins are offered beside LV2. It is opt-in: <code>ZYNTHIAN_PLUGIN_ENGINE</code> stays <code>jalv</code>, and without plugin-hostd installed nothing changes. To try it: the <code>plugin-hostd</code> branch, plugin-hostd 0.26 or later from https://www.openmixer.org/deb, and <code>ZYNTHIAN_PLUGIN_ENGINE=plugin-hostd</code>. It needs zynthian-sys part 5 for the start helper.</p>
-<h2 id="the-problem-in-plain-words">The problem, in plain words</h2>
-<ul>
-<li>A chain of LV2 effects costs one process per plugin. Every jalv plugin is its own process and its own JACK client,
-  so a chain of four effects is four processes, four clients and four sets of buffers on a Pi, and every client adds
-  a context switch to each JACK cycle.</li>
-<li>A CLAP plugin cannot be loaded. Zynthian hosts LV2 only (jalv, mod-host), while a growing number of Linux plugins
-  (Surge XT, the DPF-built ones) ship CLAP builds.</li>
-<li>A plugin that crashes in a chain takes its process down with no way back short of reloading the chain.</li>
-</ul>
-<h2 id="what-changes">What changes</h2>
-<p>Nothing, unless the user chooses it. With <code>ZYNTHIAN_PLUGIN_ENGINE=plugin-hostd</code> and plugin-hostd installed, the
-menus offer plugins through a new engine, PH:</p>
-<ul>
-<li>each serial run of plugins in a chain is one worker process and one JACK client, whatever its length;</li>
-<li>a plugin that crashes takes down its worker only, never the UI or the other chains; the engine restarts the daemon
-  and puts the plugins back;</li>
-<li>CLAP plugins are offered beside LV2, in the same chains;</li>
-<li>presets (factory and user banks), samples and kits, and snapshots are kept; a refused plugin says why;</li>
-<li>an LV2 plugin's presets are refreshed and its trigger ports are built and sent as jalv does;</li>
-<li>an LV2 plugin's file properties (patch:writable, atom:Path: sfizz's SFZ file) get their controller, read from the
-  list <code>zynthian_lv2.get_plugin_ports</code> gives;</li>
-<li>a plugin the daemon holds, in no worker, while its first check runs is not taken for a dead daemon: a plugin bar that
-  offers it approves it and it plays at once; under Qualified only the add is taken back and says the plugin waits for
-  its check, or, once the check refused it, gives the refusal;</li>
-<li>a controller follows the position law the plugin declares (part 1 (#641)), and titles of words stay whole (part 2 (#645)).</li>
-</ul>
-<p>Files: <code>zyngine/zynthian_engine_plugin_hostd.py</code> (the engine), <code>engine2class</code> gains <code>PH</code> (<code>zyngine/__init__.py</code>), and
-small guarded hooks: <code>zynthian_chain.py</code> (a serial run is declared to the daemon when the graph is rebuilt),
-<code>zynthian_chain_manager.py</code> (the catalogue, why an add was refused), <code>zyngui/zynthian_gui.py</code>. The rest of the diff is
-<code>tests/fake_plugin_hostd.py</code> (a stand-in daemon that speaks plugin-hostd's protocol), its fixtures and three test
-files.</p>
-<h2 id="why-this-way">Why this way</h2>
-<ul>
-<li>One daemon, many workers: plugin-hostd groups a serial run into one worker (one JACK client), which is where the
-  CPU and the context switches go on a Pi. A crash stays inside its worker.</li>
-<li>It speaks mod-host's socket protocol on its own port (5570; mod-host keeps 5555), so the engine is a protocol client
-  like <code>zynthian_engine_modui</code>, not a new kind of thing.</li>
-<li>Every word the engine compares (verbs, reply codes, feedback lines) is read from the libraries plugin-hostd
-  installs, not copied here: a library change cannot leave a stale copy behind.</li>
-<li>Alternatives considered: extending jalv (one process per plugin is jalv's design); a bridge per CLAP plugin (the
-  same per-plugin cost); making PH the default (rejected: opt-in until it has run on many devices).</li>
-</ul>
-<h2 id="how-to-test-on-a-zynthian">How to test on a Zynthian</h2>
-<p>Preparation: Preparing a Zynthian to test, at the end. Then, on a V4 or V5:</p>
-<ol>
-<li>In <code>/zynthian/config/zynthian_envars.sh</code>, <code>export ZYNTHIAN_PLUGIN_ENGINE="plugin-hostd"</code>, then
-   <code>systemctl restart zynthian</code>.</li>
-<li>Add an audio chain, then Add Audio Processor: the list shows plugins through PH. Add three LV2 effects in series.</li>
-<li><code>jack_lsp | sed 's/:.*//' | sort -u</code>: where plugin-hostd groups the run (its <code>grouping</code> setting,
-   <code>man plugin-hostd</code>), the three effects are one client, not three; a plugin it keeps alone shows its own client,
-   and the log says why.</li>
-<li>Kill the worker (<code>pkill -f omx-clap-host</code>): the audio stops for a moment and comes back; the UI stays up and the
-   chain is whole.</li>
-<li>Add a CLAP plugin (any in <code>/usr/lib/clap</code>, for example Surge XT Effects if installed): it is listed and plays.</li>
-<li>Save a snapshot, restart the UI, load it: the chain comes back with its values.</li>
-<li>Unset <code>ZYNTHIAN_PLUGIN_ENGINE</code> and restart: the menus are jalv's as before.</li>
-</ol>
-<h2 id="tests">Tests</h2>
-<p><code>tests/test_engine_plugin_hostd.py</code> runs the engine against <code>tests/fake_plugin_hostd.py</code>, so it needs no daemon and no
-audio; <code>tests/test_position_law.py</code> checks part 1 (#641)'s law against omx-contract's scale vectors;
-<code>tests/test_plugin_hostd_optional.py</code> imports Zynthian in a fresh interpreter with the PH modules blocked and checks it
-runs as before, and that the menus are exactly tomita's without plugin-hostd. Where the PH packages are not installed
-(upstream's CI) the tests that need them skip and say so.</p>
-<p>Checked on e0593d5d (18 December 2026): upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed: ruff clean; 790 passed, 11 skipped, 32 xfailed, 289 errors. Upstream tomita e3fe9d44 alone in the same container: 747 passed, 5 skipped, 32 xfailed, 289 errors, the same 289 (the native suites' jackd does not start in that container); this branch adds no failure and no error. With the OpenMixer packages (the fork's openmixer-tests install on amd64 debian:trixie) and the Python side of the release this needs laid over them (plugin-hostd-protocol 0.24.0, plugin-db 0.6.0 with its golden answers, omx-contract 0.29.2, omx-panel 0.19.0): 901 passed, 403 skipped, 17 xfailed.</p>
-<p>Checked 19 December 2026 on e0593d5d merged with upstream tomita 18d2cb81: upstream's CI steps in python:3.13-trixie (ruff check, the native build, xvfb-run pytest -ra), no OpenMixer package installed, jackd's /dev/shm at 1 GB: ruff clean; 1079 passed, 0 failed. Tomita alone in the same container: 1036 passed. (The 289 errors of the 18 December lines were that container's 64 MB /dev/shm, too small for the native suites' jackd, not the code.)</p>
+<p>The rest of the pull request's text (the problem, the change, how it was checked) is on <a href="https://github.com/zynthian/zynthian-ui/pull/648">the pull request</a>.</p>
 <nav><a href="/docs/zynthian/">Back to the contents</a></nav>
 </main></body></html>
