@@ -44,6 +44,7 @@ test('a name still served, or still a repository, is no finding as a word', () =
   assert.deepEqual(texts('apt install plugin-qualify omx-rta-read; the libdiginet repository'), []);
   assert.ok(isServed('libomx-clap', servedNames('Package: libomx-clap1\n')));
   assert.ok(!isServed('libomx-clap', servedNames('Package: libomx-clap-core1\n')));
+  assert.ok(servedNames('Package: plugin-qualification-db\nSource: plugin-db-qualification\n').has('plugin-db-qualification'), 'a source name is served');
   const still = matchers(MODULES, servedNames('Package: libomx-clap-core1\n'));
   assert.deepEqual(findingsIn('apt install libomx-clap-core1 omx-clap-core-contract', still).map((h) => h.text), ['omx-clap-core-contract']);
 });
@@ -56,7 +57,7 @@ test('an old repository is a finding in repository form, served or not', () => {
 
 test('the release words are findings; a word that only contains them is not', () => {
   assert.deepEqual(texts('in wave n13, after n36 publishes'), ['wave', 'n13', 'n36']);
-  assert.deepEqual(texts('a waveform, n1, n100, #n13, v0.n13, section-n14'), []);
+  assert.deepEqual(texts('a waveform, n1, n100, #n13, v0.n13, section-n14, "passed,\\n17 xfailed"'), []);
 });
 
 test('rewrite writes the new names and leaves the served ones', () => {

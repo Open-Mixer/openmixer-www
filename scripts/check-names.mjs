@@ -12,9 +12,9 @@
 // Two kinds of old name are still right to print, and both are read, never listed:
 //   - a module's repository name as modules.json has it today (libdiginet stays a repository while its pkg-config
 //     module is diginet);
-//   - a package the served Debian repository (deploy/naming-source.json `served`) still publishes under that name, or
-//     a library whose package carries it with its soname digit or -dev: a page tells a reader to install what is
-//     served. When the renamed package is published there the old name stops being served, and the page goes red.
+//   - a package (or a source package) the served Debian repository (deploy/naming-source.json `served`) still
+//     publishes under that name, or a library whose package carries it with its soname digit or -dev: a page tells a
+//     reader to install what is served. When the renamed package is published there the old name stops being served, and the page goes red.
 // A repository's old name is always red as a repository (Open-Mixer/<old>, <old>#<n>), served package or not.
 // The internal release words are a cluster name (n12 .. n39) and "wave".
 //
@@ -79,9 +79,9 @@ export function retired(modules) {
 /** The repository names modules.json has today. */
 export const repos = (modules) => new Set((modules?.modules ?? []).map((m) => m.repo).filter(Boolean));
 
-/** The package names of a Debian Packages index. */
+/** The names a Debian Packages index serves: every package, and every source it names them from. */
 export function servedNames(index) {
-  return new Set([...String(index).matchAll(/^Package:\s*(\S+)/gm)].map((m) => m[1]));
+  return new Set([...String(index).matchAll(/^(?:Package|Source):\s*(\S+)/gm)].map((m) => m[1]));
 }
 
 /** Whether an old name is still served: a package of that name, or of it with a soname digit or -dev. */
@@ -98,7 +98,7 @@ const repoFormRe = (old) => `(?:Open-Mixer(?:-dev)?/${esc(old)}(?![\\w-])|(?<![\
 const stemRe = (old) => `(?<![\\w.-])(?:lib)?${esc(old)}(?:\\d+|-[a-z0-9][\\w-]*)?(?![\\w-])`;
 
 /** The internal release words: a cluster name and "wave". */
-export const RELEASE_WORDS = /(?<![\w/.#-])n(?:1[2-9]|2\d|3\d)(?![\w.-])|\bwaves?\b/gi;
+export const RELEASE_WORDS = /(?<![\w/.#\\-])n(?:1[2-9]|2\d|3\d)(?![\w.-])|\bwaves?\b/gi;
 
 /**
  * The matchers of one derivation: { names: [{ entry, re }], repoForms: [{ entry, re }] }. A name a module repository
