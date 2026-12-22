@@ -87,9 +87,9 @@ plugin-hostd  (one daemon, started by zynthian-sys's sbin/plugin-hostd-start.sh 
   (CLAP <code>latency</code>, LV2 <code>reportsLatency</code>), reported to JACK by the worker.</li>
 <li>Each worker is a JACK client in the graph like a jalv client; the engine's estimate (ui-2's menus) adds the declared
   latencies of a chain and shows them before the user adds a plugin.</li>
-<li>The first audio after an add waits for the worker to activate the plugin; omx-dsp's hold/warm-up (omx-dsp#206, not
-  merged yet) will let a worker mute a plugin's first blocks while its state settles: the chapter will say so when it
-  lands.</li>
+<li>The first audio after an add waits for the worker to activate the plugin. From then on its output is heard from the
+  first block: the worker does not mute it or fade it in. When pins are required, a plugin with no verdict yet passes
+  the dry signal until its quick check admits it.</li>
 </ul>
 <h2 id="pins-and-qualification-from-the-store">Pins and qualification from the store</h2>
 <ul>
