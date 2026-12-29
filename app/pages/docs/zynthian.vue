@@ -4,6 +4,8 @@
  * Zynthian with plugin-hostd as its plugin host: what it is, what it changes, how to install and use it, the
  * headline figures and where it stands. The method and every table are in the technical notes this page links.
  */
+import served from '~/data/zynthian-served.json';
+
 const { t, locale } = useI18n();
 const sitePath = useSitePath();
 
@@ -13,7 +15,7 @@ const onExisting = [
   'cd /tmp && curl -fsSLO https://www.openmixer.org/deb/openmixer-release.deb',
   'sudo apt install ./openmixer-release.deb',
   'sudo apt update',
-  'sudo apt install plugin-hostd omx-clap-host omx-panel omx-plugins plugin-qualify plugin-qualification-records',
+  'sudo apt install plugin-hostd omx-plugins omx-panel',
   '# the replies in the device\'s language: plugin-hostd-protocol-l10n-<lang>, for example',
   'sudo apt install plugin-hostd-protocol-l10n-ca',
 ];
@@ -21,10 +23,19 @@ const switches = [
   '# the plugin engine: in /zynthian/config/zynthian_envars.sh, then restart the UI',
   'ZYNTHIAN_PLUGIN_ENGINE=plugin-hostd',
   "# MOD-UI's backend",
-  'set_modhost_backend.sh plugin-hostd',
-  '# plugins in series sharing one worker: in /zynthian/config/plugin-hostd.conf',
-  'grouping on',
+  '/zynthian/zynthian-sys/sbin/set_modhost_backend.sh plugin-hostd',
 ];
+const switchesBack = [
+  '# the plugin engine: in /zynthian/config/zynthian_envars.sh, then restart the UI',
+  'ZYNTHIAN_PLUGIN_ENGINE=jalv',
+  "# MOD-UI's backend",
+  '/zynthian/zynthian-sys/sbin/set_modhost_backend.sh jack_load',
+];
+/** What the OpenMixer repository serves for the Raspberry Pi, held to its index by scripts/zynthian-served.mjs. */
+const servedList = Object.entries(served.packages).map(([name, version]) => `${name} ${version}`).join(', ');
+const servedOn = computed(() =>
+  new Intl.DateTimeFormat(locale.value, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${served.read}T00:00:00Z`)),
+);
 
 /** A qualify.conf that still names qualification_dir, which plugin-qualify-sync refuses from 0.21.2 on. */
 const storeFix = [
@@ -110,15 +121,12 @@ const RTA_MODES = ['post', 'pre', 'both', 'delta'] as const;
 /** The example snapshots the install copies into the bank 001-OpenMixer examples (zynthian-sys examples/). */
 const EXAMPLES = ['rack', 'forge', 'stomp', 'strip'] as const;
 
-/** The pull requests prepared for Zynthian, in the order they are to be proposed (one at a time). */
-const ENGINE_SERIES = ['guitarix', 'sysGxtape', 'dexed', 'sysDexed', 'uiCategories', 'linuxsampler'] as const;
-const SERIES = ['ui1p', 'ui1a', 'ui1b', 'ui1c', 'sysNativeLv2', 'sysSfizz', 'sys2', 'sysPianoteq', 'ui1d', 'ui1e', 'ui17', 'ui2', 'ui3', 'ui4', 'ui5a', 'ui5b', 'sys3', 'webconfLooks', 'ui5c', 'ui5d', 'ui6', 'ui7', 'ui10', 'ui12', 'ui18', 'ui15', 'ui16', 'sys4', 'sys5', 'pwdocs'] as const;
-/** The panel additions those pull requests carry. */
+/** What the plugin-hostd branch adds to the panels. */
 const PANEL_ADDITIONS = ['skin', 'tk', 'meters', 'touch', 'rta', 'layouts', 'bars', 'declared', 'pages'] as const;
 /** The instrument proof (zynthian-proposal chapter 15): the keys of each list, and the load table's rows at 48 kHz, 256 frames, on the card. */
 const INSTR_WORKS = ['notes', 'velocity', 'bend', 'sustain', 'program', 'mpe', 'ump', 'servers'] as const;
 const INSTR_GAPS = ['cc', 'program', 'velocity', 'mpe', 'midiout', 'ump', 'bench', 'runs'] as const;
-const INSTR_ENGINES = ['native', 'zyn', 'setbfree', 'dexed', 'sfizz', 'pianoteq', 'fluidsynth', 'linuxsampler', 'aeolus', 'waiting', 'gxtape', 'smoke'] as const;
+const INSTR_ENGINES = ['native', 'zyn', 'setbfree', 'dexed', 'sfizz', 'pianoteq', 'fluidsynth', 'linuxsampler', 'aeolus', 'gxtape', 'smoke'] as const;
 const instrRows = [
   { synth: 'Surge XT', server: 'jack2', avg: '27.1', max: '31.2', xruns: '0', delay: '7.83 ms' },
   { synth: 'Surge XT', server: 'PipeWire', avg: '28.2', max: '41.6', xruns: '2', delay: '7.69 ms' },
@@ -140,9 +148,8 @@ const CMP_SAYS = ['avg', 'delay', 'xruns', 'mem', 'one'] as const;
 const CMP_REC = ['play', 'fault', 'place', 'change'] as const;
 const cmpCell = (c: string[]) => t(c[2] === '1' ? 'docsZynthian.instruments.cmp.cell1' : 'docsZynthian.instruments.cmp.cell', { avg: dec(c[0]), max: dec(c[1]), x: c[2], d: dec(c[3]) });
 const dec = (v: string) => (locale.value === 'ca' ? v.replace('.', ',') : v);
-/** What comes next, in the order it lands: today's facts only, a step that is done is deleted, not annotated. */
-const COMING = ['production', 'chains', 'placement', 'qualify', 'upstream', 'pipewire', 'pwRound2'] as const;
-const OPEN = ['menu', 'listen', 'presets', 'snapshot', 'mixbus'] as const;
+/** What does not work and what was not measured. */
+const OPEN = ['pi', 'surge', 'menu', 'listen', 'hands', 'mixbus'] as const;
 /** The headline figures come from the proof in the feature records. */
 const { figures } = useFeatureCards();
 
@@ -167,7 +174,6 @@ useSeoMeta({
         <div class="space-y-4 text-base leading-relaxed text-ink-dim">
           <p>{{ t('docsZynthian.instruments.p1') }}</p>
           <p>{{ t('docsZynthian.instruments.p2') }}</p>
-          <p>{{ t('docsZynthian.instruments.p3') }}</p>
           <h3 class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.instruments.works.title') }}</h3>
           <ul class="list-disc space-y-2 pl-6">
             <li v-for="k in INSTR_WORKS" :key="k">{{ t(`docsZynthian.instruments.works.${k}`) }}</li>
@@ -216,7 +222,6 @@ useSeoMeta({
           <p class="flex flex-wrap gap-x-6">
             <a href="https://github.com/Open-Mixer/omx-clap/pull/294" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.clap') }}</a>
             <a href="https://github.com/Open-Mixer/plugin-hostd/pull/379" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.hostd') }}</a>
-            <a href="https://github.com/Open-Mixer/zynthian-ui/issues/212" class="text-accent hover:underline">{{ t('docsZynthian.instruments.links.bridge') }}</a>
           </p>
           <h3 id="engines" class="pt-2 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.instruments.engines.title') }}</h3>
           <p>{{ t('docsZynthian.instruments.engines.intro') }}</p>
@@ -300,6 +305,7 @@ useSeoMeta({
           <ul class="list-disc space-y-2 pl-6">
             <li v-for="k in CMP_REC" :key="k">{{ t(`docsZynthian.instruments.cmp.recWhy.${k}`) }}</li>
           </ul>
+          <p class="font-mono text-xs leading-relaxed text-ink-faint">{{ t('docsZynthian.instruments.footer') }}</p>
         </div>
       </div>
     </section>
@@ -330,21 +336,13 @@ useSeoMeta({
       <div class="mx-auto max-w-4xl px-6 py-16">
         <SectionHead eyebrow="04" :title="t('docsZynthian.install.title')" />
         <div class="space-y-4 text-base leading-relaxed text-ink-dim">
-          <h3 class="font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.image.title') }}</h3>
-          <p>{{ t('docsZynthian.install.image.where') }}</p>
-          <p>{{ t('docsZynthian.install.image.firstBoot') }}</p>
-          <h3 class="pt-4 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.existing.title') }}</h3>
+          <h3 class="font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.existing.title') }}</h3>
           <p>{{ t('docsZynthian.install.existing.p1') }}</p>
           <CodeBlock :lines="onExisting" />
+          <p>{{ t('docsZynthian.install.existing.served', { list: servedList }) }}</p>
+          <p class="font-mono text-xs leading-relaxed text-ink-faint">{{ t('docsZynthian.install.existing.footer', { date: servedOn }) }}</p>
           <p>{{ t('docsZynthian.install.existing.records') }}</p>
           <p>{{ t('docsZynthian.install.existing.p2') }}</p>
-          <h3 class="pt-4 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.switch.title') }}</h3>
-          <p>{{ t('docsZynthian.install.switch.p1') }}</p>
-          <CodeBlock :lines="switches" />
-          <h3 id="qualification-store" class="pt-4 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.store.title') }}</h3>
-          <p>{{ t('docsZynthian.install.store.p1') }}</p>
-          <CodeBlock :lines="storeFix" />
-          <p>{{ t('docsZynthian.install.store.p2') }}</p>
           <h3 id="testing-branch" class="pt-4 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.testing.title') }}</h3>
           <p>{{ t('docsZynthian.install.testing.p1') }}</p>
           <ul class="list-disc space-y-2 pl-6">
@@ -365,6 +363,15 @@ useSeoMeta({
           <p>{{ t('docsZynthian.install.testing.back') }}</p>
           <CodeBlock :lines="testBack" />
           <p>{{ t('docsZynthian.install.testing.recipes') }}</p>
+          <h3 class="pt-4 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.switch.title') }}</h3>
+          <p>{{ t('docsZynthian.install.switch.p1') }}</p>
+          <CodeBlock :lines="switches" />
+          <p>{{ t('docsZynthian.install.switch.p2') }}</p>
+          <CodeBlock :lines="switchesBack" />
+          <h3 id="qualification-store" class="pt-4 font-display text-lg font-semibold text-ink">{{ t('docsZynthian.install.store.title') }}</h3>
+          <p>{{ t('docsZynthian.install.store.p1') }}</p>
+          <CodeBlock :lines="storeFix" />
+          <p>{{ t('docsZynthian.install.store.p2') }}</p>
         </div>
       </div>
     </section>
@@ -694,15 +701,6 @@ useSeoMeta({
         <div class="space-y-4 text-base leading-relaxed text-ink-dim">
           <p>{{ t('docsZynthian.series.forks') }}</p>
           <p>{{ t('docsZynthian.series.upstream') }}</p>
-          <p>{{ t('docsZynthian.series.proposed') }}</p>
-          <ol class="list-decimal space-y-1 pl-6">
-            <li v-for="k in SERIES" :key="k">{{ t(`docsZynthian.series.prs.${k}`) }}</li>
-          </ol>
-          <p>{{ t('docsZynthian.series.enginesIntro') }}</p>
-          <ul class="list-disc space-y-1 pl-6">
-            <li v-for="k in ENGINE_SERIES" :key="k">{{ t(`docsZynthian.series.engines.${k}`) }}</li>
-          </ul>
-          <p>{{ t('docsZynthian.series.enginesPh') }}</p>
           <p>{{ t('docsZynthian.series.panelsIntro') }}</p>
           <ul class="list-disc space-y-1 pl-6">
             <li v-for="k in PANEL_ADDITIONS" :key="k">{{ t(`docsZynthian.series.panels.${k}`) }}</li>
@@ -729,17 +727,6 @@ useSeoMeta({
         <SectionHead eyebrow="15" :title="t('docsZynthian.read.title')" />
         <p class="mb-8 max-w-3xl text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.read.intro') }}</p>
         <FeatureCards surface="zynthian" group="released" />
-      </div>
-    </section>
-
-    <section id="coming-next">
-      <div class="mx-auto max-w-6xl px-6 py-16">
-        <SectionHead eyebrow="16" :title="t('docsZynthian.read.coming')" />
-        <ol class="mb-8 max-w-3xl list-decimal space-y-2 pl-6 text-base leading-relaxed text-ink-dim">
-          <li v-for="k in COMING" :key="k">{{ t(`docsZynthian.coming.${k}`) }}</li>
-        </ol>
-        <p class="mb-8 max-w-3xl text-base leading-relaxed text-ink-dim">{{ t('docsZynthian.read.comingIntro') }}</p>
-        <FeatureCards surface="zynthian" group="coming" />
       </div>
     </section>
   </div>

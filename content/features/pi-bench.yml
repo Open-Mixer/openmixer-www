@@ -4,22 +4,41 @@ id: pi-bench
 title: Measured on a Pi 5
 manual: []
 public: false
-shelved: true
 surfaces:
   libraries:
-    state: coming
+    state: released
+    version: plugin-hostd 0.23.9
   zynthian:
-    state: coming
+    state: released
+    version: plugin-hostd 0.23.9
   console:
     state: none
 detail: /benchmarks
 card:
   en:
     title: Measured on a Pi 5
-    line: The same plugins on plugin-hostd, mod-host and jalv, read from the newest run of the benchmarks page.
-    text: "Shown once a run of the current harness is published: every figure of this card is generated from that run."
+    line: The same plugins on plugin-hostd, mod-host and jalv, from the runs of plugin-hostd 0.23.9 on the benchmarks page.
+    text: "Every figure of this card is generated from the runs rpi5-20261204-1, rpi5-20261204-3, rpi5-20261204-4, rpi5-20261205-1, rpi5-20261205-10, rpi5-20261205-11, rpi5-20261205-2, rpi5-20261205-4, rpi5-20261205-5, rpi5-20261205-6, rpi5-20261205-7, rpi5-20261205-9: packages from the testing channel, the median of the repeats of each cell. None is typed."
   ca:
     title: Mesurat en una Pi 5
-    line: Els mateixos plugins a plugin-hostd, mod-host i jalv, llegits de l'execució més nova de la pàgina de mesuraments.
-    text: "Es mostra quan es publiqui una execució del banc de proves actual: cada xifra d'aquesta targeta es genera a partir d'aquella execució."
-proof: []
+    line: Els mateixos plugins a plugin-hostd, mod-host i jalv, de les execucions de plugin-hostd 0.23.9 de la pàgina de mesuraments.
+    text: "Cada xifra d'aquesta targeta es genera a partir de les execucions rpi5-20261204-1, rpi5-20261204-3, rpi5-20261204-4, rpi5-20261205-1, rpi5-20261205-10, rpi5-20261205-11, rpi5-20261205-2, rpi5-20261205-4, rpi5-20261205-5, rpi5-20261205-6, rpi5-20261205-7, rpi5-20261205-9: paquets del canal testing, la mediana de les repeticions de cada cel·la. Cap no s'escriu a mà."
+proof:
+  - kind: bench
+    rate: 48 kHz, 256 frames
+    figure: true
+    with: plugin-hostd 0.23.9, omx-clap-host 0.38.2, mod-host 0.10.11-1, jalv 1.6.8-1+b2, channel testing
+    en: "16 plugins at 48 kHz, 256 frames, run rpi5-20261204-1: plugin-hostd placed by the daemon 10.88 %, 152.3 MB; mod-host 9.01 %, 71.2 MB; jalv 10.47 %, 310.2 MB. DSP load, then PSS."
+    ca: "16 plugins a 48 kHz, 256 mostres, execució rpi5-20261204-1: plugin-hostd ubicat pel dimoni 10,88 %, 152,3 MB; mod-host 9,01 %, 71,2 MB; jalv 10,47 %, 310,2 MB. Càrrega de DSP i després PSS."
+  - kind: bench
+    rate: 96 kHz, 512 frames
+    figure: true
+    with: plugin-hostd 0.23.9, omx-clap-host 0.38.2, mod-host 0.10.11-1, jalv 1.6.8-1+b2, channel testing
+    en: "16 plugins at 96 kHz, 512 frames, run rpi5-20261205-2, on the dummy driver: plugin-hostd placed by the daemon 17.03 %, 152.7 MB; mod-host 14.8 %, 71.3 MB; jalv 16.55 %, 310.3 MB. DSP load, then PSS."
+    ca: "16 plugins a 96 kHz, 512 mostres, execució rpi5-20261205-2, amb el controlador dummy: plugin-hostd ubicat pel dimoni 17,03 %, 152,7 MB; mod-host 14,8 %, 71,3 MB; jalv 16,55 %, 310,3 MB. Càrrega de DSP i després PSS."
+  - kind: bench
+    rate: 192 kHz, 1024 frames
+    figure: true
+    with: plugin-hostd 0.23.9, omx-clap-host 0.38.2, mod-host 0.10.11-1, jalv 1.6.8-1+b2, channel testing
+    en: "16 plugins at 192 kHz, 1024 frames, run rpi5-20261205-7, on the dummy driver: plugin-hostd placed by the daemon 29.64 %, 152.8 MB; mod-host 27.46 %, 61.8 MB; jalv 28.7 %, 310.3 MB. DSP load, then PSS."
+    ca: "16 plugins a 192 kHz, 1024 mostres, execució rpi5-20261205-7, amb el controlador dummy: plugin-hostd ubicat pel dimoni 29,64 %, 152,8 MB; mod-host 27,46 %, 61,8 MB; jalv 28,7 %, 310,3 MB. Càrrega de DSP i després PSS."

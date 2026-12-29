@@ -25,5 +25,5 @@ card:
 proof:
   - kind: test
     with: plugin-hostd 0.18.0, omx-clap-host 0.29.0
-    en: omx eq8 (CLAP) and mda Piano (LV2) list their presets, load them with their values and save one that loads back. Surge XT's CLAP build lists and loads its factory presets; saving one back is still open.
-    ca: omx eq8 (CLAP) i mda Piano (LV2) llisten els seus presets, els carreguen amb els seus valors i en desen un que es torna a carregar. La versió CLAP de Surge XT llista i carrega els presets de fàbrica; desar-ne un i recuperar-lo encara és obert.
+    en: omx eq8 (CLAP) and mda Piano (LV2) list their presets, load them with their values and save one that loads back. Surge XT's CLAP build lists and loads its factory presets; one it saved did not load back.
+    ca: omx eq8 (CLAP) i mda Piano (LV2) llisten els seus presets, els carreguen amb els seus valors i en desen un que es torna a carregar. La versió CLAP de Surge XT llista i carrega els presets de fàbrica; un que havia desat no es va tornar a carregar.

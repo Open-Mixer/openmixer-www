@@ -198,12 +198,12 @@
         "en": {
           "title": "A chain in one worker",
           "line": "Plugins in series share one worker and one JACK client. You get most of the memory back.",
-          "text": "The daemon plans what can run together: a run of plugins in series is one worker, and a parallel slot, the mixer strip or a jalv plugin ends the run. A processor that runs alone has a Grouping entry in its options that says why. Grouping is off until you turn it on."
+          "text": "The daemon plans what can run together: a run of plugins in series is one worker, and a parallel slot, the mixer strip or a jalv plugin ends the run. A processor that runs alone has a Grouping entry in its options that says why. It decides from the number of plugins, their measured cost and the buffer size; there is nothing to turn on."
         },
         "ca": {
           "title": "Una cadena en un sol worker",
           "line": "Els plugins en sèrie comparteixen un worker i un client JACK. Recuperes gairebé tota la memòria.",
-          "text": "El dimoni planifica què pot córrer junt: una tirada de plugins en sèrie és un sol worker, i un espai en paral·lel, el canal del mesclador o un plugin de jalv l'acaben. Un processador que corre sol té una entrada Grouping a les opcions que diu per què. L'agrupació està desactivada fins que l'actives."
+          "text": "El dimoni planifica què pot córrer junt: una tirada de plugins en sèrie és un sol worker, i un espai en paral·lel, el canal del mesclador o un plugin de jalv l'acaben. Un processador que corre sol té una entrada Grouping a les opcions que diu per què. Ho decideix pel nombre de plugins, el cost mesurat i la mida del buffer; no cal activar res."
         }
       },
       "proof": [
@@ -246,12 +246,12 @@
       "card": {
         "en": {
           "title": "Add it to the Zynthian you have",
-          "line": "One signed release package adds the repository. Nothing is enabled until you switch it on.",
+          "line": "One signed release package adds the repository. Zynthian keeps its own hosts until you switch.",
           "text": "Install openmixer-release, then the packages. The key is checked against the pinned one, and mod-host, MOD-UI, jalv and the menus stay as they were until you switch them."
         },
         "ca": {
           "title": "Afegeix-ho al Zynthian que ja tens",
-          "line": "Un paquet de publicació signat afegeix el repositori. No s'activa res fins que ho engegues.",
+          "line": "Un paquet de publicació signat afegeix el repositori. Zynthian conserva els seus amfitrions fins que els canvies.",
           "text": "Instal·la openmixer-release i després els paquets. La clau es comprova contra la fixada, i mod-host, MOD-UI, jalv i els menús es queden com eren fins que els canvies."
         }
       },
@@ -568,7 +568,8 @@
       "row": false,
       "surfaces": {
         "libraries": {
-          "state": "merged"
+          "state": "released",
+          "version": "omx-panel 0.18.0"
         },
         "zynthian": {
           "state": "coming"
@@ -628,6 +629,63 @@
           "with": "zynthian-ui vangelis (PR 79), omx-panel main after 0.11.0",
           "en": "The LSP parametric equalizer x8 gives 27 screens and 27 pages, and Surge XT as a CLAP plugin gives 11 and 11.",
           "ca": "L'equalitzador paramètric LSP x8 dóna 27 pantalles i 27 pàgines, i Surge XT com a plugin CLAP en dóna 11 i 11."
+        }
+      ]
+    },
+    {
+      "id": "pi-bench",
+      "title": "Measured on a Pi 5",
+      "row": false,
+      "surfaces": {
+        "libraries": {
+          "state": "released",
+          "version": "plugin-hostd 0.23.9"
+        },
+        "zynthian": {
+          "state": "released",
+          "version": "plugin-hostd 0.23.9"
+        },
+        "console": {
+          "state": "none"
+        }
+      },
+      "detail": "/benchmarks",
+      "card": {
+        "en": {
+          "title": "Measured on a Pi 5",
+          "line": "The same plugins on plugin-hostd, mod-host and jalv, from the runs of plugin-hostd 0.23.9 on the benchmarks page.",
+          "text": "Every figure of this card is generated from the runs rpi5-20261204-1, rpi5-20261204-3, rpi5-20261204-4, rpi5-20261205-1, rpi5-20261205-10, rpi5-20261205-11, rpi5-20261205-2, rpi5-20261205-4, rpi5-20261205-5, rpi5-20261205-6, rpi5-20261205-7, rpi5-20261205-9: packages from the testing channel, the median of the repeats of each cell. None is typed."
+        },
+        "ca": {
+          "title": "Mesurat en una Pi 5",
+          "line": "Els mateixos plugins a plugin-hostd, mod-host i jalv, de les execucions de plugin-hostd 0.23.9 de la pàgina de mesuraments.",
+          "text": "Cada xifra d'aquesta targeta es genera a partir de les execucions rpi5-20261204-1, rpi5-20261204-3, rpi5-20261204-4, rpi5-20261205-1, rpi5-20261205-10, rpi5-20261205-11, rpi5-20261205-2, rpi5-20261205-4, rpi5-20261205-5, rpi5-20261205-6, rpi5-20261205-7, rpi5-20261205-9: paquets del canal testing, la mediana de les repeticions de cada cel·la. Cap no s'escriu a mà."
+        }
+      },
+      "proof": [
+        {
+          "kind": "bench",
+          "rate": "48 kHz, 256 frames",
+          "figure": true,
+          "with": "plugin-hostd 0.23.9, omx-clap-host 0.38.2, mod-host 0.10.11-1, jalv 1.6.8-1+b2, channel testing",
+          "en": "16 plugins at 48 kHz, 256 frames, run rpi5-20261204-1: plugin-hostd placed by the daemon 10.88 %, 152.3 MB; mod-host 9.01 %, 71.2 MB; jalv 10.47 %, 310.2 MB. DSP load, then PSS.",
+          "ca": "16 plugins a 48 kHz, 256 mostres, execució rpi5-20261204-1: plugin-hostd ubicat pel dimoni 10,88 %, 152,3 MB; mod-host 9,01 %, 71,2 MB; jalv 10,47 %, 310,2 MB. Càrrega de DSP i després PSS."
+        },
+        {
+          "kind": "bench",
+          "rate": "96 kHz, 512 frames",
+          "figure": true,
+          "with": "plugin-hostd 0.23.9, omx-clap-host 0.38.2, mod-host 0.10.11-1, jalv 1.6.8-1+b2, channel testing",
+          "en": "16 plugins at 96 kHz, 512 frames, run rpi5-20261205-2, on the dummy driver: plugin-hostd placed by the daemon 17.03 %, 152.7 MB; mod-host 14.8 %, 71.3 MB; jalv 16.55 %, 310.3 MB. DSP load, then PSS.",
+          "ca": "16 plugins a 96 kHz, 512 mostres, execució rpi5-20261205-2, amb el controlador dummy: plugin-hostd ubicat pel dimoni 17,03 %, 152,7 MB; mod-host 14,8 %, 71,3 MB; jalv 16,55 %, 310,3 MB. Càrrega de DSP i després PSS."
+        },
+        {
+          "kind": "bench",
+          "rate": "192 kHz, 1024 frames",
+          "figure": true,
+          "with": "plugin-hostd 0.23.9, omx-clap-host 0.38.2, mod-host 0.10.11-1, jalv 1.6.8-1+b2, channel testing",
+          "en": "16 plugins at 192 kHz, 1024 frames, run rpi5-20261205-7, on the dummy driver: plugin-hostd placed by the daemon 29.64 %, 152.8 MB; mod-host 27.46 %, 61.8 MB; jalv 28.7 %, 310.3 MB. DSP load, then PSS.",
+          "ca": "16 plugins a 192 kHz, 1024 mostres, execució rpi5-20261205-7, amb el controlador dummy: plugin-hostd ubicat pel dimoni 29,64 %, 152,8 MB; mod-host 27,46 %, 61,8 MB; jalv 28,7 %, 310,3 MB. Càrrega de DSP i després PSS."
         }
       ]
     },
@@ -830,8 +888,8 @@
         {
           "kind": "test",
           "with": "zynthian-ui vangelis, plugin-hostd 0.19.1, omx-contract scale vectors",
-          "en": "A 20 Hz to 20 kHz control puts 1 kHz at 0.5663 of the arc. Twelve tests check the vectors both ways within one ulp and that other engines keep upstream's law. The drawing of an omx-eq frequency at 1 kHz has not been checked on a Pi yet.",
-          "ca": "Un control de 20 Hz a 20 kHz posa 1 kHz a 0,5663 de l'arc. Dotze proves comproven els vectors en tots dos sentits dins d'un ulp i que els altres motors mantenen la seva pròpia llei. El dibuix d'una freqüència d'omx-eq a 1 kHz encara no s'ha comprovat en una Pi."
+          "en": "A 20 Hz to 20 kHz control puts 1 kHz at 0.5663 of the arc. Twelve tests check the vectors both ways within one ulp and that other engines keep upstream's law. The drawing of an omx-eq frequency at 1 kHz was not checked on a Pi.",
+          "ca": "Un control de 20 Hz a 20 kHz posa 1 kHz a 0,5663 de l'arc. Dotze proves comproven els vectors en tots dos sentits dins d'un ulp i que els altres motors mantenen la seva pròpia llei. El dibuix d'una freqüència d'omx-eq a 1 kHz no s'ha comprovat en una Pi."
         }
       ]
     },
@@ -869,8 +927,8 @@
         {
           "kind": "test",
           "with": "plugin-hostd 0.18.0, omx-clap-host 0.29.0",
-          "en": "omx eq8 (CLAP) and mda Piano (LV2) list their presets, load them with their values and save one that loads back. Surge XT's CLAP build lists and loads its factory presets; saving one back is still open.",
-          "ca": "omx eq8 (CLAP) i mda Piano (LV2) llisten els seus presets, els carreguen amb els seus valors i en desen un que es torna a carregar. La versió CLAP de Surge XT llista i carrega els presets de fàbrica; desar-ne un i recuperar-lo encara és obert."
+          "en": "omx eq8 (CLAP) and mda Piano (LV2) list their presets, load them with their values and save one that loads back. Surge XT's CLAP build lists and loads its factory presets; one it saved did not load back.",
+          "ca": "omx eq8 (CLAP) i mda Piano (LV2) llisten els seus presets, els carreguen amb els seus valors i en desen un que es torna a carregar. La versió CLAP de Surge XT llista i carrega els presets de fàbrica; un que havia desat no es va tornar a carregar."
         }
       ]
     },
@@ -1048,12 +1106,12 @@
         "en": {
           "title": "Your jalv snapshots come along",
           "line": "A one-time converter moves your old snapshots to plugin-hostd.",
-          "text": "The converter rewrites the plugins of a snapshot saved under jalv, and keeps a preset in the Factory or User bank it belongs to. The round trip of a snapshot that holds a plugin-hostd instrument is still to be measured on the device."
+          "text": "The converter rewrites the plugins of a snapshot saved under jalv, and keeps a preset in the Factory or User bank it belongs to. A snapshot written on the device with Sfizz under plugin-hostd brought its instrument and its file back."
         },
         "ca": {
           "title": "Les teves instantànies de jalv t'acompanyen",
           "line": "Un convertidor d'un sol cop passa les instantànies velles a plugin-hostd.",
-          "text": "El convertidor reescriu els plugins d'una instantània desada amb jalv i deixa un preset al banc Factory o User que li toca. L'anada i tornada d'una instantània amb un instrument de plugin-hostd encara s'ha de mesurar a l'aparell."
+          "text": "El convertidor reescriu els plugins d'una instantània desada amb jalv i deixa un preset al banc Factory o User que li toca. Una instantània desada a l'aparell amb Sfizz a plugin-hostd va recuperar l'instrument i el seu fitxer."
         }
       },
       "proof": []

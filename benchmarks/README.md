@@ -1,7 +1,11 @@
 # Benchmark data
 
 What the bench harness of `plugin-hostd` measured: one JSON document per run, format `omx-bench/1`.
-The website's `/benchmarks` page is generated from the newest run of each machine class in `runs/`.
+The website's `/benchmarks` page is generated from the newest SET of each machine class in `runs/`: the current
+harness writes one document per rate and scenario group (fx, zy and pool at 48, 96 and 192 kHz), and every document of
+one machine class, channel, machine and package set (the `software` map, whole) is read as one set, newest first
+(`app/utils/benchmarkModel.ts`, `benchSets`). The page's footer lists the documents of the set; a rate that ran on
+another JACK driver than the rest is said so in the method line, from each document's `jack`.
 
 - `schema/omx-bench.v1.schema.json`: the contract (JSON Schema 2020-12), the harness's own file
   (plugin-hostd `bench/schema/omx-bench.v1.schema.json`) copied byte for byte. `schema/SOURCE.json` names the

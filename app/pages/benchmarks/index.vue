@@ -1,10 +1,12 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <script setup lang="ts">
 /**
- * The benchmarks: the same scenarios on the plugin hosts, from the newest run of each machine
- * class in benchmarks/runs/. Every figure on the page is read from a run or computed from two
- * of its figures, and none is rounded. A row that failed or had an xrun is marked and stays in
- * its table, and the rows of the same day's other runs that did not pass are listed apart.
+ * The benchmarks: the same scenarios on the plugin hosts, from the newest set of each machine
+ * class in benchmarks/runs/ (the documents of one package set, read as one). Every figure on the
+ * page is read from a run or computed from two of its figures, and none is rounded; a value the
+ * run did not record is said to be unrecorded, never shown as a dash inside a sentence. A row that
+ * failed or had an xrun is marked and stays in its table, and the rows of the same day's other runs
+ * that did not pass are listed apart.
  */
 const { t, te } = useI18n();
 
@@ -54,26 +56,65 @@ const lowestText = (c: LowestCell) => {
   return t('benchmarks.lowest.notMeasured');
 };
 
+/** The set's rows that did not pass, then those of the same day's documents outside the set (never a document twice). */
 const failing = computed(() => {
   const r = run.value;
-  return r ? failingRows(sameDayRuns(all, r)) : [];
+  return r ? failingRows(sameDayRuns(all.filter((d) => !r.ids.includes(d.id)), r)) : [];
 });
 const stress = computed(() => (run.value ? stressRows(run.value) : []));
 /** The first clause of a failure note: the rest is the process listing the harness kept. */
 const shortNote = (n?: string) => (n ?? '').split(';')[0] ?? '';
 
-/** The method, read from the run: machine, driver, rates, repeats, window, warm-up and channel. Nothing typed per run. */
+/**
+ * The method, read from the set: machine, the JACK server of each rate (a rate may have run on another driver), repeats,
+ * window, warm-up and channel. Nothing typed per run; a value the run did not record is said so, never a dash.
+ */
 const method = computed(() => {
   const r = run.value;
   if (!r || !r.scenarios.some((x) => x.status === 'ok')) return null;
   const { low, high } = repeatsOf(r);
-  const rates = [...new Set(r.scenarios.map((x) => x.rate))].sort((a, b) => a - b).map(khz).join(', ');
-  return t('benchmarks.method.card', {
-    machine: r.machine.model, governor: r.machine.governor ?? '—', driver: r.jack?.driver ?? '—', device: r.jack?.device ?? '—',
-    priority: r.jack?.priority ?? '—', periods: r.jack?.periods ?? '—', rates,
-    repeats: low === high ? String(high) : t('benchmarks.family.range', { low, high }),
-    window: r.window_s ?? '—', warmup: r.warmup_s ?? '—', channel: r.channel?.name ?? t('benchmarks.method.noChannel'),
-  });
+  const ratesOf = (rates: readonly number[]) => rates.map(khz).join(', ');
+  const machineParts = [r.machine.model, r.machine.governor ? t('benchmarks.method.governor', { governor: r.machine.governor }) : ''].filter(Boolean);
+  const jackLine = (rates: readonly number[], jack: BenchRun['jack']) => (jack
+    ? t('benchmarks.method.jack', { rates: ratesOf(rates), driver: jack.driver })
+      + (jack.device ? t('benchmarks.method.jackDevice', { device: jack.device }) : '')
+      + (jack.priority != null ? t('benchmarks.method.jackPriority', { priority: jack.priority }) : '')
+      + (jack.periods != null ? t('benchmarks.method.jackPeriods', { periods: jack.periods }) : '')
+    : t('benchmarks.method.jackNone', { rates: ratesOf(rates) }));
+  const allRates = [...new Set(r.scenarios.map((x) => x.rate))].sort((a, b) => a - b);
+  const jacks = r.jacks.length ? r.jacks.map((j) => jackLine(j.rates, j.jack)) : [jackLine(allRates, r.jack)];
+  const repeats = low === high ? String(high) : t('benchmarks.family.range', { low, high });
+  return [
+    t('benchmarks.method.machine', { machine: machineParts.join(', ') }),
+    ...jacks.map((j) => `${j}.`),
+    r.window_s != null && r.warmup_s != null
+      ? t('benchmarks.method.repeats', { repeats, window: r.window_s, warmup: r.warmup_s })
+      : t('benchmarks.method.repeatsNoWindow', { repeats }),
+    r.channel?.name ? t('benchmarks.method.channel', { channel: r.channel.name }) : t('benchmarks.method.channelNone'),
+    t('benchmarks.method.tail'),
+  ].join(' ');
+});
+/** The legacy banner: what this run lacks against the current harness, read from the run, never a fixed list. */
+const legacyText = computed(() => {
+  const r = run.value;
+  if (!r?.legacy) return '';
+  const reasons = legacyReasons(r).map(([k, words]) => t(`benchmarks.legacyReason.${k}`, words)).join(', ');
+  const ids = r.ids.join(', ');
+  return r.ids.length > 1 ? t('benchmarks.legacyRuns', { ids, reasons }) : t('benchmarks.legacy', { id: ids, reasons });
+});
+/** A row's own software, as the run names it (a version that differs from the run's for this row). */
+const softwareOf = (s: BenchScenario) => Object.entries(s.software ?? {}).map(([k, v]) => `${k} ${v}`).join(', ');
+/** The xruns of a failing row: median and the repeats' spread when the run recorded one. */
+const xrunsText = (s: BenchScenario) => {
+  const sp = spreadOf(s, 'xruns');
+  return sp ? t('benchmarks.failing.xrunsOf', { median: show(s.xruns), low: show(sp[0]), high: show(sp[1]) }) : t('benchmarks.failing.xrunsOnly', { median: show(s.xruns) });
+};
+/** The footer: the documents of the set with their dates (one run: its id and date). */
+const footerText = computed(() => {
+  const r = run.value!;
+  const dates = [...new Set(r.ids.map((id) => runDate({ id } as BenchRun)))].sort().join(', ');
+  const words = { machine: machineLine(r), software: softwareLine(r), channel: r.channel?.name ?? t('benchmarks.method.noChannel') };
+  return r.ids.length > 1 ? t('benchmarks.footerRuns', { ids: [...r.ids].sort().join(', '), dates, ...words }) : t('benchmarks.footer', { id: r.id, date: dates, ...words });
 });
 const strips = computed(() => (run.value ? stripLines(run.value) : []));
 const before = computed(() => (run.value ? benchBefore(run.value.machine.class) : null));
@@ -162,7 +203,7 @@ useSeoMeta({
     <template v-else>
       <section v-if="run.legacy" class="border-b border-edge bg-surface">
         <div class="mx-auto max-w-6xl px-6 py-6">
-          <p class="max-w-3xl text-sm font-medium leading-relaxed text-warn">{{ t('benchmarks.legacy', { id: run.id }) }}</p>
+          <p class="max-w-3xl text-sm font-medium leading-relaxed text-warn">{{ legacyText }}</p>
         </div>
       </section>
       <section v-if="lowestGroups.length" class="border-b border-edge">
@@ -252,7 +293,7 @@ useSeoMeta({
                         {{ show(row.cells[variantKey(c)]!.xruns) }} {{ t('benchmarks.family.xruns') }}
                         <span v-if="spreadOf(row.cells[variantKey(c)]!, 'xruns')" class="text-ink-faint">{{ range(spreadOf(row.cells[variantKey(c)]!, 'xruns')) }}</span>
                       </p>
-                      <p v-if="row.cells[variantKey(c)]!.software" class="text-xs text-ink-faint">omx-clap-core {{ row.cells[variantKey(c)]!.software!['omx-clap-core'] }}</p>
+                      <p v-if="row.cells[variantKey(c)]!.software" class="text-xs text-ink-faint">{{ softwareOf(row.cells[variantKey(c)]!) }}</p>
                       <p v-if="!acceptance(row.cells[variantKey(c)]!).pass" class="mt-1 text-xs font-medium text-warn">
                         {{ t('benchmarks.acceptance.fail') }}: {{ t(`benchmarks.acceptance.${acceptance(row.cells[variantKey(c)]!).reasons[0]}`) }}
                       </p>
@@ -260,7 +301,7 @@ useSeoMeta({
                     <template v-else>
                       <span class="font-medium text-warn">{{ t(`benchmarks.status.${row.cells[variantKey(c)]!.status}`) }}</span>
                       <span v-if="row.cells[variantKey(c)]!.note" class="block text-xs text-ink-faint">{{ shortNote(row.cells[variantKey(c)]!.note) }}</span>
-                      <span v-if="row.cells[variantKey(c)]!.software" class="block text-xs text-ink-faint">omx-clap-core {{ row.cells[variantKey(c)]!.software!['omx-clap-core'] }}</span>
+                      <span v-if="row.cells[variantKey(c)]!.software" class="block text-xs text-ink-faint">{{ softwareOf(row.cells[variantKey(c)]!) }}</span>
                     </template>
                   </td>
                 </tr>
@@ -346,9 +387,9 @@ useSeoMeta({
             <li v-for="(f, i) in failing" :key="i">
               <span class="text-ink">{{ t('benchmarks.failing.row', { run: f.runId, title: familyTitle(f.scenario), variant: variantLabel(f.scenario.host, f.scenario.mode), where: where(f.scenario.rate, f.scenario.frames) }) }}</span>
               <span class="block text-xs">
-                {{ t(`benchmarks.acceptance.${f.reasons[0]}`) }}<template v-if="f.scenario.software">, omx-clap-core {{ f.scenario.software['omx-clap-core'] }}</template>.
+                {{ t(`benchmarks.acceptance.${f.reasons[0]}`) }}<template v-if="f.scenario.software">, {{ softwareOf(f.scenario) }}</template>.
                 <template v-if="f.reasons.includes('xruns')">
-                  {{ t('benchmarks.failing.xrunsOf', { median: show(f.scenario.xruns), low: show(spreadOf(f.scenario, 'xruns')?.[0]), high: show(spreadOf(f.scenario, 'xruns')?.[1]) }) }}
+                  {{ xrunsText(f.scenario) }}
                 </template>
                 <template v-else-if="f.reasons.includes('unstable')">{{ (f.scenario.gate?.reasons ?? []).join('; ') }}</template>
                 <template v-else>{{ shortNote(f.scenario.note) }}</template>
@@ -508,7 +549,7 @@ useSeoMeta({
       <section>
         <div class="mx-auto max-w-6xl px-6 py-10">
           <p class="font-mono text-xs leading-relaxed text-ink-faint">
-            {{ t('benchmarks.footer', { id: run.id, date: runDate(run), machine: machineLine(run), software: softwareLine(run), channel: run.channel?.name ?? t('benchmarks.method.noChannel') }) }}
+            {{ footerText }}
             <template v-if="run.sources">{{ t('benchmarks.sources', { sources: run.sources.join('; ') }) }}</template>
             <a :href="dataUrl" class="text-accent hover:underline">{{ t('benchmarks.data') }}</a>
           </p>

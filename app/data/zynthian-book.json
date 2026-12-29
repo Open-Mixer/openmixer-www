@@ -52,7 +52,7 @@
     }
    ],
    "numeral": "II",
-   "intro": "Zynthian plays SFZ, SF2 and GIG through its native Sfizz, FluidSynth and LinuxSampler engines. The series runs Sfizz and the 25 FluidPlug sound sets as plugins in plugin-hostd with the native engine's sound, in a chain with effects, and a Zynthian snapshot brings the sample back: after Zynthian saved and restored its state, the same notes gave the same levels to the decimal. Open: the image ships no Sfizz LV2 (a recipe is prepared, chapter <!-- book:ch 17 -->2<!-- /book -->), a sample library moved elsewhere is lost as with the native engine, nine LSP samplers are silent in a chain (omx-clap#310), and LinuxSampler's LV2 needs a rebuilt package (KXStudio/Repository#331)."
+   "intro": "Zynthian plays SFZ, SF2 and GIG through its native Sfizz, FluidSynth and LinuxSampler engines. The series runs Sfizz and the 25 FluidPlug sound sets as plugins in plugin-hostd with the native engine's sound, in a chain with effects, and a Zynthian snapshot brings the sample back: after Zynthian saved and restored its state, the same notes gave the same levels to the decimal. Open: the image ships no Sfizz LV2 (a recipe is prepared, chapter 2), a sample library moved elsewhere is lost as with the native engine, nine LSP samplers are silent in a chain (omx-clap#310), and LinuxSampler's LV2 needs a rebuilt package (KXStudio/Repository#331)."
   },
   {
    "id": "effects",

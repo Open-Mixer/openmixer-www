@@ -11,8 +11,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  acceptance, barPercent, barScale, beforeAfter, compareRows, failingRows, families, latestPerClass, lowestBuffers, pssPerWorker, repeatsOf, sameDayRuns, show, spreadOf,
-  stressRows, stripLines, variantKey, variants,
+  acceptance, barPercent, barScale, beforeAfter, benchSets, compareRows, failingRows, families, jackOf, latestPerClass, latestSetPerClass, legacyReasons,
+  lowestBuffers, pssPerWorker, repeatsOf, sameDayRuns, show, spreadOf, stressRows, stripLines, variantKey, variants,
 } from '../app/utils/benchmarkModel.ts';
 import { cardRecord, proofOf } from './feature-from-run.mjs';
 import { cardProblems } from './gen-features.mjs';
@@ -313,4 +313,57 @@ test('the Pi 5 card: shelved with no current run, and generated from one that pa
   // An unstable cell is said as such, never as a figure.
   const unstable = { ...fresh, scenarios: fresh.scenarios.map((s, i) => (i === 0 ? { ...s, gate: { verdict: 'unstable', reasons: ['spread'] } } : s)) };
   assert.match(proofOf(unstable)[0].en, /plugin-hostd placed by the daemon unstable;/);
+});
+
+test('a set: the documents of one package set on one machine are shown as one, newest first, with the JACK of each rate', () => {
+  // The current harness writes one document per rate and scenario group (bench-matrix-1204: fx, zy, pool at 48, 96 and
+  // 192 kHz): the page shows the set, not the newest document alone (a pool-add document at 192 kHz would be the whole page).
+  const at48 = freshWith({ id: 'rpi5-20261204-1' });
+  const at96 = freshWith({ id: 'rpi5-20261205-2', jack: { driver: 'dummy', priority: 70 }, scenarios: fresh.scenarios.map((s) => ({ ...s, rate: 96000, frames: 512 })) });
+  const pool = freshWith({ id: 'rpi5-20261205-6', jack: { driver: 'dummy', priority: 70 }, scenarios: [freshRow({ id: 'tp10', mode: 'pool-add', rate: 96000, frames: 512 })] });
+  const other = freshWith({ id: 'rpi5-20261207-1', software: { ...fresh.software, 'plugin-hostd': '0.25.0' } });
+  const sets = benchSets([pool, at48, other, at96]);
+  assert.deepEqual(sets.map((s) => s.ids), [['rpi5-20261207-1'], ['rpi5-20261205-6', 'rpi5-20261205-2', 'rpi5-20261204-1']]);
+  const set = sets[1];
+  assert.equal(set.id, 'rpi5-20261205-6');
+  assert.equal(set.scenarios.length, 7);
+  assert.deepEqual(set.jacks.map((j) => [j.rates, j.jack.driver, j.jack.device ?? null]), [[[48000], 'alsa', 'hw:Pro'], [[96000], 'dummy', null]]);
+  assert.equal(jackOf(set, 96000)?.driver, 'dummy');
+  assert.equal(jackOf(set, 48000)?.device, 'hw:Pro');
+  // A failing row of the set is named by its own document, never by the set's newest id.
+  const failingSet = benchSets([at48, freshWith({ id: 'rpi5-20261205-9', scenarios: [freshRow({ id: 'tp10', xruns: 2, spread: { xruns: [0, 2] } })] })])[0];
+  assert.deepEqual(failingRows([failingSet]).map((f) => f.runId), ['rpi5-20261205-9']);
+  assert.equal(set.window_s, 60);
+  // A scenario two documents both hold is counted once, from the newer document.
+  const twice = benchSets([at48, freshWith({ id: 'rpi5-20261204-2' })]);
+  assert.equal(twice[0].scenarios.length, 3);
+  // The set shown per class: the newest of the current harness over any legacy set; a legacy run is never set with a current one.
+  const legacy = { ...freshWith({ id: 'rpi5-20261230-1' }), legacy: true };
+  assert.deepEqual(latestSetPerClass([legacy, at48, at96, pool]).get('rpi5').ids, ['rpi5-20261205-6', 'rpi5-20261205-2', 'rpi5-20261204-1']);
+  assert.deepEqual(latestSetPerClass([legacy]).get('rpi5').ids, ['rpi5-20261230-1']);
+  // Window and warm-up: one value when every document agrees, else none (the method line says so).
+  assert.equal(benchSets([at48, { ...at96, window_s: 10 }])[0].window_s, undefined);
+});
+
+test('a legacy banner names what the run lacks, from the run: never a fixed sentence', () => {
+  // rpi5-20261202-2 has 3 repeats on every ok row and a gate on each; what it lacks is a channel and two packages built by hand.
+  assert.deepEqual(legacyReasons(runFile('rpi5-20261202-2')), [['noChannel', {}], ['notPackaged', { names: 'mod-host, jalv' }]]);
+  assert.deepEqual(legacyReasons(runFile('rpi5-20261202-1')).map(([k]) => k), ['noChannel', 'notPackaged', 'fewRepeats']);
+  assert.deepEqual(legacyReasons(freshRows(freshRow({ id: 'cvc8', gate: undefined }))).map(([k]) => k), ['noGate']);
+  assert.deepEqual(legacyReasons(fresh), []);
+  assert.deepEqual(legacyReasons(freshRows(freshRow({ id: 'cvc8', repeats: 5, spread: { xruns: [0, 0] } }))).map(([k]) => k), ['mixedRepeats']);
+});
+
+test('the Pi 5 card reads the set: the LV2 headline set of the current harness, and the driver when it is no card', () => {
+  const at48 = freshWith({ id: 'rpi5-20261204-1', scenarios: fresh.scenarios.map((s) => ({ ...s, id: 'cvl16' })) });
+  const at96 = freshWith({ id: 'rpi5-20261205-2', jack: { driver: 'dummy', priority: 70 }, scenarios: fresh.scenarios.map((s) => ({ ...s, id: 'cvl16', rate: 96000, frames: 512 })) });
+  const [set] = benchSets([at48, at96]);
+  const proof = proofOf(set);
+  assert.equal(proof.length, 2);
+  assert.match(proof[0].en, /^16 plugins at 48 kHz, 128 frames, run rpi5-20261204-1: plugin-hostd placed by the daemon 6.5 %, 60 MB/);
+  assert.match(proof[1].en, /run rpi5-20261205-2, on the dummy driver: plugin-hostd/);
+  assert.doesNotMatch(proof[0].en, /dummy/);
+  const card = cardRecord(set);
+  assert.deepEqual(cardProblems('pi-bench.yml', card), []);
+  assert.match(card.card.en.text, /rpi5-20261204-1, rpi5-20261205-2/);
 });

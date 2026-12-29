@@ -1,0 +1,12 @@
+{
+  "index": "https://www.openmixer.org/deb/debian/trixie/Packages",
+  "read": "2026-12-29",
+  "packages": {
+    "plugin-hostd": "0.27.1",
+    "omx-clap-host": "0.44.1",
+    "omx-plugins": "0.25.1",
+    "omx-panel": "0.21.3",
+    "plugin-qualification": "0.27.1",
+    "plugin-qualification-db-base": "0.2.1"
+  }
+}
