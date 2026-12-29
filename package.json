@@ -43,6 +43,8 @@
     "zynthian:check": "node scripts/zynthian-follow.mjs",
     "zynthian:verify": "node scripts/zynthian-follow.mjs --verify",
     "zynthian:sync": "node scripts/zynthian-follow.mjs --sync",
+    "zynthian:served": "node scripts/zynthian-served.mjs --verify",
+    "zynthian:served:sync": "node scripts/zynthian-served.mjs --sync",
     "features:gen": "node scripts/gen-features.mjs",
     "features:verify": "node scripts/gen-features.mjs --verify",
     "omx-plugins:gen": "node scripts/omx-plugin-pages.mjs --from",

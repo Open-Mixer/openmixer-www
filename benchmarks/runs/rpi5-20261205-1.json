@@ -1,0 +1,2769 @@
+{
+  "schema": "omx-bench/1",
+  "id": "rpi5-20261205-1",
+  "machine": {
+    "class": "rpi5",
+    "model": "Raspberry Pi 5 Model B Rev 1.0",
+    "cpu": "Cortex-A76",
+    "cores": 4,
+    "ram_mb": 4049,
+    "os": "Debian 13",
+    "kernel": "6.18.50+rpt-rpi-2712",
+    "governor": "performance",
+    "hostname": "zynthian"
+  },
+  "software": {
+    "plugin-hostd": "0.23.9",
+    "omx-clap-host": "0.38.2",
+    "mod-host": "0.10.11-1",
+    "jalv": "1.6.8-1+b2",
+    "jack": "1.9.22~dfsg-4+omx1",
+    "omx-plugins-clap": "0.22.11",
+    "omx-plugins-lv2": "0.22.11",
+    "calf-plugins": "5:0.90.3-1kxstudio3",
+    "libomx-clap1": "0.38.2",
+    "plugin-qualify": "0.23.6",
+    "plugin-qualification-db": "0.1.11",
+    "plugin-qualification-records": "0.1.11",
+    "kernel": "6.18.50+rpt-rpi-2712"
+  },
+  "jack": {
+    "driver": "alsa",
+    "priority": 70,
+    "device": "hw:CODEC",
+    "periods": 3
+  },
+  "scenarios": [
+    {
+      "id": "cvl16",
+      "title": "chains vs processes, 16 LV2 plugins on every host",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)",
+        "omx-delay (LV2)",
+        "omx-drive (LV2)",
+        "omx-comp (LV2)"
+      ],
+      "dsp_load_avg": 9.57,
+      "dsp_load_max": 10.44,
+      "samples": 10,
+      "rss_mb": 257.3,
+      "add_ms": 1114.9,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "pool-add",
+      "pool_max": 8,
+      "pool_shape": "shared",
+      "xruns": 0,
+      "xruns_clients": 0,
+      "xruns_log": 0,
+      "xruns_driver": 0,
+      "period_us": 5333.5,
+      "cycle_end_p50": 487.0,
+      "cycle_end_p99": 1020.0,
+      "cycle_end_p999": 1299.0,
+      "cycle_end_max": 1447.0,
+      "misses_per_hour": 0.0,
+      "cycles": 2814,
+      "processes": 3,
+      "rss_mb_total": 257.3,
+      "pss_mb_total": 65.5,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 718431,
+          "rss_mb": 126.1,
+          "pss_mb": 32.4
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 718528,
+          "rss_mb": 123.1,
+          "pss_mb": 29.5
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 718412,
+          "rss_mb": 8.1,
+          "pss_mb": 3.7
+        }
+      ],
+      "pss_split": {
+        "daemon": 3.7,
+        "workers": null,
+        "pool": 61.9,
+        "jack": 39.2
+      },
+      "sched_fifo": true,
+      "cpu_pct": 8.99,
+      "ctx_switches": 47174,
+      "ctx_involuntary": 56,
+      "ctx_jackd": 2815,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 360,
+      "jack_clients": 16,
+      "output": {
+        "rms_db": -21.4,
+        "peak_db": -17.5,
+        "seconds": 1.0
+      },
+      "repeats": 3,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 51.2,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 51.8,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        },
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 51.2,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 50.1,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        },
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 50.7,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 50.1,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "spread": {
+        "dsp_load_avg": [
+          9.45,
+          9.66
+        ],
+        "dsp_load_max": [
+          9.76,
+          11.77
+        ],
+        "rss_mb": [
+          257.2,
+          257.3
+        ],
+        "add_ms": [
+          1098.9,
+          1152.8
+        ],
+        "processes": [
+          3,
+          3
+        ],
+        "rss_mb_total": [
+          257.2,
+          257.3
+        ],
+        "pss_mb_total": [
+          65.5,
+          65.6
+        ],
+        "cpu_pct": [
+          8.86,
+          9.0
+        ],
+        "ctx_switches": [
+          47165,
+          47184
+        ],
+        "ctx_involuntary": [
+          48,
+          65
+        ],
+        "ctx_jackd": [
+          2814,
+          2815
+        ],
+        "ctx_jackd_involuntary": [
+          0,
+          0
+        ],
+        "xruns": [
+          0,
+          0
+        ],
+        "latency_frames": [
+          360,
+          360
+        ],
+        "jack_clients": [
+          16,
+          16
+        ],
+        "xruns_driver": [
+          0,
+          0
+        ],
+        "xruns_clients": [
+          0,
+          0
+        ],
+        "xruns_log": [
+          0,
+          0
+        ],
+        "cycle_end_p50": [
+          477.0,
+          496.0
+        ],
+        "cycle_end_p99": [
+          997.0,
+          1063.0
+        ],
+        "cycle_end_p999": [
+          1251.0,
+          1377.0
+        ],
+        "cycle_end_max": [
+          1277.0,
+          1827.0
+        ],
+        "misses_per_hour": [
+          0.0,
+          0.0
+        ]
+      },
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "tp10",
+      "title": "ten third-party LV2 effects in series (tools/zynthian/matrix/plugins.json)",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "DISTRHO 3 Band EQ (LV2)",
+        "DISTRHO MVerb (LV2)",
+        "x42 fil4 stereo (LV2)",
+        "Guitarix Flanger (LV2)",
+        "Guitarix Stereo Reverb (LV2)",
+        "Invada Compressor stereo (LV2)",
+        "Invada Early Reflection Reverb sum (LV2)",
+        "ZamComp (LV2)",
+        "ZamEQ2 (LV2)",
+        "ZamDelay (LV2)"
+      ],
+      "dsp_load_avg": 6.95,
+      "dsp_load_max": 7.17,
+      "samples": 10,
+      "rss_mb": 253.1,
+      "add_ms": 770.1,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "pool-add",
+      "pool_max": 8,
+      "pool_shape": "shared",
+      "xruns": 0,
+      "xruns_clients": 0,
+      "xruns_log": 0,
+      "xruns_driver": 0,
+      "period_us": 5333.5,
+      "cycle_end_p50": 345.0,
+      "cycle_end_p99": 862.0,
+      "cycle_end_p999": 1194.0,
+      "cycle_end_max": 1285.0,
+      "misses_per_hour": 0.0,
+      "cycles": 2814,
+      "processes": 3,
+      "rss_mb_total": 253.1,
+      "pss_mb_total": 61.6,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 719884,
+          "rss_mb": 126.6,
+          "pss_mb": 32.9
+        },
+        {
+          "name": "omx-clap-host",
+          "pid": 719902,
+          "rss_mb": 118.4,
+          "pss_mb": 25.0
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 719868,
+          "rss_mb": 8.1,
+          "pss_mb": 3.7
+        }
+      ],
+      "pss_split": {
+        "daemon": 3.8,
+        "workers": null,
+        "pool": 57.9,
+        "jack": 39.1
+      },
+      "sched_fifo": true,
+      "cpu_pct": 6.33,
+      "ctx_switches": 30266,
+      "ctx_involuntary": 31,
+      "ctx_jackd": 2815,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 0,
+      "jack_clients": 10,
+      "output": {
+        "rms_db": -27.7,
+        "peak_db": -18.3,
+        "seconds": 1.0
+      },
+      "repeats": 3,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.6,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.5,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        },
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.6,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        },
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.6,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "spread": {
+        "dsp_load_avg": [
+          6.77,
+          7.08
+        ],
+        "dsp_load_max": [
+          7.02,
+          8.48
+        ],
+        "rss_mb": [
+          253.1,
+          253.2
+        ],
+        "add_ms": [
+          754.3,
+          828.4
+        ],
+        "processes": [
+          3,
+          3
+        ],
+        "rss_mb_total": [
+          253.1,
+          253.2
+        ],
+        "pss_mb_total": [
+          61.6,
+          61.7
+        ],
+        "cpu_pct": [
+          6.26,
+          6.46
+        ],
+        "ctx_switches": [
+          30261,
+          30268
+        ],
+        "ctx_involuntary": [
+          26,
+          33
+        ],
+        "ctx_jackd": [
+          2814,
+          2815
+        ],
+        "ctx_jackd_involuntary": [
+          0,
+          0
+        ],
+        "xruns": [
+          0,
+          0
+        ],
+        "latency_frames": [
+          0,
+          0
+        ],
+        "jack_clients": [
+          10,
+          10
+        ],
+        "xruns_driver": [
+          0,
+          0
+        ],
+        "xruns_clients": [
+          0,
+          0
+        ],
+        "xruns_log": [
+          0,
+          0
+        ],
+        "cycle_end_p50": [
+          341.0,
+          348.0
+        ],
+        "cycle_end_p99": [
+          857.0,
+          871.0
+        ],
+        "cycle_end_p999": [
+          1050.0,
+          1198.0
+        ],
+        "cycle_end_max": [
+          1164.0,
+          1378.0
+        ],
+        "misses_per_hour": [
+          0.0,
+          0.0
+        ]
+      },
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "pedal7",
+      "title": "a guitar pedalboard, every stomp on (zynthian-sys examples/guitar-rack, 003-Stomp pedalboard)",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "x42 Instrument Tuner (LV2)",
+        "Hex Chain Input Trim (LV2)",
+        "Hex Chain Drive (LV2)",
+        "Hex Chain Wah (LV2)",
+        "Hex Chain Modulation (LV2)",
+        "Hex Chain Delay (LV2)",
+        "Hex Chain Reverb (LV2)"
+      ],
+      "dsp_load_avg": 8.34,
+      "dsp_load_max": 9.19,
+      "samples": 10,
+      "rss_mb": 134.9,
+      "add_ms": 676.4,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "pool-add",
+      "pool_max": 8,
+      "pool_shape": "shared",
+      "xruns": 0,
+      "xruns_clients": 0,
+      "xruns_log": 0,
+      "xruns_driver": 0,
+      "period_us": 5333.5,
+      "cycle_end_p50": 422.0,
+      "cycle_end_p99": 874.0,
+      "cycle_end_p999": 1120.0,
+      "cycle_end_max": 1238.0,
+      "misses_per_hour": 0.0,
+      "cycles": 2814,
+      "processes": 2,
+      "rss_mb_total": 134.9,
+      "pss_mb_total": 40.7,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 720304,
+          "rss_mb": 126.7,
+          "pss_mb": 36.6
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 720288,
+          "rss_mb": 8.2,
+          "pss_mb": 4.1
+        }
+      ],
+      "pss_split": {
+        "daemon": 4.1,
+        "workers": null,
+        "pool": 36.6,
+        "jack": 42.6
+      },
+      "sched_fifo": true,
+      "cpu_pct": 7.6,
+      "ctx_switches": 21055,
+      "ctx_involuntary": 10,
+      "ctx_jackd": 2815,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 0,
+      "jack_clients": 7,
+      "output": {
+        "rms_db": -10.7,
+        "peak_db": -2.7,
+        "seconds": 1.0
+      },
+      "repeats": 3,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.6,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.5,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        },
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.5,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 47.4,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        },
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 47.4,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "spread": {
+        "dsp_load_avg": [
+          8.31,
+          8.46
+        ],
+        "dsp_load_max": [
+          8.39,
+          9.7
+        ],
+        "rss_mb": [
+          134.8,
+          134.9
+        ],
+        "add_ms": [
+          670.2,
+          773.2
+        ],
+        "processes": [
+          2,
+          2
+        ],
+        "rss_mb_total": [
+          134.8,
+          134.9
+        ],
+        "pss_mb_total": [
+          40.6,
+          40.7
+        ],
+        "cpu_pct": [
+          7.53,
+          7.66
+        ],
+        "ctx_switches": [
+          21052,
+          21060
+        ],
+        "ctx_involuntary": [
+          8,
+          15
+        ],
+        "ctx_jackd": [
+          2814,
+          2815
+        ],
+        "ctx_jackd_involuntary": [
+          0,
+          0
+        ],
+        "xruns": [
+          0,
+          0
+        ],
+        "latency_frames": [
+          0,
+          0
+        ],
+        "jack_clients": [
+          7,
+          7
+        ],
+        "xruns_driver": [
+          0,
+          0
+        ],
+        "xruns_clients": [
+          0,
+          0
+        ],
+        "xruns_log": [
+          0,
+          0
+        ],
+        "cycle_end_p50": [
+          418.0,
+          423.0
+        ],
+        "cycle_end_p99": [
+          841.0,
+          934.0
+        ],
+        "cycle_end_p999": [
+          1046.0,
+          1358.0
+        ],
+        "cycle_end_max": [
+          1116.0,
+          1510.0
+        ],
+        "misses_per_hour": [
+          0.0,
+          0.0
+        ]
+      },
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "same8-eq",
+      "title": "the same EQ eight times in series (x42 fil4, LV2 on every host), sine in",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "x42 fil4 stereo (LV2)",
+        "x42 fil4 stereo (LV2)",
+        "x42 fil4 stereo (LV2)",
+        "x42 fil4 stereo (LV2)",
+        "x42 fil4 stereo (LV2)",
+        "x42 fil4 stereo (LV2)",
+        "x42 fil4 stereo (LV2)",
+        "x42 fil4 stereo (LV2)"
+      ],
+      "dsp_load_avg": 5.0,
+      "dsp_load_max": 6.03,
+      "samples": 10,
+      "rss_mb": 127.3,
+      "add_ms": 548.1,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "pool-add",
+      "pool_max": 8,
+      "pool_shape": "shared",
+      "xruns": 0,
+      "xruns_clients": 0,
+      "xruns_log": 0,
+      "xruns_driver": 0,
+      "period_us": 5333.5,
+      "cycle_end_p50": 242.0,
+      "cycle_end_p99": 679.0,
+      "cycle_end_p999": 962.0,
+      "cycle_end_max": 1121.0,
+      "misses_per_hour": 0.0,
+      "cycles": 2814,
+      "processes": 2,
+      "rss_mb_total": 127.3,
+      "pss_mb_total": 33.9,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 721308,
+          "rss_mb": 119.5,
+          "pss_mb": 30.3
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 721292,
+          "rss_mb": 7.8,
+          "pss_mb": 3.6
+        }
+      ],
+      "pss_split": {
+        "daemon": 3.6,
+        "workers": null,
+        "pool": 30.3,
+        "jack": 42.6
+      },
+      "sched_fifo": true,
+      "cpu_pct": 4.33,
+      "ctx_switches": 23870,
+      "ctx_involuntary": 12,
+      "ctx_jackd": 2815,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 0,
+      "jack_clients": 8,
+      "output": {
+        "rms_db": -17.0,
+        "peak_db": -14.0,
+        "seconds": 1.0
+      },
+      "repeats": 3,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.5,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        },
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.5,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        },
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.9,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "spread": {
+        "dsp_load_avg": [
+          4.96,
+          5.23
+        ],
+        "dsp_load_max": [
+          5.38,
+          6.44
+        ],
+        "rss_mb": [
+          127.3,
+          127.3
+        ],
+        "add_ms": [
+          543.6,
+          559.4
+        ],
+        "processes": [
+          2,
+          2
+        ],
+        "rss_mb_total": [
+          127.3,
+          127.3
+        ],
+        "pss_mb_total": [
+          33.9,
+          34.0
+        ],
+        "cpu_pct": [
+          4.26,
+          4.46
+        ],
+        "ctx_switches": [
+          23865,
+          23877
+        ],
+        "ctx_involuntary": [
+          7,
+          20
+        ],
+        "ctx_jackd": [
+          2815,
+          2815
+        ],
+        "ctx_jackd_involuntary": [
+          0,
+          0
+        ],
+        "xruns": [
+          0,
+          0
+        ],
+        "latency_frames": [
+          0,
+          0
+        ],
+        "jack_clients": [
+          8,
+          8
+        ],
+        "xruns_driver": [
+          0,
+          0
+        ],
+        "xruns_clients": [
+          0,
+          0
+        ],
+        "xruns_log": [
+          0,
+          0
+        ],
+        "cycle_end_p50": [
+          242.0,
+          247.0
+        ],
+        "cycle_end_p99": [
+          671.0,
+          688.0
+        ],
+        "cycle_end_p999": [
+          943.0,
+          984.0
+        ],
+        "cycle_end_max": [
+          970.0,
+          1179.0
+        ],
+        "misses_per_hour": [
+          0.0,
+          0.0
+        ]
+      },
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "same8-comp",
+      "title": "the same compressor eight times in series (omx-comp, LV2 on every host), sine in",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "omx-comp (LV2)",
+        "omx-comp (LV2)",
+        "omx-comp (LV2)",
+        "omx-comp (LV2)",
+        "omx-comp (LV2)",
+        "omx-comp (LV2)",
+        "omx-comp (LV2)",
+        "omx-comp (LV2)"
+      ],
+      "dsp_load_avg": 3.4,
+      "dsp_load_max": 3.73,
+      "samples": 10,
+      "rss_mb": 124.6,
+      "add_ms": 527.6,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "pool-add",
+      "pool_max": 8,
+      "pool_shape": "shared",
+      "xruns": 0,
+      "xruns_clients": 0,
+      "xruns_log": 0,
+      "xruns_driver": 0,
+      "period_us": 5333.5,
+      "cycle_end_p50": 160.0,
+      "cycle_end_p99": 592.0,
+      "cycle_end_p999": 800.0,
+      "cycle_end_max": 846.0,
+      "misses_per_hour": 0.0,
+      "cycles": 2814,
+      "processes": 2,
+      "rss_mb_total": 124.6,
+      "pss_mb_total": 31.4,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 722595,
+          "rss_mb": 116.9,
+          "pss_mb": 27.8
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 722579,
+          "rss_mb": 7.8,
+          "pss_mb": 3.6
+        }
+      ],
+      "pss_split": {
+        "daemon": 3.6,
+        "workers": null,
+        "pool": 27.8,
+        "jack": 42.6
+      },
+      "sched_fifo": true,
+      "cpu_pct": 2.73,
+      "ctx_switches": 23872,
+      "ctx_involuntary": 15,
+      "ctx_jackd": 2815,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 0,
+      "jack_clients": 8,
+      "output": {
+        "rms_db": -22.5,
+        "peak_db": -19.5,
+        "seconds": 1.0
+      },
+      "repeats": 3,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 47.4,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        },
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.3,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.3,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        },
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 47.4,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.9,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "spread": {
+        "dsp_load_avg": [
+          3.29,
+          3.42
+        ],
+        "dsp_load_max": [
+          3.71,
+          3.83
+        ],
+        "rss_mb": [
+          124.6,
+          124.6
+        ],
+        "add_ms": [
+          527.5,
+          527.6
+        ],
+        "processes": [
+          2,
+          2
+        ],
+        "rss_mb_total": [
+          124.6,
+          124.6
+        ],
+        "pss_mb_total": [
+          31.4,
+          31.5
+        ],
+        "cpu_pct": [
+          2.73,
+          2.87
+        ],
+        "ctx_switches": [
+          23871,
+          23873
+        ],
+        "ctx_involuntary": [
+          13,
+          15
+        ],
+        "ctx_jackd": [
+          2815,
+          2815
+        ],
+        "ctx_jackd_involuntary": [
+          0,
+          0
+        ],
+        "xruns": [
+          0,
+          0
+        ],
+        "latency_frames": [
+          0,
+          0
+        ],
+        "jack_clients": [
+          8,
+          8
+        ],
+        "xruns_driver": [
+          0,
+          0
+        ],
+        "xruns_clients": [
+          0,
+          0
+        ],
+        "xruns_log": [
+          0,
+          0
+        ],
+        "cycle_end_p50": [
+          155.0,
+          161.0
+        ],
+        "cycle_end_p99": [
+          572.0,
+          655.0
+        ],
+        "cycle_end_p999": [
+          744.0,
+          951.0
+        ],
+        "cycle_end_max": [
+          842.0,
+          1051.0
+        ],
+        "misses_per_hour": [
+          0.0,
+          0.0
+        ]
+      },
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ],
+        "rerun": true,
+        "first_dsp_load_avg": 3.4
+      }
+    },
+    {
+      "id": "zy-many-sfizz",
+      "title": "Sfizz on 8 channels, chords into every one",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "Sfizz (http://sfztools.github.io/sfizz) (LV2)",
+        "Sfizz (http://sfztools.github.io/sfizz) (LV2)",
+        "Sfizz (http://sfztools.github.io/sfizz) (LV2)",
+        "Sfizz (http://sfztools.github.io/sfizz) (LV2)",
+        "Sfizz (http://sfztools.github.io/sfizz) (LV2)",
+        "Sfizz (http://sfztools.github.io/sfizz) (LV2)",
+        "Sfizz (http://sfztools.github.io/sfizz) (LV2)",
+        "Sfizz (http://sfztools.github.io/sfizz) (LV2)"
+      ],
+      "dsp_load_avg": 6.19,
+      "dsp_load_max": 8.31,
+      "samples": 10,
+      "rss_mb": 153.1,
+      "add_ms": 781.4,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "",
+      "stress": "none",
+      "mode": "pool-add",
+      "pool_max": 8,
+      "polyphony": 4,
+      "pool_shape": "shared",
+      "xruns": 0,
+      "xruns_clients": 0,
+      "xruns_log": 0,
+      "xruns_driver": 0,
+      "period_us": 5333.5,
+      "cycle_end_p50": 292.0,
+      "cycle_end_p99": 881.0,
+      "cycle_end_p999": 1070.0,
+      "cycle_end_max": 1170.0,
+      "misses_per_hour": 0.0,
+      "cycles": 2814,
+      "processes": 2,
+      "rss_mb_total": 153.1,
+      "pss_mb_total": 60.0,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 723836,
+          "rss_mb": 145.3,
+          "pss_mb": 56.3
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 723820,
+          "rss_mb": 7.8,
+          "pss_mb": 3.7
+        }
+      ],
+      "pss_split": {
+        "daemon": 3.8,
+        "workers": null,
+        "pool": 56.3,
+        "jack": 42.6
+      },
+      "sched_fifo": true,
+      "cpu_pct": 11.93,
+      "ctx_switches": 23892,
+      "ctx_involuntary": 19,
+      "ctx_jackd": 2815,
+      "ctx_jackd_involuntary": 0,
+      "latency_frames": 0,
+      "jack_clients": 8,
+      "output": {
+        "rms_db": -13.2,
+        "peak_db": -5.1,
+        "seconds": 1.0
+      },
+      "repeats": 3,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 47.4,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.9,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        },
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 47.4,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 47.4,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        },
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 46.3,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "spread": {
+        "dsp_load_avg": [
+          6.14,
+          6.28
+        ],
+        "dsp_load_max": [
+          8.15,
+          8.49
+        ],
+        "rss_mb": [
+          153.1,
+          153.2
+        ],
+        "add_ms": [
+          781.1,
+          786.6
+        ],
+        "processes": [
+          2,
+          2
+        ],
+        "rss_mb_total": [
+          153.1,
+          153.2
+        ],
+        "pss_mb_total": [
+          60.0,
+          60.1
+        ],
+        "cpu_pct": [
+          11.73,
+          12.13
+        ],
+        "ctx_switches": [
+          23883,
+          23905
+        ],
+        "ctx_involuntary": [
+          10,
+          33
+        ],
+        "ctx_jackd": [
+          2815,
+          2815
+        ],
+        "ctx_jackd_involuntary": [
+          0,
+          0
+        ],
+        "xruns": [
+          0,
+          0
+        ],
+        "latency_frames": [
+          0,
+          0
+        ],
+        "jack_clients": [
+          8,
+          8
+        ],
+        "xruns_driver": [
+          0,
+          0
+        ],
+        "xruns_clients": [
+          0,
+          0
+        ],
+        "xruns_log": [
+          0,
+          0
+        ],
+        "cycle_end_p50": [
+          285.0,
+          293.0
+        ],
+        "cycle_end_p99": [
+          860.0,
+          912.0
+        ],
+        "cycle_end_p999": [
+          1046.0,
+          1111.0
+        ],
+        "cycle_end_max": [
+          1157.0,
+          1215.0
+        ],
+        "misses_per_hour": [
+          0.0,
+          0.0
+        ]
+      },
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    },
+    {
+      "id": "zy-many-pianoteq",
+      "title": "Pianoteq on 4 channels, chords into every one",
+      "host": "H2",
+      "rate": 48000,
+      "frames": 256,
+      "plugins": [
+        "Pianoteq (https://www.modartt.com/lv2/Pianoteq9) (LV2)",
+        "Pianoteq (https://www.modartt.com/lv2/Pianoteq9) (LV2)",
+        "Pianoteq (https://www.modartt.com/lv2/Pianoteq9) (LV2)",
+        "Pianoteq (https://www.modartt.com/lv2/Pianoteq9) (LV2)"
+      ],
+      "dsp_load_avg": 50.3,
+      "dsp_load_max": 51.5,
+      "samples": 10,
+      "rss_mb": 550.1,
+      "add_ms": 3450.4,
+      "recover_ms": null,
+      "status": "ok",
+      "note": "xruns: the driver overran 0 time(s); the probe heard 9 notification(s), jackd logged 3 event(s)",
+      "stress": "none",
+      "mode": "pool-add",
+      "pool_max": 8,
+      "polyphony": 4,
+      "pool_shape": "shared",
+      "xruns": 0,
+      "xruns_clients": 4,
+      "xruns_log": 2,
+      "xruns_driver": 0,
+      "period_us": 5333.5,
+      "cycle_end_p50": 2175.0,
+      "cycle_end_p99": 3459.0,
+      "cycle_end_p999": 4087.0,
+      "cycle_end_max": 4602.0,
+      "misses_per_hour": 0.0,
+      "cycles": 2815,
+      "processes": 2,
+      "rss_mb_total": 550.1,
+      "pss_mb_total": 456.6,
+      "process_set": [
+        {
+          "name": "omx-clap-host",
+          "pid": 724803,
+          "rss_mb": 542.4,
+          "pss_mb": 452.9
+        },
+        {
+          "name": "plugin-hostd",
+          "pid": 724787,
+          "rss_mb": 7.8,
+          "pss_mb": 3.6
+        }
+      ],
+      "pss_split": {
+        "daemon": 3.7,
+        "workers": null,
+        "pool": 452.9,
+        "jack": 42.6
+      },
+      "sched_fifo": true,
+      "cpu_pct": 125.81,
+      "ctx_switches": 66252,
+      "ctx_involuntary": 6098,
+      "ctx_jackd": 2825,
+      "ctx_jackd_involuntary": 4,
+      "latency_frames": 0,
+      "jack_clients": 4,
+      "output": {
+        "rms_db": -27.7,
+        "peak_db": -13.5,
+        "seconds": 1.0
+      },
+      "repeats": 3,
+      "repeat_state": [
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 48.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 50.1,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        },
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 49.0,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 50.7,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        },
+        {
+          "before": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 50.1,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          },
+          "after": {
+            "freq_mhz": [
+              2400.0,
+              2400.0,
+              2400.0,
+              2400.0
+            ],
+            "freq_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "temp_c": 51.8,
+            "throttled": "0x0",
+            "cpufreq_driver": "cpufreq-dt",
+            "pstate": null,
+            "governor": "performance",
+            "throttle_core": null,
+            "throttle_package": null,
+            "host_cores": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "jackd_cores": [
+              0,
+              2,
+              3
+            ],
+            "usb_irq_core": 0
+          }
+        }
+      ],
+      "spread": {
+        "dsp_load_avg": [
+          50.02,
+          51.26
+        ],
+        "dsp_load_max": [
+          51.0,
+          55.36
+        ],
+        "rss_mb": [
+          550.1,
+          550.2
+        ],
+        "add_ms": [
+          3435.5,
+          3477.1
+        ],
+        "processes": [
+          2,
+          2
+        ],
+        "rss_mb_total": [
+          550.1,
+          550.2
+        ],
+        "pss_mb_total": [
+          456.6,
+          456.6
+        ],
+        "cpu_pct": [
+          124.67,
+          127.08
+        ],
+        "ctx_switches": [
+          64895,
+          67465
+        ],
+        "ctx_involuntary": [
+          5638,
+          7267
+        ],
+        "ctx_jackd": [
+          2816,
+          2838
+        ],
+        "ctx_jackd_involuntary": [
+          0,
+          14
+        ],
+        "xruns": [
+          0,
+          0
+        ],
+        "latency_frames": [
+          0,
+          0
+        ],
+        "jack_clients": [
+          4,
+          4
+        ],
+        "xruns_driver": [
+          0,
+          0
+        ],
+        "xruns_clients": [
+          0,
+          9
+        ],
+        "xruns_log": [
+          0,
+          3
+        ],
+        "cycle_end_p50": [
+          2043.0,
+          2470.0
+        ],
+        "cycle_end_p99": [
+          3401.0,
+          3549.0
+        ],
+        "cycle_end_p999": [
+          3706.0,
+          4372.0
+        ],
+        "cycle_end_max": [
+          4324.0,
+          5061.0
+        ],
+        "misses_per_hour": [
+          0.0,
+          0.0
+        ]
+      },
+      "gate": {
+        "verdict": "pass",
+        "reasons": [],
+        "notes": [
+          "a thread of the host ran on core 0, the one that takes the USB interrupt"
+        ]
+      }
+    }
+  ],
+  "software_channel": {
+    "plugin-hostd": "https://www.openmixer.org/staging/deb/debian/trixie ./",
+    "omx-clap-host": "https://www.openmixer.org/staging/deb/debian/trixie ./",
+    "mod-host": "https://www.openmixer.org/deb/debian/trixie ./",
+    "jalv": "http://deb.debian.org/debian trixie/main",
+    "jack": "https://www.openmixer.org/deb/debian/trixie ./",
+    "omx-plugins-clap": "https://www.openmixer.org/staging/deb/debian/trixie ./",
+    "omx-plugins-lv2": "https://www.openmixer.org/staging/deb/debian/trixie ./",
+    "calf-plugins": "http://ppa.launchpad.net/kxstudio-debian/plugins/ubuntu bionic/main",
+    "libomx-clap1": "https://www.openmixer.org/staging/deb/debian/trixie ./",
+    "plugin-qualify": "https://www.openmixer.org/staging/deb/debian/trixie ./",
+    "plugin-qualification-db": "https://www.openmixer.org/staging/deb/debian/trixie ./",
+    "plugin-qualification-records": "https://www.openmixer.org/staging/deb/debian/trixie ./"
+  },
+  "channel": {
+    "name": "testing"
+  },
+  "matrix_step": "pool",
+  "window_s": 10,
+  "warmup_s": 5
+}

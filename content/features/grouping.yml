@@ -18,11 +18,11 @@ card:
   en:
     title: A chain in one worker
     line: Plugins in series share one worker and one JACK client. You get most of the memory back.
-    text: "The daemon plans what can run together: a run of plugins in series is one worker, and a parallel slot, the mixer strip or a jalv plugin ends the run. A processor that runs alone has a Grouping entry in its options that says why. Grouping is off until you turn it on."
+    text: "The daemon plans what can run together: a run of plugins in series is one worker, and a parallel slot, the mixer strip or a jalv plugin ends the run. A processor that runs alone has a Grouping entry in its options that says why. It decides from the number of plugins, their measured cost and the buffer size; there is nothing to turn on."
   ca:
     title: Una cadena en un sol worker
     line: Els plugins en sèrie comparteixen un worker i un client JACK. Recuperes gairebé tota la memòria.
-    text: "El dimoni planifica què pot córrer junt: una tirada de plugins en sèrie és un sol worker, i un espai en paral·lel, el canal del mesclador o un plugin de jalv l'acaben. Un processador que corre sol té una entrada Grouping a les opcions que diu per què. L'agrupació està desactivada fins que l'actives."
+    text: "El dimoni planifica què pot córrer junt: una tirada de plugins en sèrie és un sol worker, i un espai en paral·lel, el canal del mesclador o un plugin de jalv l'acaben. Un processador que corre sol té una entrada Grouping a les opcions que diu per què. Ho decideix pel nombre de plugins, el cost mesurat i la mida del buffer; no cal activar res."
 proof:
   - kind: bench
     rate: 48 kHz

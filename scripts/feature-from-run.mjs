@@ -1,46 +1,50 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// The Pi 5 benchmark card, content/features/pi-bench.yml, generated from the newest published run of the current
-// harness on the Pi 5 (benchmarks/runs/rpi5-*.json not named by benchmarks/legacy-runs.json). Nothing on the card is
-// typed: every figure, version and the channel are read from the run, so a card cannot quote a run the page does not
-// show, or mix two modes in one sentence.
+// The Pi 5 benchmark card, content/features/pi-bench.yml, generated from the newest published set of the current
+// harness on the Pi 5 (benchmarks/runs/rpi5-*.json not named by benchmarks/legacy-runs.json, the documents of one
+// package set read as one, as the page reads them: benchmarkModel.ts benchSets). Nothing on the card is typed: every
+// figure, version and the channel are read from the set, so a card cannot quote a run the page does not show, or mix
+// two modes in one sentence.
 //
 //   node scripts/feature-from-run.mjs            write content/features/pi-bench.yml
 //   node scripts/feature-from-run.mjs --verify   the committed card is what the runs give (exit 1 otherwise)
 //   ... --root <dir>                             the site checkout to read and write (default: this one)
 //
 // With no run of the current harness on the Pi 5 the card is SHELVED (kept in its record, shown on no page), its
-// proof empty: no figure is sold until a run measured it. With one, per rate of the run: the headline set (cvc16, else
-// cvp16) at its smallest buffer, plugin-hostd in its best headline placement (auto, else chain-add, else pool) against
-// mod-host and jalv, DSP load and PSS; an unstable or failed cell is said as such, never as a figure.
+// proof empty: no figure is sold until a run measured it. With one, per rate of the set: the headline set (cvl16, the
+// 16 LV2 plugins every host runs; else cvc16, else cvp16) at its smallest buffer, plugin-hostd in its best headline
+// placement (auto, else chain-add, else pool) against mod-host and jalv, DSP load and PSS; an unstable or failed cell
+// is said as such, never as a figure; a rate that ran on no sound card names its driver (the dummy driver has no
+// hardware clock, so its xruns and loads are not the card's).
 // `npm run benchmarks:feature` writes the card and regenerates the feature data the pages read (gen-features.mjs).
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stringify } from 'yaml';
+import { jackOf, latestSetPerClass } from '../app/utils/benchmarkModel.ts';
 
-const HEADLINE_SETS = ['cvc16', 'cvp16'];
+const HEADLINE_SETS = ['cvl16', 'cvc16', 'cvp16'];
 const H2_MODES = ['auto', 'chain-add', 'pool'];
 const MODE_WORDS = {
   en: { auto: 'placed by the daemon', 'chain-add': 'added into one chain', pool: 'in a shared pool' },
   ca: { auto: 'ubicat pel dimoni', 'chain-add': 'afegit en una sola cadena', pool: 'en un pool compartit' },
 };
 
-/** The newest run of the current harness on the Pi 5, or null. */
+/** The newest set of the current harness on the Pi 5 (the documents of one package set, read as one), or null. */
 export function newestCurrentRun(root) {
   const legacyFile = join(root, 'benchmarks/legacy-runs.json');
   const legacy = new Set(existsSync(legacyFile) ? JSON.parse(readFileSync(legacyFile, 'utf8')).runs : []);
-  const ids = readdirSync(join(root, 'benchmarks/runs'))
+  const runs = readdirSync(join(root, 'benchmarks/runs'))
     .filter((f) => f.startsWith('rpi5-') && f.endsWith('.json'))
-    .map((f) => f.replace(/\.json$/, ''))
-    .filter((id) => !legacy.has(id));
-  const order = (id) => { const [, day, seq] = id.split('-'); return [day, Number(seq)]; };
-  ids.sort((a, b) => { const [da, sa] = order(a); const [db, sb] = order(b); return da.localeCompare(db) || sa - sb; });
-  const id = ids.at(-1);
-  return id ? JSON.parse(readFileSync(join(root, 'benchmarks/runs', `${id}.json`), 'utf8')) : null;
+    .map((f) => JSON.parse(readFileSync(join(root, 'benchmarks/runs', f), 'utf8')))
+    .filter((r) => !legacy.has(r.id));
+  return latestSetPerClass(runs).get('rpi5') ?? null;
 }
+
+/** The documents of a set, newest first (a single run is its own). */
+const idsOf = (run) => run.ids ?? [run.id];
 
 const num = (n, lang) => (lang === 'ca' ? String(n).replace('.', ',') : String(n));
 
@@ -69,13 +73,16 @@ export function proofOf(run) {
     const mode = H2_MODES.find((m) => cell('H2', m)) ?? 'auto';
     const n = (at[0].plugins ?? []).length;
     const khz = rate / 1000;
+    const doc = (cell('H2', mode) ?? at[0]).source ?? run.id;
+    const jack = jackOf(run, rate);
+    const driver = jack && jack.driver !== 'alsa' ? { en: `, on the ${jack.driver} driver`, ca: `, amb el controlador ${jack.driver}` } : { en: '', ca: '' };
     out.push({
       kind: 'bench',
       rate: `${khz} kHz, ${frames} frames`,
       figure: true,
       with: withLine,
-      en: `${n} plugins at ${khz} kHz, ${frames} frames, run ${run.id}: plugin-hostd ${MODE_WORDS.en[mode]} ${cellText(cell('H2', mode), 'en')}; mod-host ${cellText(cell('H3'), 'en')}; jalv ${cellText(cell('H4'), 'en')}. DSP load, then PSS.`,
-      ca: `${n} plugins a ${num(khz, 'ca')} kHz, ${frames} mostres, execució ${run.id}: plugin-hostd ${MODE_WORDS.ca[mode]} ${cellText(cell('H2', mode), 'ca')}; mod-host ${cellText(cell('H3'), 'ca')}; jalv ${cellText(cell('H4'), 'ca')}. Càrrega de DSP i després PSS.`,
+      en: `${n} plugins at ${khz} kHz, ${frames} frames, run ${doc}${driver.en}: plugin-hostd ${MODE_WORDS.en[mode]} ${cellText(cell('H2', mode), 'en')}; mod-host ${cellText(cell('H3'), 'en')}; jalv ${cellText(cell('H4'), 'en')}. DSP load, then PSS.`,
+      ca: `${n} plugins a ${num(khz, 'ca')} kHz, ${frames} mostres, execució ${doc}${driver.ca}: plugin-hostd ${MODE_WORDS.ca[mode]} ${cellText(cell('H2', mode), 'ca')}; mod-host ${cellText(cell('H3'), 'ca')}; jalv ${cellText(cell('H4'), 'ca')}. Càrrega de DSP i després PSS.`,
     });
   }
   return out;
@@ -98,13 +105,15 @@ export function cardRecord(run) {
     };
   }
   const v = `plugin-hostd ${run.software['plugin-hostd']}`;
+  const ids = [...idsOf(run)].sort().join(', ');
+  const one = idsOf(run).length === 1;
   return {
     ...head,
     surfaces: { libraries: { state: 'released', version: v }, zynthian: { state: 'released', version: v }, console: { state: 'none' } },
     detail: '/benchmarks',
     card: {
-      en: { title: 'Measured on a Pi 5', line: `The same plugins on plugin-hostd, mod-host and jalv, from run ${run.id} on the benchmarks page.`, text: `Every figure of this card is generated from run ${run.id}: packages from the ${run.channel?.name} channel, the median of the repeats of each cell. None is typed.` },
-      ca: { title: 'Mesurat en una Pi 5', line: `Els mateixos plugins a plugin-hostd, mod-host i jalv, de l'execució ${run.id} de la pàgina de mesuraments.`, text: `Cada xifra d'aquesta targeta es genera a partir de l'execució ${run.id}: paquets del canal ${run.channel?.name}, la mediana de les repeticions de cada cel·la. Cap no s'escriu a mà.` },
+      en: { title: 'Measured on a Pi 5', line: `The same plugins on plugin-hostd, mod-host and jalv, from the ${one ? 'run' : 'runs'} of ${v} on the benchmarks page.`, text: `Every figure of this card is generated from ${one ? 'run' : 'the runs'} ${ids}: packages from the ${run.channel?.name} channel, the median of the repeats of each cell. None is typed.` },
+      ca: { title: 'Mesurat en una Pi 5', line: `Els mateixos plugins a plugin-hostd, mod-host i jalv, de ${one ? "l'execució" : 'les execucions'} de ${v} de la pàgina de mesuraments.`, text: `Cada xifra d'aquesta targeta es genera a partir de ${one ? "l'execució" : 'les execucions'} ${ids}: paquets del canal ${run.channel?.name}, la mediana de les repeticions de cada cel·la. Cap no s'escriu a mà.` },
     },
     proof: proofOf(run),
   };

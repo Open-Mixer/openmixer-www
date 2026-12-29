@@ -2,10 +2,11 @@
 <script setup lang="ts">
 /**
  * The Zynthian book's contents, in reading order: what it is, then the book's parts, which follow the uses Zynthian
- * itself presents (each with its numeral, its opening paragraph and its chapters numbered in reading order, all from
- * the generator's one order source), then the evidence. Every page of the book is under one of them. The pages and the
+ * itself presents (each with its numeral and its chapters numbered in reading order, from the generator's one order
+ * source), then the evidence. A part's opening paragraph is this site's own, in both languages. The parts on how to adopt
+ * the work and what comes after it are not listed: the series they plan is closed; their pages stay at their address. The pages and the
  * versions come from app/data/zynthian-book.json, which the book's generator writes with the pages themselves
- * (public/docs/zynthian/book/); nothing here is typed by hand, and a page the generator wrote is always listed.
+ * (public/docs/zynthian/book/).
  */
 import book from '~/data/zynthian-book.json';
 
@@ -13,9 +14,11 @@ const { t } = useI18n();
 const href = (slug: string) => `/docs/zynthian/book/${slug}.html`;
 /** A page of the contents: a chapter carries its number in reading order, a chapter folder's other pages are `sub`. */
 type Page = { slug: string; title: string; n?: number; sub?: boolean };
-/** A section: the book's parts carry their numeral and their use's opening paragraph. */
-type Part = { id: string; title: string; numeral?: string; intro?: string; pages: Page[] };
-const parts = book.parts as Part[];
+/** A section: the book's parts carry their numeral. */
+type Part = { id: string; title: string; numeral?: string; pages: Page[] };
+const CLOSED = ['adopt', 'coming'];
+const parts = (book.parts as Part[]).filter((p) => !CLOSED.includes(p.id));
+const INTROS = ['keys', 'samples', 'effects', 'screen', 'snapshots'];
 </script>
 
 <template>
@@ -29,7 +32,7 @@ const parts = book.parts as Part[];
           <h3 class="font-display text-lg font-semibold text-ink">
             <template v-if="part.numeral">{{ t('docsZynthian.book.part', { n: part.numeral }) }} · </template>{{ t(`docsZynthian.book.parts.${part.id}`) }}
           </h3>
-          <p v-if="part.intro" class="mt-1 text-sm leading-relaxed text-ink-dim">{{ part.intro }}</p>
+          <p v-if="INTROS.includes(part.id)" class="mt-1 text-sm leading-relaxed text-ink-dim">{{ t(`docsZynthian.book.intros.${part.id}`) }}</p>
           <ul class="mt-2 grid gap-1 sm:grid-cols-2">
             <li v-for="page in part.pages" :key="page.slug" :class="{ 'pl-6 text-sm': page.sub }">
               <a :href="href(page.slug)" class="text-accent underline-offset-2 hover:underline"><span v-if="page.n" class="font-mono">{{ page.n }}. </span>{{ page.title }}</a>
@@ -43,6 +46,7 @@ const parts = book.parts as Part[];
         <a :href="book.pack.zip" class="underline">zip</a>
       </p>
       <p class="mt-2 text-sm text-ink-dim">{{ t('docsZynthian.book.english') }}</p>
+      <p class="mt-4 font-mono text-xs leading-relaxed text-ink-faint">{{ t('docsZynthian.book.footer') }}</p>
     </div>
   </section>
 </template>

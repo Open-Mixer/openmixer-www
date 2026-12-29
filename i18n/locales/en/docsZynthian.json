@@ -11,42 +11,40 @@
     },
     "what": {
       "title": "What it is.",
-      "p1": "Zynthian is an open synthesizer and effects platform on a Raspberry Pi. It runs LV2 plugins through its own engines: mod-host, behind MOD-UI, which runs its effect chains, and jalv, which runs one plugin per process. plugin-hostd speaks mod-host's protocol and runs each plugin, LV2 or CLAP, in a worker process, so a plugin that crashes takes down only its own worker, which is put back with its settings. A whole chain can run in one worker instead of one process per plugin, and plugin-qualify measures each plugin on the device first, so the menus are built from what it found.",
+      "p1": "Zynthian is an open synthesizer and effects platform on a Raspberry Pi. It runs LV2 plugins through its own engines: mod-host, behind MOD-UI, which runs its effect chains, and jalv, which runs one plugin per process. plugin-hostd speaks mod-host's protocol and runs each plugin, LV2 or CLAP, in a worker process, so a plugin that crashes takes down only its own worker, which is put back with its settings. A whole chain can run in one worker instead of one process per plugin, and plugin-qualification measures each plugin on the device first, so the menus are built from what it found.",
       "p2": "With it Zynthian gets a plugin-hostd engine beside jalv for LV2 and CLAP plugins in chains, plugin-hostd as a switchable replacement for mod-host under MOD-UI, plugin menus ordered and tagged from per-plugin qualification records, and chains whose plugins the daemon groups into as few workers as their pins allow."
     },
     "changes": {
       "title": "How much it changes in Zynthian.",
-      "p1": "Nothing in Zynthian depends on it. It stays on jackd: no file that configures JACK changes, and no PipeWire is involved. As offered to Zynthian, the plugin-hostd engine stays off until a user turns it on, and MOD-UI keeps mod-host until a user switches its backend; going back is the same setting.",
-      "p2": "Open-Mixer's forks of zynthian-ui and zynthian-sys have it on: plugin-hostd is the default plugin engine, in place of jalv, and MOD-UI's default backend, in place of mod-host, and the qualification sync is enabled. Every LV2 and CLAP plugin is listed once, under plugin-hostd and marked (PH). A plugin our host refuses stays in the list, marked not working, with its reason; nothing moves it to jalv. jalv remains an engine you can select.",
+      "p1": "Nothing in Zynthian depends on it. It stays on jackd: no file that configures JACK changes, and no PipeWire is involved. The plugin-hostd engine stays off until you turn it on, and MOD-UI keeps mod-host until you switch its backend; going back is the same setting.",
+      "p2": "The engine is not in Zynthian's own repositories: it is on the plugin-hostd branch of Open-Mixer's forks. With it chosen, every LV2 and CLAP plugin is listed once, under plugin-hostd and marked (PH). A plugin our host refuses stays in the list, marked not working, with its reason; nothing moves it to jalv. jalv remains the default engine, and one you can always select.",
       "p3": "What runs when nobody uses it: the interface starts a daemon only when a chain holds a plugin-hostd plugin. What stays enabled is the qualification sync, two minutes after boot at the lowest CPU and disk priority, skipping every plugin whose files have not changed, and omx-panel's MOD GUI and complement syncs. All of them can be disabled; the first sync on a device with many plugins is long."
     },
     "install": {
       "title": "Install it.",
-      "image": {
-        "title": "The image",
-        "where": "ZynthianOS Vangelis for the Raspberry Pi 4 and 5, with the forks of zynthian-ui and zynthian-sys, the OpenMixer apt repository, and plugin-hostd, omx-clap-host, omx-plugins, omx-panel and plugin-qualify installed and made the default. It is built from upstream's released Vangelis image with the fork's own update steps, as the fork's docs/openmixer-image.md describes, and will be a release of Open-Mixer's zynthian-sys fork, in parts with their sums. It is not published yet: until it is, install the packages on a Vangelis you already run, as below.",
-        "firstBoot": "The first boot does what any Zynthian card does once: it detects the kit, regenerates the SSH keys and the web certificate, creates the Wi-Fi access point, grows the file system to the card, and reboots once. Two minutes after boot the qualification sync starts in the background, at the lowest priority, and does not hold the boot; with the qualification records package installed it only checks that the plugin files are the ones the records describe."
-      },
       "existing": {
-        "title": "On an existing Vangelis",
-        "p1": "A Vangelis system already running needs no new image. As root, add the OpenMixer repository and install the packages:",
-        "records": "plugin-qualification-records holds the figures measured for these plugins on a Raspberry Pi 5, so they are qualified from the start; plugin-qualify qualifies any plugin you install later, in the background.",
-        "p2": "openmixer-release carries the signing key and the apt source of the running Debian release. This enables no service: mod-host, MOD-UI, jalv and the menus stay as they were until you switch them."
+        "title": "1. The packages",
+        "p1": "On the Raspberry Pi 4 or 5 of a Zynthian you already run, on Debian 13. As root, add the OpenMixer repository and install the packages:",
+        "records": "apt brings the rest with them: omx-clap-host, which loads the plugins; plugin-qualification, which measures each plugin you install, in the background; and plugin-qualification-db-base, with the figures already measured on a Raspberry Pi 5. If plugin-qualify or plugin-qualification-records is installed, those two take its place.",
+        "p2": "openmixer-release carries the signing key and the apt source. The packages turn on two background syncs, plugin-qualify-sync, which measures plugins, and omx-panel-sync, which writes the panels. mod-host, MOD-UI, jalv and the menus stay as they were. This install was tried in a clean Debian 13 container; it was not repeated on a Raspberry Pi with these versions.",
+        "served": "What the repository serves for the Raspberry Pi: {list}.",
+        "footer": "Read from the repository's arm64 index on {date}"
       },
       "switch": {
-        "title": "Turn it on, and back off",
-        "p1": "Three settings, each undone by setting it back:"
+        "title": "3. Turn it on, and back off",
+        "p1": "Two settings on the plugin-hostd branch, one for Zynthian's chains and one for MOD-UI. Each works without the other:",
+        "p2": "To go back, set them back. Nothing has to be removed:"
       },
       "store": {
-        "title": "A qualify.conf that still carries qualification_dir",
+        "title": "After an upgrade: a qualify.conf that still carries qualification_dir",
         "p1": "From plugin-qualify 0.21.2 on, the records are in the qualification store, /var/lib/omx/qualification/qualification.sqlite, and qualification_dir is not a setting any more. The installer writes /etc/omx/qualify.conf once and an upgrade leaves it as it is, so any install whose qualify.conf still has a qualification_dir line keeps it, and the qualification sync refuses to run. It prints plugin-qualify-sync: /etc/omx/qualify.conf:12: qualification_dir is not a setting (the number is the line's) and exits 2. Remove the line by hand, as root, and start the sync again:",
         "p2": "The records an older qualification_dir holds are not read, imported or removed: the sync starts its state afresh and goes through every plugin again, in the background."
       },
       "testing": {
-        "title": "Test the next version: the plugin-hostd and tomita-pipewire branches",
-        "p1": "Two testing branches live in Open-Mixer's forks of the six repositories webconf's Software Version page switches together: zynthian-ui, zynthian-webconf, zyncoder, zynthian-sys, zynthian-data and zynthian-help. Both are Zynthian's tomita with our changes merged on top, kept up to date with tomita by merges only, so an update always fast-forwards. A repository with nothing of ours carries tomita itself under the same name.",
+        "title": "2. The engine: the plugin-hostd branch",
+        "p1": "The engine is in Zynthian's interface, not in the packages, so it needs a branch. Two of them live in Open-Mixer's forks of the six repositories webconf's Software Version page switches together: zynthian-ui, zynthian-webconf, zyncoder, zynthian-sys, zynthian-data and zynthian-help. Both are Zynthian's tomita with our changes merged on top, kept up to date with tomita by merges only, so an update always fast-forwards. A repository with nothing of ours carries tomita itself under the same name.",
         "pipewire": "tomita-pipewire: tomita plus the optional PipeWire audio server, and nothing else.",
-        "hostd": "plugin-hostd: tomita plus every pull request of ours still open on Zynthian's repositories, plus the plugin-hostd series. It is the one to test everything together.",
+        "hostd": "plugin-hostd: tomita plus the plugin-hostd engine, its menus, panels and MOD-UI backend, our other changes to Zynthian and the same PipeWire option. It is the one this page describes.",
         "point": "As root on the Zynthian, point the six repositories at the forks and fetch them:",
         "webconf": "Then, in webconf, open Software Version, set Version to custom, turn the advanced view on (zyncoder, zynthian-sys, zynthian-data and zynthian-help are only listed there), choose plugin-hostd, or tomita-pipewire, for all six, and save. Then run Update Software. After the switch the Version field shows the branch's name, which is not one of its choices: keep custom if you save the page again.",
         "refresh": "Do not press Refresh available software versions for this: besides fetching, it deletes every local branch of the six repositories. The fetch above is enough for webconf to list the branches.",
@@ -56,9 +54,9 @@
           "pipewire": "jack2 stays the audio server. PipeWire runs only after zynthian_pipewire.sh enable, and disable puts jack2 back (see PipeWire, below).",
           "knobBar": "Knob Bar, in Admin, starts unchecked (ZYNTHIAN_UI_KNOB_BAR is off when it is not set).",
           "portable": "Portable Snapshot Paths, in Admin, starts unchecked (ZYNTHIAN_UI_SNAPSHOT_PORTABLE_PATHS).",
-          "engine": "The UI's plugin engine stays jalv and MOD-UI's backend stays jack_load until you switch them (Turn it on, and back off, above)."
+          "engine": "The UI's plugin engine stays jalv and MOD-UI's backend stays jack_load until you switch them (step 3, below)."
         },
-        "packages": "The plugin-hostd engine needs packages from the OpenMixer repository: plugin-hostd 0.26.0 or later and omx-clap 0.42.0 or later. They are not published yet, so leave the engine on jalv for now. The branch does not check those versions: with older ones installed the engine still starts, and the plugin-hostd chains we loaded on a Pi 5 with plugin-hostd 0.25.0 and omx-clap 0.38.2 played no sound. Upgrade them before switching the engine on.",
+        "packages": "The engine needs plugin-hostd 0.26.0 or later and omx-clap 0.42.0 or later, which the repository serves. The branch does not check those versions: with older ones the engine still starts, and the chains we loaded on a Pi 5 with plugin-hostd 0.25.0 and omx-clap 0.38.2 played no sound. If you installed them earlier, upgrade before switching the engine on. We have no run of the branch on a Raspberry Pi with the versions listed above.",
         "back": "To go back, point the six at Zynthian's repositories again, check out the branch you ran before, and update:",
         "recipes": "Update Software also runs Zynthian's own update recipes for the branch's patch level, which install and remove packages. Going back does not undo them."
       }
@@ -67,15 +65,15 @@
       "title": "Use it.",
       "intro": "With the plugin-hostd engine on, a plugin's menu entry ends in \"(PH)\". Select a chain, open its options and use Add Audio-FX processor; the plugin's controller pages follow its own sections.",
       "group": {
-        "title": "A group: plugins in series in one worker",
-        "p1": "With grouping on, a run of plugins in series in a chain shares one worker process and one JACK client instead of one process each. A group is what the chain has in series with nothing between: a parallel slot, the mixer strip or a jalv plugin ends it. A processor that runs alone has a Grouping entry in its options saying why.",
-        "p2": "Grouping is off unless you set it. It saves most of the memory of one process per plugin: 24 plugins in one chain take about 64 MB, against about 110 MB under mod-host.",
+        "title": "Plugins in series in one worker",
+        "p1": "A run of plugins in series in a chain can share one worker process and one JACK client instead of one process each. There is nothing to switch on: plugin-hostd plans it from the number of plugins, what each one costs as measured, and the buffer size. What a worker can share is what the chain has in series with nothing between: a parallel slot, the mixer strip or a jalv plugin ends it. A processor that runs alone has a Grouping entry in its options saying why.",
+        "p2": "Measured at 48 kHz and 256 frames on a Raspberry Pi 5 with 16 LV2 plugins in a chain: mod-host 9.0 % DSP load and 71 MB; plugin-hostd 0.23.9 with a shared pool 9.6 % and 66 MB, and left to choose by itself 10.9 % and 152 MB; jalv 10.5 % and 310 MB. The current package plans in a different way, and has not been measured in this table.",
         "more": "Every way plugin-hostd can group plugins, drawn: Plugin Hosting Groupings."
       },
       "strip": {
         "title": "A channel strip as plugins",
         "p1": "EQ and dynamics per chain are ordinary effects in that chain; Zynthian's mixer keeps its level, pan and sends. Either add separate plugins (omx keyed-gate, omx eq8, omx comp: you choose each one and its order, and eq8 has eight bands), or one plugin, omx strip: input trim, filters, a gate, an EQ of up to 32 bands (four at first, set by EQ Bands) and a compressor in stereo, in one load and one worker, its five stages in any order.",
-        "p2": "The install brings an example of it set for a voice, under Examples to load below. Its pages are the ones under Plugin panels."
+        "p2": "An example of it set for a voice is under Examples to load below. Its pages are the ones under Plugin panels."
       },
       "restore": {
         "title": "A chain restored without its mixer strip",
@@ -89,9 +87,9 @@
       "pages": "Every plugin's controls reach the four knobs in pages of four, one page per screen. The Easy page comes first, the controls a quick setup needs as the plugin declares them; then the plugin's own sections, each kept whole. A section of more than four controls goes on over pages counted 2/3, 3/3, and a section with an inner group is named by both, as EQ: EQ 1. A controller's title is its label and its unit's symbol (Trim dB, HPF Slope dB/oct, Comp Mix %); a control with no unit shows none.",
       "encoders": "In the page list the select knob moves through the pages and a press opens one; on a page the four knobs move its four controls in the order the page shows them, and Back returns to the list. A touch selects a control and a drag moves it. Each controller is drawn by its kind: a knob with its value and an arc, a switch as on or off, a choice with its word, a count with its number.",
       "screen": "A plugin whose panel has a curve, a meter or a bar group shows its panel in the list's place: omx-comp, omx-eq8, omx-geq, omx-multiband, omx-delay and omx-reverb. The page's four controls stay on the knobs, and the panel draws the page's section with its values and the curve above it on every page. plugin-hostd computes the curve from the plugin's values as they are now, so it moves as a knob moves; the word modelled in its corner says it is computed, not measured. An EQ draws its response over a log frequency axis, a compressor its transfer curve, a reverb its decay and a delay its taps. omx-geq's 31 bands and omx-multiband's crossovers are bar groups, one fader per member.",
-      "tk": "The panel is drawn by Zynthian's own toolkit, Tk with PIL, from the panel's layout read as data: the curve on top, then the sections, each control drawn the way the controllers around it are, the vintage face under the vintage look and the arc under stock. Each EQ band has a handle on the curve at its frequency, which a drag moves. No word of a value or a title is broken: a word wider than its place keeps its own width, and the vintage knob is whole inside its widget, its value fitted to its cap. The pictures on this page were taken again with the devel packages (plugin-hostd 0.23.2): omx-eq8's curve is drawn; omx-comp's, omx-delay's and omx-reverb's are not yet, their panels declaring no display with these packages.",
+      "tk": "The panel is drawn by Zynthian's own toolkit, Tk with PIL, from the panel's layout read as data: the curve on top, then the sections, each control drawn the way the controllers around it are, the vintage face under the vintage look and the arc under stock. Each EQ band has a handle on the curve at its frequency, which a drag moves. No word of a value or a title is broken: a word wider than its place keeps its own width, and the vintage knob is whole inside its widget, its value fitted to its cap. The pictures on this page were taken with plugin-hostd 0.23.2: omx-eq8's curve is drawn; omx-comp's, omx-delay's and omx-reverb's are not, because their panels declared no display in those packages.",
       "meters": "The Tk panel draws a plugin's meters in a column at the right, the fill and the peak marker by omx-dsp's meter view law (the libomxdsp-view0 package); a gain reduction hangs from the top. Each meter is labelled by its own name, read upwards beside its bar, and only omx-dsp's declaration decides which way it goes. Without that package the column stays empty and the log says why. A stereo meter is read from both of its channels and shows the louder one, or the deeper gain reduction.",
-      "touch": "On a touch screen the panel takes your fingers directly. A tap selects a control; a drag moves a knob, a switch or an EQ band's handle, and a drag on a meter moves nothing. Two fingers on a held EQ handle pinch its band's Q: spread them to raise it, close them to lower it. A second finger elsewhere neither steals the first one's control nor leaves it stuck, and a finger that lands while the panel is hidden does not move it. With a mouse, the wheel steps the control under it, Shift for five steps. These gestures are tested on a virtual multi-touch screen, over omx-eq8 and omx-comp running in plugin-hostd, each value read back from it; a real finger on a Zynthian's own screen is not proven yet.",
+      "touch": "On a touch screen the panel takes your fingers directly. A tap selects a control; a drag moves a knob, a switch or an EQ band's handle, and a drag on a meter moves nothing. Two fingers on a held EQ handle pinch its band's Q: spread them to raise it, close them to lower it. A second finger elsewhere neither steals the first one's control nor leaves it stuck, and a finger that lands while the panel is hidden does not move it. With a mouse, the wheel steps the control under it, Shift for five steps. These gestures are tested on a virtual multi-touch screen, over omx-eq8 and omx-comp running in plugin-hostd, each value read back from it; they have not been tried with a finger on a Zynthian's own screen.",
       "more": "Every omx plugin's pages, every curve kind and every picture, in the fork's notes"
     },
     "rta": {
@@ -111,14 +109,14 @@
     "v5": {
       "title": "The V5 layout: every controller on the right",
       "p1": "A V5 stacks its four controllers on the right, each a quarter of the screen wide, and the list or the panel fills the left; the other kits put two at each side. The setting is in the web configurator, Interface, UI Options, Controller widgets layout (ZYNTHIAN_UI_GRAPHIC_LAYOUT): Auto, the default, puts them on the right on a Z2, a V5 or a touch-only kit and at the corners on the others. On the encoders the four knobs move the page's controls top to bottom.",
-      "p2": "With the controllers on the right a panel has about 600 px of width instead of about 430, and lays more controls in a row. A tall panel, such as omx-multiband's or omx-delay's Taps, still uses only part of that width: the omx-panel change that grows a panel into the room it has is not published yet."
+      "p2": "With the controllers on the right a panel has about 600 px of width instead of about 430, and lays more controls in a row. A tall panel, such as omx-multiband's or omx-delay's Taps, uses only part of that width."
     },
     "mixbus": {
       "title": "Shared effects on a Mixbus",
       "p1": "One effect on a bus instead of one per chain, fed from each chain with Zynthian's own sends:",
       "step1": "Add a chain and choose Mixbus. In its options, Add Audio-FX processor: omx reverb, then omx delay, each \"(PH)\".",
       "step2": "In each chain that should feed it, open the mixer processor's controller page and raise the send level for that Mixbus, pre or post fader.",
-      "p2": "A plugin-hostd plugin behaves in a Mixbus as in any chain. A slot holds one processor or several, and several are parallel; a worker runs its plugins in series in one JACK client, so with grouping on:",
+      "p2": "A plugin-hostd plugin behaves in a Mixbus as in any chain. A slot holds one processor or several, and several are parallel; a worker runs its plugins in series in one JACK client. Where plugin-hostd puts plugins together, this is as far as each group can go:",
       "cols": {
         "slots": "Slots of the chain",
         "runs": "What runs"
@@ -149,7 +147,7 @@
     },
     "examples": {
       "title": "Examples to load",
-      "p1": "Installing OpenMixer on the Zynthian copies example snapshots, once, into the snapshot bank 001-OpenMixer examples. Every processor in them runs in plugin-hostd:",
+      "p1": "The openmixer branch of Open-Mixer's zynthian-sys holds example snapshots, and its install copies them once into the snapshot bank 001-OpenMixer examples. The packages alone do not bring them. Every processor in them runs in plugin-hostd:",
       "rack": "Hex Chain guitar rack: seven plugins in series, input trim, drive, amp, cabinet, modulation, delay and reverb, set for a clean to crunch tone.",
       "forge": "Hex Forge: the same rack as one plugin, which runs every block of the suite inside it.",
       "stomp": "Stomp pedalboard: a tuner, then overdrive, wah, phaser, delay and reverb that the footswitches turn on and off, and the two expression pedals on volume and wah, bound for a Behringer FCB1010 with riban's firmware.",
@@ -158,12 +156,12 @@
     },
     "surfaces": {
       "title": "Control surfaces",
-      "p1": "The OpenMixer set installs the control-surface libraries: libmackie (the Mackie Control codec), libsurface (the motor-fader behaviour every surface shares) and its Mackie and Control|24 modules, and libdiginet (the Control|24's Ethernet protocol).",
+      "p1": "Zynthian's Mackie Control driver in the fork can use two libraries of ours: libmackie (the Mackie Control codec) and libsurface (the motor-fader behaviour every surface shares). The OpenMixer repository does not serve these two for the Raspberry Pi. It does serve libdiginet, the Control|24's Ethernet protocol.",
       "p2": "With them, Zynthian's Mackie Control driver drives the faders of an X-Touch or any MCU-compatible surface through libsurface: a motor never moves a fader your finger holds, a page or bank change leaves a held fader alone, on release the fader goes to the mixer's value, the motor's own position reports are not taken for a move, and a burst of changes moves the motor once. The buttons, V-Pots and display are the driver's, as before. Without the libraries the driver works as it always has.",
-      "p3": "This is proven in tests against the libraries, not yet on a real X-Touch on a Zynthian. The Control|24 is reached over Ethernet, not MIDI, so Zynthian's control-device drivers cannot take it yet; the libraries are installed for it."
+      "p3": "This is proven in tests against the libraries; it has not been tried on a real X-Touch on a Zynthian. The Control|24 is reached over Ethernet, not MIDI, so Zynthian's control-device drivers cannot use it."
     },
     "shots": {
-      "slot": "Screenshot to come, after {after}.",
+      "slot": "No picture here ({after}).",
       "menu": {
         "alt": "Zynthian's Reverb menu sorted by qualification tier: each plugin followed by its tier, whether it shares a worker and whether its latency is within the line",
         "caption": "The plugin menu sorted by qualification tier, each row's tier read from its qualification record through plugin-db"
@@ -258,7 +256,7 @@
       },
       "stripOrder480": {
         "alt": "omx strip's Order page at 480x320: one Order controller at 0",
-        "caption": "Today's Order page, one parameter"
+        "caption": "The former Order page, one parameter"
       },
       "stripEq800": {
         "alt": "omx strip's first EQ band at 800x480: type, frequency, gain and Q",
@@ -351,7 +349,7 @@
       },
       "measured": {
         "title": "What it gives",
-        "p1": "Measured on a Raspberry Pi 5 at 48 kHz and 256 frames, so the block is due in 5333 µs. The plugin is a test plugin that splits each block into 16 tasks, because no plugin on the Pi asks for tasks yet, Surge XT included. The time is the mean cost of one block, with the helpers off and on:",
+        "p1": "Measured on a Raspberry Pi 5 at 48 kHz and 256 frames, so the block is due in 5333 µs. The plugin is a test plugin that splits each block into 16 tasks, because no plugin on the Pi asked for tasks, Surge XT included. The time is the mean cost of one block, with the helpers off and on:",
         "cols": {
           "voices": "Voices in each task",
           "off": "Off (µs)",
@@ -365,71 +363,28 @@
     },
     "figures": {
       "title": "The headline figures.",
-      "intro": "Measured on a Raspberry Pi 5 running Zynthian, with an RME Babyface Pro as its audio interface and JACK at real-time priority 70 with 3 periods, Zynthian's own setting. Read digitally at the JACK server and its ports. plugin-hostd 0.18.0 and omx-clap-host 0.29.0 against mod-host 0.10.9, the host behind Zynthian's effect chains and MOD-UI, and jalv 1.6.9, which runs one plugin per process:",
+      "intro": "Measured on a Raspberry Pi 5 running Zynthian, with an RME Babyface Pro as its audio interface and JACK at real-time priority 70 with 3 periods, Zynthian's own setting. Read digitally at the JACK server and its ports. These figures are of older versions than the ones served today: plugin-hostd 0.18.0 and omx-clap-host 0.29.0 against mod-host 0.10.9, the host behind Zynthian's effect chains and MOD-UI, and jalv 1.6.9, which runs one plugin per process:",
       "more": "Every table and the method",
       "footer": "Raspberry Pi 5 running Zynthian, RME Babyface Pro · JACK priority 70, 3 periods · 48 and 96 kHz, 128 and 256 frames · read digitally at the JACK server and ports · plugin-hostd 0.18.0 (protocol 0.3.0), omx-clap-host 0.29.0, omx-plugins 0.18.0, mod-host 0.10.9, jalv 1.6.9 · 5 November 2026 · qualification: plugin-qualify 0.18.5, records omx-qualification-rpi5-zynthian-vangelis 2026110101, 1 November 2026 · the analog loop XLR OUT 1/2 -> XLR IN 1/2, +9.5 dB loop gain at 48 and 96 kHz: Zynthian openmixer 7bb95064, plugin-hostd 0.20.6, jackd 1.9.22, 14 November 2026",
       "bench": "The benchmarks, row by row"
     },
     "status": {
-      "title": "Where it stands.",
+      "title": "What does not work, and what was not measured.",
       "open": {
-        "title": "Still open",
-        "menu": "Chains built from Zynthian's menu with grouping on, measured as the daemon's chains were.",
-        "listen": "A listening test through the audio interface: the loop XLR OUT 1/2 -> XLR IN 1/2 is in the figures (level, THD+N, latency, balance); nobody has listened to it yet.",
-        "presets": "Surge XT's CLAP build: a preset it saved does not load back yet, and its plugin folder cannot be pinned under Zynthian's pin settings. Preset listing and loading from Zynthian's menu for every instrument.",
-        "snapshot": "The round trip of a snapshot that holds a plugin-hostd instrument.",
-        "mixbus": "Mixbus chains and parallel slots measured with Zynthian's own mixer in the path on the device."
+        "menu": "Chains built from Zynthian's own menu: the benchmark builds its chains directly in the daemon.",
+        "listen": "Listening: the loop XLR OUT 1/2 -> XLR IN 1/2 is in the figures (level, THD+N, latency, balance), but no listening test was made.",
+        "mixbus": "Mixbus chains and parallel slots with Zynthian's own mixer in the path on the device.",
+        "pi": "The plugin-hostd branch with the packages served today has not been run on a Raspberry Pi. The figures and pictures on this page come from the earlier versions named beside them.",
+        "surge": "Surge XT as CLAP: a preset it saved did not load back, and it did not pass the run of every engine with plugin-hostd 0.23.9. Its LV2 form plays.",
+        "hands": "A real MIDI 2.0 device, a real X-Touch and a finger on the touch screen: programs played those parts."
       },
-      "intro": "Everything below is still to be measured on the device. What is released, merged or coming is in the cards after it."
+      "intro": "Beside what each section above says about itself:"
     },
     "series": {
-      "title": "Where the changes to Zynthian stand.",
-      "forks": "The engine and the system changes are carried on Open-Mixer's forks of zynthian-ui and zynthian-sys. In zynthian-ui: the plugin-hostd engine, plugin-hostd by default with a snapshot converter, menus from qualification, chains from the daemon's planner. The fork reads every owner's library and keeps no copy of their data: it speaks to the daemon through plugin-hostd's Python client, reads the records through plugin-db's reader, the position law and the sentences through omx-contract's readers, and the gesture words and compare slots from omx-panel. Those last names now exist as constants on the owners' main branches: which refusals are transient, the verbs and the reply codes (in plugin-hostd-protocol) and the grouping reasons (in plugin-hostd). Three more kinds of name are filed with their owners: omx-panel's gesture words and widget keys, omx-dsp's band role prefix and omx-contract's position-law names. In zynthian-sys: the OpenMixer repository, plugin-hostd as the mod-host of MOD-UI, MOD GUIs from omx-panel, OpenMixer in the default install. Merged and open pull requests are listed on each fork.",
-      "upstream": "Upstream, none of ours is open: zynthian-sys#229 (MOD-UI on Python 3.13) and #230 (the native engines' LV2 forms) are closed; Zynthian now installs MOD-UI in a virtual environment of its own, and the LV2 forms are a part of the series.",
-      "proposed": "Our work is consolidated on the forks' tomita branch, Zynthian's development branch, with upstream's tomita merged as it stands. From it the rest is cut as a series of small pull requests on upstream's tomita as it stands, all opt-in: with PipeWire off and the engine off, Zynthian behaves as before. Each part stacks on the one before it in its repository, and they are proposed in this order, instruments, MIDI and MPE first, one at a time, each after the previous one is merged:",
-      "prs": {
-        "ui1p": "zynthian-ui: controllers follow the position law a plugin declares for a control.",
-        "ui1a": "zynthian-ui: three controller hooks an engine can use for a plugin's own control names and pages.",
-        "ui1b": "zynthian-ui: the modules that read plugin-hostd's protocol, catalogue and plugin records.",
-        "ui1c": "zynthian-ui: zynautoconnect tells a plugin-hostd node from a MOD-UI one, and keeps its MIDI routes.",
-        "sysNativeLv2": "zynthian-sys: the LV2 forms of ZynAddSubFX (from Debian trixie, held) and setBfree (b_synth) are installed, so a chain can run them as plugins.",
-        "sysSfizz": "zynthian-sys: Sfizz's LV2 plugin, built from sfizz-ui, so an SFZ instrument can play as a plugin.",
-        "sys2": "zynthian-sys: plugin-hostd as an opt-in mod-host backend for MOD-UI, and the start helper the engine uses.",
-        "sysPianoteq": "zynthian-sys: the PH daemon is given Pianoteq's LV2; jalv's menus are unchanged.",
-        "ui1d": "zynthian-ui: the PH engine, LV2 chains in shared worker processes and CLAP plugins, run by plugin-hostd.",
-        "ui1e": "zynthian-ui: the rest of the PH engine's tests (signal path, refusals, samples and MPE) and two proof tools.",
-        "ui17": "zynthian-ui: MPE for any PH plugin whose note input says it reads MPE, not only the plugins named in the code.",
-        "ui2": "zynthian-ui: plugin menus with one row per plugin, its measured standing and cost, and a plugin bar.",
-        "ui3": "zynthian-ui: processor options that show a plugin's own window and compare four settings (A, B, C, D) while tuning.",
-        "ui4": "zynthian-ui: controller pages that follow a plugin's own sections, on screen and on Mackie Control.",
-        "ui5a": "zynthian-ui: gestures and multi-touch for a plugin's controls, from the table omx-panel installs.",
-        "ui5b": "zynthian-ui: an optional vintage look for the controllers, drawn with Tk and PIL.",
-        "sys3": "zynthian-sys: the two controller looks as config files, stock and vintage, and the script that applies one.",
-        "webconfLooks": "zynthian-webconf: a Colour preset on the UI page that fills the colours and the font from the looks zynthian-sys ships. Held until both looks set all seventeen settings it reads.",
-        "ui5c": "zynthian-ui: the PH engine gives a plugin's declared panel to omx-panel, and reads its curve from plugin-hostd.",
-        "ui5d": "zynthian-ui: the panel screen for PH plugins, drawn with Tk: curves, meters, bars and touch.",
-        "ui6": "zynthian-ui: a tool that moves saved snapshots from jalv to PH, never in place.",
-        "ui7": "zynthian-ui: a restored chain is never silent for want of its mixer strip, and a PH chain survives a slow daemon start.",
-        "ui10": "zynthian-ui: the measured spectrum under an EQ curve, its mode chosen in the processor's options.",
-        "ui12": "zynthian-ui: user documentation for the plugin panels, with pictures and the tools that take them.",
-        "ui18": "zynthian-ui: the plugin card's Placement (Auto, Alone, In chain or Shared pool), with plugin-hostd's reason.",
-        "ui15": "zynthian-ui: zynautoconnect finds the audio card when the JACK server is PipeWire.",
-        "ui16": "zynthian-ui: zynautoconnect shows the same MIDI devices on PipeWire as on jack2.",
-        "sys4": "zynthian-sys: PipeWire as an opt-in audio server, configured from JACKD_OPTIONS; jack2 stays the default.",
-        "sys5": "zynthian-sys: the PipeWire option requires a pipewire-jack with the jack_client_close fix, and a recipe builds it.",
-        "pwdocs": "zynthian-sys: documentation, PipeWire as an opt-in audio server, with jack2 and PipeWire measured on a Raspberry Pi 5."
-      },
-      "enginesIntro": "Beside that series, small fixes for Zynthian's own engines are prepared for vangelis, Zynthian's stable branch, each of one or two files and measured on a Raspberry Pi 5:",
-      "engines": {
-        "guitarix": "guitarix: Gx Tape Stereo uses the stereo noise generator, as guitarix's other stereo plugins do, and no longer crashes on its first block when built without SSE (merged in guitarix).",
-        "sysGxtape": "zynthian-sys: the guitarix recipe carries that patch until it builds a guitarix that has it.",
-        "dexed": "dexed.lv2: Dexed's engine pointer starts empty, so its first note no longer crashes the host.",
-        "sysDexed": "zynthian-sys: the Dexed recipe builds a dexed.so that loads, with that fix.",
-        "linuxsampler": "KXStudio: an issue asking for linuxsampler and linuxsampler-plugins 2.1.1 rebuilt with LinuxSampler's own r3593, so SFZ pianos whose regions depend on two controllers load.",
-        "uiCategories": "zynthian-ui, for vangelis: the engine selector fits its category list's font to its column on a 480x320 screen."
-      },
-      "enginesPh": "Sfizz's SFZ file controller and the waiting state are the PH engine's, so they go in the engine's own pull request of the series.",
-      "panelsIntro": "What the series adds to the panels, for a Zynthian user:",
+      "title": "Zynthian's repositories and Open-Mixer's forks.",
+      "forks": "Everything on this page that changes Zynthian is on public branches of Open-Mixer's forks. It is optional: with the engine and PipeWire off, Zynthian behaves as before.",
+      "upstream": "Zynthian itself does not include plugin-hostd. The series of pull requests that proposed it is closed and was not merged. Smaller fixes of ours were merged, in zynthian-sys (229, 233, 234, 235, 237, 238 and 240), zynthian-ui (630), zynthian-webconf (222) and dexed.lv2 (11).",
+      "panelsIntro": "What the plugin-hostd branch adds to the panels:",
       "panels": {
         "skin": "One skin, two looks: the same panel and controllers drawn in Zynthian's stock look or a vintage one, chosen with one setting.",
         "tk": "The panel drawn by Zynthian itself in Tk from the plugin's description: no second toolkit in the UI and no picture per value.",
@@ -457,10 +412,10 @@
       "title": "Languages.",
       "upstream": "Zynthian's own screens, menus and labels stay as Zynthian ships them, in English: nothing of upstream is translated.",
       "codes": "Our part speaks in codes. Every message our screens show is an owner's code with its arguments, and the owner's contract holds one English source sentence for it. The device's language is the one LC_ALL, LC_MESSAGES or LANG names. The sentence in that language comes from the owner's installed catalog: plugin-hostd's codes through plugin-hostd's client, plugin-db's reasons through omx-contract's catalog reader. A code with no entry in that language shows its English source sentence.",
-      "packs": "Translations ship as language packs, one per owner and language: <package>-l10n-<lang> as a deb, <package>-langpack-<lang> as an rpm. One meta pack per language, openmixer-langpack-<lang>, installs them all, so on the Pi installing the Catalan meta pack is the whole act. The meta pack is not in the channel yet; until it is, the owners' Catalan packs install one by one (omx-contract-l10n-ca, omx-clap-host-l10n-ca, omx-panel-l10n-ca, plugin-db-l10n-ca, plugin-hostd-protocol-l10n-ca, plugin-qualify-l10n-ca).",
+      "packs": "Translations ship as language packs, one per owner and language: <package>-l10n-<lang>. For Catalan: omx-contract-l10n-ca, omx-clap-host-l10n-ca, omx-panel-l10n-ca, omx-plugins-l10n-ca, plugin-db-l10n-ca, plugin-hostd-protocol-l10n-ca and plugin-qualification-l10n-ca.",
       "review": "Catalan is reviewed by hand. Spanish, French, German, Italian and Portuguese are made by machine, each entry with its provenance, and never overwrite an entry a person wrote. A missing entry falls back to English.",
-      "plugins": "A plugin's parameter names stay in English, as they are on hardware. Its section titles, enumeration values and preset names are translated; that part is still to come in omx-plugins.",
-      "notYet": "Not in the user's language yet: the fork's gesture refusals (GESTURE_*) and the plugin-tier wording built on plugin-qualify's reasons. They will be once they are owner codes with catalogs.",
+      "plugins": "A plugin's parameter names stay in English, as they are on hardware.",
+      "notYet": "Not in the user's language: the fork's gesture refusals (GESTURE_*) and the plugin-tier wording built on the qualification's reasons.",
       "fig": {
         "code": {
           "label": "1  the owner's code",
@@ -561,37 +516,37 @@
           }
         },
         "zynthian": "Zynthian itself ran the same on both: the UI and its JACK clients start with no errors in the journal, zynautoconnect wires the main bus and the MIDI devices, and setBfree, FluidSynth, ZynAddSubFX, SooperLooper, mod-host, jalv and a2jmidid start and stop cleanly. mod-host added and removed a plugin 20 times with its ports linked, on both. Freewheel and the sequencer's transport work on both.",
-        "gains": "PipeWire also does what jack2 cannot on its own: rate and buffer changes without a restart, a second card in the same graph, ordinary ALSA programs in the graph, network audio, and MIDI 2.0 on the wire. Zynthian's own MIDI ports are still MIDI 1.0, so Zynthian does not use MIDI 2.0 yet.",
+        "gains": "PipeWire also does what jack2 cannot on its own: rate and buffer changes without a restart, a second card in the same graph, ordinary ALSA programs in the graph, network audio, and MIDI 2.0 on the wire. Zynthian's own MIDI ports are still MIDI 1.0, so Zynthian does not use MIDI 2.0 there.",
         "sinceTitle": "Measured since, on PipeWire 1.6.12",
         "codec": "The same Pi now has a USB Audio CODEC (TI PCM2902, 48 kHz at most) in place of the Mbox 2. The same benchmark, run the same way on it: at Zynthian's setting (48 kHz, 256 frames x3, 18 rows, 3 repeats, with and without CPU stress) no xrun on either server. At 48 kHz and 128 frames (33 rows) jack2 had 309 xruns in 5 rows, 285 of them under jalv, and PipeWire 18 in 9 rows. PipeWire's DSP load was higher in 13 of the 18 rows at Zynthian's setting, its memory lower in 15. A guitar-chain scenario did not run on either server this time (one of its plugins is no longer installed), so there are fewer rows than on the Mbox 2.",
         "eq": "An EQ inside PipeWire works. A filter-chain with one peaking band (+6 dB at 1 kHz, Q 1) in front of the card, under the PipeWire option at 48 kHz, 256 frames: tones from a JACK client, read back digitally from the filter's output ports and from the card's monitor ports, gave +6.00 dB at 1 kHz, +0.06 dB at 100 Hz and +0.05 dB at 10 kHz, the band's own curve within 0.01 dB at ten frequencies from 50 Hz to 10 kHz; without the filter every frequency read 0.0 dB. With a tone through it for three rounds of 60 s, the DSP load averaged 2.5 % (4.3 % in the first round) against 2.2 to 2.8 % without it, with no xrun either way; the filter's own process used 0.3 % CPU. On PipeWire 1.4.2 the same kind of node passed silence.",
         "transport": "Transport driven from Python's JACK-Client fails on both servers on a Raspberry Pi, so it is not PipeWire's. On 64-bit ARM, jack2's headers do not pack the transport position, so libjack writes 144 bytes where JACK-Client 0.5.5 declares 136. Its transport_query() then fails on jack2 1.9.22 with an assertion, and on PipeWire 1.6.12 with the same assertion followed by a heap-corruption abort. This is reported to JACK-Client (spatialaudio/jackclient-python#170). Zynthian's own transport is written in C (the sequencer and the MIDI file player) and works on both; JACK-Client's start, stop, locate and state, which pass no position, work too.",
-        "fixes": "Fixed since, and measured on the Pi under the PipeWire option. a2jmidid no longer starts beside PipeWire, which bridges ALSA MIDI itself: with both, a kernel MIDI port had two JACK ports and each note arrived twice (zynthian-sys#250). zynautoconnect keeps the port aliases it sets: it used to lose them and redo its MIDI wiring 29.5 times a minute, with Zynthian's main process at 8.3 % CPU; now 0 times and 4.5 % (3.8 % on jack2) (zynthian-ui#638). Port names: of the 14 places that read a port's name, 4 read a different one under PipeWire; zynautoconnect (zynthian-ui#638) and webconf's MIDI page (zynthian-webconf#222) now read the names jack2 gives."
+        "fixes": "Fixed since on the forks' branches, and measured on the Pi under the PipeWire option. a2jmidid no longer starts beside PipeWire, which bridges ALSA MIDI itself: with both, a kernel MIDI port had two JACK ports and each note arrived twice. zynautoconnect keeps the port aliases it sets: it used to lose them and redo its MIDI wiring 29.5 times a minute, with Zynthian's main process at 8.3 % CPU; now 0 times and 4.5 % (3.8 % on jack2). Port names: of the 14 places that read a port's name, 4 read a different one under PipeWire; zynautoconnect and webconf's MIDI page (merged in Zynthian) now read the names jack2 gives."
       },
       "gaps": {
-        "title": "Not measured yet",
-        "bluetooth": "Bluetooth audio out is measured; audio in and Bluetooth MIDI are not. With Zynthian's Bluetooth on, the PipeWire option plays Zynthian's main output to a paired A2DP sink (zynthian-sys#250): to a laptop, aptX HD at 48 kHz, a 1 kHz tone recorded on the laptop held its level within 0.01 dB with no dropout and no xrun, and the sink reports 135.9 ms of latency (reported, not measured). A device that is both a source and a sink needs its A2DP profile chosen by hand.",
+        "title": "Not measured",
+        "bluetooth": "Bluetooth audio out is measured; audio in and Bluetooth MIDI are not. With Zynthian's Bluetooth on, the PipeWire option plays Zynthian's main output to a paired A2DP sink: to a laptop, aptX HD at 48 kHz, a 1 kHz tone recorded on the laptop held its level within 0.01 dB with no dropout and no xrun, and the sink reports 135.9 ms of latency (reported, not measured). A device that is both a source and a sink needs its A2DP profile chosen by hand.",
         "latency": "Latency is the figure each server reports, not a measured round trip: that needs a cable from the card's output to its input on the bench Pi.",
         "missing": "pipewire-jack has no JACK internal clients and no named servers. Zynthian uses neither."
       },
-      "default": "Until these are closed, jack2 stays the default, and a change of default is a separate decision.",
+      "default": "jack2 is the default on every branch.",
       "more": "The page in the fork, with every command and the measurements",
       "see": "The comparison of the two servers, with the figures side by side, is in the section on playing it as an instrument."
     },
     "midi": {
       "title": "MIDI: MPE, MIDI 2.0 and instruments.",
-      "intro": "Zynthian's MIDI runs through JACK, which carries MIDI 1.0. What follows says what the fork does with it today for plugins on the PH engine, what is being built, what was measured on a Raspberry Pi 5 and what was not.",
+      "intro": "Zynthian's MIDI runs through JACK, which carries MIDI 1.0. What follows says what the fork does with it today for plugins on the PH engine, what was measured on a Raspberry Pi 5 and what was not.",
       "mpe": {
         "title": "MPE",
         "p1": "Zynthian switches MPE on for a chain by the name of its synth: three names written in its code. On the fork, a plugin on the PH engine says it itself: when its note input declares that it reads MPE, the chain sends it the zone, whatever the plugin is called. The three named plugins keep working as before.",
         "p2": "Set the chain's MIDI channel to ALL and the plugin gets the lower zone with fifteen member channels; set it to one channel and the zone is switched off. The worker turns each member channel's pitch bend, pressure and CC74 into per-note tuning, pressure and brightness for a CLAP plugin, or hands the MPE through untouched to a plugin that prefers it.",
-        "p3": "Proven by the fork's tests. On a Raspberry Pi 5, Surge XT on an MPE chain bends one note up an octave, to 880 Hz, while a second held note stays at 220 Hz; pressure and CC74 changed nothing on the plain patch that was played. Surge XT is one of the three named synths and the player was a test program: an MPE controller on a plugin Zynthian does not name is still to be measured."
+        "p3": "Proven by the fork's tests. On a Raspberry Pi 5, Surge XT on an MPE chain bends one note up an octave, to 880 Hz, while a second held note stays at 220 Hz; pressure and CC74 changed nothing on the plain patch that was played. Surge XT is one of the three named synths and the player was a test program: an MPE controller on a plugin Zynthian does not name was not measured."
       },
       "midi2": {
         "title": "MIDI 2.0",
-        "p1": "Not on a released Zynthian yet. A MIDI 2.0 controller plugged into a Zynthian is heard as a MIDI 1.0 one: the ALSA sequencer converts its packets down before JACK carries them, so 16-bit velocity, 32-bit controllers and per-note pitch do not reach a plugin.",
-        "p2": "What is being built, opt-in and for PH plugins only: the worker opens the device's ALSA sequencer port as UMP beside its JACK port, places each packet on a frame of the JACK cycle and hands it to the plugin, as per-note expressions for a CLAP plugin, word for word for one that reads MIDI 2.0, downgraded for one that reads MIDI 1.0. A device is read on one path only, so no note plays twice.",
-        "p3": "Run on a Raspberry Pi 5 with builds that are not released: Surge XT and Helm in real chains, played from a MIDI 2.0 sequencer client. Notes, pitch bend, sustain and chords work. 16-bit velocity moves a patch that uses velocity. A per-note bend on one channel moves one note of two on Surge XT and nothing on Helm, since an LV2 plugin is handed MIDI 1.0. Sixteen held notes on Surge XT take 27.9 % of the audio period on average, with no xrun. Program change did not change the patch in the one run made. Not measured: the delay, the memory and a real USB MIDI 2.0 device (the player was a program)."
+        "p1": "Zynthian itself carries MIDI 1.0. A MIDI 2.0 controller plugged into a Zynthian is heard as a MIDI 1.0 one: the ALSA sequencer converts its packets down before JACK carries them, so 16-bit velocity, 32-bit controllers and per-note pitch do not reach a plugin.",
+        "p2": "On the plugin-hostd branch there is a second path, off by default and for PH plugins only. With ZYNTHIAN_PLUGIN_HOSTD_MIDI2=alsa and omx-clap-host 0.42.0 or later, the worker opens the device's ALSA sequencer port as UMP beside its JACK port, places each packet on a frame of the JACK cycle and hands it to the plugin: as per-note expressions for a CLAP plugin, word for word for one that reads MIDI 2.0, converted for one that reads MIDI 1.0. A device is read on one path only, so no note plays twice.",
+        "p3": "Run on a Raspberry Pi 5 with builds older than the released ones: Surge XT and Helm in real chains, played from a MIDI 2.0 sequencer client. Notes, pitch bend, sustain and chords work. 16-bit velocity moves a patch that uses velocity. A per-note bend on one channel moves one note of two on Surge XT and nothing on Helm, since an LV2 plugin is handed MIDI 1.0. Sixteen held notes on Surge XT take 27.9 % of the audio period on average, with no xrun. Program change did not change the patch in the one run made. Not measured: the delay, the memory and a real USB MIDI 2.0 device (the player was a program)."
       },
       "instruments": {
         "title": "Instruments",
@@ -644,7 +599,7 @@
         "reset": "Back to the declared order",
         "everySummary": "All {n} run orders, with the positions that select each",
         "everyIntro": "In brackets, the positions of {stages}, in that order.",
-        "today": "In the omx-plugins packages published today, the order is still one parameter, Order (id {id}), from 0 to {max}: each value is a row of a table of all the orders. The five positions replace it in the next omx-plugins release; the Order parameter then stays declared and unused, and a saved show is moved to the positions by hand. The order page in the pictures above is today's Order."
+        "today": "The packages served today have the five positions. The former single parameter, Order (id {id}, 0 to {max}), is still declared so that old sessions load, but it does nothing: an order saved with it is set again by hand, on the positions. The pictures above were taken before the change and show the former Order page."
       },
       "source": {
         "groups": "The groups, from omx-plugins",
@@ -656,7 +611,6 @@
       "title": "Playing it as an instrument.",
       "p1": "A keyboard played three synths in a real Zynthian chain on a Raspberry Pi 5 with an Avid Mbox 2 at 48 kHz, 256 frames, three periods. Surge XT (a CLAP plugin) and Helm (an LV2 plugin) ran in plugin-hostd. Pianoteq 9.2.1 Trial ran as Zynthian's own engine. Everything ran on stock jack2 and on PipeWire with MIDI 1.0. MIDI 2.0 (UMP) ran on PipeWire.",
       "p2": "The keyboard was a test program, not a USB keyboard: a JACK client whose MIDI port is marked physical, which Zynthian takes as a keyboard. Each chain was restored from a snapshot. The program plays the same timed MIDI to every synth on both servers, and the figures are read from the chain's outputs.",
-      "p3": "How many plugins the Pi offers is measured again from the production packages in the next Pi run; this page then states the count, with the reasons the others are not offered.",
       "works": {
         "title": "What works",
         "notes": "Notes: C4 and A4 sound at 261.6 and 440.0 Hz on Surge XT and Helm. Pianoteq gives 261.6 and 439.7 Hz.",
@@ -665,7 +619,7 @@
         "sustain": "Sustain (CC 64) and all notes off (CC 123), on all three: the note holds after its note off and goes silent on pedal up, and CC 123 silences it.",
         "program": "Program change: Surge XT's Brass patch changes with programs 0, 1 and 2 when Zynthian is set to select presets (PROG_CHANGE_ZS3=0).",
         "mpe": "MPE per-note bend, on Surge XT with an MPE chain: with two notes held, A4 bent up 12 semitones gives 880.0 Hz while the second note stays at 220.0 Hz. On PipeWire the upper zone and both zones at once gave exact figures too.",
-        "ump": "MIDI 2.0: with OMX_CLAP_UMP_INPUT=alsa set, Surge XT and Helm take notes, bend, sustain and CC 123 over UMP, at the same pitches as MIDI 1.0 (440.0, 493.9 and 392.0 Hz). The lane's two end-to-end tests pass on the Pi. The option is off by default, and the chain's own keyboard path still plays with it on.",
+        "ump": "MIDI 2.0: with OMX_CLAP_UMP_INPUT=alsa set, Surge XT and Helm take notes, bend, sustain and CC 123 over UMP, at the same pitches as MIDI 1.0 (440.0, 493.9 and 392.0 Hz). The option is off by default, and the chain's own keyboard path still plays with it on.",
         "servers": "jack2 and PipeWire give the same figures, to the decimal in most cells.",
         "cc": "A plugin gets a CC only when the chain's CC route carries it, or when you map it with MIDI learn. Zynthian's own route carries the pedals only (CC 64, 66, 67 and 69). The test chains added CC 1, 7 and 74 to the route."
       },
@@ -686,19 +640,18 @@
       },
       "gaps": {
         "title": "What does not work, and what was not measured",
-        "cc": "CC 1 (mod wheel) and CC 7 (volume) changed nothing at the output of Surge XT's Init patch and of Helm, with the CC route set. CC 1 changed nothing clear on Pianoteq. CC 7 works on Pianoteq. The log does not say why. These are findings to chase, not conclusions.",
+        "cc": "CC 1 (mod wheel) and CC 7 (volume) changed nothing at the output of Surge XT's Init patch and of Helm, with the CC route set. CC 1 changed nothing clear on Pianoteq. CC 7 works on Pianoteq. The log does not say why.",
         "program": "Program change: Surge XT's Brass patch does not change in Zynthian's default mode (PROG_CHANGE_ZS3=1). Helm gives one sound for programs 0, 1 and 2 in both modes. Pianoteq is open: the levels differ, but a repeat of program 0 differs too, so it is not known if the preset changed. Over MIDI 2.0 the Brass patch was not shown to change.",
         "velocity": "Velocity: Surge XT's Init patch and Helm's default patch give the same level at velocity 20, 64 and 127. The log does not say whether those patches map velocity to level.",
         "mpe": "MPE: only Surge XT was run, not Helm or Pianoteq. Pressure and CC 74 changed nothing on the Init patch. On jack2 the two-zone run on the Init patch stopped, because a second test keyboard was not taken within 40 s. The cause was not investigated. It did not happen on PipeWire.",
         "midiout": "MIDI out: the three synths have none. MIDI out through a real Zynthian chain, and into a second chain, is not shown. The x42 midichord plugin put out 40 events through plugin-hostd alone on jack2. On PipeWire no MIDI out event was measured.",
-        "ump": "MIDI 2.0: the delay and the memory over UMP were not measured. Helm gets the MIDI 1.0 form, so a per-note bend does nothing there. The UMP input is in draft pull requests. With the option off, Zynthian does not wire a MIDI 2.0 device that PipeWire bridges. Wired by hand, it plays. Only a software client was tried, not a real USB MIDI 2.0 device.",
-        "bench": "In that benchmark Surge XT under plugin-hostd failed at all three rates: a host process exited during the window at every attempt. It is not diagnosed (plugin-hostd issue 383). The same synth loaded and played through the Zynthian service in the runs above.",
+        "ump": "MIDI 2.0: the delay and the memory over UMP were not measured. Helm gets the MIDI 1.0 form, so a per-note bend does nothing there. With the option off, Zynthian does not wire a MIDI 2.0 device that PipeWire bridges. Wired by hand, it plays. Only a software client was tried, not a real USB MIDI 2.0 device.",
+        "bench": "In that benchmark Surge XT under plugin-hostd 0.23.4 failed at all three rates: a host process exited during the window at every attempt. The same synth loaded and played through the Zynthian service in the runs above.",
         "runs": "The figures are one run each, on one Pi and one card. They show orders of magnitude, not margins. Pianoteq is the Trial version."
       },
       "links": {
-        "clap": "omx-clap pull request 294: the UMP input",
-        "hostd": "plugin-hostd pull request 379: its plugin-hostd side",
-        "bridge": "zynthian-ui issue 212: the bridged device is not wired"
+        "clap": "omx-clap pull request 294: the UMP input (merged)",
+        "hostd": "plugin-hostd pull request 379: its plugin-hostd side (merged)"
       },
       "pics": "The pictures show the chain loaded and named in Zynthian's mixer view. They show nothing about the sound.",
       "cmp": {
@@ -757,15 +710,15 @@
           "6": {
             "l": "A plugin's MIDI out",
             "j": "40 events from midichord, before the qualification changes",
-            "p": "not measured; the cause is not the server (plugin-qualify issue 243)"
+            "p": "not measured; the cause is not the server"
           },
           "7": {
-            "l": "MIDI 2.0 UMP into a hosted CLAP plugin (the lane, opt-in)",
-            "j": "the lane's end-to-end test with jack2's own library passes on the Pi; no real chain was played",
+            "l": "MIDI 2.0 UMP into a hosted CLAP plugin (opt-in)",
+            "j": "the end-to-end test with jack2's own library passes on the Pi; no real chain was played",
             "p": "real chains played: notes, bend, sustain, 16-bit velocity, per-note bend on one channel"
           },
           "8": {
-            "l": "A MIDI 2.0 device without the lane",
+            "l": "A MIDI 2.0 device without that option",
             "j": "not tried",
             "p": "PipeWire's bridge shows it as a MIDI 1.0 port; Zynthian does not wire it by itself (zynthian-ui issue 212); wired by hand, it plays"
           }
@@ -786,7 +739,7 @@
           "3": {
             "l": "What it met on this Pi",
             "j": "nothing",
-            "p": "three faults, each fixed in zynthian-sys PR 83 and proven here: the rebuild stopped (issue 81), the card never appeared (issue 82), a rate the card cannot do was reported as running (issue 86)"
+            "p": "three faults, each fixed in the fork's zynthian-sys and proven here: the rebuild stopped, the card never appeared, a rate the card cannot do was reported as running"
           },
           "4": {
             "l": "Rate and period",
@@ -795,7 +748,7 @@
           },
           "5": {
             "l": "MIDI 2.0 UMP for hosted plugins",
-            "j": "the two draft PRs' builds, clap_host in the daemon's configuration, and OMX_CLAP_UMP_INPUT=alsa in a drop-in of zynthian.service",
+            "j": "builds of the time with the UMP input, clap_host in the daemon's configuration, and OMX_CLAP_UMP_INPUT=alsa in a drop-in of zynthian.service",
             "p": "the same"
           }
         },
@@ -826,7 +779,7 @@
         "pf": {
           "1": {
             "f": "Same load and same delay as jack2 at every rate measured",
-            "a": "Three faults on the way in, all in PR 83, none merged yet"
+            "a": "Three faults on the way in, all fixed since in the fork's zynthian-sys"
           },
           "2": {
             "f": "Its bridge gives a MIDI 2.0 device to every engine as MIDI 1.0, Pianoteq included",
@@ -849,8 +802,8 @@
         "rec": "Keep jack2 as the default and offer PipeWire as an option, which is how zynthian-sys has it today.",
         "recWhy": {
           "play": "For playing, the two are equal in this run: same load, same delay, no clear difference in xruns. There is no performance reason to move, and none to refuse.",
-          "fault": "jack2 needs nothing and met no fault. PipeWire needed three fixes before the card made a sound. Until PR 83 is merged and the runs are repeated, a default change would trade a server with no known fault for one with three fresh ones.",
-          "place": "PipeWire earns its place when a MIDI 2.0 device must reach Pianoteq or another engine of its own, once zynthian-ui issue 212 is closed. For hosted CLAP plugins the UMP input is the better path on either server: it keeps the 16-bit velocity and the per-note bend, where the bridge hands on MIDI 1.0.",
+          "fault": "jack2 needs nothing and met no fault. PipeWire needed three fixes, now merged in the fork, before the card made a sound; these runs were not repeated after the merge.",
+          "place": "PipeWire can bring a MIDI 2.0 device to Pianoteq or another engine of its own, but only wired by hand. For hosted CLAP plugins the UMP input is the better path on either server: it keeps the 16-bit velocity and the per-note bend, where the bridge hands on MIDI 1.0.",
           "change": "What would change this: repeated runs (each cell here is one), a real USB MIDI 2.0 device, a card that does 96 and 192 kHz, and the delay and memory over UMP, which were not measured."
         }
       },
@@ -859,45 +812,42 @@
         "intro": "Every engine on Zynthian's engine page is run as an LV2 or CLAP plugin under plugin-hostd wherever such a build exists, beside its native form and beside Pianoteq. The Pi's sound card is a USB Audio CODEC at 48 kHz and 256 frames; the figures above this list were taken with the Mbox 2. Each figure below is the peak at the output, from one run.",
         "zyn": "ZynAddSubFX: its LV2 form, 3.0.6-7 from Debian trixie, is installed and held, so an older package with a higher epoch cannot replace it. Three notes at velocity 100 through plugin-hostd peak at -15.7 dBFS in a worker of its own, and a held C4 in a Zynthian chain at -10.6 dBFS. It plays in a shared chain too, as every synth on the page does in the run of every engine (below). On the fork's zynthian-sys.",
         "setbfree": "setBfree: its LV2 synth, b_synth, is installed by the setBfree recipe again and plays at -9.2 dBFS through plugin-hostd, in a worker of its own. On the fork's zynthian-sys.",
-        "dexed": "Dexed: a held C4 peaks at -25.4 dBFS in a Zynthian chain, beside ZynAddSubFX at -10.6 and Pianoteq at -23.0 dBFS, with nothing approved by hand. Its binary is named only in Dexed.ttl, a file its manifest points to; plugin-hostd reads that file for the plugin's pin, and the qualification sync measures again an entry whose bytes have no record. In review: plugin-hostd pull request 399, plugin-qualify pull request 261, and zynthian-sys pull request 94, whose recipe builds Dexed from source with a fix for a crash on its first note.",
-        "sfizz": "Sfizz: the PH engine gives its SFZ file a controller, so a piano can be chosen and a snapshot keeps it through a save and a restore. The Accurate Salamander Grand peaks at -47.3, -29.0 and -15.0 dBFS at velocity 20, 64 and 127; with no file, Sfizz plays its default sine. In review: zynthian-ui pull request 214. A recipe that builds its LV2 from sfizz-ui is prepared for Zynthian; Debian has no Sfizz package.",
-        "linuxsampler": "LinuxSampler: the 2.1.1 packages Zynthian installs crash loading an SFZ piano whose regions depend on two controllers, as the Accurate Salamander Grand's pedal noise does. LinuxSampler's own fix (r3593, released in 2.2.0) applied to 2.1.1 plays it at -37.8, -22.0 and -9.1 dBFS at velocity 20, 64 and 127, natively and as LV2. It needs the two packages rebuilt with the fix; the device check is zynthian-sys pull request 96.",
-        "waiting": "A plugin waiting for its first-use check is shown as waiting, not as a dead daemon. With the default bar it is approved and plays in a worker of its own; with Qualified only, the menu says it has not been checked yet. In review: zynthian-ui pull requests 210 and 215.",
+        "dexed": "Dexed: a held C4 peaks at -25.4 dBFS in a Zynthian chain, beside ZynAddSubFX at -10.6 and Pianoteq at -23.0 dBFS, with nothing approved by hand. The recipe in the fork's zynthian-sys builds it from source with a fix for a crash on its first note; Dexed itself has that fix too.",
+        "sfizz": "Sfizz: the PH engine gives its SFZ file a controller, so a piano can be chosen and a snapshot keeps it through a save and a restore. The Accurate Salamander Grand peaks at -47.3, -29.0 and -15.0 dBFS at velocity 20, 64 and 127; with no file, Sfizz plays its default sine. Debian has no Sfizz package, so its LV2 has to be built from sfizz-ui.",
+        "linuxsampler": "LinuxSampler: the 2.1.1 packages Zynthian installs crash loading an SFZ piano whose regions depend on two controllers, as the Accurate Salamander Grand's pedal noise does. LinuxSampler's own fix (r3593, released in 2.2.0) applied to 2.1.1 plays it at -37.8, -22.0 and -9.1 dBFS at velocity 20, 64 and 127, natively and as LV2. It needs the two packages rebuilt with the fix.",
         "gxtape": "Among the effects, Gx Tape Stereo plays at -2.8 dBFS in a worker of its own and -2.6 dBFS in a chain: the guitarix recipe gives it guitarix's stereo noise generator, without which it crashes on its first block on the Pi. On the fork's zynthian-sys.",
         "native": "The native engines stay. A plugin form runs beside its native engine, for a chain that wants it with effects, in a worker that is respawned if it crashes. Five of Zynthian's seven sound engines already play through plugin-hostd as LV2 with the native engine's sound, in a worker of its own and in a chain; none of the seven ships a CLAP form for a Pi.",
-        "pianoteq": "Pianoteq: its LV2, in Modartt's own archive beside the program, plays through plugin-hostd as it plays under mod-host and jalv. Zynthian keeps it out of the LV2 path, so that jalv offers only the native Pianoteq; a prepared change gives its directory to plugin-hostd alone, and the same add that was refused then answers in 1.4 s. Its LV2 has no musical controls, no presets and no MPE declaration, so the native Pianoteq stays the one to play it with.",
-        "fluidsynth": "FluidSynth: FluidPlug's 25 fixed sound sets play through plugin-hostd, in a worker of its own and in a chain, with the native engine's sound. For a user's own SF2, Fluida is the one plugin form whose sound font a host can choose; it has no package and no arm64 build yet, and has not run on a Pi.",
+        "pianoteq": "Pianoteq: its LV2, in Modartt's own archive beside the program, plays through plugin-hostd as it plays under mod-host and jalv. Its LV2 has no musical controls, no presets and no MPE declaration, so the native Pianoteq stays the one to play it with, and Zynthian keeps the LV2 out of its plugin path.",
+        "fluidsynth": "FluidSynth: FluidPlug's 25 fixed sound sets play through plugin-hostd, in a worker of its own and in a chain, with the native engine's sound. For a user's own SF2, the native FluidSynth is the one to use.",
         "aeolus": "Aeolus: no plugin form of Aeolus itself exists. A JUCE re-implementation with CLAP and LV2 builds sounds different and has no arm64 build, so Aeolus stays a native engine.",
-        "smoke": "Every engine on the page, run in plugin-hostd on the Pi on Zynthian's own JACK and card (48 kHz, 256 frames), with plugin-hostd 0.23.9 and omx-clap-host 0.38.2: of 463 plugins, 448 pass, 13 fail and 2 have no plugin build on the Pi (LinuxSampler and Aeolus). Every synth plays in a worker of its own and in a chain, except Surge XT as CLAP (plugin-hostd issue 414); each peaks at the level jalv gives within 0.7 dB, but for Calf Wavetable at 2.9 dB, a wavetable whose phase differs from one start to the next. The other failures are LSP's samplers in a chain (omx-clap issue 310), two slow loads whose fix ships after 0.23.9, and Gx Tape Stereo without the fork's guitarix recipe. No xrun in the whole run.",
-        "pictures": "The pictures, on Zynthian V4 and Zynthian V5: the instrument list with a PH plugin's card, Sfizz's SFZ file controller, Dexed as a PH plugin, and Sfizz and Pianoteq layered, which today is Zynthian's own (two chains on one MIDI channel play together)."
-      }
-    },
-    "coming": {
-      "production": "Production serves plugin-hostd 0.25.0, the plugin store reader 0.1.14 and our plugins 0.22.11 for the Pi (arm64). The PH engine of the series waits for the next set, plugin-hostd 0.26 with its protocol 0.24.",
-      "qualify": "Qualification moves to plugin-hostd's level: one engine, used by the prequalifier ahead of time and by plugin-hostd to complete a plugin's check on its first use, writing one store.",
-      "upstream": "The upstream series is posted: 33 pull requests, 29 to zynthian-ui and 4 to zynthian-sys, with one cover that explains it whole (zynthian-issue-tracking issue 1913).",
-      "pipewire": "The PipeWire option is posted as three pull requests of its own (zynthian-sys 250, zynthian-ui 638 and zynthian-webconf 222), measured on an Avid Mbox 2 and on JACK's dummy driver.",
-      "pwRound2": "PipeWire against jack2, second round, first part (the guitar rack on a Raspberry Pi 5, 48 kHz, 128 frames, dummy card): the same DSP load; with PipeWire the server takes about 37 MB less memory and the engines about 24 MB less, and the latency is one period shorter; xruns over three runs: PipeWire 10, jack2 3. The full results follow once the deep and wide sets are measured.",
-      "chains": "With plugin-hostd 0.23.11, omx-clap 0.38.2 and plugin-hostd-protocol 0.22.4: instrument chains and layering (Sfizz and Pianoteq in one chain peak at -24.3 dBFS), the LV2 instrument class, rack segments past 64, a held instance's state declared by the protocol, pins read only at load so an idle daemon spends no CPU, and an LV2 worker that sleeps between requests (a Zynthian set wakes 16.6 times per block at 48 kHz instead of 26.6).",
-      "placement": "Plugins that share a binary are grouped when they are placed: a Zynthian set holds up to seven Sfizz or LinuxSampler instances, and setBfree three times (plugin-hostd issue 400)."
+        "smoke": "Every engine on the page, run in plugin-hostd on the Pi on Zynthian's own JACK and card (48 kHz, 256 frames), with plugin-hostd 0.23.9 and omx-clap-host 0.38.2: of 463 plugins, 448 passed, 13 failed and 2 have no plugin build on the Pi (LinuxSampler and Aeolus). Every synth played in a worker of its own and in a chain, except Surge XT as CLAP; each peaked at the level jalv gives within 0.7 dB, but for Calf Wavetable at 2.9 dB, a wavetable whose phase differs from one start to the next. The other failures were LSP's samplers in a chain, two slow loads, and Gx Tape Stereo without the fork's guitarix recipe. No xrun in the whole run.",
+        "pictures": "The pictures, on Zynthian V4 and Zynthian V5: the instrument list with a PH plugin's card, Sfizz's SFZ file controller, Dexed as a PH plugin, and Sfizz and Pianoteq layered, which is Zynthian's own (two chains on one MIDI channel play together)."
+      },
+      "footer": "Three instruments: plugin-hostd 0.23.4, omx-clap-host 0.37.0, 1 December 2026 · Sfizz: 3 December 2026 · every engine: plugin-hostd 0.23.9, omx-clap-host 0.38.2, 4 December 2026"
     },
     "book": {
-      "title": "The book: read it in order.",
-      "intro": "Everything we propose to Zynthian, as one book, organised by the uses Zynthian itself presents: a keyboard expander, sample-based instruments, an effects unit, the screen and its controllers, snapshots, and how to adopt the series. Each part opens with what the player gains and what was measured, and its chapters are numbered in reading order. Every page of it is listed here.",
+      "title": "The book: the work in full, as it was proposed.",
+      "intro": "The engineering record behind this page: what was proposed to Zynthian, organised by the uses Zynthian itself presents, with what was measured and how. It is a record, not an offer: the pull requests it describes are closed, and its pages name the versions they were written with. To install or use plugin-hostd today, follow this page.",
       "english": "The book's pages are in English.",
       "parts": {
-        "what": "What it is, and what Zynthian gains",
+        "what": "What it is, and what a player gains",
         "keys": "Keyboard expander",
         "samples": "Sample-based instruments",
         "effects": "Effects unit",
         "screen": "The screen and the controllers",
         "snapshots": "Snapshots",
-        "adopt": "Adopting it: the series and its checks",
-        "data": "Benchmarks and pictures",
-        "coming": "What is coming"
+        "data": "Benchmarks and pictures"
       },
-      "pack": "The whole book in one archive, for reading offline or sending on:",
-      "part": "Part {n}"
+      "pack": "An earlier copy of the book, in one archive:",
+      "part": "Part {n}",
+      "intros": {
+        "keys": "Zynthian runs each synth as a program of its own, or as one jalv process per LV2 plugin. With the PH engine a synth plays in plugin-hostd, alone or in a chain with its effects, and a CLAP synth can be used too. Of 463 plugins run on a Raspberry Pi 5, 448 passed, with no xrun in the run (plugin-hostd 0.23.9).",
+        "samples": "Zynthian plays SFZ, SF2 and GIG through its native Sfizz, FluidSynth and LinuxSampler engines. Sfizz and the 25 FluidPlug sound sets also ran as plugins in plugin-hostd, with the native engine's sound and in a chain with effects, and a snapshot brought the sample back. A sample library moved elsewhere is lost, as with the native engine.",
+        "effects": "mod-host runs a whole pedalboard in one process, which makes it the efficient host to compare with. On a Raspberry Pi 5 at 48 kHz and 256 frames, the seven-plugin guitar rack took 8.1 % DSP load and 55 MB in mod-host, 8.3 % and 41 MB in plugin-hostd with its plugins in a shared pool, and 8.3 % and 165 MB in jalv, one process per plugin. With a worker for the chain alone, or left to choose by itself, plugin-hostd took 8.8 to 9.0 % and 117 to 120 MB. No xrun in any of them (plugin-hostd 0.23.9, mod-host 0.10.11, jalv 1.6.8).",
+        "screen": "On Zynthian's screen a plugin is four knobs per page with a number on each, in parameter order. With the PH engine the menus show each plugin's standing and latency on this Pi, the pages follow the plugin's own sections, and a plugin with a curve or meters gets a panel drawn by Zynthian in Tk. The touch gestures were checked on a virtual multi-touch screen, not with a finger.",
+        "snapshots": "Zynthian saves and restores its whole state as snapshots, and they stay as they are: a tool run by hand writes a PH copy beside each one and never overwrites it. A chain restored without its mixer strip gets its strip back with a warning, and a PH processor the daemon could not build at restore stays in the snapshot."
+      },
+      "footer": "Guitar rack: Raspberry Pi 5, sound card, 3 periods, 4 and 5 December 2026 · 463 plugins: 4 December 2026 · the book's pages: 20 December 2026"
     }
   }
 }

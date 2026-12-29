@@ -64,6 +64,8 @@ export interface BenchScenario {
   readonly audio_cores?: string | null;
   readonly thread_pool?: 'pin' | 'on' | 'off';
   readonly polyphony?: number | null;
+  /** Set by benchSets: the document of the set this row came from. */
+  readonly source?: string;
 }
 
 export interface AddTime {
@@ -164,14 +166,127 @@ export function compareRunIds(a: string, b: string): number {
  * The run each machine class shows: its newest run of the current harness; the newest legacy run only while the class
  * has none (the page puts it under the legacy banner).
  */
-export function latestPerClass(runs: readonly BenchRun[]): Map<MachineClass, BenchRun> {
-  const out = new Map<MachineClass, BenchRun>();
+export function latestPerClass<R extends BenchRun>(runs: readonly R[]): Map<MachineClass, R> {
+  const out = new Map<MachineClass, R>();
   for (const run of runs) {
     const have = out.get(run.machine.class);
     const better = !have || (have.legacy === true && run.legacy !== true)
       || (Boolean(have.legacy) === Boolean(run.legacy) && compareRunIds(run.id, have.id) > 0);
     if (better) out.set(run.machine.class, run);
   }
+  return out;
+}
+
+/** The JACK server one rate of a set ran on. */
+export interface SetJack {
+  readonly rates: readonly number[];
+  readonly jack: NonNullable<BenchRun['jack']>;
+}
+
+/**
+ * A set: every document of one package set on one machine and channel, shown as one run. The current harness writes
+ * one document per rate and scenario group (fx, zy, pool at 48, 96 and 192 kHz), and the newest document alone is not
+ * the measurement. `ids` are the documents, newest first; `id`, `machine` and the method fields are the newest's;
+ * `jacks` is the JACK server of each rate, because a rate may have run on another driver than the rest.
+ */
+export interface BenchSet extends BenchRun {
+  readonly ids: readonly string[];
+  readonly jacks: readonly SetJack[];
+}
+
+/** The key two documents must share to be one set: machine class, legacy or current, channel, package set and model. */
+const setKey = (r: BenchRun): string => [r.machine.class, r.legacy ? 'legacy' : 'current', r.channel?.name ?? '', r.machine.model,
+  JSON.stringify(Object.entries(r.software).sort(([a], [b]) => a.localeCompare(b)))].join('|');
+
+/** The identity of a row in the harness's own terms (the check refuses a document that holds one twice). */
+const scenarioKey = (s: BenchScenario): string => [s.id, s.host, s.rate, s.frames, s.mode ?? '', (s.plugins ?? []).length, s.stress ?? '',
+  s.pool_max ?? '', s.audio_cores ?? '', s.thread_pool ?? '', s.polyphony ?? ''].join('|');
+
+/** One value when every document agrees, else none. */
+function agreed<T>(values: readonly (T | undefined)[]): T | undefined {
+  const set = new Set(values.map((v) => JSON.stringify(v ?? null)));
+  return set.size === 1 ? values[0] : undefined;
+}
+
+/**
+ * The sets of the given runs, newest set first. Within a set the documents are newest first; a scenario two documents
+ * both hold is counted once, from the newer; the arrays of the documents (add times, instruments, sources) are joined,
+ * and a part only one document has (profile, qualification, coverage) is the newest's that has it.
+ */
+export function benchSets(runs: readonly BenchRun[]): BenchSet[] {
+  const groups = new Map<string, BenchRun[]>();
+  for (const r of runs) {
+    const k = setKey(r);
+    groups.set(k, [...(groups.get(k) ?? []), r]);
+  }
+  const sets: BenchSet[] = [];
+  for (const docs of groups.values()) {
+    docs.sort((a, b) => compareRunIds(b.id, a.id));
+    const newest = docs[0]!;
+    const seen = new Set<string>();
+    const scenarios: BenchScenario[] = [];
+    for (const d of docs) for (const s of d.scenarios) { const k = scenarioKey(s); if (!seen.has(k)) { seen.add(k); scenarios.push({ ...s, source: d.id }); } }
+    const jacks: SetJack[] = [];
+    for (const d of docs) {
+      if (!d.jack) continue;
+      const rates = [...new Set(d.scenarios.map((s) => s.rate))];
+      const same = jacks.find((j) => JSON.stringify(j.jack) === JSON.stringify(d.jack));
+      if (same) jacks.splice(jacks.indexOf(same), 1, { jack: same.jack, rates: [...new Set([...same.rates, ...rates])].sort((a, b) => a - b) });
+      else jacks.push({ jack: d.jack, rates: rates.sort((a, b) => a - b) });
+    }
+    jacks.sort((a, b) => (a.rates[0] ?? 0) - (b.rates[0] ?? 0));
+    const first = <K extends keyof BenchRun>(k: K): BenchRun[K] => docs.find((d) => d[k] !== undefined)?.[k] as BenchRun[K];
+    const cold = docs.flatMap((d) => d.add_times?.cold ?? []);
+    const warm = docs.flatMap((d) => d.add_times?.warm ?? []);
+    const instruments = docs.flatMap((d) => d.instruments ?? []);
+    const sources = docs.flatMap((d) => d.sources ?? []);
+    sets.push({
+      ...newest,
+      ids: docs.map((d) => d.id),
+      jacks,
+      scenarios,
+      window_s: agreed(docs.map((d) => d.window_s)),
+      warmup_s: agreed(docs.map((d) => d.warmup_s)),
+      composed_from: docs.length > 1 ? undefined : newest.composed_from,
+      add_times: cold.length || warm.length ? { ...(cold.length ? { cold } : {}), ...(warm.length ? { warm } : {}) } : undefined,
+      instruments: instruments.length ? instruments : undefined,
+      sources: sources.length ? sources : undefined,
+      profile: first('profile'),
+      qualification: first('qualification'),
+      coverage: first('coverage'),
+    });
+  }
+  return sets.sort((a, b) => compareRunIds(b.id, a.id));
+}
+
+/** The set each machine class shows: latestPerClass over the sets (the newest current set, else the newest legacy one). */
+export function latestSetPerClass(runs: readonly BenchRun[]): Map<MachineClass, BenchSet> {
+  return latestPerClass(benchSets(runs));
+}
+
+/** The JACK server a rate of a set (or a single run) ran on, or undefined when the run recorded none. */
+export function jackOf(run: BenchRun | BenchSet, rate: number): BenchRun['jack'] {
+  const jacks = (run as BenchSet).jacks;
+  if (!jacks) return run.jack;
+  return jacks.find((j) => j.rates.includes(rate))?.jack ?? run.jack;
+}
+
+export type LegacyReason = 'noChannel' | 'notPackaged' | 'fewRepeats' | 'mixedRepeats' | 'noGate' | 'noModel';
+
+/**
+ * What a legacy run lacks against the current harness, read from the run (the same rules scripts/check-benchmarks.mjs
+ * holds a current run to): the banner over it says these, never a fixed sentence. Each reason with the words it needs.
+ */
+export function legacyReasons(run: BenchRun): [LegacyReason, Record<string, string>][] {
+  const out: [LegacyReason, Record<string, string>][] = [];
+  const ok = run.scenarios.filter((s) => s.status === 'ok');
+  if (!run.channel) out.push(['noChannel', {}]);
+  const byHand = Object.entries(run.software).filter(([, v]) => String(v ?? '').includes('not packaged')).map(([k]) => k);
+  if (byHand.length) out.push(['notPackaged', { names: byHand.join(', ') }]);
+  if (ok.some((s) => (s.repeats ?? 1) < 3)) out.push(['fewRepeats', {}]);
+  if (new Set(ok.map((s) => s.repeats ?? 1)).size > 1 && !run.composed_from) out.push(['mixedRepeats', {}]);
+  if (ok.some((s) => !s.gate)) out.push(['noGate', {}]);
+  if (/Default string|To be filled/i.test(run.machine.model)) out.push(['noModel', {}]);
   return out;
 }
 
@@ -291,13 +406,16 @@ export interface FailingRow {
   readonly reasons: readonly Failure[];
 }
 
-/** Every row of the given runs that fails the acceptance, in run and row order. Nothing is filtered by version or host. */
+/**
+ * Every row of the given runs that fails the acceptance, in run and row order, each named by the document it came
+ * from (a set's row names its source document, not the set). Nothing is filtered by version or host.
+ */
 export function failingRows(runs: readonly BenchRun[]): FailingRow[] {
   const out: FailingRow[] = [];
   for (const run of runs) {
     for (const scenario of run.scenarios) {
       const a = acceptance(scenario);
-      if (!a.pass) out.push({ runId: run.id, scenario, reasons: a.reasons });
+      if (!a.pass) out.push({ runId: scenario.source ?? run.id, scenario, reasons: a.reasons });
     }
   }
   return out;

@@ -43,7 +43,8 @@
       "H4_default": "jalv",
       "H4_individual": "jalv, un procés per plugin",
       "H0_default": "tires natives (consola)",
-      "H5_default": "motor natiu (Zynthian)"
+      "H5_default": "motor natiu (Zynthian)",
+      "H1_individual": "omx-clap-host, un procés per plugin"
     },
     "classes": {
       "rpi5": "Pi 5 (Zynthian)",
@@ -78,8 +79,19 @@
     },
     "method": {
       "title": "Com s'ha mesurat",
-      "card": "{machine}, governador {governor}, JACK amb el controlador {driver} de {device}, prioritat de temps real {priority}, {periods} períodes per buffer, a {rates}; cada fila diu la seva freqüència i les seves mostres. Cada xifra és la mediana de {repeats} repeticions de {window} s, després de {warmup} s d'escalfament, amb la repetició més baixa i la més alta al costat; els paquets provenen del canal {channel}. No s'arrodoneix res; cada xifra es mostra tal com l'ha escrita el banc de proves. Tot es mesura digitalment, al servidor JACK i als seus ports.",
-      "noChannel": "(no consta)"
+      "noChannel": "(no consta)",
+      "machine": "{machine}; cada fila diu la seva freqüència i les seves mostres.",
+      "governor": "governador {governor}",
+      "jack": "A {rates}, JACK amb el controlador {driver}",
+      "jackDevice": " de {device}",
+      "jackPriority": ", prioritat de temps real {priority}",
+      "jackPeriods": ", {periods} períodes per buffer",
+      "jackNone": "A {rates}; l'execució no va registrar el seu servidor JACK",
+      "repeats": "Cada xifra és la mediana de {repeats} repeticions de {window} s, després de {warmup} s d'escalfament, amb la repetició més baixa i la més alta al costat.",
+      "repeatsNoWindow": "Cada xifra és la mediana de {repeats} repeticions, amb la repetició més baixa i la més alta al costat; l'execució no va registrar la finestra ni l'escalfament.",
+      "channel": "Els paquets provenen del canal {channel}.",
+      "channelNone": "L'execució no va registrar el canal d'on provenen els paquets.",
+      "tail": "No s'arrodoneix res; cada xifra es mostra tal com l'ha escrita el banc de proves. Tot es mesura digitalment, al servidor JACK i als seus ports."
     },
     "scenario": {
       "cvp24": "24 plugins, versions CLAP (Calf en LV2; mod-host executa les versions LV2)",
@@ -123,7 +135,8 @@
       "lede": "Cada fila de les execucions d'aquest dia que no es va executar o va tenir un xrun en una repetició. També són resultats; no se n'ha deixat cap fora.",
       "none": "Cap fila d'aquesta execució no ha fallat.",
       "row": "{run}, {title}, {variant}, {where}",
-      "xrunsOf": "xruns: mediana {median}, repeticions de {low} a {high}"
+      "xrunsOf": "xruns: mediana {median}, repeticions de {low} a {high}",
+      "xrunsOnly": "xruns: mediana {median}; l'execució no va registrar la dispersió de les repeticions"
     },
     "stress": {
       "eyebrow": "Estrès",
@@ -183,7 +196,7 @@
     "footer": "Execució {id}, {date}, a {machine}. Canal {channel}. Programari: {software}.",
     "sources": "Xifres llegides d'aquests registres del repositori plugin-hostd: {sources}.",
     "data": "Els fitxers d'execució i el seu format.",
-    "legacy": "L'execució {id} es va mesurar amb el banc de proves substituït: sense canal registrat, paquets compilats a mà, nombres de repeticions barrejats, files sense comprovació. Les seves xifres es conserven tal com es van escriure i no són cap resultat del mètode actual.",
+    "legacy": "L'execució {id} es va mesurar amb el banc de proves substituït: {reasons}. Les seves xifres es conserven tal com es van escriure i no són cap resultat del mètode actual.",
     "strips": {
       "eyebrow": "Tires",
       "title": "omx-strip dins de plugin-hostd contra les tires natives",
@@ -201,6 +214,16 @@
       "after": "Després",
       "cell": "{dsp} %, {pss} MB",
       "unit": "Càrrega de DSP en percentatge del cicle d'àudio i després PSS per treballador en MB."
+    },
+    "footerRuns": "Execucions {ids}, {dates}, a {machine}. Canal {channel}. Programari: {software}.",
+    "legacyRuns": "Les execucions {ids} es van mesurar amb el banc de proves substituït: {reasons}. Les seves xifres es conserven tal com es van escriure i no són cap resultat del mètode actual.",
+    "legacyReason": {
+      "noChannel": "sense canal registrat",
+      "notPackaged": "{names} compilats a mà, no d'un canal",
+      "fewRepeats": "files mesurades amb menys de 3 repeticions",
+      "mixedRepeats": "nombres de repeticions barrejats",
+      "noGate": "files sense comprovació",
+      "noModel": "la màquina sense nom"
     }
   }
 }

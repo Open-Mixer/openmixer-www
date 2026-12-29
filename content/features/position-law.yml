@@ -24,5 +24,5 @@ card:
 proof:
   - kind: test
     with: zynthian-ui vangelis, plugin-hostd 0.19.1, omx-contract scale vectors
-    en: A 20 Hz to 20 kHz control puts 1 kHz at 0.5663 of the arc. Twelve tests check the vectors both ways within one ulp and that other engines keep upstream's law. The drawing of an omx-eq frequency at 1 kHz has not been checked on a Pi yet.
-    ca: Un control de 20 Hz a 20 kHz posa 1 kHz a 0,5663 de l'arc. Dotze proves comproven els vectors en tots dos sentits dins d'un ulp i que els altres motors mantenen la seva pròpia llei. El dibuix d'una freqüència d'omx-eq a 1 kHz encara no s'ha comprovat en una Pi.
+    en: A 20 Hz to 20 kHz control puts 1 kHz at 0.5663 of the arc. Twelve tests check the vectors both ways within one ulp and that other engines keep upstream's law. The drawing of an omx-eq frequency at 1 kHz was not checked on a Pi.
+    ca: Un control de 20 Hz a 20 kHz posa 1 kHz a 0,5663 de l'arc. Dotze proves comproven els vectors en tots dos sentits dins d'un ulp i que els altres motors mantenen la seva pròpia llei. El dibuix d'una freqüència d'omx-eq a 1 kHz no s'ha comprovat en una Pi.

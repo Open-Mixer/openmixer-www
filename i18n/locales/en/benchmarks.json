@@ -43,7 +43,8 @@
       "H4_default": "jalv",
       "H4_individual": "jalv, one process per plugin",
       "H0_default": "native strips (console)",
-      "H5_default": "native engine (Zynthian)"
+      "H5_default": "native engine (Zynthian)",
+      "H1_individual": "omx-clap-host, one process per plugin"
     },
     "classes": {
       "rpi5": "Pi 5 (Zynthian)",
@@ -78,8 +79,19 @@
     },
     "method": {
       "title": "How it was measured",
-      "card": "{machine}, governor {governor}, JACK on the {driver} driver of {device}, real-time priority {priority}, {periods} periods per buffer, at {rates}; each row names its rate and frames. Every figure is the median of {repeats} repeats of {window} s, after {warmup} s of warm-up, with the lowest and the highest repeat beside it; the packages came from the {channel} channel. Nothing is rounded; a figure is shown as the harness wrote it. Everything is measured digitally, at the JACK server and its ports.",
-      "noChannel": "(not recorded)"
+      "noChannel": "(not recorded)",
+      "machine": "{machine}; each row names its rate and frames.",
+      "governor": "governor {governor}",
+      "jack": "At {rates}, JACK on the {driver} driver",
+      "jackDevice": " of {device}",
+      "jackPriority": ", real-time priority {priority}",
+      "jackPeriods": ", {periods} periods per buffer",
+      "jackNone": "At {rates}; the run did not record its JACK server",
+      "repeats": "Every figure is the median of {repeats} repeats of {window} s, after {warmup} s of warm-up, with the lowest and the highest repeat beside it.",
+      "repeatsNoWindow": "Every figure is the median of {repeats} repeats, with the lowest and the highest repeat beside it; the run did not record its window or its warm-up.",
+      "channel": "The packages came from the {channel} channel.",
+      "channelNone": "The run did not record the channel its packages came from.",
+      "tail": "Nothing is rounded; a figure is shown as the harness wrote it. Everything is measured digitally, at the JACK server and its ports."
     },
     "scenario": {
       "cvp24": "24 plugins, CLAP builds (Calf as LV2; mod-host runs the LV2 builds)",
@@ -123,7 +135,8 @@
       "lede": "Every row of this day's runs that failed to run or had an xrun in a repeat. They are the results too; none is left out.",
       "none": "No row of this run failed.",
       "row": "{run}, {title}, {variant}, {where}",
-      "xrunsOf": "xruns: median {median}, repeats from {low} to {high}"
+      "xrunsOf": "xruns: median {median}, repeats from {low} to {high}",
+      "xrunsOnly": "xruns: median {median}; the run did not record the spread of the repeats"
     },
     "stress": {
       "eyebrow": "Stress",
@@ -183,7 +196,7 @@
     "footer": "Run {id}, {date}, on {machine}. Channel {channel}. Software: {software}.",
     "sources": "Figures read from these records in the plugin-hostd repository: {sources}.",
     "data": "The run files and their format.",
-    "legacy": "Run {id} was measured with the superseded harness: no channel recorded, packages built by hand, repeat counts mixed, rows not gated. Its figures are kept as they were written and are no result of the current method.",
+    "legacy": "Run {id} was measured with the superseded harness: {reasons}. Its figures are kept as they were written and are no result of the current method.",
     "strips": {
       "eyebrow": "Strips",
       "title": "omx-strip under plugin-hostd against the native strips",
@@ -201,6 +214,16 @@
       "after": "After",
       "cell": "{dsp} %, {pss} MB",
       "unit": "DSP load in percent of the audio cycle, then PSS per worker in MB."
+    },
+    "footerRuns": "Runs {ids}, {dates}, on {machine}. Channel {channel}. Software: {software}.",
+    "legacyRuns": "Runs {ids} were measured with the superseded harness: {reasons}. Their figures are kept as they were written and are no result of the current method.",
+    "legacyReason": {
+      "noChannel": "no channel recorded",
+      "notPackaged": "{names} built by hand, not from a channel",
+      "fewRepeats": "rows measured over fewer than 3 repeats",
+      "mixedRepeats": "repeat counts mixed",
+      "noGate": "rows not gated",
+      "noModel": "the machine not named"
     }
   }
 }
